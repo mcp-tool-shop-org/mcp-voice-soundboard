@@ -1,6 +1,6 @@
 {
   "name": "@mcptoolshop/voice-soundboard-core",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Backend-agnostic core library for MCP Voice Soundboard — 46 voices, 9 languages, validation, SSML-lite, chunking, emotion spans, SFX tags, and schemas.",
   "type": "module",
   "main": "dist/index.js",
