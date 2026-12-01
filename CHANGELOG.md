@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.6] - 2026-12-01
+
+- fix(deps): resolve all 86 pnpm audit advisories incl. critical cross-spawn and proxy-addr (#42)
+- fix(deps): resolve all 8 npm audit vulnerabilities in site/ (lockfile-only) (#43)
+
 ## [2.5.5] - 2026-10-14
 
 ### Security
