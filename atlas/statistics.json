@@ -239,22 +239,22 @@
     "files": [
       {
         "commits": 8,
-        "lines": 52,
+        "lines": 46,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 1,
+        "lines": 6,
         "path": ".github/workflows/docker.yml"
       },
       {
-        "commits": 3,
-        "lines": 43,
+        "commits": 2,
+        "lines": 39,
         "path": ".github/workflows/npm.yml"
       },
       {
-        "commits": 2,
-        "lines": 6,
+        "commits": 1,
+        "lines": 2,
         "path": ".github/workflows/pages.yml"
       },
       {
@@ -263,13 +263,13 @@
         "path": ".github/workflows/release.yml"
       },
       {
-        "commits": 4,
-        "lines": 30,
+        "commits": 5,
+        "lines": 35,
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 4,
-        "lines": 229,
+        "commits": 5,
+        "lines": 238,
         "path": "atlas/README.md"
       },
       {
@@ -278,18 +278,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 4,
-        "lines": 966,
+        "commits": 5,
+        "lines": 999,
         "path": "atlas/page.json"
       },
       {
-        "commits": 4,
-        "lines": 816,
+        "commits": 5,
+        "lines": 934,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 4,
-        "lines": 15456,
+        "commits": 5,
+        "lines": 15533,
         "path": "atlas/structure.json"
       },
       {
@@ -308,8 +308,8 @@
         "path": "packages/core/README.md"
       },
       {
-        "commits": 3,
-        "lines": 12,
+        "commits": 5,
+        "lines": 22,
         "path": "packages/core/package.json"
       },
       {
@@ -358,8 +358,8 @@
         "path": "packages/mcp-server/README.md"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 3,
+        "lines": 20,
         "path": "packages/mcp-server/package.json"
       },
       {
@@ -374,12 +374,17 @@
       },
       {
         "commits": 3,
-        "lines": 2036,
+        "lines": 2262,
         "path": "pnpm-lock.yaml"
       },
       {
-        "commits": 4,
-        "lines": 8,
+        "commits": 1,
+        "lines": 3,
+        "path": "pnpm-workspace.yaml"
+      },
+      {
+        "commits": 5,
+        "lines": 10,
         "path": "pyproject.toml"
       },
       {
@@ -388,19 +393,14 @@
         "path": "site/astro.config.mjs"
       },
       {
-        "commits": 3,
-        "lines": 6063,
+        "commits": 4,
+        "lines": 8354,
         "path": "site/package-lock.json"
       },
       {
         "commits": 1,
         "lines": 6,
         "path": "site/package.json"
-      },
-      {
-        "commits": 1,
-        "lines": 1,
-        "path": "tsconfig.base.json"
       }
     ]
   },
@@ -408,11 +408,27 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-11-11T22:24:55.789Z",
+  "generatedAt": "2026-12-05T18:18:34.117Z",
   "generatedFrom": {
-    "commit": "ffab8a547a0b9c0a0d9ea4dbf51b841b2afdfe36"
+    "commit": "b52efb5d149c20a7fdd11a9b2ee8255df32e425b"
   },
-  "pairs": [],
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
+  },
+  "pairs": [
+    {
+      "a": "CHANGELOG.md",
+      "b": "pyproject.toml",
+      "either": 6,
+      "shared": 4,
+      "strength": 0.666667
+    }
+  ],
   "parameters": {
     "appliedChangesetLimit": 50,
     "changeset": 50,
@@ -423,16 +439,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-10-20T16:06:14-04:00",
+    "headDate": "2026-12-01T07:54:09-05:00",
     "inScopeFiles": 397,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 16,
+    "qualifyingCommits": 19,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-04-23T20:06:14.000Z",
+    "since": "2026-06-04T12:54:09.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
