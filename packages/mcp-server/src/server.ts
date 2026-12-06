@@ -111,9 +111,22 @@ export function createServer(options: ServerOptions): McpServer {
   );
 
   // voice_status — no arguments, lightweight, not rate-limited
-  server.tool(
+  server.registerTool(
     "voice_status",
-    "Get engine health, available voices, presets, and backend info",
+    {
+      description: "Get engine health, available voices, presets, and backend info",
+      // readOnlyHint:true — pure read: lists static voices/presets and probes the
+      //   backend health; no synthesis, file writes, audio playback, or mutation.
+      // destructiveHint:false — reads only, changes nothing.
+      // idempotentHint:true — repeated calls report status with no side effects.
+      // openWorldHint:true — the health probe reaches an external/remote backend.
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
+    },
     async () => {
       const status = await buildStatusResponse(backend);
       return {
@@ -123,17 +136,29 @@ export function createServer(options: ServerOptions): McpServer {
   );
 
   // voice_speak — guarded with semaphore + timeout + rate limit
-  server.tool(
+  server.registerTool(
     "voice_speak",
-    "Synthesize speech from text",
     {
-      text: z.string().describe("Text to synthesize"),
-      voice: z.string().optional().describe("Voice ID or preset name"),
-      speed: z.number().min(0.5).max(2.0).optional().describe("Speed multiplier (0.5-2.0)"),
-      format: z.enum(["wav", "mp3", "ogg", "raw"]).optional().describe("Output audio format"),
-      artifactMode: z.enum(["path", "base64"]).optional().describe("Delivery mode: file path or base64"),
-      outputDir: z.string().optional().describe("Subdirectory within output root for path mode"),
-      sfx: z.boolean().optional().describe("Enable SFX tags [ding], [chime], etc. (default: false)"),
+      description: "Synthesize speech from text",
+      inputSchema: {
+        text: z.string().describe("Text to synthesize"),
+        voice: z.string().optional().describe("Voice ID or preset name"),
+        speed: z.number().min(0.5).max(2.0).optional().describe("Speed multiplier (0.5-2.0)"),
+        format: z.enum(["wav", "mp3", "ogg", "raw"]).optional().describe("Output audio format"),
+        artifactMode: z.enum(["path", "base64"]).optional().describe("Delivery mode: file path or base64"),
+        outputDir: z.string().optional().describe("Subdirectory within output root for path mode"),
+        sfx: z.boolean().optional().describe("Enable SFX tags [ding], [chime], etc. (default: false)"),
+      },
+      // readOnlyHint:false — invokes the TTS backend and writes new audio files (path mode).
+      // destructiveHint:false — additive: each artifact uses a unique name, never overwrites.
+      // idempotentHint:false — every call synthesizes and emits a fresh artifact.
+      // openWorldHint:true — reaches an external/remote TTS engine.
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     async (args) => {
       if (!rateLimiter.check("voice_speak")) {
@@ -159,12 +184,24 @@ export function createServer(options: ServerOptions): McpServer {
   );
 
   // voice_interrupt
-  server.tool(
+  server.registerTool(
     "voice_interrupt",
-    "Stop or rollback active audio synthesis",
     {
-      streamId: z.string().optional().describe("Stream ID to interrupt"),
-      reason: z.enum(["user_spoke", "context_change", "timeout", "manual"]).optional().describe("Reason for interruption"),
+      description: "Stop or rollback active audio synthesis",
+      inputSchema: {
+        streamId: z.string().optional().describe("Stream ID to interrupt"),
+        reason: z.enum(["user_spoke", "context_change", "timeout", "manual"]).optional().describe("Reason for interruption"),
+      },
+      // readOnlyHint:false — control op: stops/rolls back active synthesis (mutates engine state).
+      // destructiveHint:true — tears down / discards in-flight audio work.
+      // idempotentHint:true — interrupting an already-stopped stream converges to the same state.
+      // openWorldHint:true — targets the external/remote audio engine.
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
     },
     async (args) => {
       const result = await handleInterrupt(args);
@@ -175,17 +212,29 @@ export function createServer(options: ServerOptions): McpServer {
   );
 
   // voice_dialogue — guarded with semaphore + timeout + rate limit
-  server.tool(
+  server.registerTool(
     "voice_dialogue",
-    "Synthesize multi-speaker dialogue from a script",
     {
-      script: z.string().describe("Dialogue script: 'Speaker: text' per line, with optional [pause Xms] directives"),
-      cast: z.record(z.string(), z.string()).optional().describe("Speaker → voice/preset mapping (uncast speakers are auto-assigned)"),
-      speed: z.number().min(0.5).max(2.0).optional().describe("Base speed multiplier for all lines"),
-      concat: z.boolean().optional().describe("Concatenate all audio into a single file"),
-      debug: z.boolean().optional().describe("Include cue_sheet and parse_warnings in response"),
-      artifactMode: z.enum(["path", "base64"]).optional().describe("Delivery mode: file path or base64"),
-      outputDir: z.string().optional().describe("Subdirectory within output root for path mode"),
+      description: "Synthesize multi-speaker dialogue from a script",
+      inputSchema: {
+        script: z.string().describe("Dialogue script: 'Speaker: text' per line, with optional [pause Xms] directives"),
+        cast: z.record(z.string(), z.string()).optional().describe("Speaker → voice/preset mapping (uncast speakers are auto-assigned)"),
+        speed: z.number().min(0.5).max(2.0).optional().describe("Base speed multiplier for all lines"),
+        concat: z.boolean().optional().describe("Concatenate all audio into a single file"),
+        debug: z.boolean().optional().describe("Include cue_sheet and parse_warnings in response"),
+        artifactMode: z.enum(["path", "base64"]).optional().describe("Delivery mode: file path or base64"),
+        outputDir: z.string().optional().describe("Subdirectory within output root for path mode"),
+      },
+      // readOnlyHint:false — synthesizes each line via the TTS backend and writes new audio files.
+      // destructiveHint:false — additive: unique filenames, never overwrites existing data.
+      // idempotentHint:false — every call produces fresh per-line artifacts.
+      // openWorldHint:true — reaches an external/remote TTS engine.
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: true,
+      },
     },
     async (args) => {
       if (!rateLimiter.check("voice_dialogue")) {
@@ -211,12 +260,24 @@ export function createServer(options: ServerOptions): McpServer {
   );
 
   // voice_inner_monologue — lightweight, not rate-limited by server (has own rate limiter)
-  server.tool(
+  server.registerTool(
     "voice_inner_monologue",
-    "Submit an ephemeral inner-monologue micro-utterance. Rate-limited, redacted, volatile. Requires VOICE_SOUNDBOARD_AMBIENT_ENABLED=1.",
     {
-      text: z.string().max(500).describe("The monologue text (max 500 chars). Sensitive content is auto-redacted."),
-      category: z.enum(["general", "thinking", "observation", "debug"]).optional().describe("Category tag (default: 'general')"),
+      description: "Submit an ephemeral inner-monologue micro-utterance. Rate-limited, redacted, volatile. Requires VOICE_SOUNDBOARD_AMBIENT_ENABLED=1.",
+      inputSchema: {
+        text: z.string().max(500).describe("The monologue text (max 500 chars). Sensitive content is auto-redacted."),
+        category: z.enum(["general", "thinking", "observation", "debug"]).optional().describe("Category tag (default: 'general')"),
+      },
+      // readOnlyHint:false — mutates the in-process ambient buffer (appends an entry, updates cooldowns).
+      // destructiveHint:false — additive append; FIFO eviction is incidental housekeeping, not user-facing deletion.
+      // idempotentHint:false — each accepted call appends another entry and advances cooldowns.
+      // openWorldHint:false — purely local/in-process: no subprocess, network, file, or audio-device access.
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+        openWorldHint: false,
+      },
     },
     async (args) => {
       const result = handleInnerMonologue(args, ambientEmitter);
