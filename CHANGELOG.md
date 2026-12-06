@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.7] - 2026-12-06
+
+### Fixed
+- Added explicit 4-hint MCP `ToolAnnotations` across all 5 voice tools in `@mcptoolshop/voice-soundboard-mcp` 1.0.5 ([#48](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/pull/48)).
+- Added M8ven Live Score badge ([#47](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/pull/47)), bumped `packages/core` deps ([#46](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/pull/46)), and pinned Atlas 1.28.0 ([#45](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/pull/45)).
+
 ## [2.5.6] - 2026-12-01
 
 - fix(deps): resolve all 86 pnpm audit advisories incl. critical cross-spawn and proxy-addr (#42)
