@@ -130,3 +130,35 @@ export async function callTool(
     isError: resp.result?.isError,
   };
 }
+
+/** A tool entry as returned by the `tools/list` MCP method. */
+export interface ListedTool {
+  name: string;
+  description?: string;
+  inputSchema?: Record<string, unknown>;
+  annotations?: {
+    readOnlyHint?: boolean;
+    destructiveHint?: boolean;
+    idempotentHint?: boolean;
+    openWorldHint?: boolean;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+/** Call `tools/list` and return the advertised tool definitions (incl. annotations). */
+export async function listTools(client: McpTestClient): Promise<ListedTool[]> {
+  const id = ++callId;
+  client.send({
+    jsonrpc: "2.0",
+    id,
+    method: "tools/list",
+    params: {},
+  });
+
+  const resp = (await client.receive()) as any;
+  if (resp.error) {
+    throw new Error(`RPC error: ${JSON.stringify(resp.error)}`);
+  }
+  return (resp.result?.tools ?? []) as ListedTool[];
+}
