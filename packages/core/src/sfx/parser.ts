@@ -13,7 +13,7 @@ const SFX_TAG_RE = /\[(\w+)\]/g;
 
 /** Check whether text contains any potential SFX tags. */
 export function hasSfxTags(text: string): boolean {
-  return SFX_TAG_RE.test(text);
+  return /\[(\w+)\]/.test(text);
 }
 
 /**

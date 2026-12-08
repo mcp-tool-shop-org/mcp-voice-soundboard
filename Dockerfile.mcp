@@ -2,12 +2,12 @@
 # Build from repo root: docker build -f Dockerfile.mcp .
 
 # ── Build stage ──────────────────────────────────────────────
-FROM node:20-slim AS build
+FROM node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS build
 
 WORKDIR /app
 
 # Install pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN corepack enable && corepack prepare pnpm@10.28.2 --activate
 
 # Copy workspace root manifests first (cache layer)
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
@@ -23,12 +23,12 @@ COPY packages/mcp-server/ packages/mcp-server/
 RUN pnpm -r build
 
 # ── Production stage ─────────────────────────────────────────
-FROM node:20-slim
+FROM node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
 
 WORKDIR /app
 
 # Install pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
+RUN corepack enable && corepack prepare pnpm@10.28.2 --activate
 
 # Copy workspace root manifests
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./

@@ -118,8 +118,10 @@ class TestArchitectureInvariants:
         import voice_soundboard.engine.backends.mock as mock_module
         
         # Check that compiler is not in the module's namespace
-        base_source = open(base_module.__file__).read()
-        mock_source = open(mock_module.__file__).read()
+        with open(base_module.__file__, encoding="utf-8") as f:
+            base_source = f.read()
+        with open(mock_module.__file__, encoding="utf-8") as f:
+            mock_source = f.read()
         
         assert "from voice_soundboard.compiler" not in base_source
         assert "import voice_soundboard.compiler" not in base_source

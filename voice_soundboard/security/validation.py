@@ -91,11 +91,11 @@ class ValidationResult:
 class SSMLSanitizer:
     """Sanitizes SSML content while preserving valid markup."""
     
-    # Pattern for SSML tags
-    TAG_PATTERN = re.compile(r"<(/?)(\w+)([^>]*)>")
+    # Pattern for SSML tags (supports hyphenated tags like say-as and self-closing />)
+    TAG_PATTERN = re.compile(r"<(/?)([\w-]+)([^>]*?)(/?)>")
     
-    # Pattern for SSML attributes
-    ATTR_PATTERN = re.compile(r'(\w+)\s*=\s*(?:"([^"]*?)"|\'([^\']*?)\')')
+    # Pattern for SSML attributes (supports hyphenated names like interpret-as)
+    ATTR_PATTERN = re.compile(r'([\w-]+)\s*=\s*(?:"([^"]*?)"|\'([^\']*?)\')')
     
     def __init__(self, config: ValidationConfig):
         self.config = config
@@ -112,20 +112,25 @@ class SSMLSanitizer:
             closing = match.group(1) == "/"
             tag_name = match.group(2).lower()
             attributes = match.group(3)
+            self_closing = match.group(4) == "/" and not closing
             
             # Check if tag is allowed
             if tag_name not in self.config.ssml_tags_allowed:
                 removed.append(f"tag:{tag_name}")
                 return ""
             
+            if closing:
+                return f"</{tag_name}>"
+            
+            suffix = "/>" if self_closing else ">"
             # Sanitize attributes
-            if not closing and attributes:
+            if attributes.strip():
                 sanitized_attrs = self._sanitize_attributes(tag_name, attributes, removed)
                 if sanitized_attrs:
-                    return f"<{tag_name} {sanitized_attrs}>"
-                return f"<{tag_name}>"
+                    return f"<{tag_name} {sanitized_attrs}{suffix}"
+                return f"<{tag_name}{suffix}"
             
-            return match.group(0)
+            return f"<{tag_name}{suffix}"
         
         sanitized = self.TAG_PATTERN.sub(replace_tag, text)
         return sanitized, removed
@@ -160,7 +165,10 @@ class SSMLSanitizer:
         for match in self.TAG_PATTERN.finditer(text):
             closing = match.group(1) == "/"
             tag_name = match.group(2).lower()
+            self_closing = match.group(4) == "/" and not closing
             
+            if self_closing:
+                continue
             if closing:
                 if not stack or stack[-1] != tag_name:
                     return False
@@ -276,37 +284,43 @@ class InputValidator:
         if self.config.strip_control_chars:
             text = self.CONTROL_CHARS.sub("", text)
         
-        # Check for dangerous patterns
-        if self.config.block_script_patterns:
-            for pattern in self.SCRIPT_PATTERNS:
-                match = pattern.search(text)
-                if match:
-                    result.valid = False
-                    result.blocked_content.append((InjectionType.SCRIPT, match.group()))
-                    text = pattern.sub("", text)
+        # Run dangerous-pattern stripping and SSML sanitization until fixed point
+        # so removing disallowed tags or nested patterns cannot assemble new payloads.
+        for _ in range(8):
+            prev = text
+            if self.config.block_script_patterns:
+                for pattern in self.SCRIPT_PATTERNS:
+                    match = pattern.search(text)
+                    if match:
+                        result.valid = False
+                        result.blocked_content.append((InjectionType.SCRIPT, match.group()))
+                        text = pattern.sub("", text)
+            
+            if self.config.block_command_injection:
+                for pattern in self.COMMAND_PATTERNS:
+                    match = pattern.search(text)
+                    if match:
+                        result.valid = False
+                        result.blocked_content.append((InjectionType.COMMAND, match.group()))
+                        text = pattern.sub("", text)
+            
+            if self.config.block_path_traversal:
+                for pattern in self.PATH_TRAVERSAL_PATTERNS:
+                    match = pattern.search(text)
+                    if match:
+                        result.valid = False
+                        result.blocked_content.append((InjectionType.PATH_TRAVERSAL, match.group()))
+                        text = pattern.sub("", text)
+            
+            if self.config.allow_ssml and self._ssml_sanitizer:
+                text, removed = self._ssml_sanitizer.sanitize(text)
+                if removed:
+                    result.warnings.extend(f"Removed {item}" for item in removed)
+            
+            if text == prev:
+                break
         
-        if self.config.block_command_injection:
-            for pattern in self.COMMAND_PATTERNS:
-                match = pattern.search(text)
-                if match:
-                    result.valid = False
-                    result.blocked_content.append((InjectionType.COMMAND, match.group()))
-                    text = pattern.sub("", text)
-        
-        if self.config.block_path_traversal:
-            for pattern in self.PATH_TRAVERSAL_PATTERNS:
-                match = pattern.search(text)
-                if match:
-                    result.valid = False
-                    result.blocked_content.append((InjectionType.PATH_TRAVERSAL, match.group()))
-                    text = pattern.sub("", text)
-        
-        # Handle SSML
-        if self.config.allow_ssml and self._ssml_sanitizer:
-            text, removed = self._ssml_sanitizer.sanitize(text)
-            if removed:
-                result.warnings.extend(f"Removed {item}" for item in removed)
-        elif self.config.sanitize_markup:
+        if not (self.config.allow_ssml and self._ssml_sanitizer) and self.config.sanitize_markup:
             # Escape all markup if SSML not allowed
             text = html.escape(text)
         

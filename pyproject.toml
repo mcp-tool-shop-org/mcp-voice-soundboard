@@ -26,8 +26,8 @@ dependencies = [
 
 [project.optional-dependencies]
 kokoro = [
-    "kokoro-onnx>=0.4.0",
-    "onnxruntime>=1.16.0",
+    "kokoro-onnx>=0.4.0; python_version < '3.14'",
+    "onnxruntime>=1.16.0; python_version < '3.14'",
 ]
 piper = [
     "piper-tts>=1.2.0",
@@ -43,7 +43,7 @@ openai = [
     "openai>=1.0.0",
 ]
 coqui = [
-    "TTS>=0.21.0",
+    "TTS>=0.21.0; python_version < '3.12'",
 ]
 # v2.1: Voice cloning dependencies
 cloning = [
@@ -82,15 +82,15 @@ dev = [
     "pytest>=7.0.0",
     "pytest-asyncio>=0.21.0",
     "hypothesis>=6.100.0",
+    "ruff>=0.15.0",
 ]
 all = [
-    "kokoro-onnx>=0.4.0",
-    "onnxruntime>=1.16.0",
+    "kokoro-onnx>=0.4.0; python_version < '3.14'",
+    "onnxruntime>=1.16.0; python_version < '3.14'",
     "piper-tts>=1.2.0",
     "mcp>=1.0.0",
     "websockets>=12.0",
     "openai>=1.0.0",
-    "TTS>=0.21.0",
     "resemblyzer>=0.1.1",
     # v2.4 additions
     "elevenlabs>=1.0.0",
@@ -125,3 +125,18 @@ packages = ["voice_soundboard"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.uv]
+environments = ["python_full_version >= '3.11' and python_full_version < '3.14'"]
+conflicts = [
+    [{ extra = "coqui" }, { extra = "kokoro" }],
+    [{ extra = "coqui" }, { extra = "all" }],
+]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = [".venv", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "DTZ003"]

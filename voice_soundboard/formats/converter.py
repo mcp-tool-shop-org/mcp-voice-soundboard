@@ -179,9 +179,12 @@ class FormatConverter:
     
     def _to_wav(self, audio: np.ndarray, sample_rate: int) -> bytes:
         """Encode to WAV format."""
-        # Convert to int16 if needed
+        if sample_rate <= 0:
+            raise ValueError(f"Sample rate must be positive, got {sample_rate}")
+        # Convert to int16 safely (clip floats and sanitize NaNs/infs)
         if audio.dtype == np.float32 or audio.dtype == np.float64:
-            audio = (audio * 32767).astype(np.int16)
+            clean = np.clip(np.nan_to_num(audio, nan=0.0, posinf=1.0, neginf=-1.0), -1.0, 1.0)
+            audio = (clean * 32767).astype(np.int16)
         elif audio.dtype != np.int16:
             audio = audio.astype(np.int16)
         
@@ -220,7 +223,8 @@ class FormatConverter:
     def _to_pcm(self, audio: np.ndarray) -> bytes:
         """Encode to raw PCM."""
         if audio.dtype == np.float32 or audio.dtype == np.float64:
-            audio = (audio * 32767).astype(np.int16)
+            clean = np.clip(np.nan_to_num(audio, nan=0.0, posinf=1.0, neginf=-1.0), -1.0, 1.0)
+            audio = (clean * 32767).astype(np.int16)
         elif audio.dtype != np.int16:
             audio = audio.astype(np.int16)
         return audio.tobytes()
@@ -255,6 +259,8 @@ class FormatConverter:
     
     def _from_wav(self, data: bytes) -> tuple[np.ndarray, AudioMetadata]:
         """Decode WAV file."""
+        if len(data) < 12:
+            raise ValueError("Invalid WAV: header too short")
         buffer = io.BytesIO(data)
         
         # Read RIFF header
@@ -262,7 +268,7 @@ class FormatConverter:
         if riff != b"RIFF":
             raise ValueError("Invalid WAV: missing RIFF")
         
-        file_size = struct.unpack("<I", buffer.read(4))[0]
+        _file_size = struct.unpack("<I", buffer.read(4))[0]
         wave = buffer.read(4)
         if wave != b"WAVE":
             raise ValueError("Invalid WAV: missing WAVE")
@@ -277,17 +283,23 @@ class FormatConverter:
             chunk_id = buffer.read(4)
             if len(chunk_id) < 4:
                 break
-            
-            chunk_size = struct.unpack("<I", buffer.read(4))[0]
+            raw_size = buffer.read(4)
+            if len(raw_size) < 4:
+                raise ValueError("Invalid WAV: truncated chunk size")
+            chunk_size = struct.unpack("<I", raw_size)[0]
             
             if chunk_id == b"fmt ":
                 fmt_data = buffer.read(chunk_size)
-                audio_format = struct.unpack("<H", fmt_data[0:2])[0]
+                if len(fmt_data) < 16:
+                    raise ValueError("Invalid WAV: truncated fmt chunk")
+                _audio_format = struct.unpack("<H", fmt_data[0:2])[0]
                 channels = struct.unpack("<H", fmt_data[2:4])[0]
                 sample_rate = struct.unpack("<I", fmt_data[4:8])[0]
-                # byte_rate = struct.unpack("<I", fmt_data[8:12])[0]
-                # block_align = struct.unpack("<H", fmt_data[12:14])[0]
                 bit_depth = struct.unpack("<H", fmt_data[14:16])[0]
+                if channels < 1:
+                    raise ValueError(f"Invalid WAV: channels must be >= 1, got {channels}")
+                if sample_rate <= 0:
+                    raise ValueError(f"Invalid WAV: sample_rate must be positive, got {sample_rate}")
             elif chunk_id == b"data":
                 audio_data = buffer.read(chunk_size)
             else:
@@ -296,19 +308,25 @@ class FormatConverter:
         if audio_data is None:
             raise ValueError("Invalid WAV: missing data chunk")
         
+        if bit_depth not in (8, 16, 32):
+            raise ValueError(f"Unsupported bit depth: {bit_depth}")
+        sample_bytes = bit_depth // 8
+        if len(audio_data) % sample_bytes != 0:
+            raise ValueError("Invalid WAV: audio data length not aligned to sample size")
+        
         # Convert to numpy
         if bit_depth == 16:
             audio = np.frombuffer(audio_data, dtype=np.int16)
         elif bit_depth == 32:
             audio = np.frombuffer(audio_data, dtype=np.int32)
-        elif bit_depth == 8:
+        else:
             audio = np.frombuffer(audio_data, dtype=np.uint8).astype(np.int16)
             audio = (audio - 128) * 256
-        else:
-            raise ValueError(f"Unsupported bit depth: {bit_depth}")
         
         # Handle multi-channel
         if channels > 1:
+            if len(audio) % channels != 0:
+                raise ValueError("Invalid WAV: sample count not divisible by channel count")
             audio = audio.reshape(-1, channels)
             # Convert to mono
             audio = np.mean(audio, axis=1).astype(np.int16)
@@ -330,15 +348,20 @@ class FormatConverter:
         bit_depth: int = 16,
     ) -> tuple[np.ndarray, AudioMetadata]:
         """Decode raw PCM."""
+        if sample_rate <= 0:
+            raise ValueError(f"Sample rate must be positive, got {sample_rate}")
+        if bit_depth not in (8, 16, 32):
+            raise ValueError(f"Unsupported bit depth: {bit_depth}")
+        sample_bytes = bit_depth // 8
+        if len(data) % sample_bytes != 0:
+            raise ValueError("Invalid PCM: data length not aligned to sample size")
         if bit_depth == 16:
             audio = np.frombuffer(data, dtype=np.int16)
         elif bit_depth == 32:
             audio = np.frombuffer(data, dtype=np.int32)
-        elif bit_depth == 8:
+        else:
             audio = np.frombuffer(data, dtype=np.uint8).astype(np.int16)
             audio = (audio - 128) * 256
-        else:
-            raise ValueError(f"Unsupported bit depth: {bit_depth}")
         
         metadata = AudioMetadata(
             sample_rate=sample_rate,

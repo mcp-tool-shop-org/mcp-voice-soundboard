@@ -17,7 +17,7 @@ Voice Soundboard maps audio state to this model:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Literal
 from uuid import uuid4
@@ -69,7 +69,7 @@ class StreamOwnership:
     agent_id: str
     priority: int  # 1-10, higher wins in conflicts
     interruptible: bool = True
-    created_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     
     def __post_init__(self) -> None:
         if not 1 <= self.priority <= 10:
@@ -130,8 +130,8 @@ class AudioState:
     version: int = 1                     # Structural version
     
     # Timestamps (structural)
-    created_at: datetime = field(default_factory=datetime.utcnow)
-    updated_at: datetime = field(default_factory=datetime.utcnow)
+    created_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     
     # Opaque data (Registrum: data) — registrar ignores these
     opaque_data: dict[str, Any] = field(default_factory=dict)
