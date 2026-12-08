@@ -1,30 +1,39 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2026-12-05 from commit b52efb5 by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit 528d27a by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly Python (209 files), TypeScript (89), CSS (2), Astro (1) and JavaScript (1). Work enters through 9 doors; CI, Publish to GHCR, Publish to npm, @mcptoolshop/voice-soundboard-mcp and voice-soundboard-mcp each reach 2 parts, and CI is followed because a pull request goes through it. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
+15 parts, mostly Python (211 files), TypeScript (91), CSS (2), Astro (1) and JavaScript (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2026-11-11 (ffab8a5)
+## What changed since 2026-12-05 (b52efb5)
 
-Nothing structural changed since 2026-11-11; 8 files changed content.
+- fuzz now imports voice_soundboard.
+- CI's push trigger now also names `fuzz/**`, `pyproject.toml`, `tests/**`, `uv.lock` and `voice_soundboard/**`.
+- CI now also runs packages/mcp-server/tests/annotations.test.ts, tests/registrum/, tests/test_audio_events.py and 17 more.
+- CI now also checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 3 more.
+- And 3 more changes to doors.
+- fuzz is a new part, drawn from `fuzz/**`.
+- 7 files added and 28 changed content, across 7 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 7 paths; or by hand. Runs packages/core/tests/, packages/mcp-server/tests/abuse.test.ts, packages/mcp-server/tests/backend-http.test.ts and 7 more; builds packages/core/src/ and packages/mcp-server/src/.
-2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 151 more into an image.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs tests/registrum/, tests/test_audio_events.py, tests/test_compiler.py and 49 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 206 more.
+2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 152 more into an image.
 3. **Publish to npm.** When a release is published; or by hand. Builds packages/core/src/ and packages/mcp-server/src/.
-4. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **Release to PyPI.** When a release is published; or by hand. Checks voice_soundboard/.
-6. **@mcptoolshop/voice-soundboard-mcp** (the package people import). Loads packages/mcp-server/src/index.ts.
-7. **voice-soundboard-mcp** (a command people run). Runs packages/mcp-server/src/cli.ts.
-8. **@mcptoolshop/voice-soundboard-core** (the package people import). Loads packages/core/src/index.ts.
-9. **voice-soundboard** (a command people run). Runs voice_soundboard/adapters/cli.py.
+6. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 7 * * 0`), Sunday at 07:37 UTC; or by hand. Runs no file this map can see.
+7. **@mcptoolshop/voice-soundboard-mcp** (the package people import). Loads packages/mcp-server/src/index.ts.
+8. **voice-soundboard-mcp** (a command people run). Runs packages/mcp-server/src/cli.ts.
+9. **@mcptoolshop/voice-soundboard-core** (the package people import). Loads packages/core/src/index.ts.
+10. **voice-soundboard** (a command people run). Runs voice_soundboard/adapters/cli.py.
 
 ## What happens through CI
 
-1. The workflow runs packages/core/tests/ in core and 9 files in mcp-server; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server.
+1. The workflow runs packages/core/tests/ in core, 10 files in mcp-server, and 36 files in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks packages/backend-python/ in backend-python, fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tests/ in tests, tools/ in tools and voice_soundboard/ in voice_soundboard.
+   1. Inside tests/test_event_timing.py, `make_graph` does, in order: `TokenEvent` (voice_soundboard), `from_voice` and `ControlGraph`.
+   2. Inside tests/test_fuzz_properties.py, `test_fuzz_spatial_binaural_bounds` does, in order: `spatial.py` (voice_soundboard, 6 steps).
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -33,13 +42,15 @@ CI writes nothing this map can see.
 
 ## The other doors
 
-**Publish to GHCR** runs voice_soundboard/adapters/cli.py, packs LICENSE, README.md, pyproject.toml and 151 more into an image, and publishes a container image.
+**Publish to GHCR** runs voice_soundboard/adapters/cli.py, packs LICENSE, README.md, pyproject.toml and 152 more into an image, and publishes a container image.
 
 **Publish to npm** builds packages/core/src/ and packages/mcp-server/src/, and publishes @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm.
 
-**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site on a push to main or by hand.
 
 **Release to PyPI** checks voice_soundboard/ and publishes to PyPI.
+
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **@mcptoolshop/voice-soundboard-mcp** (the package people import) loads packages/mcp-server/src/index.ts and reaches core.
 
@@ -51,8 +62,8 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
+- **voice_soundboard** is imported by 2 parts (backend-python, fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
 - **core** is imported by 1 part (mcp-server) and sits on the path of 5 doors.
-- **voice_soundboard** is imported by 1 part (backend-python), and by 1 more only from tests; it sits on the path of 3 doors.
 - **mcp-server** is imported by no other part and sits on the path of 4 doors.
 
 ## What tends to change together
@@ -65,8 +76,6 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 
 - **backend-python** is imported by no test.
 - **tools** is imported by no test.
-
-45 test files run in no workflow: tests/registrum/test_accessibility.py, tests/registrum/test_attestation.py, tests/registrum/test_latency.py and 42 more.
 
 ## Written but never read
 

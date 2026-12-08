@@ -8,12 +8,15 @@ is currently running, and returns the appropriate adapter.
 from __future__ import annotations
 
 import sys
-from typing import Optional, Type
+from typing import TYPE_CHECKING, Optional, Type
 
 from voice_soundboard.accessibility.screen_readers.base import (
     ScreenReaderAdapter,
     NullScreenReaderAdapter,
 )
+
+if TYPE_CHECKING:
+    from voice_soundboard.accessibility.screen_readers.base import ScreenReaderMode
 
 
 def detect_screen_reader() -> Optional[ScreenReaderAdapter]:

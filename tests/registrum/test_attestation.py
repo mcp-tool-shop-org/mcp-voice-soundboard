@@ -252,15 +252,15 @@ class TestAttestationContent:
     ):
         """Attestation timestamps are valid and ordered"""
         import time
-        from datetime import datetime, timedelta
+        from datetime import datetime, timedelta, timezone
         
-        before = datetime.utcnow()
+        before = datetime.now(timezone.utc)
         
         stream_id = harness.create_stream(agent_id=agent)
         time.sleep(0.01)  # Small delay
         harness.advance_stream(stream_id, StreamState.SYNTHESIZING)
         
-        after = datetime.utcnow()
+        after = datetime.now(timezone.utc)
         
         attestations = harness.get_attestations()
         target_atts = [a for a in attestations if a.target == stream_id]

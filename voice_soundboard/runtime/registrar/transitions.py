@@ -17,7 +17,7 @@ Voice Soundboard maps audio transitions to this model:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Literal
 from uuid import uuid4
@@ -73,7 +73,7 @@ class TransitionRequest:
     
     # Request tracking
     request_id: str = field(default_factory=lambda: str(uuid4()))
-    timestamp: datetime = field(default_factory=datetime.utcnow)
+    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     
     def to_registrum_metadata(self) -> dict[str, Any]:
         """Convert to Registrum transition metadata."""
@@ -170,7 +170,7 @@ class TransitionResult:
     
     # Always present
     attestation_id: str = field(default_factory=lambda: str(uuid4()))
-    timestamp: datetime = field(default_factory=datetime.utcnow)
+    timestamp: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     
     # Domain-specific
     accessibility_driven: bool = False

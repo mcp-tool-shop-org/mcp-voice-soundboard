@@ -36,28 +36,32 @@
       "externals": 0,
       "files": [
         {
-          "hash": "2fbaeddd549fd36be06eb4566574ece3fb701860b2fb9de8e20c24d1d2796eef",
+          "hash": "3bf849aa786232ffa8041881e480c05be23b05ee089d8aa412bce4fd706bddff",
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "331bedda37eea5d0c5d092ca468dc64de44831c74d748420da8cbc3059fd3f42",
+          "hash": "8b3863559abbaf488ca10dab95cf0650d62e09cdf42d631544712ac4d07e813c",
           "path": ".github/workflows/ci.yml"
         },
         {
-          "hash": "2ff2d7c81311c562660fb10e5ecb97584311346d1b4211457dd1bb400a6e8c4e",
+          "hash": "44234cf963ebf909e2f7e13aabe6c9b92aa69891b9d43cb9fd000d3d83e2e5ed",
           "path": ".github/workflows/docker.yml"
         },
         {
-          "hash": "4434c081a71e7dba4da17d9ce7cb95d982734cc0802b78f2005a4a9f74022d76",
+          "hash": "700e65e8fa6ff03829781364fca3bbc0f10885dfa181d6c523dc9ca85560bd1f",
           "path": ".github/workflows/npm.yml"
         },
         {
-          "hash": "739093d16fb9d181371c2bcb655a06fd76d86b23273a4f15fc37ec20d3bea99b",
+          "hash": "414c693fc2882159851c65f4b4e0c333a7da3f9a8f4c044d04140b06448aa2ba",
           "path": ".github/workflows/pages.yml"
         },
         {
-          "hash": "24ff2cde93141f7de8fd5ce41903a4c3699a91f4847c116d45a65a96dfa0dedb",
+          "hash": "9b174d8add936986807f0e25c3d74b76b609bb5ac7a2155d725a82e8ce9b644b",
           "path": ".github/workflows/release.yml"
+        },
+        {
+          "hash": "e6ffc76f46ef76b76708ab3c7c20ca706d23ec47415e660683cad435b97aa0d2",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -183,7 +187,7 @@
           "path": "packages/core/README.md"
         },
         {
-          "hash": "f1617448c174744cf31281adad38b732e44cfa0d4875828ebeee0937a4f74f13",
+          "hash": "38549eade599323df6c47af91bcd2e592ead556f784b1260e440cbb5b7748edd",
           "path": "packages/core/package.json"
         },
         {
@@ -703,7 +707,7 @@
             "hasSfxTags",
             "parseSfxTags"
           ],
-          "hash": "fabcb12fb3ca3ab8b0c7a00cc4fae174361431a313473c876b47c4634c0cef24",
+          "hash": "e65719188d8ec21eb2fa534c51129c495f2315f131683de6e262c7abaae77591",
           "importOrder": [
             "packages/core/src/sfx/types.ts",
             "packages/core/src/sfx/registry.ts"
@@ -1053,6 +1057,56 @@
             }
           ],
           "path": "packages/core/tests/emotion.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "2b3d21141b49dc17cc8ef83bd79a48dd91ab92cdb971bedc0addfe0518f0b44f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "default"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/core/package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "packages/core/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/core/tests/fuzz.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -1496,7 +1550,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 23,
+      "testedBy": 24,
       "unresolvedSites": 0
     },
     {
@@ -1606,6 +1660,46 @@
     },
     {
       "dynamicReads": 0,
+      "dynamicSpawns": 0,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 0,
+      "entryPoints": [],
+      "externals": 0,
+      "files": [
+        {
+          "exports": [
+            "TestOneInput",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "in": "TestOneInput",
+              "kind": "except",
+              "line": 52
+            }
+          ],
+          "hash": "810e89bb82f2045ffb657cfca218658a40280e7f5edd6bf98215a93b25e8d6c4",
+          "importsFiles": [
+            "voice_soundboard/compiler/__init__.py",
+            "voice_soundboard/compiler/text.py",
+            "voice_soundboard/formats/converter.py",
+            "voice_soundboard/security/validation.py"
+          ],
+          "path": "fuzz/fuzz_soundboard.py"
+        }
+      ],
+      "globs": [
+        "fuzz/**"
+      ],
+      "importConfidence": "full",
+      "name": "fuzz",
+      "origin": "authored",
+      "role": "test",
+      "testedBy": 0,
+      "unresolvedSites": 0
+    },
+    {
+      "dynamicReads": 0,
       "dynamicSpawns": 1,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 2,
@@ -1661,7 +1755,7 @@
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "af02ad0b8f527dd0a527ffbe04a587534d61c9dd212e21926b5e328f231f910c",
+          "hash": "41a47ee708f04fc5f18d3ac30165f397d3b5d99ca666b3ec1cd1a7610dc114da",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -2265,15 +2359,15 @@
             {
               "in": "createServer",
               "kind": "catch",
-              "line": 155
+              "line": 180
             },
             {
               "in": "createServer",
               "kind": "catch",
-              "line": 207
+              "line": 256
             }
           ],
-          "hash": "80eb84e0441c51eec64ad012f31bf7a444f6441b8477431d591a717345c93c2a",
+          "hash": "d1eac8e26a4e539aa3962dc8c6a9e54ccfb4b8440c0ec8a8883c720ce815ea82",
           "importNames": [
             {
               "form": "import",
@@ -2866,6 +2960,43 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "802fb1a099052e80410538018c00c9ffbd78afc0a97468ae117c10550bb5fd4a",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 12,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp-server/tests/helpers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-server/tests/annotations.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "883db2fdd8610e86408bf5300655cff147585303c25f0f99624595561780b989",
           "importNames": [
             {
@@ -3063,9 +3194,10 @@
           "exports": [
             "callTool",
             "initClient",
+            "listTools",
             "spawnServer"
           ],
-          "hash": "cece5967a22ac3794a73168cc45a213409344d942f9ecc9622f6a56ebc31c558",
+          "hash": "45453d1c5b957b3453131b61e2bb4372d910525cd134161f8b41d3f3c03da5ef",
           "path": "packages/mcp-server/tests/helpers.ts",
           "spawns": [
             "packages/mcp-server/src/cli.ts"
@@ -3283,7 +3415,7 @@
           "path": ".mcp.json"
         },
         {
-          "hash": "571f860785ff2303bbf79463be0d26572aa5b96abe1eb5b84be0c816094723ad",
+          "hash": "7b80f4587d4177120f8ba0496e67b596a0f3cd9c17902383a7dfa441821208a2",
           "path": "CHANGELOG.md"
         },
         {
@@ -3295,11 +3427,15 @@
           "path": "CLAUDE.md"
         },
         {
-          "hash": "5c6af1bcadaa3aee7df5033e16b5eb8180c8af23ac84894c91e7f8115f807000",
+          "hash": "78edbf0f8e22ab7c6c7601c5908f2968c269c2c8db17d042cf2faca8171a5a41",
+          "path": "CONTRIBUTING.md"
+        },
+        {
+          "hash": "09f11ae3079c64d92292e2a5a9f13ebe9545e19d76efd191d3e08bcd20f3c912",
           "path": "Dockerfile"
         },
         {
-          "hash": "eefd7962764a3c47d706df47d49ae3676d3fc85c64fca83be7cb78dea7b47f39",
+          "hash": "a10fbcb482b0ad8a333ac273f8cb6831e21185f04f2271ccda433e935fc20959",
           "path": "Dockerfile.mcp"
         },
         {
@@ -3335,7 +3471,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "160e5e2b50306c4f7342074532138cc9ad0495fab736cd23b719116a2a4fe4f0",
+          "hash": "abe679713c18b47e841ae297795071e772571b651a49e8aa7b75ca0c06c62850",
           "path": "README.md"
         },
         {
@@ -3355,7 +3491,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "86e731226ec2f906937c2c8fe8a3ac789369ed19528ca2e851bffebf5e2c3997",
+          "hash": "8ae25da80aaff2d731691fca3414a1b0ebaf75bef38c3be741d0683b5e236920",
           "path": "SECURITY.md"
         },
         {
@@ -3383,7 +3519,7 @@
           "path": "package.json"
         },
         {
-          "hash": "d5de87c02d21e87a12ae0e3fc8b338b0395d5c0c381493acb76ad77b85357cc1",
+          "hash": "bbe4e1f3b6d4c533fc1fc936af349df1f1112bc4a98a4bf4668d739c47cbc7e0",
           "path": "pnpm-lock.yaml"
         },
         {
@@ -3391,12 +3527,16 @@
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "63e221892f722a6d82cc16f2249d213f791a760004c51a3b46b618a483695915",
+          "hash": "d0d993a4cde3ccb31d96d21f91649c65687ae24e646ab1800028da4c5e5fdb2a",
           "path": "pyproject.toml"
         },
         {
           "hash": "e6c6e9fc9826cf6f939f5a10f2dea75a328098c34f95a0d73377feb557cbe7d4",
           "path": "tsconfig.base.json"
+        },
+        {
+          "hash": "5274b01f0bf4f61bd2718f17da473b0cee86f8d25d6605a152935520e5cae759",
+          "path": "uv.lock"
         }
       ],
       "globs": [
@@ -3831,7 +3971,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "b4e082396bde6e56b23587946979998649aec9f561d72dc49fd2c77f46905388",
+          "hash": "43fcee7a9322d1a3a60a2bc629dc9ff2fae57e54cb1f0e92e5fd286abd559478",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -4095,22 +4235,66 @@
           "testFramework": "pytest"
         },
         {
+          "entry": "make_graph",
+          "entryRule": 4,
           "exports": [
             "make_graph",
             "make_pcm",
             "temp_audio_assets"
           ],
           "hash": "ac1283e17913b904ced5174e1da443d1cc351792a0c5971aacc4c4ded56b1eec",
-          "importOrder": [
-            "voice_soundboard/graph/__init__.py",
-            "voice_soundboard/adapters/audio_events.py"
-          ],
           "importsFiles": [
             "voice_soundboard/adapters/audio_events.py",
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_event_timing.py",
           "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 43,
+                  "name": "TokenEvent",
+                  "target": {
+                    "file": "voice_soundboard/graph/types.py"
+                  }
+                },
+                {
+                  "line": 44,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  }
+                },
+                {
+                  "line": 42,
+                  "name": "ControlGraph",
+                  "target": {
+                    "file": "voice_soundboard/graph/types.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "make_graph"
+            },
+            {
+              "calls": [
+                {
+                  "line": 363,
+                  "name": "from_manifest",
+                  "target": {
+                    "file": "voice_soundboard/adapters/audio_events.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "temp_audio_assets"
+            }
+          ],
           "testFramework": "pytest"
         },
         {
@@ -4122,6 +4306,288 @@
           "path": "tests/test_formats.py",
           "pytestStyle": true,
           "testFramework": "pytest"
+        },
+        {
+          "entry": "test_fuzz_spatial_binaural_bounds",
+          "entryRule": 4,
+          "exports": [
+            "test_decoder_regression_zero_sample_rate_and_truncated_wav",
+            "test_fuzz_audio_resampling_loudness_and_wav_roundtrip",
+            "test_fuzz_compile_request_never_crashes",
+            "test_fuzz_decoder_rejects_malformed_bytes_cleanly",
+            "test_fuzz_input_validator_blocks_reassembled_scripts",
+            "test_fuzz_number_to_words_non_empty",
+            "test_fuzz_spatial_binaural_bounds",
+            "test_validator_regression_nested_tag_and_say_as"
+          ],
+          "hash": "495757719166d3532feef572d6deb60e13366a68af642b1e252d4656a3e1fca6",
+          "importsFiles": [
+            "voice_soundboard/compiler/__init__.py",
+            "voice_soundboard/compiler/text.py",
+            "voice_soundboard/formats/converter.py",
+            "voice_soundboard/formats/loudness.py",
+            "voice_soundboard/formats/sample_rate.py",
+            "voice_soundboard/security/validation.py",
+            "voice_soundboard/v3/spatial.py"
+          ],
+          "path": "tests/test_fuzz_properties.py",
+          "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 40,
+                  "name": "normalize_text",
+                  "target": {
+                    "file": "voice_soundboard/compiler/text.py"
+                  }
+                },
+                {
+                  "line": 42,
+                  "name": "tokenize",
+                  "target": {
+                    "file": "voice_soundboard/compiler/text.py"
+                  }
+                },
+                {
+                  "line": 44,
+                  "name": "compile_request",
+                  "target": {
+                    "file": "voice_soundboard/compiler/compile.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_compile_request_never_crashes"
+            },
+            {
+              "calls": [
+                {
+                  "line": 60,
+                  "name": "number_to_words",
+                  "target": {
+                    "file": "voice_soundboard/compiler/text.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_number_to_words_non_empty"
+            },
+            {
+              "calls": [
+                {
+                  "line": 68,
+                  "name": "InputValidator",
+                  "target": {
+                    "file": "voice_soundboard/security/validation.py"
+                  }
+                },
+                {
+                  "line": 69,
+                  "name": "validate_full",
+                  "receiver": "InputValidator",
+                  "target": {
+                    "file": "voice_soundboard/security/validation.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_input_validator_blocks_reassembled_scripts"
+            },
+            {
+              "calls": [
+                {
+                  "line": 81,
+                  "name": "InputValidator",
+                  "target": {
+                    "file": "voice_soundboard/security/validation.py"
+                  }
+                },
+                {
+                  "line": 84,
+                  "name": "validate_full",
+                  "receiver": "InputValidator",
+                  "target": {
+                    "file": "voice_soundboard/security/validation.py"
+                  }
+                },
+                {
+                  "line": 101,
+                  "name": "ValidationConfig",
+                  "target": {
+                    "file": "voice_soundboard/security/validation.py"
+                  }
+                },
+                {
+                  "line": 101,
+                  "name": "SSMLSanitizer",
+                  "target": {
+                    "file": "voice_soundboard/security/validation.py"
+                  }
+                },
+                {
+                  "line": 102,
+                  "name": "is_balanced",
+                  "receiver": "SSMLSanitizer",
+                  "target": {
+                    "file": "voice_soundboard/security/validation.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_validator_regression_nested_tag_and_say_as"
+            },
+            {
+              "calls": [
+                {
+                  "line": 109,
+                  "name": "FormatConverter",
+                  "target": {
+                    "file": "voice_soundboard/formats/converter.py"
+                  }
+                },
+                {
+                  "line": 112,
+                  "name": "decode",
+                  "receiver": "FormatConverter",
+                  "target": {
+                    "file": "voice_soundboard/formats/converter.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_decoder_rejects_malformed_bytes_cleanly"
+            },
+            {
+              "calls": [
+                {
+                  "line": 121,
+                  "name": "FormatConverter",
+                  "target": {
+                    "file": "voice_soundboard/formats/converter.py"
+                  }
+                },
+                {
+                  "line": 125,
+                  "name": "decode",
+                  "receiver": "FormatConverter",
+                  "target": {
+                    "file": "voice_soundboard/formats/converter.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_decoder_regression_zero_sample_rate_and_truncated_wav"
+            },
+            {
+              "calls": [
+                {
+                  "line": 166,
+                  "name": "convert_sample_rate",
+                  "target": {
+                    "file": "voice_soundboard/formats/sample_rate.py"
+                  }
+                },
+                {
+                  "line": 169,
+                  "name": "measure_loudness",
+                  "target": {
+                    "file": "voice_soundboard/formats/loudness.py"
+                  }
+                },
+                {
+                  "line": 171,
+                  "name": "normalize_loudness",
+                  "target": {
+                    "file": "voice_soundboard/formats/loudness.py"
+                  }
+                },
+                {
+                  "line": 174,
+                  "name": "convert_format",
+                  "target": {
+                    "file": "voice_soundboard/formats/converter.py"
+                  }
+                },
+                {
+                  "line": 175,
+                  "name": "FormatConverter",
+                  "target": {
+                    "file": "voice_soundboard/formats/converter.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_audio_resampling_loudness_and_wav_roundtrip"
+            },
+            {
+              "calls": [
+                {
+                  "line": 198,
+                  "name": "Position3D",
+                  "target": {
+                    "file": "voice_soundboard/v3/spatial.py"
+                  }
+                },
+                {
+                  "line": 199,
+                  "name": "Orientation3D",
+                  "target": {
+                    "file": "voice_soundboard/v3/spatial.py"
+                  }
+                },
+                {
+                  "line": 200,
+                  "name": "rotate_position",
+                  "receiver": "Orientation3D",
+                  "target": {
+                    "file": "voice_soundboard/v3/spatial.py"
+                  }
+                },
+                {
+                  "line": 202,
+                  "name": "ListenerNode",
+                  "target": {
+                    "file": "voice_soundboard/v3/spatial.py"
+                  }
+                },
+                {
+                  "line": 203,
+                  "name": "calculate_itd",
+                  "receiver": "ListenerNode",
+                  "target": {
+                    "file": "voice_soundboard/v3/spatial.py"
+                  }
+                },
+                {
+                  "line": 204,
+                  "name": "calculate_ild",
+                  "receiver": "ListenerNode",
+                  "target": {
+                    "file": "voice_soundboard/v3/spatial.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_fuzz_spatial_binaural_bounds"
+            }
+          ]
         },
         {
           "hash": "bd89542ae9f6d22be0096d799bdc7e747fb6db0a0560e2a13dbfa832b2651f19",
@@ -4152,7 +4618,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "c00eaa47edf9609c4e0fc4e08a45a43244e80c386fb90110907a39711618dcca",
+          "hash": "a21c680ca792645a7728fd246dedd3fef62d05ae159fba79e9a7601b296f8893",
           "importOrder": [
             "voice_soundboard/__init__.py",
             "voice_soundboard/compiler/__init__.py",
@@ -4438,6 +4904,9 @@
       "name": "tests",
       "origin": "authored",
       "role": "test",
+      "testRunners": [
+        "pytest"
+      ],
       "testedBy": 0,
       "unresolvedSites": 0
     },
@@ -4604,40 +5073,40 @@
             {
               "in": "detect_screen_reader",
               "kind": "except",
-              "line": 39
+              "line": 42
             },
             {
               "in": "get_available_adapters",
               "kind": "except",
-              "line": 58
+              "line": 61
             },
             {
               "in": "get_available_adapters",
               "kind": "except",
-              "line": 64
+              "line": 67
             },
             {
               "in": "get_available_adapters",
               "kind": "except",
-              "line": 70
+              "line": 73
             },
             {
               "in": "get_available_adapters",
               "kind": "except",
-              "line": 78
+              "line": 81
             },
             {
               "in": "get_available_adapters",
               "kind": "except",
-              "line": 86
+              "line": 89
             },
             {
               "in": "get_adapter_for_mode",
               "kind": "except",
-              "line": 130
+              "line": 133
             }
           ],
-          "hash": "b0ceda5dadcd0222a9d5bd4e207672cad86c8be0a0170621fd35d99646c6b52f",
+          "hash": "76ee24813f746e0931c63b9ad87a5f80ea697802f939d64e2fb8980ac5779e52",
           "importOrder": [
             "voice_soundboard/accessibility/screen_readers/base.py",
             "voice_soundboard/accessibility/screen_readers/nvda.py",
@@ -4851,7 +5320,7 @@
           "path": "voice_soundboard/accessibility/testing.py"
         },
         {
-          "hash": "1a1ea06c3ad07678f40d4b6728e94e9445584059b161a696974be236417ee2bc",
+          "hash": "ff35786d1f690b1cc6dcad17d09046a63e1ec5cfe054b9330c888d9412774c71",
           "path": "voice_soundboard/accessibility/visual.py"
         },
         {
@@ -4923,6 +5392,8 @@
           ]
         },
         {
+          "entry": "render_timeline_with_events",
+          "entryRule": 4,
           "exports": [
             "render_timeline_with_events",
             "stream_timeline_with_events"
@@ -4948,7 +5419,35 @@
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
-          "path": "voice_soundboard/adapters/audio_events.py"
+          "path": "voice_soundboard/adapters/audio_events.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 318,
+                  "name": "render",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "render_timeline_with_events"
+            },
+            {
+              "calls": [
+                {
+                  "line": 386,
+                  "name": "render",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "stream_timeline_with_events"
+            }
+          ]
         },
         {
           "entry": "main",
@@ -5340,18 +5839,13 @@
           "path": "voice_soundboard/compiler/__init__.py"
         },
         {
+          "entry": "compile_request",
+          "entryRule": 4,
           "exports": [
             "compile_request",
             "compile_stream"
           ],
           "hash": "8b9c0f09c8a3e3cbd4309cfefb946510d318b7c05fc27dc23792b0947c3c468f",
-          "importOrder": [
-            "voice_soundboard/graph/__init__.py",
-            "voice_soundboard/compiler/text.py",
-            "voice_soundboard/compiler/emotion.py",
-            "voice_soundboard/compiler/style.py",
-            "voice_soundboard/compiler/voices.py"
-          ],
           "importsFiles": [
             "voice_soundboard/compiler/emotion.py",
             "voice_soundboard/compiler/style.py",
@@ -5359,7 +5853,296 @@
             "voice_soundboard/compiler/voices.py",
             "voice_soundboard/graph/__init__.py"
           ],
-          "path": "voice_soundboard/compiler/compile.py"
+          "path": "voice_soundboard/compiler/compile.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 65,
+                  "name": "tokenize",
+                  "target": {
+                    "file": "voice_soundboard/compiler/text.py"
+                  }
+                },
+                {
+                  "line": 69,
+                  "name": "apply_emotion",
+                  "target": {
+                    "file": "voice_soundboard/compiler/emotion.py"
+                  }
+                },
+                {
+                  "line": 74,
+                  "name": "apply_style",
+                  "target": {
+                    "file": "voice_soundboard/compiler/style.py"
+                  }
+                },
+                {
+                  "line": 75,
+                  "name": "suggest_voice_from_style",
+                  "target": {
+                    "file": "voice_soundboard/compiler/style.py"
+                  }
+                },
+                {
+                  "branch": "voice",
+                  "line": 148,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "branch": "style_voice_hint",
+                  "line": 152,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "branch": "preset and preset in PRESETS",
+                  "line": 156,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "line": 160,
+                  "name": "get_emotion",
+                  "target": {
+                    "file": "voice_soundboard/compiler/emotion.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "line": 164,
+                  "name": "find_voice_by_style",
+                  "target": {
+                    "file": "voice_soundboard/compiler/voices.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "branch": "suggested",
+                  "line": 166,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "line": 169,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "branch": "emotion",
+                  "line": 188,
+                  "name": "get_emotion",
+                  "target": {
+                    "file": "voice_soundboard/compiler/emotion.py"
+                  },
+                  "via": "_resolve_speed"
+                },
+                {
+                  "line": 92,
+                  "name": "ControlGraph",
+                  "target": {
+                    "file": "voice_soundboard/graph/types.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "compile_request"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "voice",
+                  "line": 148,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "branch": "style_voice_hint",
+                  "line": 152,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "branch": "preset and preset in PRESETS",
+                  "line": 156,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "line": 160,
+                  "name": "get_emotion",
+                  "target": {
+                    "file": "voice_soundboard/compiler/emotion.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "line": 164,
+                  "name": "find_voice_by_style",
+                  "target": {
+                    "file": "voice_soundboard/compiler/voices.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "branch": "suggested",
+                  "line": 166,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "line": 169,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  },
+                  "via": "_resolve_speaker"
+                },
+                {
+                  "branch": "emotion",
+                  "line": 188,
+                  "name": "get_emotion",
+                  "target": {
+                    "file": "voice_soundboard/compiler/emotion.py"
+                  },
+                  "via": "_resolve_speed"
+                },
+                {
+                  "line": 124,
+                  "name": "tokenize_streaming",
+                  "target": {
+                    "file": "voice_soundboard/compiler/text.py"
+                  }
+                },
+                {
+                  "line": 127,
+                  "name": "apply_emotion",
+                  "target": {
+                    "file": "voice_soundboard/compiler/emotion.py"
+                  }
+                },
+                {
+                  "line": 129,
+                  "name": "ControlGraph",
+                  "target": {
+                    "file": "voice_soundboard/graph/types.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "compile_stream"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "voice",
+                  "line": 148,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  }
+                },
+                {
+                  "branch": "style_voice_hint",
+                  "line": 152,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  }
+                },
+                {
+                  "branch": "preset and preset in PRESETS",
+                  "line": 156,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  }
+                },
+                {
+                  "line": 160,
+                  "name": "get_emotion",
+                  "target": {
+                    "file": "voice_soundboard/compiler/emotion.py"
+                  }
+                },
+                {
+                  "line": 164,
+                  "name": "find_voice_by_style",
+                  "target": {
+                    "file": "voice_soundboard/compiler/voices.py"
+                  }
+                },
+                {
+                  "branch": "suggested",
+                  "line": 166,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  }
+                },
+                {
+                  "line": 169,
+                  "name": "from_voice",
+                  "target": {
+                    "file": "voice_soundboard/graph/__init__.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_resolve_speaker"
+            },
+            {
+              "calls": [
+                {
+                  "branch": "emotion",
+                  "line": 188,
+                  "name": "get_emotion",
+                  "target": {
+                    "file": "voice_soundboard/compiler/emotion.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_resolve_speed"
+            }
+          ]
         },
         {
           "exports": [
@@ -5413,6 +6196,8 @@
           "path": "voice_soundboard/compiler/style.py"
         },
         {
+          "entry": "tokenize",
+          "entryRule": 4,
           "exports": [
             "normalize_text",
             "number_to_words",
@@ -5423,7 +6208,79 @@
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
-          "path": "voice_soundboard/compiler/text.py"
+          "path": "voice_soundboard/compiler/text.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 87,
+                  "name": "group",
+                  "target": null,
+                  "via": "_expand_currency"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "normalize_text"
+            },
+            {
+              "calls": [
+                {
+                  "line": 87,
+                  "name": "group",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_expand_currency"
+            },
+            {
+              "calls": [
+                {
+                  "line": 87,
+                  "name": "group",
+                  "target": null,
+                  "via": "_expand_currency"
+                },
+                {
+                  "line": 142,
+                  "name": "TokenEvent",
+                  "target": {
+                    "file": "voice_soundboard/graph/types.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "tokenize"
+            },
+            {
+              "calls": [
+                {
+                  "line": 87,
+                  "name": "group",
+                  "target": null,
+                  "via": "_expand_currency"
+                },
+                {
+                  "line": 142,
+                  "name": "TokenEvent",
+                  "target": {
+                    "file": "voice_soundboard/graph/types.py"
+                  },
+                  "via": "tokenize"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "tokenize_streaming"
+            }
+          ]
         },
         {
           "exports": [
@@ -6145,24 +7002,29 @@
               "line": 175
             },
             {
+              "in": "_to_wav",
+              "kind": "raise",
+              "line": 183
+            },
+            {
               "in": "_to_mp3",
               "kind": "raise",
-              "line": 230
+              "line": 234
             },
             {
               "in": "_to_opus",
               "kind": "raise",
-              "line": 237
+              "line": 241
             },
             {
               "in": "_to_ogg",
               "kind": "raise",
-              "line": 244
+              "line": 248
             },
             {
               "in": "_to_flac",
               "kind": "raise",
-              "line": 251
+              "line": 255
             },
             {
               "in": "_from_wav",
@@ -6172,28 +7034,75 @@
             {
               "in": "_from_wav",
               "kind": "raise",
-              "line": 268
+              "line": 269
             },
             {
               "in": "_from_wav",
               "kind": "raise",
-              "line": 297
+              "line": 274
             },
             {
               "in": "_from_wav",
               "kind": "raise",
-              "line": 308
+              "line": 288
+            },
+            {
+              "in": "_from_wav",
+              "kind": "raise",
+              "line": 294
+            },
+            {
+              "in": "_from_wav",
+              "kind": "raise",
+              "line": 300
+            },
+            {
+              "in": "_from_wav",
+              "kind": "raise",
+              "line": 302
+            },
+            {
+              "in": "_from_wav",
+              "kind": "raise",
+              "line": 309
+            },
+            {
+              "in": "_from_wav",
+              "kind": "raise",
+              "line": 312
+            },
+            {
+              "in": "_from_wav",
+              "kind": "raise",
+              "line": 315
+            },
+            {
+              "in": "_from_wav",
+              "kind": "raise",
+              "line": 329
             },
             {
               "in": "_from_pcm",
               "kind": "raise",
-              "line": 341
+              "line": 352
+            },
+            {
+              "in": "_from_pcm",
+              "kind": "raise",
+              "line": 354
+            },
+            {
+              "in": "_from_pcm",
+              "kind": "raise",
+              "line": 357
             }
           ],
-          "hash": "18e253e8b35f0bcdd24f35414a447bdec455823947bfeef475fd9fda1917fd40",
+          "hash": "fb44d00906313f9f2cb52dc54441572c2e9b5f8c7bbeb689d6575408bb454d99",
           "path": "voice_soundboard/formats/converter.py"
         },
         {
+          "entry": "measure_loudness",
+          "entryRule": 4,
           "exports": [
             "get_target_lufs",
             "measure_loudness",
@@ -6207,7 +7116,22 @@
             }
           ],
           "hash": "af1393c04da17a71f5d68767047bcc541c756240620acb65868654b567ea8b3a",
-          "path": "voice_soundboard/formats/loudness.py"
+          "path": "voice_soundboard/formats/loudness.py",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 76,
+                  "name": "astype",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "measure_loudness"
+            }
+          ]
         },
         {
           "exports": [
@@ -7096,7 +8020,7 @@
               "line": 363
             }
           ],
-          "hash": "8ec3574288ccc76cbf6226623ada0fc4739300882dc52f3cdaa0e6a74878281f",
+          "hash": "296d3a35313253b8d597b256c8beee107366197c42accc1fa9de6f6ede9d2d07",
           "importsFiles": [
             "voice_soundboard/runtime/registrar/bridge.py",
             "voice_soundboard/runtime/registrar/errors.py",
@@ -7117,11 +8041,11 @@
               "line": 76
             }
           ],
-          "hash": "59e2a38374c14d515ed66d88a36d06881414f35044eb7fb48bdb0fc6afc62ab5",
+          "hash": "3f377797d8349923c248ccc527a0b8b71f9b52e0aac7671a9cbeb8d3869f65c7",
           "path": "voice_soundboard/runtime/registrar/states.py"
         },
         {
-          "hash": "67a00bf181c3837ee7c7092ca90be220719a28704a8a6ab884fa7d0aab1a918e",
+          "hash": "2e0549ca4ef529aae36dce51d05748e5bf0b9a4d280c5d371462aeb8ad6bf52b",
           "importsFiles": [
             "voice_soundboard/runtime/registrar/states.py"
           ],
@@ -7306,10 +8230,10 @@
             {
               "in": "validate",
               "kind": "raise",
-              "line": 249
+              "line": 257
             }
           ],
-          "hash": "fb889ae8c011d0b1a71c8dc8debf60aafddba49f03a28973d6156485a43b3c0b",
+          "hash": "9b90f7c304b1b70190d3c2d33fdf0a6c102328f72e4726177552bebcc48e542b",
           "path": "voice_soundboard/security/validation.py"
         },
         {
@@ -7381,7 +8305,7 @@
               "line": 193
             }
           ],
-          "hash": "63bb6fd0277ed61fc8c65827ffcf0eb3d09de51a022b733dd74ca2ff2a6b93f4",
+          "hash": "36faab6b0b3429a73a8187249cff161259d558217e6e2ea39828807b6dbdd14b",
           "importsFiles": [
             "voice_soundboard/serverless/handler.py"
           ],
@@ -7895,7 +8819,10 @@
       "outsideReads": 73,
       "outsideWrites": 7,
       "role": "code",
-      "testedBy": 47,
+      "testRunners": [
+        "pytest"
+      ],
+      "testedBy": 48,
       "unresolvedNamed": [
         {
           "path": "voice_soundboard/accessibility/screen_readers/detection.py",
@@ -7918,7 +8845,7 @@
   ],
   "doors": [
     {
-      "checksCount": 0,
+      "checksCount": 6,
       "commands": [
         {
           "dir": "",
@@ -8025,6 +8952,30 @@
             "npm"
           ],
           "step": "npm pack dry-run (mcp-server)"
+        },
+        {
+          "dir": "",
+          "job": "python-test",
+          "programs": [
+            "uv"
+          ],
+          "step": "Install Python dependencies"
+        },
+        {
+          "dir": "",
+          "job": "python-test",
+          "programs": [
+            "uv"
+          ],
+          "step": "Ruff lint"
+        },
+        {
+          "dir": "",
+          "job": "python-test",
+          "programs": [
+            "uv"
+          ],
+          "step": "Run offline Python test & fuzz suite"
         }
       ],
       "elsewhere": [],
@@ -8091,27 +9042,86 @@
               "version": "22"
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "python-test",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
         }
       ],
       "landings": [],
       "mentions": [],
       "name": "CI",
-      "permissions": [],
+      "permissions": [
+        "contents:read"
+      ],
       "pushes": false,
       "reach": [
         {
+          "boundary": "backend-python",
+          "depth": 0,
+          "files": 2
+        },
+        {
           "boundary": "core",
           "depth": 0,
-          "files": 57
+          "files": 58
+        },
+        {
+          "boundary": "fuzz",
+          "depth": 0,
+          "files": 1
         },
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 28
+          "files": 31
+        },
+        {
+          "boundary": "tests",
+          "depth": 0,
+          "files": 54
+        },
+        {
+          "boundary": "tools",
+          "depth": 0,
+          "files": 1
+        },
+        {
+          "boundary": "voice_soundboard",
+          "depth": 0,
+          "files": 151
         }
       ],
       "readers": [],
       "runs": [
+        {
+          "directory": true,
+          "job": "python-test",
+          "matched": true,
+          "path": "fuzz/",
+          "runKind": "checks",
+          "via": "ruff"
+        },
+        {
+          "directory": true,
+          "job": "python-test",
+          "matched": true,
+          "path": "packages/backend-python/",
+          "runKind": "checks",
+          "via": "ruff"
+        },
         {
           "built": true,
           "directory": true,
@@ -8139,6 +9149,14 @@
           "via": "vitest packages/core/vitest.config.ts"
         },
         {
+          "directory": true,
+          "job": "python-test",
+          "matched": true,
+          "path": "packages/mcp-server/backend-python/",
+          "runKind": "checks",
+          "via": "ruff"
+        },
+        {
           "built": true,
           "directory": true,
           "job": "node-smoke",
@@ -8160,6 +9178,13 @@
           "job": "node-test",
           "matched": true,
           "path": "packages/mcp-server/tests/abuse.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/mcp-server/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/mcp-server/tests/annotations.test.ts",
           "runKind": "executes",
           "via": "vitest packages/mcp-server/vitest.config.ts"
         },
@@ -8218,9 +9243,130 @@
           "path": "packages/mcp-server/tests/validation.test.ts",
           "runKind": "executes",
           "via": "vitest packages/mcp-server/vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "python-test",
+          "matched": true,
+          "path": "tests/",
+          "runKind": "checks",
+          "via": "ruff"
+        },
+        {
+          "directory": true,
+          "job": "python-test",
+          "path": "tests/registrum/",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_audio_events.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_compiler.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_ducking.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_engine.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_event_timing.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_formats.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_fuzz_properties.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_golden_timeline.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_graph.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_incremental.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_integration.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_quality.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_streaming.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_timeline_properties.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/v31_hardening/test_conversation.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/v31_hardening/test_graph_validation.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/v31_hardening/test_presets.py",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "python-test",
+          "path": "tests/v32_spatial/",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "python-test",
+          "matched": true,
+          "path": "tools/",
+          "runKind": "checks",
+          "via": "ruff"
+        },
+        {
+          "directory": true,
+          "job": "python-test",
+          "matched": true,
+          "path": "voice_soundboard/",
+          "runKind": "checks",
+          "via": "ruff"
         }
       ],
-      "runsCount": 12,
+      "runsCount": 38,
       "secrets": [
         "CODECOV_TOKEN"
       ],
@@ -8239,7 +9385,7 @@
         {
           "config": "packages/core/vitest.config.ts",
           "dir": "packages/core",
-          "files": 17,
+          "files": 18,
           "job": "node-test",
           "runner": "vitest",
           "step": "Test core",
@@ -8250,7 +9396,7 @@
         {
           "config": "packages/mcp-server/vitest.config.ts",
           "dir": "packages/mcp-server",
-          "files": 9,
+          "files": 10,
           "job": "node-test",
           "runner": "vitest",
           "step": "Test MCP server",
@@ -8262,7 +9408,7 @@
           "config": "packages/core/vitest.config.ts",
           "coverage": true,
           "dir": "packages/core",
-          "files": 17,
+          "files": 18,
           "job": "node-test",
           "runner": "vitest",
           "step": "Coverage (core)",
@@ -8274,13 +9420,20 @@
           "config": "packages/mcp-server/vitest.config.ts",
           "coverage": true,
           "dir": "packages/mcp-server",
-          "files": 9,
+          "files": 10,
           "job": "node-test",
           "runner": "vitest",
           "step": "Coverage (mcp-server)",
           "through": [
             "pnpm test (packages/mcp-server)"
           ]
+        },
+        {
+          "config": "pyproject.toml",
+          "files": 36,
+          "job": "python-test",
+          "runner": "pytest",
+          "step": "Run offline Python test & fuzz suite"
         }
       ],
       "triggers": [
@@ -8298,27 +9451,44 @@
           "paths": [
             ".github/workflows/**",
             "atlas/**",
+            "fuzz/**",
             "packages/**",
             "pnpm-lock.yaml",
+            "pyproject.toml",
             "site/astro.config.mjs",
             "site/package-lock.json",
-            "site/package.json"
+            "site/package.json",
+            "tests/**",
+            "uv.lock",
+            "voice_soundboard/**"
           ]
         },
         {
           "event": "workflow_dispatch"
         }
       ],
+      "unresolvedChecks": [
+        {
+          "job": "python-test",
+          "manifest": "pyproject.toml",
+          "requires": ">=3.10",
+          "rule": "D1-python",
+          "step": "Install Python dependencies",
+          "tool": "uv sync",
+          "why": "no setup-python step before it"
+        }
+      ],
       "uses": [
         "actions/checkout",
         "actions/setup-node",
+        "astral-sh/setup-uv",
         "codecov/codecov-action",
         "pnpm/action-setup"
       ],
       "usesWorkflowToken": false
     },
     {
-      "checksCount": 4,
+      "checksCount": 5,
       "commands": [],
       "elsewhere": [],
       "file": ".github/workflows/docker.yml",
@@ -8352,7 +9522,7 @@
         {
           "boundary": "root",
           "depth": 0,
-          "files": 3
+          "files": 4
         },
         {
           "boundary": "voice_soundboard",
@@ -8384,6 +9554,13 @@
           "via": "docker build Dockerfile"
         },
         {
+          "job": "build-and-push",
+          "packed": true,
+          "path": "uv.lock",
+          "runKind": "checks",
+          "via": "docker build Dockerfile"
+        },
+        {
           "directory": true,
           "job": "build-and-push",
           "packed": true,
@@ -8398,7 +9575,7 @@
           "via": "docker build Dockerfile"
         }
       ],
-      "runsCount": 5,
+      "runsCount": 6,
       "secrets": [
         "GITHUB_TOKEN"
       ],
@@ -8465,17 +9642,6 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "cd",
-            "echo",
-            "mkdir",
-            "npm"
-          ],
-          "step": "npm 11 for Trusted Publishing"
-        },
-        {
-          "dir": "",
-          "job": "publish",
-          "programs": [
             "1",
             "basename",
             "cd",
@@ -8509,24 +9675,19 @@
             {
               "ranges": [
                 {
-                  "from": "22",
-                  "range": ">=22.0.0 <23.0.0-0"
+                  "from": "24",
+                  "range": ">=24.0.0 <25.0.0-0"
                 }
               ],
               "step": "2",
               "uses": "actions/setup-node",
-              "version": "22"
+              "version": "24"
             }
           ]
         }
       ],
       "landings": [],
-      "mentions": [
-        {
-          "job": "publish",
-          "path": "package.json"
-        }
-      ],
+      "mentions": [],
       "name": "Publish to npm",
       "permissions": [
         "contents:read",
@@ -8633,6 +9794,26 @@
       ],
       "elsewhere": [],
       "file": ".github/workflows/pages.yml",
+      "gated": [
+        {
+          "jobs": [
+            "build",
+            "deploy"
+          ],
+          "pushes": false,
+          "sends": [
+            "deploysPages"
+          ],
+          "stages": [],
+          "when": {
+            "branches": [
+              "main"
+            ],
+            "byHand": true,
+            "event": "push"
+          }
+        }
+      ],
       "jobs": [
         {
           "basis": "declared",
@@ -8720,7 +9901,7 @@
       "runsCount": 2,
       "secrets": [],
       "sends": {
-        "deploysPages": true,
+        "deploysPages": false,
         "dispatchesTo": [],
         "opensIssues": false,
         "opensIssuesOnFailure": false,
@@ -8731,6 +9912,16 @@
       },
       "stages": [],
       "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/pages.yml",
+            "site/**"
+          ]
+        },
         {
           "branches": [
             "main"
@@ -8760,7 +9951,7 @@
           "dir": "",
           "job": "publish",
           "programs": [
-            "python"
+            "uv"
           ],
           "step": "Build sdist + wheel"
         },
@@ -8795,19 +9986,6 @@
                 "os": "linux"
               }
             }
-          ],
-          "setup": [
-            {
-              "ranges": [
-                {
-                  "from": "3.12",
-                  "range": ">=3.12.0 <3.13.0-0"
-                }
-              ],
-              "step": "1",
-              "uses": "actions/setup-python",
-              "version": "3.12"
-            }
           ]
         }
       ],
@@ -8815,6 +9993,7 @@
       "mentions": [],
       "name": "Release to PyPI",
       "permissions": [
+        "contents:read",
         "id-token:write"
       ],
       "pushes": false,
@@ -8863,8 +10042,77 @@
       ],
       "uses": [
         "actions/checkout",
-        "actions/setup-python",
+        "astral-sh/setup-uv",
         "pypa/gh-action-pypi-publish"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "37 7 * * 0",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -9064,6 +10312,11 @@
       "to": "voice_soundboard"
     },
     {
+      "from": "fuzz",
+      "kind": "file",
+      "to": "voice_soundboard"
+    },
+    {
       "from": "mcp-server",
       "kind": "file",
       "to": "core"
@@ -9077,8 +10330,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "b52efb5d149c20a7fdd11a9b2ee8255df32e425b",
-    "tracked": 392
+    "commit": "528d27a78fbb07b0b4c5d4d17a67ad238ef13e48",
+    "tracked": 399
   },
   "landings": [
     {
@@ -9124,16 +10377,6 @@
         }
       ],
       "target": "assets/audio_events",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".github/workflows/npm.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "package.json",
       "writers": []
     },
     {
@@ -9224,7 +10467,7 @@
       "path": "packages/mcp-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.0.4"
+      "version": "1.0.5"
     },
     {
       "name": "site",
@@ -9243,8 +10486,8 @@
       "manifest": "packages/core/package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^25.9.12",
-      "version": "25.9.12",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9253,8 +10496,18 @@
       "manifest": "packages/core/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "^4.1.12",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/core/package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9263,8 +10516,8 @@
       "manifest": "packages/core/package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^6.0.3",
-      "version": "6.0.3",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9273,8 +10526,8 @@
       "manifest": "packages/core/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.12",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9333,8 +10586,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "@types/node",
       "purl": "pkg:npm/%40types/node",
-      "range": "^25.9.12",
-      "version": "25.9.12",
+      "range": "^26.6.11",
+      "version": "26.6.11",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9343,8 +10596,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "@vitest/coverage-v8",
       "purl": "pkg:npm/%40vitest/coverage-v8",
-      "range": "^4.1.12",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9353,8 +10606,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
-      "range": "^6.0.3",
-      "version": "6.0.3",
+      "range": "^7.0.2",
+      "version": "7.0.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9363,8 +10616,8 @@
       "manifest": "packages/mcp-server/package.json",
       "name": "vitest",
       "purl": "pkg:npm/vitest",
-      "range": "^4.1.12",
-      "version": "4.1.12",
+      "range": "^5.1.2",
+      "version": "5.1.2",
       "versionFrom": "pnpm-lock.yaml"
     },
     {
@@ -9440,57 +10693,25 @@
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.0.4"
+      "version": "1.0.5"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 81,
+  "testFiles": 84,
   "testsNotRun": [
-    "tests/registrum/test_accessibility.py",
-    "tests/registrum/test_attestation.py",
-    "tests/registrum/test_latency.py",
-    "tests/registrum/test_lifecycle.py",
-    "tests/registrum/test_mcp.py",
-    "tests/registrum/test_mediation.py",
-    "tests/registrum/test_ownership.py",
-    "tests/registrum/test_plugin.py",
-    "tests/registrum/test_recovery.py",
-    "tests/registrum/test_regression.py",
-    "tests/registrum/test_replay.py",
-    "tests/test_audio_events.py",
     "tests/test_batch.py",
     "tests/test_cache.py",
     "tests/test_cloning.py",
-    "tests/test_compiler.py",
     "tests/test_conversation.py",
     "tests/test_debug.py",
-    "tests/test_ducking.py",
-    "tests/test_engine.py",
-    "tests/test_event_timing.py",
-    "tests/test_formats.py",
-    "tests/test_golden_timeline.py",
-    "tests/test_graph.py",
-    "tests/test_incremental.py",
-    "tests/test_integration.py",
     "tests/test_monitoring.py",
     "tests/test_plugins.py",
-    "tests/test_quality.py",
     "tests/test_realtime.py",
     "tests/test_speakers.py",
-    "tests/test_streaming.py",
-    "tests/test_timeline_properties.py",
     "tests/v29_soak/test_soak.py",
-    "tests/v31_hardening/test_conversation.py",
-    "tests/v31_hardening/test_graph_validation.py",
     "tests/v31_hardening/test_plugins.py",
-    "tests/v31_hardening/test_presets.py",
     "tests/v31_hardening/test_soak.py",
-    "tests/v32_spatial/test_spatial_core.py",
-    "tests/v32_spatial/test_spatial_invariants.py",
-    "tests/v32_spatial/test_spatial_movement.py",
-    "tests/v32_spatial/test_spatial_performance.py",
-    "tests/v32_spatial/test_spatial_stress.py",
     "tests/v3_audit/test_v3_compatibility.py"
   ],
   "unassigned": [],

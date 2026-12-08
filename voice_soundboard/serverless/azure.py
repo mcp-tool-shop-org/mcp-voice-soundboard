@@ -196,7 +196,7 @@ class AzureFunctionHandler(ServerlessHandler):
     def upload_to_blob(self, audio_bytes: bytes, blob_name: str) -> str:
         """Upload audio to Blob Storage and return SAS URL."""
         from azure.storage.blob import BlobServiceClient, generate_blob_sas, BlobSasPermissions
-        from datetime import datetime, timedelta
+        from datetime import datetime, timedelta, timezone
         
         connection_string = os.environ.get("AzureWebJobsStorage")
         blob_service = BlobServiceClient.from_connection_string(connection_string)
@@ -215,7 +215,7 @@ class AzureFunctionHandler(ServerlessHandler):
             blob_name=blob_name,
             account_key=blob_service.credential.account_key,
             permission=BlobSasPermissions(read=True),
-            expiry=datetime.utcnow() + timedelta(seconds=self.azure_config.blob_sas_expiry),
+            expiry=datetime.now(timezone.utc) + timedelta(seconds=self.azure_config.blob_sas_expiry),
         )
         
         return f"{blob_client.url}?{sas_token}"

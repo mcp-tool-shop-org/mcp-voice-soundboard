@@ -56,3 +56,7 @@ boundaries:
     globs:
       - voice_soundboard/**
     role: code
+  - name: fuzz
+    globs:
+      - fuzz/**
+    role: test

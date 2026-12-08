@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Callable
 from uuid import uuid4
 
@@ -416,7 +416,7 @@ class AudioRegistrar:
         """
         return {
             "version": "2.7.0",
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "states": {
                 sid: state.to_registrum_state()
                 for sid, state in self._states.items()
@@ -495,7 +495,7 @@ class AudioRegistrar:
         # In shadow mode, we record but don't enforce
         attestation = Attestation(
             id=str(uuid4()),
-            timestamp=datetime.utcnow(),
+            timestamp=datetime.now(timezone.utc),
             actor=actor,
             action=action,
             target=target,
