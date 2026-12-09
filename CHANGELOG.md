@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.8] - 2026-12-08
+
+### Security & Hardening
+- Hardened GitHub Actions workflows with minimal `permissions: {}`, `persist-credentials: false`, and full 40-char SHA action pinning, plus weekly OpenSSF Scorecard analysis and OpenSSF Best Practices passing badge ([#50](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/pull/50), [#51](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/pull/51), [#52](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/pull/52), [#53](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/pull/53)).
+- Pinned base container digests and `pnpm`/`uv` versions in `Dockerfile` and `Dockerfile.mcp`, added `uv.lock` for locked Python builds, and expanded Dependabot coverage.
+- Added property-based fuzz testing (`fuzz/fuzz_soundboard.py`, `tests/test_fuzz_properties.py`, `packages/core/tests/fuzz.test.ts`) and hardened Python input validation and format conversion.
+
+### Fixed
+- Fixed stateful global regex in `hasSfxTags` in `@mcptoolshop/voice-soundboard-core` 1.0.5 (with `@mcptoolshop/voice-soundboard-mcp` 1.0.6).
+
 ## [2.5.7] - 2026-12-06
 
 ### Fixed
