@@ -121,7 +121,17 @@ describe("Wave 1 — Unified voice aliasing (Piper ONNX + HumorMoods)", () => {
 
     const genericPiper = resolveVoiceOrPreset("en_US-customspeaker-medium");
     expect(genericPiper.source).toBe("piper-alias");
-    expect(genericPiper.voice.id).toBe("af_jessica");
+    expect(genericPiper.voice.id).toBe("af_heart");
+
+    // Legacy jf_nezuko aliases cleanly to Kokoro v1.0 jf_nezumi
+    const nezumi = resolveVoiceOrPreset("jf_nezuko");
+    expect(nezumi.voice.id).toBe("jf_nezumi");
+
+    // All 6 comedic characters map to 6 distinct Kokoro voices and 6 distinct Piper voices
+    const kokoroSet = new Set(HUMOR_MOODS.map((m) => MOOD_ACOUSTIC_PROFILES[m].kokoroVoice));
+    const piperSet = new Set(HUMOR_MOODS.map((m) => MOOD_ACOUSTIC_PROFILES[m].piper.voice));
+    expect(kokoroSet.size).toBe(6);
+    expect(piperSet.size).toBe(6);
   });
 
   it("supports mood and structured speaker casting in parseDialogue", () => {

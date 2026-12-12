@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  46 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
+  52 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
   Swappable TTS backends. Guardrails built in. Ships as a single <code>npx</code> command.
 </p>
 
@@ -24,7 +24,7 @@
 
 - **Compatibilità nativa con MCP** &mdash; Trasporto tramite stdio, funziona con Claude Desktop, Cursor e qualsiasi client MCP.
 - **5 strumenti** &mdash; `voice_speak`, `voice_dialogue`, `voice_status`, `voice_interrupt`, `voice_inner_monologue`.
-- **46 voci disponibili, 9 lingue** &mdash; Inglese (americano e britannico), giapponese, cinese mandarino, spagnolo, francese, hindi, italiano, portoghese brasiliano. Preset predefiniti: `narratore`, `annunciatore`, `sussurro`, `narratore di storie`, `assistente`.
+- **52 voci disponibili, 9 lingue** &mdash; Inglese (americano e britannico), giapponese, cinese mandarino, spagnolo, francese, hindi, italiano, portoghese brasiliano. Preset predefiniti: `narratore`, `annunciatore`, `sussurro`, `narratore di storie`, `assistente`.
 - **Indicazioni di emozione** &mdash; 13 emozioni tramite markup inline `[felice]...[/felice]`.
 - **SSML-lite** &mdash; `<break>`, `<emphasis>`, `<prosody>` senza la complessità completa di SSML.
 - **Tag di effetti sonori (SFX)** &mdash; Effetti sonori inline `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[pop]`, `[click]`.
@@ -130,7 +130,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 
 ## Voci
 
-46 voci in 9 lingue. La lingua viene dedotta automaticamente dal prefisso dell'ID della voce; non è necessaria alcuna configurazione.
+52 voci in 9 lingue. La lingua viene dedotta automaticamente dal prefisso dell'ID della voce; non è necessaria alcuna configurazione.
 
 | Prefisso | Lingua |
 |--------|----------|
@@ -180,7 +180,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 |----|------|--------|-------|
 | `jf_alpha` | Alpha | Femmina | Chiaro |
 | `jf_gongitsune` | Gongitsune | Femmina | Narrazione di storie |
-| `jf_nezuko` | Nezuko | Femmina | Gentile |
+| `jf_nezumi` | Nezumi | Femmina | Gentile |
 | `jf_tebukuro` | Tebukuro | Femmina | Caldo |
 | `jm_kumo` | Kumo | Maschio | Calmo |
 

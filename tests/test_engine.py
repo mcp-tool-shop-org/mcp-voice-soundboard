@@ -188,7 +188,7 @@ class TestPiperBackend:
             tokens=[TokenEvent(text="test")],
             speaker=SpeakerRef.from_voice("af_bella"),
         )
-        assert backend._lower_voice(graph) == "en_US_lessac_medium"
+        assert backend._lower_voice(graph) == "en_US_lessac_high"
         
         # Unknown voice → default
         graph = ControlGraph(

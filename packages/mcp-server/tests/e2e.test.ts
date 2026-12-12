@@ -10,11 +10,11 @@ afterEach(() => {
 });
 
 describe("voice_status", () => {
-  it("returns 46 voices, at least 5 presets, and bm_george default", async () => {
+  it("returns 52 voices, at least 5 presets, and bm_george default", async () => {
     client = await initClient();
     const { result } = await callTool(client, "voice_status");
 
-    expect(result.voices).toHaveLength(46);
+    expect(result.voices).toHaveLength(52);
     // 5 standard presets always present; humor presets depend on sensor-humor availability
     expect(result.presets.length).toBeGreaterThanOrEqual(5);
     expect(result.defaultVoice).toBe("bm_george");
@@ -27,7 +27,7 @@ describe("voice_status", () => {
     const { result } = await callTool(client, "voice_status");
 
     const ids = result.voices.map((v: any) => v.id).sort();
-    expect(ids).toHaveLength(46);
+    expect(ids).toHaveLength(52);
     // Spot-check a few voices from different languages
     expect(ids).toContain("am_fenrir");
     expect(ids).toContain("bf_alice");

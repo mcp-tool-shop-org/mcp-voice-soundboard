@@ -25,7 +25,7 @@ import struct
 import os
 
 
-GITHUB_RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
+GITHUB_RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1"
 MODEL_FILE = "kokoro-v1.0.onnx"
 VOICES_FILE = "voices-v1.0.bin"
 
@@ -50,11 +50,20 @@ def ensure_deps():
 
 
 def download_file(url: str, dest: str):
-    """Download a file with progress."""
+    """Atomically download a file via a PID-scoped temp file so concurrent startups never see partial files."""
     import urllib.request
     filename = os.path.basename(dest)
+    tmp_dest = f"{dest}.{os.getpid()}.part"
     print(f"[bridge] Downloading {filename}...", file=sys.stderr)
-    urllib.request.urlretrieve(url, dest)
+    try:
+        urllib.request.urlretrieve(url, tmp_dest)
+        os.replace(tmp_dest, dest)
+    finally:
+        if os.path.exists(tmp_dest):
+            try:
+                os.remove(tmp_dest)
+            except OSError:
+                pass
     size_mb = os.path.getsize(dest) / (1024 * 1024)
     print(f"[bridge] Downloaded {filename} ({size_mb:.0f} MB)", file=sys.stderr)
 
@@ -152,7 +161,9 @@ def main():
         elif op == "synthesize":
             try:
                 text = msg.get("text", "")
-                voice = msg.get("voice", "af_bella")
+                voice = msg.get("voice", "bm_george")
+                if voice == "jf_nezuko":
+                    voice = "jf_nezumi"
                 speed = float(msg.get("speed", 1.0))
                 artifact_mode = msg.get("artifact_mode", "base64")
                 prosody = msg.get("prosody") if isinstance(msg.get("prosody"), dict) else None

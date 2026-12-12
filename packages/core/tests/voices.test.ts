@@ -9,9 +9,9 @@ import {
 } from "../src/voices.js";
 
 describe("voices", () => {
-  it("has 46 approved voices across 9 languages", () => {
-    expect(VOICES.size).toBe(46);
-    expect(APPROVED_VOICE_IDS.size).toBe(46);
+  it("has 52 approved voices across 9 languages", () => {
+    expect(VOICES.size).toBe(52);
+    expect(APPROVED_VOICE_IDS.size).toBe(52);
   });
 
   it("default voice is bm_george", () => {

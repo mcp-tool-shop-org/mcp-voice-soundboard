@@ -7,13 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.6.0] - 2026-12-12
+## [2.5.9] - 2026-12-12
 
 ### Added
-- **`ComedicVoiceDirective` v2 & Cross-Engine Prosody (`@mcptoolshop/voice-soundboard-core` 1.1.0):** Shared zero-dependency contract bridging `@mcptoolshop/sensor-humor` and `voice-soundboard-mcp` with reciprocal VITS `length_scale` ↔ Kokoro `speed` conversion, empirical VITS clarity clamps (`noise_scale ∈ [0.35, 0.78]`, `noise_w ∈ [0.40, 0.90]`), Piper ONNX voice alias resolution, slow-rate Kokoro sentence-chunk safety, and cross-linguistic Mandarin (`zf_*`/`zm_*`) tonal F0 protection.
+- **`ComedicVoiceDirective` v2 & Cross-Engine Prosody (`@mcptoolshop/voice-soundboard-core` 1.2.0 / `voice-soundboard-mcp` 1.2.0):** Shared zero-dependency contract bridging `@mcptoolshop/sensor-humor` and `voice-soundboard-mcp` with reciprocal VITS `length_scale` ↔ Kokoro `speed` conversion, empirical VITS clarity clamps (`noise_scale ∈ [0.35, 0.78]`, `noise_w ∈ [0.40, 0.90]`), Piper ONNX voice alias resolution, slow-rate Kokoro sentence-chunk safety, and cross-linguistic Mandarin (`zf_*`/`zm_*`) tonal F0 protection.
 - **13 Public Emotions & 6 Humor Moods:** Added `deadpan`, `sarcastic`, `manic`, `smug`, and `exasperated` emotion spans across TypeScript (`PUBLIC_EMOTIONS`) and Python (`voice_soundboard.compiler.emotion`), plus first-class `mood`, `prosody`, `directive`, and structured `cast: { voice, mood }` support in `voice_speak` and `voice_dialogue`.
 - **Pure-TS ITU-R BS.1770-4 / EBU R128 (`-18.0 LUFS`) Stem Mastering:** Normalizes vocal WAV stems (`-18.0 LUFS`, `-1.0 dBTP` ceiling) prior to procedural `[ding]` / `[pop]` / `[tada]` SFX concatenation (`LOUDNESS_TARGETS["agent_speech"] = -18.0` in Python).
-- **CI Doc-Drift Gate (`scripts/check-doc-drift.mjs`):** Automated verification locking live voice count (`46`), emotion spans (`13`), SFX tags, and guardrail defaults across `README*.md`, `HANDBOOK.md`, and `site/`.
+- **CI Doc-Drift Gate (`scripts/check-doc-drift.mjs`):** Automated verification locking live voice count (`52`), emotion spans (`13`), SFX tags, and guardrail defaults across `README*.md`, `HANDBOOK.md`, and `site/`.
 
 ### Security & Fixed
 - Fixed dropped `sfx` execution in `voice_speak`, added W3C percentage (`90%`, `+10%`, `-15%`) `<prosody rate>` parsing and real `<break>`/`<prosody>` synthesis execution in `runPlan`, wired `concat: true` in `voice_dialogue`, and dynamically bound `McpServer` version from `package.json`.
@@ -52,7 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 The first npm release of both packages (`1.0.2` was never published to npm).
 
 - `@mcptoolshop/voice-soundboard-core` and `@mcptoolshop/voice-soundboard-mcp` publish from CI through npm Trusted Publishing, with provenance.
-- Each package has its own README. The core package's README described the server; both now match the code: 46 voices (not 48), the eight emotions and their `{emotion}` syntax, the six sound-effect tags, the presets, and how the server picks its speech backend.
+- Each package has its own README. The core package's README described the server; both now match the code: 52 voices (not 48), the eight emotions and their `{emotion}` syntax, the six sound-effect tags, the presets, and how the server picks its speech backend.
 - `voice-soundboard-mcp --help` lists the environment variables the server reads (`VOICE_SOUNDBOARD_TTS_URL`, not `_HTTP_URL`) and its real defaults (backend chosen automatically, 1 concurrent synthesis, a 20,000 ms timeout).
 - `LICENSE` and `CHANGELOG.md` are in each package, as `files` already listed.
 - Includes the 2.5.5 security fixes in `@mcptoolshop/voice-soundboard-core`.

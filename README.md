@@ -19,7 +19,7 @@
 [![M8ven Score](https://m8ven.ai/badge/mcp/mcp-tool-shop-org/mcp-voice-soundboard)](https://m8ven.ai/mcp/mcp-tool-shop-org/mcp-voice-soundboard?s=readme)
 
 <p align="center">
-  46 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; -18 LUFS mastering &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
+  52 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; -18 LUFS mastering &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
   Swappable TTS backends. Guardrails built in. Ships as a single <code>npx</code> command.
 </p>
 
@@ -29,7 +29,7 @@
 
 - **MCP native** &mdash; stdio and hardened loopback HTTP transport, works with Claude Desktop, Cursor, and any MCP client
 - **5 tools** &mdash; `voice_speak`, `voice_dialogue`, `voice_status`, `voice_interrupt`, `voice_inner_monologue`
-- **46 approved voices, 9 languages** &mdash; English (American + British), Japanese, Mandarin, Spanish, French, Hindi, Italian, Brazilian Portuguese. Curated presets: `narrator`, `announcer`, `whisper`, `storyteller`, `assistant`
+- **52 approved voices, 9 languages** &mdash; English (American + British), Japanese, Mandarin, Spanish, French, Hindi, Italian, Brazilian Portuguese. Curated presets: `narrator`, `announcer`, `whisper`, `storyteller`, `assistant`
 - **Emotion spans & comedic prosody** &mdash; 13 emotions via `{joy}...{/joy}` / `{deadpan}...{/deadpan}` inline markup, 6 comedic moods (`dry`, `roast`, `chaotic`, `cheeky`, `cynic`, `zoomer`), and `ComedicVoiceDirective` v2 (`sensor-humor` integration)
 - **EBU R128 (`-18.0 LUFS`) stem mastering** &mdash; zero-dependency ITU-R BS.1770-4 loudness normalization before `[ding]` / `[pop]` / `[tada]` SFX stitching
 - **SSML-lite** &mdash; `<break>`, `<emphasis>`, `<prosody>` with exact intra-utterance pause buffers and per-clause rate changes
@@ -142,7 +142,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 
 ## Voices
 
-46 voices across 9 languages. Language is auto-inferred from the voice ID prefix — no configuration required.
+52 voices across 9 languages. Language is auto-inferred from the voice ID prefix — no configuration required.
 
 | Prefix | Language |
 |--------|----------|
@@ -160,14 +160,18 @@ category?:    "thinking"           # general | thinking | observation | debug
 
 | ID | Name | Gender | Style |
 |----|------|--------|-------|
+| `af_alloy` | Alloy | Female | Balanced |
 | `af_aoede` | Aoede | Female | Musical |
 | `af_bella` | Bella | Female | Warm |
 | `af_heart` | Heart | Female | Caring |
 | `af_jessica` | Jessica | Female | Professional |
 | `af_kore` | Kore | Female | Youthful |
 | `af_nicole` | Nicole | Female | Soft |
+| `af_nova` | Nova | Female | Bright |
+| `af_river` | River | Female | Calm |
 | `af_sarah` | Sarah | Female | Clear |
 | `af_sky` | Sky | Female | Airy |
+| `am_echo` | Echo | Male | Resonant |
 | `am_eric` | Eric | Male | Confident |
 | `am_fenrir` | Fenrir | Male | Powerful |
 | `am_liam` | Liam | Male | Friendly |
@@ -182,6 +186,8 @@ category?:    "thinking"           # general | thinking | observation | debug
 | `bf_alice` | Alice | Female | Proper |
 | `bf_emma` | Emma | Female | Refined |
 | `bf_isabella` | Isabella | Female | Warm |
+| `bf_lily` | Lily | Female | Gentle |
+| `bm_daniel` | Daniel | Male | Sophisticated |
 | `bm_fable` | Fable | Male | Storytelling |
 | `bm_george` | George | Male | Authoritative |
 | `bm_lewis` | Lewis | Male | Friendly |
@@ -192,7 +198,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 |----|------|--------|-------|
 | `jf_alpha` | Alpha | Female | Clear |
 | `jf_gongitsune` | Gongitsune | Female | Storytelling |
-| `jf_nezuko` | Nezuko | Female | Gentle |
+| `jf_nezumi` | Nezumi | Female | Gentle |
 | `jf_tebukuro` | Tebukuro | Female | Warm |
 | `jm_kumo` | Kumo | Male | Calm |
 

@@ -127,9 +127,9 @@ text:     "Hmm, interesting..."
 category: "thinking"           (general, thinking, observation, debug)
 ```
 
-### 46 Voices Across 9 Languages
+### 52 Voices Across 9 Languages
 
-46 Kokoro-compatible voices across 9 languages (`en-us`, `en-gb`, `ja`, `zh`, `es`, `fr`, `hi`, `it`, `pt-br`), plus Piper ONNX voice alias resolution (`en_GB-alan-medium`, `en_US-ryan-high`, etc.). Here are English highlights:
+52 Kokoro-compatible voices across 9 languages (`en-us`, `en-gb`, `ja`, `zh`, `es`, `fr`, `hi`, `it`, `pt-br`), plus Piper ONNX voice alias resolution (`en_GB-alan-medium`, `en_US-ryan-high`, etc.). Here are English highlights:
 
 **American Female:**
 | ID | Name | Style |
@@ -330,7 +330,7 @@ mcp-voice-soundboard/
       src/
         limits.ts           Text/chunk limits + SHIP_LIMITS (10s cumulative break cap)
         schemas.ts          Request/response types, error codes
-        voices.ts           46 approved voices + presets
+        voices.ts           52 approved voices + presets
         prosody/            ComedicVoiceDirective v2 + VITS/Kokoro math + tonal guard
         audio/              ITU-R BS.1770-4 (-18.0 LUFS) stem normalizer
         artifact.ts         Output directory sandboxing (0700/0600)
@@ -374,7 +374,7 @@ Imagine you have a robot friend (like Claude) who can read and write, but can't 
 
 **The cool parts:**
 
-- **Voices** — It's like having 46 different actors across 9 languages on speed-dial. George sounds like a news anchor, Sky sounds light and airy, Fenrir sounds powerful and deep.
+- **Voices** — It's like having 52 different actors across 9 languages on speed-dial. George sounds like a news anchor, Sky sounds light and airy, Fenrir sounds powerful and deep.
 - **Presets** — Shortcuts! Instead of picking a voice and speed, just say "use the storyteller" and it picks the perfect combo for bedtime stories.
 - **Emotions** — You can tell it "say this part happily and that part sadly" and the voice changes to match, like an actor reading a script.
 - **Dialogue** — You can write a whole conversation between characters (like a play) and it uses different voices for each person.

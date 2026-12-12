@@ -44,11 +44,21 @@ PIPER_VOICES = {
     "en_US_ljspeech_medium": {"model": "en_US-ljspeech-medium", "quality": "medium"},
     "en_US_ryan_high": {"model": "en_US-ryan-high", "quality": "high"},
     "en_US_ryan_medium": {"model": "en_US-ryan-medium", "quality": "medium"},
+    "en_US_norman_medium": {"model": "en_US-norman-medium", "quality": "medium"},
+    "en_US_kristin_medium": {"model": "en_US-kristin-medium", "quality": "medium"},
+    "en_US_hfc_male_medium": {"model": "en_US-hfc_male-medium", "quality": "medium"},
+    "en_US_hfc_female_medium": {"model": "en_US-hfc_female-medium", "quality": "medium"},
+    "en_US_bryce_medium": {"model": "en_US-bryce-medium", "quality": "medium"},
+    "en_US_joe_medium": {"model": "en_US-joe-medium", "quality": "medium"},
+    "en_US_john_medium": {"model": "en_US-john-medium", "quality": "medium"},
+    "en_US_sam_medium": {"model": "en_US-sam-medium", "quality": "medium"},
+    "en_US_kathleen_medium": {"model": "en_US-kathleen-medium", "quality": "medium"},
     
     # English GB
     "en_GB_alan_medium": {"model": "en_GB-alan-medium", "quality": "medium"},
     "en_GB_alba_medium": {"model": "en_GB-alba-medium", "quality": "medium"},
     "en_GB_cori_high": {"model": "en_GB-cori-high", "quality": "high"},
+    "en_GB_cori_medium": {"model": "en_GB-cori-medium", "quality": "medium"},
     "en_GB_aru_medium": {"model": "en_GB-aru-medium", "quality": "medium"},
     "en_GB_jenny_dioco_medium": {"model": "en_GB-jenny_dioco-medium", "quality": "medium"},
     "en_GB_northern_english_male_medium": {"model": "en_GB-northern_english_male-medium", "quality": "medium"},
@@ -75,15 +85,21 @@ PIPER_VOICES = {
 # Treat as convenience for users migrating from Kokoro backend.
 # Do not rely on these for production voice matching.
 KOKORO_TO_PIPER = {
-    "af_bella": "en_US_lessac_medium",      # Female US
+    "af_heart": "en_US_kristin_medium",     # Flagship Grade A US Female (zoomer)
+    "af_bella": "en_US_lessac_high",        # Grade A- US Female (chaotic)
     "af_jessica": "en_US_amy_medium",       # Female US alt
-    "af_kore": "en_US_libritts_high",       # Youthful US (zoomer)
-    "am_michael": "en_US_ryan_medium",      # Male US deep (cynic)
+    "af_kore": "en_US_hfc_female_medium",   # Youthful US
+    "af_nicole": "en_US_kathleen_medium",   # Soft US
+    "af_alloy": "en_US_libritts_high",      # Balanced US
+    "am_michael": "en_US_norman_medium",    # Male US deep (cynic)
     "am_fenrir": "en_US_ryan_high",         # Male US powerful (roast)
-    "am_puck": "en_US_lessac_high",         # Expressive US (chaotic)
+    "am_puck": "en_US_bryce_medium",        # Expressive US
+    "am_echo": "en_US_sam_medium",          # Resonant US
     "bm_george": "en_GB_alan_medium",       # Male GB authoritative (dry)
-    "bf_alice": "en_GB_cori_high",          # Female GB proper (cheeky)
-    "bf_emma": "en_GB_alba_medium",         # Female GB
+    "bf_emma": "en_GB_cori_high",           # Grade B- Female GB (cheeky)
+    "bf_isabella": "en_GB_alba_medium",     # Warm Female GB
+    "bf_alice": "en_GB_cori_medium",        # Proper Female GB
+    "bm_daniel": "en_GB_northern_english_male_medium",
 }
 
 

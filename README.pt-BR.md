@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  46 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
+  52 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
   Swappable TTS backends. Guardrails built in. Ships as a single <code>npx</code> command.
 </p>
 
@@ -24,7 +24,7 @@
 
 - **Compatível com MCP nativo** &mdash; utiliza o transporte stdio, funciona com Claude Desktop, Cursor e qualquer cliente MCP.
 - **5 ferramentas** &mdash; `voice_speak`, `voice_dialogue`, `voice_status`, `voice_interrupt`, `voice_inner_monologue`
-- **46 vozes, 9 idiomas** &mdash; Inglês (Americano + Britânico), Japonês, Mandarim, Espanhol, Francês, Hindi, Italiano, Português do Brasil. Presets pré-definidos: `narrador`, `anunciador`, `sussurro`, `contador de histórias`, `assistente`.
+- **52 vozes, 9 idiomas** &mdash; Inglês (Americano + Britânico), Japonês, Mandarim, Espanhol, Francês, Hindi, Italiano, Português do Brasil. Presets pré-definidos: `narrador`, `anunciador`, `sussurro`, `contador de histórias`, `assistente`.
 - **Intervalos de emoção** &mdash; 13 emoções através de marcação inline `[feliz]...[/feliz]`
 - **SSML-lite** &mdash; `<break>`, `<emphasis>`, `<prosody>` sem a complexidade total do SSML.
 - **Tags de efeitos sonoros (SFX)** &mdash; `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[pop]`, `[click]` para efeitos sonoros inline.
@@ -130,7 +130,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 
 ## Vozes
 
-46 vozes em 9 idiomas. O idioma é inferido automaticamente do prefixo do ID da voz — nenhuma configuração é necessária.
+52 vozes em 9 idiomas. O idioma é inferido automaticamente do prefixo do ID da voz — nenhuma configuração é necessária.
 
 | Prefixo | Idioma |
 |--------|----------|
@@ -180,7 +180,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 |----|------|--------|-------|
 | `jf_alpha` | Alfa | Feminino | Claro |
 | `jf_gongitsune` | Gongitsune | Feminino | Contação de histórias |
-| `jf_nezuko` | Nezuko | Feminino | Gentil |
+| `jf_nezumi` | Nezumi | Feminino | Gentil |
 | `jf_tebukuro` | Tebukuro | Feminino | Acolhedor |
 | `jm_kumo` | Kumo | Masculino | Calmo |
 

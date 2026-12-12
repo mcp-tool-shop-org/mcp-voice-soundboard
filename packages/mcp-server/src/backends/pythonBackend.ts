@@ -144,8 +144,11 @@ export class PythonBackend implements Backend {
       if (process.env.LOCALAPPDATA) env.LOCALAPPDATA = process.env.LOCALAPPDATA;
       // Pass through the TTS URL in case the python bridge needs it
       if (process.env.VOICE_SOUNDBOARD_TTS_URL) env.VOICE_SOUNDBOARD_TTS_URL = process.env.VOICE_SOUNDBOARD_TTS_URL;
-      // Pass output dir so Python writes artifacts to the configured location
+      // Pass output dir, cache dir, and airgap/auto-install controls to the Python bridge
       if (process.env.VOICE_SOUNDBOARD_OUTPUT_DIR) env.VOICE_SOUNDBOARD_OUTPUT_DIR = process.env.VOICE_SOUNDBOARD_OUTPUT_DIR;
+      if (process.env.VOICE_SOUNDBOARD_CACHE_DIR) env.VOICE_SOUNDBOARD_CACHE_DIR = process.env.VOICE_SOUNDBOARD_CACHE_DIR;
+      if (process.env.VOICE_SOUNDBOARD_DISABLE_AUTO_PIP) env.VOICE_SOUNDBOARD_DISABLE_AUTO_PIP = process.env.VOICE_SOUNDBOARD_DISABLE_AUTO_PIP;
+      if (process.env.VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD) env.VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD = process.env.VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD;
 
       this.proc = spawn(this.pythonCommand, ["-m", this.bridgeModule], {
         stdio: ["pipe", "pipe", "pipe"],

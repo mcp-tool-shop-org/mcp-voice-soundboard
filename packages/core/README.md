@@ -13,7 +13,7 @@
 
 The engine-agnostic half of [MCP Voice Soundboard](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard). It turns what an agent asks for into a plan a speech engine can carry out, and refuses what it shouldn't:
 
-- **the voice registry:** 46 approved voices in 9 languages, and 5 presets;
+- **the voice registry:** 52 approved voices in 9 languages, and 5 presets;
 - **input rules:** text, speed and output limits, with structured errors;
 - **markup:** SSML-lite, emotion spans and sound-effect tags;
 - **dialogue:** `Speaker: line` scripts with pauses and casting;

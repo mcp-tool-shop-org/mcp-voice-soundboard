@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  46 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
+  52 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
   Swappable TTS backends. Guardrails built in. Ships as a single <code>npx</code> command.
 </p>
 
@@ -24,7 +24,7 @@
 
 - **Compatible con MCP nativo:** Utiliza el transporte stdio y funciona con Claude Desktop, Cursor y cualquier cliente MCP.
 - **5 herramientas:** `voice_speak`, `voice_dialogue`, `voice_status`, `voice_interrupt`, `voice_inner_monologue`.
-- **46 voces disponibles, en 9 idiomas:** Inglés (americano y británico), japonés, mandarín, español, francés, hindi, italiano, portugués brasileño. Presets predefinidos: `narrador`, `anunciador`, `susurro`, `cuentacuentos`, `asistente`.
+- **52 voces disponibles, en 9 idiomas:** Inglés (americano y británico), japonés, mandarín, español, francés, hindi, italiano, portugués brasileño. Presets predefinidos: `narrador`, `anunciador`, `susurro`, `cuentacuentos`, `asistente`.
 - **Marcadores de emoción:** 13 emociones mediante el uso de etiquetas `[feliz]...[/feliz]` dentro del texto.
 - **SSML-lite:** Soporte para `<break>`, `<emphasis>`, `<prosody>` sin la complejidad completa de SSML.
 - **Etiquetas de efectos de sonido (SFX):** `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[pop]`, `[click]` para insertar efectos de sonido directamente en el texto.
@@ -130,7 +130,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 
 ## Voces
 
-46 voces en 9 idiomas. El idioma se infiere automáticamente del prefijo del ID de la voz; no se requiere configuración.
+52 voces en 9 idiomas. El idioma se infiere automáticamente del prefijo del ID de la voz; no se requiere configuración.
 
 | Prefijo | Idioma |
 |--------|----------|
@@ -180,7 +180,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 |----|------|--------|-------|
 | `jf_alpha` | Alfa | Femenino | Claro |
 | `jf_gongitsune` | Gongitsune | Femenino | Narración de historias |
-| `jf_nezuko` | Nezuko | Femenino | Gentil |
+| `jf_nezumi` | Nezumi | Femenino | Gentil |
 | `jf_tebukuro` | Tebukuro | Femenino | Cálido |
 | `jm_kumo` | Kumo | Masculino | Calmado |
 

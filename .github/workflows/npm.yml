@@ -48,6 +48,10 @@ jobs:
               echo "$name@$version is already on npm; skipping"
               continue
             fi
+            if node -e "const cp=require('node:child_process');const t=JSON.parse(cp.execFileSync('npm',['view',process.argv[1],'time','--json'],{encoding:'utf8'}));process.exit(Object.prototype.hasOwnProperty.call(t,process.argv[2])?0:1)" "$name" "$version" 2>/dev/null; then
+              echo "::error::$name@$version was previously published and unpublished (tombstoned on npm); bump to a fresh version."
+              exit 1
+            fi
             (cd "$dir" && pnpm pack --pack-destination "$RUNNER_TEMP/$version-$(basename "$dir")")
             npm publish "$RUNNER_TEMP/$version-$(basename "$dir")"/*.tgz --provenance --access public
           done

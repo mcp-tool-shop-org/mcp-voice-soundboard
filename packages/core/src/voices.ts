@@ -12,7 +12,8 @@ export interface VoiceInfo {
 export const DEFAULT_VOICE = "bm_george" as const;
 
 /**
- * Approved voice roster (46 voices, 9 languages).
+ * Approved voice roster (52 voices, 9 languages — Kokoro v1.0 / v1.1 quality-curated).
+ * Excludes F-graded am_adam and D- (<10m) am_santa; fixes v1.0 Japanese jf_nezumi.
  * All voices are Kokoro-compatible. Language is auto-inferred from the voice
  * ID prefix by the synthesis backend — no caller configuration required.
  *
@@ -24,34 +25,40 @@ export const DEFAULT_VOICE = "bm_george" as const;
  *   pf_ / pm_  → pt-br
  */
 export const VOICES: ReadonlyMap<string, VoiceInfo> = new Map([
-  // ── English: American Female ──
+  // ── English: American Female (11) ──
+  ["af_alloy",      { id: "af_alloy",      name: "Alloy",      gender: "female", accent: "american",   style: "balanced",      language: "en-us" }],
   ["af_aoede",      { id: "af_aoede",      name: "Aoede",      gender: "female", accent: "american",   style: "musical",       language: "en-us" }],
   ["af_bella",      { id: "af_bella",      name: "Bella",      gender: "female", accent: "american",   style: "warm",          language: "en-us" }],
   ["af_heart",      { id: "af_heart",      name: "Heart",      gender: "female", accent: "american",   style: "caring",        language: "en-us" }],
   ["af_jessica",    { id: "af_jessica",    name: "Jessica",    gender: "female", accent: "american",   style: "professional",  language: "en-us" }],
   ["af_kore",       { id: "af_kore",       name: "Kore",       gender: "female", accent: "american",   style: "youthful",      language: "en-us" }],
   ["af_nicole",     { id: "af_nicole",     name: "Nicole",     gender: "female", accent: "american",   style: "soft",          language: "en-us" }],
+  ["af_nova",       { id: "af_nova",       name: "Nova",       gender: "female", accent: "american",   style: "bright",        language: "en-us" }],
+  ["af_river",      { id: "af_river",      name: "River",      gender: "female", accent: "american",   style: "calm",          language: "en-us" }],
   ["af_sarah",      { id: "af_sarah",      name: "Sarah",      gender: "female", accent: "american",   style: "clear",         language: "en-us" }],
   ["af_sky",        { id: "af_sky",        name: "Sky",        gender: "female", accent: "american",   style: "airy",          language: "en-us" }],
-  // ── English: American Male ──
+  // ── English: American Male (7) ──
+  ["am_echo",       { id: "am_echo",       name: "Echo",       gender: "male",   accent: "american",   style: "resonant",      language: "en-us" }],
   ["am_eric",       { id: "am_eric",       name: "Eric",       gender: "male",   accent: "american",   style: "confident",     language: "en-us" }],
   ["am_fenrir",     { id: "am_fenrir",     name: "Fenrir",     gender: "male",   accent: "american",   style: "powerful",      language: "en-us" }],
   ["am_liam",       { id: "am_liam",       name: "Liam",       gender: "male",   accent: "american",   style: "friendly",      language: "en-us" }],
   ["am_michael",    { id: "am_michael",    name: "Michael",    gender: "male",   accent: "american",   style: "deep",          language: "en-us" }],
   ["am_onyx",       { id: "am_onyx",       name: "Onyx",       gender: "male",   accent: "american",   style: "smooth",        language: "en-us" }],
   ["am_puck",       { id: "am_puck",       name: "Puck",       gender: "male",   accent: "american",   style: "playful",       language: "en-us" }],
-  // ── English: British Female ──
+  // ── English: British Female (4) ──
   ["bf_alice",      { id: "bf_alice",      name: "Alice",      gender: "female", accent: "british",    style: "proper",        language: "en-gb" }],
   ["bf_emma",       { id: "bf_emma",       name: "Emma",       gender: "female", accent: "british",    style: "refined",       language: "en-gb" }],
   ["bf_isabella",   { id: "bf_isabella",   name: "Isabella",   gender: "female", accent: "british",    style: "warm",          language: "en-gb" }],
-  // ── English: British Male ──
+  ["bf_lily",       { id: "bf_lily",       name: "Lily",       gender: "female", accent: "british",    style: "gentle",        language: "en-gb" }],
+  // ── English: British Male (4) ──
+  ["bm_daniel",     { id: "bm_daniel",     name: "Daniel",     gender: "male",   accent: "british",    style: "sophisticated", language: "en-gb" }],
   ["bm_fable",      { id: "bm_fable",      name: "Fable",      gender: "male",   accent: "british",    style: "storytelling",  language: "en-gb" }],
   ["bm_george",     { id: "bm_george",     name: "George",     gender: "male",   accent: "british",    style: "authoritative", language: "en-gb" }],
   ["bm_lewis",      { id: "bm_lewis",      name: "Lewis",      gender: "male",   accent: "british",    style: "friendly",      language: "en-gb" }],
-  // ── Japanese ──
+  // ── Japanese (5) ──
   ["jf_alpha",      { id: "jf_alpha",      name: "Alpha",      gender: "female", accent: "japanese",   style: "clear",         language: "ja" }],
   ["jf_gongitsune", { id: "jf_gongitsune", name: "Gongitsune", gender: "female", accent: "japanese",   style: "storytelling",  language: "ja" }],
-  ["jf_nezuko",     { id: "jf_nezuko",     name: "Nezuko",     gender: "female", accent: "japanese",   style: "gentle",        language: "ja" }],
+  ["jf_nezumi",     { id: "jf_nezumi",     name: "Nezumi",     gender: "female", accent: "japanese",   style: "gentle",        language: "ja" }],
   ["jf_tebukuro",   { id: "jf_tebukuro",   name: "Tebukuro",   gender: "female", accent: "japanese",   style: "warm",          language: "ja" }],
   ["jm_kumo",       { id: "jm_kumo",       name: "Kumo",       gender: "male",   accent: "japanese",   style: "calm",          language: "ja" }],
   // ── Mandarin Chinese ──
