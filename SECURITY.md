@@ -4,17 +4,14 @@
 
 | Package | Version | Supported |
 |---------|---------|-----------|
-| `voice-soundboard` (PyPI) | 2.5.x | Yes |
-| `@mcptoolshop/voice-soundboard-core` (npm) | 1.0.x | Yes |
-| `@mcptoolshop/voice-soundboard-mcp` (npm) | 1.0.x | Yes |
+| `voice-soundboard` (PyPI) | 2.6.x | Yes |
+| `@mcptoolshop/voice-soundboard-core` (npm) | 1.1.x | Yes |
+| `@mcptoolshop/voice-soundboard-mcp` (npm) | 1.1.x | Yes |
+| `< 2.6.0` / `< 1.1.0` | Legacy | Security fixes land on 2.6.x / 1.1.x |
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in this project, please report it responsibly.
-
-**Preferred:** Open a [private Security Advisory](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/security/advisories/new) on GitHub.
-
-**Alternative:** Email `64996768+mcp-tool-shop@users.noreply.github.com`
+If you discover a security vulnerability in this project, please report it responsibly via **[GitHub Private Vulnerability Reporting](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/security/advisories/new)** (do not use `*.noreply.github.com` commit addresses, which do not accept inbound mail).
 
 **Response timeline:**
 - Acknowledgment within 48 hours
@@ -32,15 +29,24 @@ If you discover a security vulnerability in this project, please report it respo
 - Exploit the vulnerability beyond proof-of-concept
 - Share details before a fix is available
 
-## Scope
+## Scope & Built-In Security Controls
 
-This policy covers `voice-soundboard` (Python), `@mcptoolshop/voice-soundboard-core`, and `@mcptoolshop/voice-soundboard-mcp`, including:
+This policy covers `voice-soundboard` (Python), `@mcptoolshop/voice-soundboard-core`, and `@mcptoolshop/voice-soundboard-mcp`:
 
-- Input validation and sanitization (SSML-lite, emotion spans, SFX tags)
-- Filesystem sandbox (output directory traversal and symlink checks)
-- Backend communication (HTTP / Python bridge)
-- Secret/PII redaction pipeline
-- Rate limiting and resource exhaustion protections
+- **Input validation & markup injection defense:** `escapeVoiceMarkup` neutralizes `<`, `>`, `{`, `}`, `[`, and `]` in untrusted text; SSML-lite enforces `SHIP_LIMITS` (`12,000` chars, `400` nodes, `2,000 ms` per `<break>`, and a `10,000 ms` cumulative break/pause ceiling per request).
+- **Filesystem sandbox & permissions:** Output paths are confined to `<tmpdir>/voice-soundboard` (or `--output-dir`) with realpath/symlink traversal rejection and POSIX `0700` directory / `0600` audio file modes.
+- **Inbound HTTP MCP hardening (`PORT` mode):** Binds to `127.0.0.1` by default (`--host` / `VOICE_SOUNDBOARD_HOST`), enforces loopback `Host` header validation against DNS rebinding, scopes CORS strictly to loopback or `VOICE_SOUNDBOARD_ALLOWED_ORIGINS` (never wildcard `*`), and requires `Authorization: Bearer <VOICE_SOUNDBOARD_MCP_AUTH_TOKEN>` on non-loopback binds (unless `VOICE_SOUNDBOARD_ALLOW_UNAUTHENTICATED_REMOTE=true`).
+- **Outbound HTTP TTS hardening:** Refuses to transmit `VOICE_SOUNDBOARD_TTS_TOKEN` over non-loopback `http://` URLs (`https://` required unless `VOICE_SOUNDBOARD_ALLOW_INSECURE_HTTP=true`), and supports `--redact-outbound` (`VOICE_SOUNDBOARD_REDACT_OUTBOUND=1`) to scrub secrets/PII before egress.
+- **Offline / pinned Python bridge mode:** Set `VOICE_SOUNDBOARD_DISABLE_AUTO_PIP=1` and `VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD=1` in locked-down environments to prevent first-run `kokoro-onnx` package/model downloads.
+- **Optional Python backend notice (`chatterbox-tts`):** Resemble AI retired upstream maintenance of open-source `chatterbox-tts` in August 2026, and upstream Chatterbox embeds a default PerTh imperceptible neural watermark in generated audio. `chatterbox` is never installed by default; production deployments should prefer **Kokoro-82M** (Apache-2.0) or **Piper VITS** (MIT).
+
+## Artifact Verification
+
+Published `@mcptoolshop/voice-soundboard-core` and `@mcptoolshop/voice-soundboard-mcp` releases are built on GitHub Actions via npm OIDC Trusted Publishing with Sigstore SLSA provenance:
+
+```bash
+npm audit signatures
+```
 
 ## Security Design
 

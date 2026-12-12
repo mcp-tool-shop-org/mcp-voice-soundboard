@@ -12,7 +12,7 @@ export interface VoiceInfo {
 export const DEFAULT_VOICE = "bm_george" as const;
 
 /**
- * Approved voice roster (48 voices, 9 languages).
+ * Approved voice roster (46 voices, 9 languages).
  * All voices are Kokoro-compatible. Language is auto-inferred from the voice
  * ID prefix by the synthesis backend — no caller configuration required.
  *

@@ -6,6 +6,8 @@ export {
   type DialogueCue,
   type CueSheet,
   type DialogueWarning,
+  type DialogueSpeakerCast,
+  type CastEntry,
   type CastMap,
 } from "./types.js";
 

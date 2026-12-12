@@ -25,6 +25,8 @@ export const SHIP_LIMITS = {
   maxSfxEvents: 30,
   /** Maximum break duration in ms. */
   maxBreakMs: 2_000,
+  /** Maximum cumulative break duration across an entire request in ms (prevents silent-WAV amplification). */
+  maxTotalBreakMs: 10_000,
   /** Maximum concurrent synthesis requests. */
   maxConcurrentSynth: 1,
   /** Per-request timeout in ms. */

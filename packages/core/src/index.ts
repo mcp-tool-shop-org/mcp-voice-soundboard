@@ -95,6 +95,7 @@ export {
 
 export {
   type SynthesizeFn,
+  type PlanSegmentContext,
   type ChunkArtifact,
   type RunPlanOptions,
   type SpeechResult,
@@ -116,6 +117,8 @@ export {
   type DialogueCue,
   type CueSheet,
   type DialogueWarning,
+  type DialogueSpeakerCast,
+  type CastEntry,
   type CastMap,
   parseDialogue,
   DialogueParseError,
@@ -176,3 +179,43 @@ export {
   generateSafeFilename,
   isSymlink,
 } from "./sandbox.js";
+
+export {
+  COMEDIC_VOICE_DIRECTIVE_SCHEMA,
+  HUMOR_MOODS,
+  type HumorMood,
+  type PublicEmotionSpan,
+  type ProsodySliders,
+  type PiperEngineHint,
+  type KokoroEngineHint,
+  type ChatterboxEngineHint,
+  type ProsodyEngineHints,
+  type ProsodyEnvelope,
+  type ComedicVoiceDirective,
+  type MoodAcousticProfile,
+  PIPER_SCALE_LIMITS,
+  MOOD_ACOUSTIC_PROFILES,
+  MOOD_TO_KOKORO_VOICE,
+  PIPER_TO_KOKORO_FALLBACK,
+  isHumorMood,
+  resolvePiperToKokoro,
+  kokoroSpeedFromLengthScale,
+  lengthScaleFromKokoroSpeed,
+  clampPiperScales,
+  adaptProsodyForLanguage,
+  chunkLimitForSpeed,
+  escapeVoiceMarkup,
+  type EscapeVoiceMarkupOptions,
+  buildMoodProsodyEnvelope,
+  validateComedicVoiceDirective,
+} from "./prosody/index.js";
+
+export {
+  DEFAULT_SPEECH_LUFS,
+  DEFAULT_TRUE_PEAK_DBFS,
+  type WavLoudnessStats,
+  type NormalizeWavOptions,
+  measureWavLoudness,
+  normalizeWavToLufs,
+  buildSilenceWav,
+} from "./audio/index.js";

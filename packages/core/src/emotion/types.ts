@@ -9,6 +9,11 @@ export const PUBLIC_EMOTIONS = [
   "joy",
   "urgent",
   "whisper",
+  "deadpan",
+  "sarcastic",
+  "manic",
+  "smug",
+  "exasperated",
 ] as const;
 
 export type Emotion = (typeof PUBLIC_EMOTIONS)[number];

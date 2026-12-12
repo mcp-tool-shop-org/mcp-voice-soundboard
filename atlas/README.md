@@ -1,24 +1,24 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2026-12-08 from commit 528d27a by Atlas 1.28.0.
+Mapped at 2026-12-12 from commit 601a512 by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly Python (211 files), TypeScript (91), CSS (2), Astro (1) and JavaScript (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
+15 parts, mostly Python (211 files), TypeScript (99), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2026-12-05 (b52efb5)
+## What changed since 2026-12-08 (528d27a)
 
-- fuzz now imports voice_soundboard.
-- CI's push trigger now also names `fuzz/**`, `pyproject.toml`, `tests/**`, `uv.lock` and `voice_soundboard/**`.
-- CI now also runs packages/mcp-server/tests/annotations.test.ts, tests/registrum/, tests/test_audio_events.py and 17 more.
-- CI now also checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 3 more.
-- And 3 more changes to doors.
-- fuzz is a new part, drawn from `fuzz/**`.
-- 7 files added and 28 changed content, across 7 parts.
+- scripts now imports core.
+- CI now also runs packages/mcp-server/tests/prosody-security-e2e.test.ts and scripts/check-doc-drift.mjs.
+- HANDBOOK.md is now read by scripts/check-doc-drift.mjs.
+- PRIVACY.md is now read by scripts/check-doc-drift.mjs.
+- README.es.md is now read by scripts/check-doc-drift.mjs.
+- And 12 more new writers and readers of places.
+- 9 files added and 63 changed content, across 8 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs tests/registrum/, tests/test_audio_events.py, tests/test_compiler.py and 49 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 206 more.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, tests/registrum/, tests/test_audio_events.py and 52 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 206 more.
 2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 152 more into an image.
 3. **Publish to npm.** When a release is published; or by hand. Builds packages/core/src/ and packages/mcp-server/src/.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
@@ -31,7 +31,7 @@ Mapped at 2026-12-08 from commit 528d27a by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs packages/core/tests/ in core, 10 files in mcp-server, and 36 files in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks packages/backend-python/ in backend-python, fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tests/ in tests, tools/ in tools and voice_soundboard/ in voice_soundboard.
+1. The workflow runs packages/core/tests/ in core, 11 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and 36 files in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks packages/backend-python/ in backend-python, fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tests/ in tests, tools/ in tools and voice_soundboard/ in voice_soundboard.
    1. Inside tests/test_event_timing.py, `make_graph` does, in order: `TokenEvent` (voice_soundboard), `from_voice` and `ControlGraph`.
    2. Inside tests/test_fuzz_properties.py, `test_fuzz_spatial_binaural_bounds` does, in order: `spatial.py` (voice_soundboard, 6 steps).
 2. It uploads coverage to Codecov.
@@ -62,8 +62,8 @@ CI writes nothing this map can see.
 
 ## What breaks what
 
+- **core** is imported by 2 parts (mcp-server, scripts) and sits on the path of 5 doors.
 - **voice_soundboard** is imported by 2 parts (backend-python, fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
-- **core** is imported by 1 part (mcp-server) and sits on the path of 5 doors.
 - **mcp-server** is imported by no other part and sits on the path of 4 doors.
 
 ## What tends to change together
@@ -105,10 +105,9 @@ Read those in order to follow one pull request end to end.
 
 - 5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.
 - 16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.
-- 6 writes and 6 reads use paths built at run time and are not named here.
-- 9 writes and 84 reads go to a path their caller passes, not to this repository.
+- 6 writes and 7 reads use paths built at run time and are not named here.
+- 12 writes and 88 reads go to a path their caller passes, not to this repository.
 - 3 writes go to a temporary directory, not to this repository.
-- 1 write goes to the home directory (.cache/), not to this repository.
 - 1 command is built at run time and not followed.
 - There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.
 - Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.

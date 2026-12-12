@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import type { Backend, BackendHealth, SynthesisResult } from "../backend.js";
-import { SoundboardError, type SynthesisRequest } from "@mcptoolshop/voice-soundboard-core";
+import { redactSensitive, SoundboardError, type SynthesisRequest } from "@mcptoolshop/voice-soundboard-core";
+import { validateOutboundTtsEndpoint } from "../httpSecurity.js";
 
 export interface HttpBackendConfig {
   url: string;
@@ -14,6 +15,10 @@ export interface HttpBackendConfig {
   timeout?: number;
   /** Max response body size in bytes (default: 50MB). */
   maxResponseSize?: number;
+  /** Redact secrets/PII before sending text to external HTTP TTS services. */
+  redactOutbound?: boolean;
+  /** Allow sending Bearer token over non-loopback http:// (default: false). */
+  allowInsecureHttp?: boolean;
 }
 
 const BACKEND_HINTS: Record<string, string> = {
@@ -47,18 +52,29 @@ export class HttpBackend implements Backend {
   private readonly token?: string;
   private readonly timeout: number;
   private readonly maxResponseSize: number;
+  private readonly redactOutbound: boolean;
+  private readonly allowInsecureHttp: boolean;
 
   constructor(config: HttpBackendConfig) {
     this.url = config.url;
     this.token = config.token;
     this.timeout = config.timeout ?? DEFAULT_TIMEOUT;
     this.maxResponseSize = config.maxResponseSize ?? DEFAULT_MAX_RESPONSE;
+    this.redactOutbound = config.redactOutbound
+      ?? process.env.VOICE_SOUNDBOARD_REDACT_OUTBOUND === "1";
+    this.allowInsecureHttp = config.allowInsecureHttp
+      ?? process.env.VOICE_SOUNDBOARD_ALLOW_INSECURE_HTTP === "true";
     this.ready = !!config.url;
   }
 
   async health(): Promise<BackendHealth> {
     if (!this.url) {
       return { ready: false, details: "No TTS URL configured" };
+    }
+
+    const security = validateOutboundTtsEndpoint(this.url, this.token, this.allowInsecureHttp);
+    if (!security.ok) {
+      return { ready: false, details: security.reason };
     }
 
     try {
@@ -87,13 +103,24 @@ export class HttpBackend implements Backend {
       throw new HttpBackendError("No TTS URL configured", "BACKEND_UNREACHABLE");
     }
 
+    const security = validateOutboundTtsEndpoint(this.url, this.token, this.allowInsecureHttp);
+    if (!security.ok) {
+      throw new HttpBackendError(security.reason, "BACKEND_UNREACHABLE");
+    }
+
+    const outboundText = this.redactOutbound
+      ? redactSensitive(request.text).text
+      : request.text;
+
     const payload = {
-      text: request.text,
+      text: outboundText,
       voice: request.resolved.voice.id,
       speed: request.resolved.speed,
       format: request.artifact.format,
       trace_id: request.traceId,
       artifact_mode: request.artifact.mode,
+      ...(request.mood ? { mood: request.mood } : {}),
+      ...(request.prosody ? { prosody: request.prosody } : {}),
     };
 
     let resp: Response;
@@ -226,7 +253,7 @@ export class HttpBackend implements Backend {
       const outputDir = request.artifact.outputDir ?? tmpdir();
       const filename = `vsmcp_${randomUUID().slice(0, 8)}.${format}`;
       const audioPath = join(outputDir, filename);
-      await writeFile(audioPath, bytes);
+      await writeFile(audioPath, bytes, { mode: 0o600 });
       return { audioPath, durationMs, sampleRate, format };
     }
 
@@ -271,7 +298,7 @@ export class HttpBackend implements Backend {
       const outputDir = request.artifact.outputDir ?? tmpdir();
       const filename = `vsmcp_${randomUUID().slice(0, 8)}.${format}`;
       const audioPath = join(outputDir, filename);
-      await writeFile(audioPath, audioBytes);
+      await writeFile(audioPath, audioBytes, { mode: 0o600 });
       return { audioPath, durationMs, sampleRate, format };
     }
 

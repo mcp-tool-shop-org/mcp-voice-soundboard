@@ -3,8 +3,8 @@
 import type { Emotion, EmotionMapEntry } from "./types.js";
 
 /** Speed clamp range for emotion-derived speeds. */
-export const EMOTION_SPEED_MIN = 0.85;
-export const EMOTION_SPEED_MAX = 1.15;
+export const EMOTION_SPEED_MIN = 0.84;
+export const EMOTION_SPEED_MAX = 1.25;
 
 /**
  * Canonical emotion → voice/speed mapping.
@@ -21,6 +21,11 @@ export const EMOTION_MAP: Readonly<Record<Emotion, EmotionMapEntry>> = {
   joy:          { preset: undefined,     voiceId: "am_eric",    speed: 1.03 },
   urgent:       { preset: "announcer",   voiceId: "am_fenrir",  speed: 1.08 },
   whisper:      { preset: "storyteller", voiceId: "am_onyx",    speed: 0.92 },
+  deadpan:      { preset: "narrator",    voiceId: "bm_george",  speed: 0.91 },
+  sarcastic:    { preset: undefined,     voiceId: "am_fenrir",  speed: 0.88 },
+  manic:        { preset: undefined,     voiceId: "am_puck",    speed: 1.22 },
+  smug:         { preset: undefined,     voiceId: "bf_alice",   speed: 1.05 },
+  exasperated:  { preset: undefined,     voiceId: "am_michael", speed: 0.86 },
 };
 
 /** All valid emotion names as a set for O(1) lookup. */

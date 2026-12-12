@@ -2,6 +2,7 @@
 
 export {
   type SynthesizeFn,
+  type PlanSegmentContext,
   type ChunkArtifact,
   type RunPlanOptions,
   type SpeechResult,

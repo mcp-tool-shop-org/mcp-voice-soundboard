@@ -13,7 +13,7 @@ MCP Voice Soundboard is a text-to-speech server that follows the Model Context P
 
 Key facts:
 
-- **48 voices** across 9 languages (English, Japanese, Mandarin, Spanish, French, Hindi, Italian, Brazilian Portuguese)
+- **46 voices** across 9 languages (English, Japanese, Mandarin, Spanish, French, Hindi, Italian, Brazilian Portuguese)
 - **5 tools**: `voice_speak`, `voice_dialogue`, `voice_status`, `voice_interrupt`, `voice_inner_monologue`
 - **Swappable backends**: Mock (built-in, zero setup), HTTP proxy, or Python bridge (Kokoro, Coqui, etc.)
 - **No telemetry**: all processing is local, no data leaves your machine except to the TTS backend you configure
@@ -125,7 +125,7 @@ Wrap text in curly-brace tags to change the voice and speed per segment:
 {joy}Great news!{/joy} {calm}Let me explain.{/calm}
 ```
 
-Available emotions: `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`. Each maps to a specific voice and speed. Untagged text defaults to `neutral`.
+Available emotions (13): `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`, `deadpan`, `sarcastic`, `manic`, `smug`, `exasperated`. Each maps to a specific voice and speed. Untagged text defaults to `neutral`.
 
 ### SFX tags
 
@@ -166,7 +166,7 @@ The TTS backend is not available. If you are using the default mock backend, thi
 
 ### "Voice not approved"
 
-You passed a voice ID that is not in the 48-voice approved roster. Use `voice_status` to see the full list of valid voice IDs.
+You passed a voice ID that is not in the 46-voice approved roster (or recognized presets/Piper aliases). Use `voice_status` to see the full list of valid voice IDs.
 
 ### "Text exceeds maximum length"
 
@@ -178,7 +178,7 @@ The server applies per-tool rate limiting. Wait a moment and retry. This is a sa
 
 ### "Busy" / concurrency errors
 
-The concurrency semaphore is full. The default limit is 3 concurrent requests. Wait for an active request to finish, or increase the limit with `--max-concurrent`.
+The concurrency semaphore is full. The default limit is 1 concurrent request (plus 1 queued). Wait for an active request to finish, or increase the limit with `--max-concurrent`.
 
 ### Inner monologue not working
 

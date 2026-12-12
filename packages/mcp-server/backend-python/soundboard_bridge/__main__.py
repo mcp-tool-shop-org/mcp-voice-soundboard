@@ -31,10 +31,15 @@ VOICES_FILE = "voices-v1.0.bin"
 
 
 def ensure_deps():
-    """Install kokoro-onnx if missing."""
+    """Install kokoro-onnx if missing (unless VOICE_SOUNDBOARD_DISABLE_AUTO_PIP=1)."""
     try:
         import kokoro_onnx  # noqa: F401
     except ImportError:
+        if os.environ.get("VOICE_SOUNDBOARD_DISABLE_AUTO_PIP") == "1":
+            raise RuntimeError(
+                "kokoro-onnx is not installed and VOICE_SOUNDBOARD_DISABLE_AUTO_PIP=1 is set. "
+                "Install manually with: pip install kokoro-onnx"
+            )
         import subprocess
         print("[bridge] Installing kokoro-onnx...", file=sys.stderr)
         subprocess.check_call(
@@ -56,16 +61,24 @@ def download_file(url: str, dest: str):
 
 def download_model():
     """Download Kokoro ONNX model + voices from GitHub releases. Returns (model_path, voices_path)."""
-    cache_dir = os.path.join(os.path.expanduser("~"), ".cache", "voice-soundboard")
-    os.makedirs(cache_dir, exist_ok=True)
+    cache_dir = os.environ.get(
+        "VOICE_SOUNDBOARD_CACHE_DIR",
+        os.path.join(os.path.expanduser("~"), ".cache", "voice-soundboard"),
+    )
+    os.makedirs(cache_dir, mode=0o700, exist_ok=True)
 
     model_path = os.path.join(cache_dir, MODEL_FILE)
     voices_path = os.path.join(cache_dir, VOICES_FILE)
+    disable_dl = os.environ.get("VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD") == "1"
 
     if not os.path.exists(model_path):
+        if disable_dl:
+            raise RuntimeError(f"Missing {model_path} and VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD=1")
         download_file(f"{GITHUB_RELEASE}/{MODEL_FILE}", model_path)
 
     if not os.path.exists(voices_path):
+        if disable_dl:
+            raise RuntimeError(f"Missing {voices_path} and VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD=1")
         download_file(f"{GITHUB_RELEASE}/{VOICES_FILE}", voices_path)
 
     print(f"[bridge] Model ready: {model_path}", file=sys.stderr)
@@ -142,6 +155,7 @@ def main():
                 voice = msg.get("voice", "af_bella")
                 speed = float(msg.get("speed", 1.0))
                 artifact_mode = msg.get("artifact_mode", "base64")
+                prosody = msg.get("prosody") if isinstance(msg.get("prosody"), dict) else None
 
                 # Validate voice
                 if voice not in available_voices:
@@ -150,6 +164,21 @@ def main():
                     voice = matches[0] if matches else available_voices[0]
 
                 samples, sample_rate = kokoro.create(text, voice=voice, speed=speed)
+
+                # Apply subtle F0 / playback pitch shift ONLY for non-tonal voices (never zf_*/zm_*)
+                is_tonal_zh = voice.startswith("zf_") or voice.startswith("zm_")
+                pitch_st = float(prosody.get("pitchShiftSemitones", 0.0)) if prosody else 0.0
+                if not is_tonal_zh and abs(pitch_st) >= 0.15 and len(samples) > 16:
+                    import numpy as np
+                    # Clamp to +/-2.5 semitones so formant shift stays natural
+                    clamped_st = max(-2.5, min(2.5, pitch_st))
+                    pitch_factor = 2.0 ** (clamped_st / 12.0)
+                    # Compensate speed in Kokoro generation or resample cleanly
+                    idx = np.arange(0, len(samples), pitch_factor)
+                    idx = idx[idx < len(samples) - 1]
+                    if len(idx) > 8:
+                        samples = np.interp(idx, np.arange(len(samples)), samples).astype(samples.dtype)
+
                 wav_bytes = pcm_to_wav(samples, sample_rate)
                 duration_ms = int(len(samples) / sample_rate * 1000)
 
@@ -164,11 +193,15 @@ def main():
                     }
                 else:
                     output_dir = msg.get("output_dir", os.path.join(os.path.expanduser("~"), ".voice-soundboard"))
-                    os.makedirs(output_dir, exist_ok=True)
+                    os.makedirs(output_dir, mode=0o700, exist_ok=True)
                     import uuid
                     audio_path = os.path.join(output_dir, f"vsmcp_{uuid.uuid4().hex[:8]}.wav")
                     with open(audio_path, "wb") as f:
                         f.write(wav_bytes)
+                    try:
+                        os.chmod(audio_path, 0o600)
+                    except OSError:
+                        pass
                     resp = {
                         "id": req_id,
                         "ok": True,

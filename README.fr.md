@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  48 voices &bull; 9 languages &bull; 5 presets &bull; 8 emotions &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
+  46 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
   Swappable TTS backends. Guardrails built in. Ships as a single <code>npx</code> command.
 </p>
 
@@ -24,10 +24,10 @@
 
 - **Compatible avec MCP natif** : utilise le transport stdio, fonctionne avec Claude Desktop, Cursor et tout client MCP.
 - **5 outils** : `voice_speak`, `voice_dialogue`, `voice_status`, `voice_interrupt`, `voice_inner_monologue`.
-- **48 voix disponibles, 9 langues** : anglais (américain et britannique), japonais, mandarin, espagnol, français, hindi, italien, portugais brésilien. Présets prédéfinis : `narrateur`, `annonceur`, `chuchotement`, `conte`, `assistant`.
-- **Indicateurs d'émotion** : 8 émotions via la balise inline `[happy]...[/happy]`.
+- **46 voix disponibles, 9 langues** : anglais (américain et britannique), japonais, mandarin, espagnol, français, hindi, italien, portugais brésilien. Présets prédéfinis : `narrateur`, `annonceur`, `chuchotement`, `conte`, `assistant`.
+- **Indicateurs d'émotion** : 13 émotions via la balise inline `{joy}...{/joy}`.
 - **SSML-lite** : balises `<break>`, `<emphasis>`, `<prosody>` sans la complexité complète de SSML.
-- **Balises d'effets sonores (SFX)** : `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[error]`, `[click]` pour des effets sonores inline.
+- **Balises d'effets sonores (SFX)** : `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[pop]`, `[click]` pour des effets sonores inline.
 - **Dialogue multi-locuteurs** : format `Locuteur : ligne` avec directives d'attribution automatique et de pause.
 - **Mesures de sécurité** : limitation du débit, sémaphore de concurrence, délais d'attente des requêtes, protection contre les attaques par parcours de répertoire, suppression des informations sensibles.
 - **Backends interchangeables** : Mock (intégré), proxy HTTP, pont Python, ou utilisez votre propre backend.
@@ -130,7 +130,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 
 ## Voix
 
-48 voix dans 9 langues. La langue est automatiquement détectée à partir du préfixe de l'ID de la voix ; aucune configuration n'est requise.
+46 voix dans 9 langues. La langue est automatiquement détectée à partir du préfixe de l'ID de la voix ; aucune configuration n'est requise.
 
 | Préfixe | Langue |
 |--------|----------|
@@ -250,19 +250,18 @@ category?:    "thinking"           # general | thinking | observation | debug
 Encadrez le texte avec des balises d'émotion pour contrôler la prosodie :
 
 ```
-[happy]Great news![/happy] But [sad]I have to go.[/sad]
+{joy}Great news!{/joy} But {deadpan}zero assertions actually ran.{/deadpan}
 ```
 
-Pris en charge : `heureux`, `triste`, `en colère`, `effrayé`, `surpris`, `dégoûté`, `calme`, `excité`
+Pris en charge : `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`, `deadpan`, `sarcastic`, `manic`, `smug`, `exasperated`
 
 ## Paramètres de la ligne de commande
 
 | Drapeau | Par défaut | Description |
 |------|---------|-------------|
-| `--artifact=path\ | base64` | `path` | Mode de diffusion audio |
+| `--artifact=path\|base64` | `path` | Mode de diffusion audio |
 | `--output-dir=<path>` | `<tmpdir>/voice-soundboard/` | Répertoire de sortie |
-| `--backend=mock\ | http | `mock` | Sélection du backend |
-| `--backend-url=<url>` | &mdash; | URL du backend HTTP |
+| `--backend=mock\|http\|python` | `mock` | Sélection du backend |
 | `--ambient` | désactivé | Activer le système de monologue intérieur |
 | `--max-concurrent=<n>` | `1` | Nombre maximal de requêtes de synthèse simultanées |
 | `--timeout=<ms>` | `20000` | Délai d'expiration par requête |

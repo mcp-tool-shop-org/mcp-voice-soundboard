@@ -49,6 +49,10 @@ export interface BackendConfig {
   pythonCommand?: string;
   /** Python bridge module (env: VOICE_SOUNDBOARD_PYTHON_MODULE). */
   pythonModule?: string;
+  /** Redact secrets/PII before sending synthesis text to remote HTTP backend. */
+  redactOutbound?: boolean;
+  /** Allow sending TTS bearer token over non-loopback http:// (default: false). */
+  allowInsecureHttp?: boolean;
 }
 
 /**
@@ -58,10 +62,13 @@ export interface BackendConfig {
 export function readBackendConfig(argv: string[]): BackendConfig {
   const config: BackendConfig = {};
 
-  // Parse --backend=<type>
+  // Parse --backend=<type> and --redact-outbound
   for (const arg of argv) {
     if (arg.startsWith("--backend=")) {
       config.backend = arg.slice("--backend=".length) as BackendType;
+    }
+    if (arg === "--redact-outbound") {
+      config.redactOutbound = true;
     }
   }
 
@@ -70,6 +77,12 @@ export function readBackendConfig(argv: string[]): BackendConfig {
   config.ttsToken = process.env.VOICE_SOUNDBOARD_TTS_TOKEN;
   config.pythonCommand = process.env.VOICE_SOUNDBOARD_PYTHON;
   config.pythonModule = process.env.VOICE_SOUNDBOARD_PYTHON_MODULE;
+  if (config.redactOutbound === undefined && process.env.VOICE_SOUNDBOARD_REDACT_OUTBOUND === "1") {
+    config.redactOutbound = true;
+  }
+  if (process.env.VOICE_SOUNDBOARD_ALLOW_INSECURE_HTTP === "true") {
+    config.allowInsecureHttp = true;
+  }
 
   if (process.env.VOICE_SOUNDBOARD_HTTP_TIMEOUT) {
     config.httpTimeout = parseInt(process.env.VOICE_SOUNDBOARD_HTTP_TIMEOUT, 10);
@@ -109,6 +122,8 @@ export async function selectBackend(config: BackendConfig): Promise<Backend> {
           url: config.ttsUrl ?? "",
           token: config.ttsToken,
           timeout: config.httpTimeout,
+          redactOutbound: config.redactOutbound,
+          allowInsecureHttp: config.allowInsecureHttp,
         });
       case "python": {
         const { PythonBackend } = await import("./backends/pythonBackend.js");
@@ -132,6 +147,8 @@ export async function selectBackend(config: BackendConfig): Promise<Backend> {
       url: config.ttsUrl,
       token: config.ttsToken,
       timeout: config.httpTimeout,
+      redactOutbound: config.redactOutbound,
+      allowInsecureHttp: config.allowInsecureHttp,
     });
   }
 
@@ -229,7 +246,7 @@ export class MockBackend implements Backend {
     const outputDir = request.artifact.outputDir ?? tmpdir();
     const filename = `vsmcp_${randomUUID().slice(0, 8)}.${request.artifact.format}`;
     const audioPath = join(outputDir, filename);
-    await writeFile(audioPath, wav);
+    await writeFile(audioPath, wav, { mode: 0o600 });
 
     return {
       audioPath,

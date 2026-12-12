@@ -4,10 +4,18 @@ import type { SpeechPlan, SsmlWarning } from "../ssml/types.js";
 import type { ChunkWarning } from "../chunking/types.js";
 import type { ArtifactMode } from "../schemas.js";
 
+export interface PlanSegmentContext {
+  /** Per-segment SSML `<prosody rate="...">` multiplier (1.0 when unmodified). */
+  readonly rateMultiplier: number;
+  /** Active SSML `<emphasis level="...">` hint. */
+  readonly emphasisLevel?: "strong" | "moderate" | "reduced" | "none";
+}
+
 /** A function that synthesizes a single text chunk. */
 export type SynthesizeFn = (
   text: string,
   chunkIndex: number,
+  context?: PlanSegmentContext,
 ) => Promise<ChunkArtifact>;
 
 /** Result from synthesizing a single chunk. */
@@ -29,6 +37,10 @@ export interface RunPlanOptions {
   readonly outputDir?: string;
   /** Signal to abort remaining chunks. */
   readonly signal?: AbortSignal;
+  /** Normalize synthesized WAV stems to target LUFS (e.g. -18.0) before concatenation. */
+  readonly normalizeLufs?: number | false;
+  /** Execute SSML `<break>` silence buffers and per-segment `<prosody rate>` multipliers instead of flattening plainText. */
+  readonly preserveProsodyEvents?: boolean;
 }
 
 /** Full result of running a speech plan through the orchestrator. */

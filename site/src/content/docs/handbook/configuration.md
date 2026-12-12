@@ -11,28 +11,32 @@ sidebar:
 |------|---------|-------------|
 | `--artifact=path\|base64` | `path` | Audio delivery mode |
 | `--output-dir=<path>` | `<tmpdir>/voice-soundboard/` | Output directory |
-| `--backend=mock\|http\|python` | `mock` | Backend selection |
+| `--backend=mock\|http\|python\|none` | auto-detect | Backend selection (`http` → `python` → `mock`) |
 | `--ambient` | off | Enable inner-monologue system |
-| `--max-concurrent=<n>` | `3` | Max concurrent synthesis requests |
-| `--timeout=<ms>` | `60000` | Per-request timeout |
+| `--max-concurrent=<n>` | `1` | Max concurrent synthesis requests |
+| `--timeout=<ms>` | `20000` | Per-request timeout |
 | `--retention-minutes=<n>` | `240` | Auto-cleanup age (0 to disable) |
+| `--host=<addr>` | `127.0.0.1` | HTTP bind host when `PORT` is set |
+| `--redact-outbound` | off | Scrub secrets/PII before sending text to HTTP TTS backends |
 
 ## Environment variables
 
-All CLI flags have equivalent environment variables. Environment variables are lower precedence than CLI flags.
+Environment variables have lower precedence than explicit CLI flags.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `VOICE_SOUNDBOARD_BACKEND` | `mock` | Same as `--backend` |
-| `VOICE_SOUNDBOARD_TTS_URL` | — | HTTP backend URL |
+| `PORT` | — | Set to enable HTTP transport mode |
+| `VOICE_SOUNDBOARD_HOST` | `127.0.0.1` | HTTP bind host (same as `--host`) |
+| `VOICE_SOUNDBOARD_ALLOWED_ORIGINS` | — | Comma-separated CORS Origin allowlist for HTTP mode |
+| `VOICE_SOUNDBOARD_MCP_AUTH_TOKEN` | — | Bearer token required on `/mcp` (mandatory off-loopback) |
+| `VOICE_SOUNDBOARD_TTS_URL` | — | HTTP backend URL (`https://` required off-loopback with token) |
 | `VOICE_SOUNDBOARD_TTS_TOKEN` | — | HTTP backend auth token |
-| `VOICE_SOUNDBOARD_OUTPUT_DIR` | OS temp dir | Same as `--output-dir` |
+| `VOICE_SOUNDBOARD_REDACT_OUTBOUND` | `0` | Set to `1` to redact secrets/PII before HTTP TTS calls |
+| `VOICE_SOUNDBOARD_HTTP_TIMEOUT` | `15000` | HTTP backend timeout in ms |
+| `VOICE_SOUNDBOARD_OUTPUT_DIR` | OS temp dir | Output directory for Python bridge |
 | `VOICE_SOUNDBOARD_AMBIENT_ENABLED` | `0` | Set to `1` to enable ambient mode |
-| `VOICE_SOUNDBOARD_TIMEOUT` | `60000` | Same as `--timeout` |
-| `VOICE_SOUNDBOARD_MAX_CONCURRENT` | `3` | Same as `--max-concurrent` |
 | `VOICE_SOUNDBOARD_PYTHON` | `python` | Python command for python backend |
-| `VOICE_SOUNDBOARD_PYTHON_MODULE` | — | Python bridge module path |
-| `PORT` | — | Set to enable HTTP transport mode (for remote deployment) |
+| `VOICE_SOUNDBOARD_PYTHON_MODULE` | `soundboard_bridge` | Python bridge module path |
 
 ## Backends
 

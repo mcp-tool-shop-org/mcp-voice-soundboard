@@ -28,7 +28,7 @@ No installation needed. Just add this to your MCP client config:
   "mcpServers": {
     "voice-soundboard": {
       "command": "npx",
-      "args": ["-y", "@mcp-tool-shop/voice-soundboard-mcp"]
+      "args": ["-y", "@mcptoolshop/voice-soundboard-mcp"]
     }
   }
 }
@@ -47,7 +47,7 @@ Save the file, restart the client, and the voice tools appear automatically.
 ### Option 2: Global Install
 
 ```bash
-npm install -g @mcp-tool-shop/voice-soundboard-mcp
+npm install -g @mcptoolshop/voice-soundboard-mcp
 ```
 
 Then use `voice-soundboard-mcp` as the command in your config instead of `npx`.
@@ -127,9 +127,9 @@ text:     "Hmm, interesting..."
 category: "thinking"           (general, thinking, observation, debug)
 ```
 
-### 12 Voices
+### 46 Voices Across 9 Languages
 
-All voices are English, Kokoro-compatible, and curated for quality.
+46 Kokoro-compatible voices across 9 languages (`en-us`, `en-gb`, `ja`, `zh`, `es`, `fr`, `hi`, `it`, `pt-br`), plus Piper ONNX voice alias resolution (`en_GB-alan-medium`, `en_US-ryan-high`, etc.). Here are English highlights:
 
 **American Female:**
 | ID | Name | Style |
@@ -173,17 +173,17 @@ Presets are shortcuts that combine a voice with a speed setting:
 
 Use them by name: `voice: "narrator"` instead of a voice ID.
 
-### 8 Emotion Spans
+### 13 Emotion Spans
 
-Wrap any section of text in emotion tags to change how it sounds:
+Wrap any section of text in curly-brace emotion tags to change voice routing and prosody:
 
 ```
-[happy]I got the job![/happy] But [sad]I have to relocate.[/sad]
+{joy}I got the job!{/joy} But {deadpan}I still have to maintain the Jenkins pipeline.{/deadpan}
 ```
 
-Available emotions: `happy`, `sad`, `angry`, `fearful`, `surprised`, `disgusted`, `calm`, `excited`
+Available emotions (13): `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`, `deadpan`, `sarcastic`, `manic`, `smug`, `exasperated`
 
-Emotions affect prosody (pitch, rate, volume) — they don't change the voice itself. You can nest them, and you can use multiple emotions in one request.
+Emotions adjust voice timbre and speaking rate per span without leaking markup into speech.
 
 ### SFX Tags
 
@@ -193,7 +193,7 @@ Inline sound effect markers (feature-flagged, pass `sfx: true` to enable):
 Welcome back! [ding] You have three new messages. [chime]
 ```
 
-Available: `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[error]`, `[click]`
+Available: `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[pop]`, `[click]`
 
 SFX tags get parsed out of the text and placed as audio events at the right positions.
 
@@ -244,8 +244,8 @@ To use a real TTS engine, set the environment variable:
 # HTTP backend (point to your TTS service)
 VOICE_SOUNDBOARD_TTS_URL=http://localhost:8080/synthesize
 
-# Or explicitly choose
---backend=http --backend-url=http://localhost:8080/synthesize
+# Or explicitly force HTTP mode
+VOICE_SOUNDBOARD_TTS_URL=http://localhost:8080/synthesize voice-soundboard-mcp --backend=http
 ```
 
 ---
@@ -256,14 +256,15 @@ All flags go in the `args` array of your MCP config:
 
 | Flag | Default | What it does |
 |------|---------|-------------|
-| `--backend=mock\|http\|python` | auto-detect | Which TTS backend to use |
-| `--backend-url=<url>` | — | URL for HTTP backend |
+| `--backend=mock\|http\|python\|none` | auto-detect | Which TTS backend to use |
 | `--artifact=path\|base64` | `path` | How audio is delivered |
 | `--output-dir=<path>` | `<tmpdir>/voice-soundboard/` | Where audio files go |
 | `--ambient` | off | Enable inner-monologue system |
 | `--max-concurrent=<n>` | `1` | Max simultaneous synthesis requests |
 | `--timeout=<ms>` | `20000` | Per-request timeout |
 | `--retention-minutes=<n>` | `240` | Auto-delete audio files older than this (0 = keep forever) |
+| `--host=<addr>` | `127.0.0.1` | HTTP bind host when `PORT` is set |
+| `--redact-outbound` | off | Redact secrets/PII before outbound HTTP TTS calls |
 
 Example with multiple flags:
 
@@ -273,7 +274,7 @@ Example with multiple flags:
     "voice-soundboard": {
       "command": "npx",
       "args": [
-        "-y", "@mcp-tool-shop/voice-soundboard-mcp",
+        "-y", "@mcptoolshop/voice-soundboard-mcp",
         "--backend=http",
         "--artifact=path",
         "--output-dir=/tmp/voice-output",
@@ -325,19 +326,20 @@ This is a pnpm monorepo with two npm packages:
 ```
 mcp-voice-soundboard/
   packages/
-    core/                 @mcp-tool-shop/voice-soundboard-core
+    core/                 @mcptoolshop/voice-soundboard-core
       src/
-        limits.ts           Text/chunk limits + SHIP_LIMITS
+        limits.ts           Text/chunk limits + SHIP_LIMITS (10s cumulative break cap)
         schemas.ts          Request/response types, error codes
-        voices.ts           12 approved voices + presets
-        artifact.ts         Output directory sandboxing
+        voices.ts           46 approved voices + presets
+        prosody/            ComedicVoiceDirective v2 + VITS/Kokoro math + tonal guard
+        audio/              ITU-R BS.1770-4 (-18.0 LUFS) stem normalizer
+        artifact.ts         Output directory sandboxing (0700/0600)
         sandbox.ts          Safe filenames, symlink checks
         ssml/               SSML-lite parser
         chunking/           Text chunker
         sfx/                SFX tag parser
-        ambient.ts          Inner-monologue emitter
-        redact.ts           Secret/PII redaction
-    mcp-server/           @mcp-tool-shop/voice-soundboard-mcp
+        ambient/            Inner-monologue emitter + redactSensitive
+    mcp-server/           @mcptoolshop/voice-soundboard-mcp
       src/
         server.ts           MCP tool registration + guardrails
         cli.ts              CLI entrypoint
@@ -372,7 +374,7 @@ Imagine you have a robot friend (like Claude) who can read and write, but can't 
 
 **The cool parts:**
 
-- **Voices** — It's like having 12 different actors on speed-dial. George sounds like a news anchor, Sky sounds light and airy, Fenrir sounds powerful and deep.
+- **Voices** — It's like having 46 different actors across 9 languages on speed-dial. George sounds like a news anchor, Sky sounds light and airy, Fenrir sounds powerful and deep.
 - **Presets** — Shortcuts! Instead of picking a voice and speed, just say "use the storyteller" and it picks the perfect combo for bedtime stories.
 - **Emotions** — You can tell it "say this part happily and that part sadly" and the voice changes to match, like an actor reading a script.
 - **Dialogue** — You can write a whole conversation between characters (like a play) and it uses different voices for each person.

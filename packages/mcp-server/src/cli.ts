@@ -16,6 +16,11 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { defaultOutputRoot, type ArtifactMode } from "@mcptoolshop/voice-soundboard-core";
 import { createServer, type ServerOptions } from "./server.js";
 import { readBackendConfig, selectBackend, type Backend } from "./backend.js";
+import {
+  validateHttpBindConfig,
+  validateInboundMcpRequest,
+  type InboundHttpSecurityConfig,
+} from "./httpSecurity.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(readFileSync(resolve(__dirname, "..", "package.json"), "utf-8"));
@@ -29,6 +34,7 @@ function parseCliFlags(argv: string[]): {
   maxConcurrent?: number;
   requestTimeoutMs?: number;
   retentionMinutes?: number;
+  host?: string;
 } {
   let artifactMode: ArtifactMode | undefined;
   let outputRoot: string | undefined;
@@ -36,6 +42,7 @@ function parseCliFlags(argv: string[]): {
   let maxConcurrent: number | undefined;
   let requestTimeoutMs: number | undefined;
   let retentionMinutes: number | undefined;
+  let host: string | undefined;
 
   for (const arg of argv) {
     if (arg.startsWith("--artifact=")) {
@@ -62,9 +69,13 @@ function parseCliFlags(argv: string[]): {
       const val = parseInt(arg.slice("--retention-minutes=".length), 10);
       if (val >= 0) retentionMinutes = val;
     }
+    if (arg.startsWith("--host=")) {
+      const val = arg.slice("--host=".length).trim();
+      if (val) host = val;
+    }
   }
 
-  return { artifactMode, outputRoot, ambient, maxConcurrent, requestTimeoutMs, retentionMinutes };
+  return { artifactMode, outputRoot, ambient, maxConcurrent, requestTimeoutMs, retentionMinutes, host };
 }
 
 function buildServerOptions(backend: Backend, flags: ReturnType<typeof parseCliFlags>): ServerOptions {
@@ -80,18 +91,69 @@ function buildServerOptions(backend: Backend, flags: ReturnType<typeof parseCliF
 }
 
 async function startHttpServer(backend: Backend, flags: ReturnType<typeof parseCliFlags>, port: number): Promise<void> {
+  const bindHost = flags.host ?? process.env.VOICE_SOUNDBOARD_HOST ?? "127.0.0.1";
+  const allowedOrigins = (process.env.VOICE_SOUNDBOARD_ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const authToken = process.env.VOICE_SOUNDBOARD_MCP_AUTH_TOKEN?.trim() || undefined;
+  const allowUnauthenticatedRemote = process.env.VOICE_SOUNDBOARD_ALLOW_UNAUTHENTICATED_REMOTE === "true";
+
+  const securityConfig: InboundHttpSecurityConfig = {
+    bindHost,
+    allowedOrigins,
+    authToken,
+    allowUnauthenticatedRemote,
+  };
+
+  const bindCheck = validateHttpBindConfig(securityConfig);
+  if (!bindCheck.ok) {
+    throw new Error(bindCheck.reason);
+  }
+
   const { default: express } = await import("express");
 
   const app = express();
   app.use(express.json());
 
-  // CORS — allow browser clients (e.g. Registry Pulse dashboard) to call the MCP endpoint
-  app.use((_req, res, next) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, mcp-session-id");
-    res.setHeader("Access-Control-Expose-Headers", "mcp-session-id");
-    if (_req.method === "OPTIONS") { res.status(204).end(); return; }
+  // Scoped CORS + DNS-rebinding + Bearer auth guard (never emits wildcard '*')
+  app.use((req, res, next) => {
+    if (req.path === "/health") {
+      next();
+      return;
+    }
+
+    const validation = validateInboundMcpRequest(
+      {
+        host: req.headers.host,
+        origin: req.headers.origin,
+        authorization: req.headers.authorization,
+      },
+      securityConfig,
+    );
+
+    if (validation.corsOrigin) {
+      res.setHeader("Access-Control-Allow-Origin", validation.corsOrigin);
+      res.setHeader("Vary", "Origin");
+      res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+      res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, mcp-session-id");
+      res.setHeader("Access-Control-Expose-Headers", "mcp-session-id");
+    }
+
+    if (req.method === "OPTIONS") {
+      if (req.headers.origin && !validation.corsOrigin) {
+        res.status(403).json({ error: "Origin not allowed" });
+        return;
+      }
+      res.status(204).end();
+      return;
+    }
+
+    if (!validation.allowed) {
+      res.status(validation.statusCode ?? 403).json({ error: validation.error ?? "Forbidden" });
+      return;
+    }
+
     next();
   });
 
@@ -152,10 +214,10 @@ async function startHttpServer(backend: Backend, flags: ReturnType<typeof parseC
     await sessions.get(sessionId)!.handleRequest(req, res);
   });
 
-  app.listen(port, "0.0.0.0", () => {
+  app.listen(port, bindHost, () => {
     console.error(`[${SERVER_NAME}] Transport: HTTP (Streamable)`);
-    console.error(`[${SERVER_NAME}] Listening on http://0.0.0.0:${port}/mcp`);
-    console.error(`[${SERVER_NAME}] Health check: http://0.0.0.0:${port}/health`);
+    console.error(`[${SERVER_NAME}] Listening on http://${bindHost}:${port}/mcp`);
+    console.error(`[${SERVER_NAME}] Health check: http://${bindHost}:${port}/health`);
   });
 }
 
@@ -186,11 +248,17 @@ Options:
   --max-concurrent=<n>           Max concurrent synthesis (default: 1)
   --timeout=<ms>                 Request timeout in ms (default: 20000)
   --retention-minutes=<n>        Audio file retention (default: 240; 0 = keep forever)
+  --host=<addr>                  HTTP bind interface when PORT is set (default: 127.0.0.1)
+  --redact-outbound              Redact secrets/PII before sending text to HTTP TTS backend
 
 Environment variables:
   PORT                              Set to enable HTTP mode
+  VOICE_SOUNDBOARD_HOST             HTTP bind host (default: 127.0.0.1)
+  VOICE_SOUNDBOARD_ALLOWED_ORIGINS  Comma-separated CORS Origin allowlist for HTTP mode
+  VOICE_SOUNDBOARD_MCP_AUTH_TOKEN   Bearer token required on /mcp (mandatory on non-loopback binds)
   VOICE_SOUNDBOARD_TTS_URL          HTTP backend URL (selects the HTTP backend)
-  VOICE_SOUNDBOARD_TTS_TOKEN        Bearer token for the HTTP backend
+  VOICE_SOUNDBOARD_TTS_TOKEN        Bearer token for the HTTP backend (requires https:// off-loopback)
+  VOICE_SOUNDBOARD_REDACT_OUTBOUND  1 to redact secrets/PII before outbound HTTP TTS calls
   VOICE_SOUNDBOARD_HTTP_TIMEOUT     HTTP backend timeout in ms
   VOICE_SOUNDBOARD_PYTHON           Python command for the bridge
   VOICE_SOUNDBOARD_PYTHON_MODULE    Python bridge module

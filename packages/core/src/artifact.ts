@@ -2,7 +2,7 @@
 
 import { tmpdir } from "node:os";
 import { resolve, relative, isAbsolute } from "node:path";
-import { mkdir, access, constants } from "node:fs/promises";
+import { mkdir, access, chmod, constants } from "node:fs/promises";
 import type { ArtifactMode } from "./schemas.js";
 import { isSymlink } from "./sandbox.js";
 import { SoundboardError } from "./errors.js";
@@ -82,8 +82,11 @@ export async function resolveOutputDir(
     );
   }
 
-  // Ensure it exists
-  await mkdir(resolved, { recursive: true });
+  // Ensure it exists with POSIX 0700 user-only directory permissions
+  await mkdir(resolved, { recursive: true, mode: 0o700 });
+  if (process.platform !== "win32") {
+    try { await chmod(resolved, 0o700); } catch {}
+  }
 
   // Ensure it's writable
   try {
