@@ -16,14 +16,21 @@
 
 import { VOICES, APPROVED_VOICE_IDS, type VoiceInfo } from "../voices.js";
 import { getPreset } from "../presets.js";
-import { resolveVoiceOrPreset } from "../validate.js";
+import { SHIP_LIMITS } from "../limits.js";
 import { SoundboardError } from "../errors.js";
+import {
+  MOOD_TO_KOKORO_VOICE,
+  isHumorMood,
+  resolvePiperToKokoro,
+  type HumorMood,
+} from "../prosody/index.js";
 import type {
   CueSheet,
   DialogueCue,
   DialogueLine,
   DialoguePause,
   DialogueWarning,
+  CastEntry,
   CastMap,
 } from "./types.js";
 
@@ -37,8 +44,10 @@ export class DialogueParseError extends SoundboardError {
 }
 
 export interface ParseDialogueOptions {
-  /** Explicit speaker → voice/preset assignments. */
+  /** Explicit speaker → voice/preset/mood assignments. */
   cast?: CastMap;
+  /** Default humor mood applied to speakers without an explicit mood. */
+  defaultMood?: HumorMood;
   /** Maximum number of unique speakers (default 10). */
   maxSpeakers?: number;
   /** Maximum number of cues (default 100). */
@@ -59,6 +68,8 @@ export function parseDialogue(script: string, options?: ParseDialogueOptions): C
   const warnings: DialogueWarning[] = [];
   const cues: DialogueCue[] = [];
   const speakerSet = new Set<string>();
+  let totalPauseMs = 0;
+  let pauseCapWarned = false;
 
   const lines = script.split("\n");
 
@@ -73,8 +84,18 @@ export function parseDialogue(script: string, options?: ParseDialogueOptions): C
     // Pause directive: [pause 350ms]
     const pauseMatch = trimmed.match(/^\[pause\s+(\d+)\s*(ms)?\]$/i);
     if (pauseMatch) {
-      const ms = parseInt(pauseMatch[1], 10);
-      cues.push({ type: "pause", durationMs: Math.min(ms, 5000) });
+      const requested = Math.min(parseInt(pauseMatch[1], 10), 5000);
+      const remaining = Math.max(0, SHIP_LIMITS.maxTotalBreakMs - totalPauseMs);
+      const ms = Math.min(requested, remaining);
+      if (requested > remaining && !pauseCapWarned) {
+        pauseCapWarned = true;
+        warnings.push({
+          code: "DIALOGUE_TOTAL_PAUSE_CAPPED",
+          message: `Cumulative [pause] duration capped at ${SHIP_LIMITS.maxTotalBreakMs}ms`,
+        });
+      }
+      totalPauseMs += ms;
+      cues.push({ type: "pause", durationMs: ms });
 
       if (cues.length > maxCues) {
         throw new DialogueParseError(`Too many cues (max ${maxCues})`);
@@ -125,13 +146,14 @@ export function parseDialogue(script: string, options?: ParseDialogueOptions): C
 
   // Resolve casting
   const speakers = [...speakerSet];
-  const resolvedCast = resolveCast(speakers, cast, warnings);
+  const { resolvedCast, speakerMoods } = resolveCast(speakers, cast, options?.defaultMood, warnings);
 
-  // Apply voice IDs to line cues
+  // Apply voice IDs and moods to line cues
   const resolvedCues = cues.map((cue): DialogueCue => {
     if (cue.type === "line") {
       const voiceId = resolvedCast.get(cue.speaker) ?? "";
-      return { ...cue, voiceId };
+      const mood = speakerMoods.get(cue.speaker);
+      return mood ? { ...cue, voiceId, mood } : { ...cue, voiceId };
     }
     return cue;
   });
@@ -139,6 +161,7 @@ export function parseDialogue(script: string, options?: ParseDialogueOptions): C
   return {
     cues: resolvedCues,
     cast: resolvedCast,
+    speakerMoods,
     speakers,
     warnings,
   };
@@ -174,34 +197,47 @@ const AUTO_CAST_POOL: readonly string[] = [
 function resolveCast(
   speakers: string[],
   explicitCast: CastMap,
+  defaultMood: HumorMood | undefined,
   warnings: DialogueWarning[],
-): Map<string, string> {
+): { resolvedCast: Map<string, string>; speakerMoods: Map<string, HumorMood> } {
   const result = new Map<string, string>();
+  const speakerMoods = new Map<string, HumorMood>();
   const usedVoices = new Set<string>();
   let autoIdx = 0;
 
   for (const speaker of speakers) {
-    const explicit = explicitCast[speaker];
+    const explicit: CastEntry | undefined = explicitCast[speaker];
+    const castVoice = typeof explicit === "string" ? explicit : explicit?.voice;
+    const castMood = typeof explicit === "object" && explicit !== null
+      ? explicit.mood
+      : (typeof explicit === "string" && isHumorMood(explicit.trim().toLowerCase())
+          ? (explicit.trim().toLowerCase() as HumorMood)
+          : undefined);
+    const effectiveMood = castMood ?? defaultMood;
+    if (effectiveMood) {
+      speakerMoods.set(speaker, effectiveMood);
+    }
 
-    if (explicit) {
-      // Try to resolve as voice ID or preset
-      const voiceId = resolveToVoiceId(explicit);
+    if (castVoice) {
+      const voiceId = resolveToVoiceId(castVoice);
       if (voiceId) {
         result.set(speaker, voiceId);
         usedVoices.add(voiceId);
       } else {
         warnings.push({
           code: "DIALOGUE_CAST_INVALID",
-          message: `Cast "${explicit}" for speaker "${speaker}" is not a valid voice or preset, auto-casting instead`,
+          message: `Cast "${castVoice}" for speaker "${speaker}" is not a valid voice or preset, auto-casting instead`,
         });
-        // Fall through to auto-cast
         const auto = pickAutoVoice(usedVoices, autoIdx);
         result.set(speaker, auto.voiceId);
         usedVoices.add(auto.voiceId);
         autoIdx = auto.nextIdx;
       }
+    } else if (castMood) {
+      const moodVoice = MOOD_TO_KOKORO_VOICE[castMood];
+      result.set(speaker, moodVoice);
+      usedVoices.add(moodVoice);
     } else {
-      // Auto-cast
       const auto = pickAutoVoice(usedVoices, autoIdx);
       result.set(speaker, auto.voiceId);
       usedVoices.add(auto.voiceId);
@@ -209,7 +245,7 @@ function resolveCast(
     }
   }
 
-  return result;
+  return { resolvedCast: result, speakerMoods };
 }
 
 function resolveToVoiceId(input: string): string | null {
@@ -224,6 +260,17 @@ function resolveToVoiceId(input: string): string | null {
   const preset = getPreset(lower);
   if (preset) {
     return preset.voice;
+  }
+
+  // Humor mood → voice ID
+  if (isHumorMood(lower)) {
+    return MOOD_TO_KOKORO_VOICE[lower];
+  }
+
+  // Piper ONNX voice alias → Kokoro counterpart
+  const piperAlias = resolvePiperToKokoro(input);
+  if (piperAlias) {
+    return piperAlias;
   }
 
   return null;

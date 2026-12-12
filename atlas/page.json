@@ -11,6 +11,17 @@
   ],
   "breaks": [
     {
+      "doors": 5,
+      "importedBy": [
+        "mcp-server",
+        "scripts"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "core",
+      "partLabel": "core"
+    },
+    {
       "doors": 4,
       "importedBy": [
         "backend-python",
@@ -24,16 +35,6 @@
       "partLabel": "voice_soundboard"
     },
     {
-      "doors": 5,
-      "importedBy": [
-        "mcp-server"
-      ],
-      "importedByTests": [],
-      "kind": "part",
-      "name": "core",
-      "partLabel": "core"
-    },
-    {
       "doors": 4,
       "importedBy": [],
       "importedByTests": [],
@@ -44,91 +45,70 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 9,
       "assigned": 0,
-      "changed": 28,
+      "changed": 63,
       "moved": 0,
-      "parts": 7,
+      "parts": 8,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "import-added",
-        "sentence": "fuzz now imports voice_soundboard.",
+        "sentence": "scripts now imports core.",
         "subjects": [
-          "fuzz",
-          "voice_soundboard"
+          "scripts",
+          "core"
         ]
       },
       {
         "kind": "door",
-        "sentence": "CI's push trigger now also names `fuzz/**`, `pyproject.toml`, `tests/**`, `uv.lock` and `voice_soundboard/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs packages/mcp-server/tests/annotations.test.ts, tests/registrum/, tests/test_audio_events.py and 17 more.",
+        "sentence": "CI now also runs packages/mcp-server/tests/prosody-security-e2e.test.ts and scripts/check-doc-drift.mjs.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "packages/mcp-server/tests/annotations.test.ts",
-          "tests/registrum/",
-          "tests/test_audio_events.py",
-          "tests/test_compiler.py",
-          "tests/test_ducking.py",
-          "tests/test_engine.py",
-          "tests/test_event_timing.py",
-          "tests/test_formats.py",
-          "tests/test_fuzz_properties.py",
-          "tests/test_golden_timeline.py",
-          "tests/test_graph.py",
-          "tests/test_incremental.py",
-          "tests/test_integration.py",
-          "tests/test_quality.py",
-          "tests/test_streaming.py",
-          "tests/test_timeline_properties.py",
-          "tests/v31_hardening/test_conversation.py",
-          "tests/v31_hardening/test_graph_validation.py",
-          "tests/v31_hardening/test_presets.py",
-          "tests/v32_spatial/"
+          "packages/mcp-server/tests/prosody-security-e2e.test.ts",
+          "scripts/check-doc-drift.mjs"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "CI now also checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 3 more.",
+        "kind": "landing",
+        "sentence": "HANDBOOK.md is now read by scripts/check-doc-drift.mjs.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "fuzz/",
-          "packages/backend-python/",
-          "packages/mcp-server/backend-python/",
-          "tests/",
-          "tools/",
-          "voice_soundboard/"
+          "HANDBOOK.md",
+          "scripts/check-doc-drift.mjs"
         ]
       },
       {
-        "kind": "door",
-        "sentence": "And 3 more changes to doors.",
+        "kind": "landing",
+        "sentence": "PRIVACY.md is now read by scripts/check-doc-drift.mjs.",
+        "subjects": [
+          "PRIVACY.md",
+          "scripts/check-doc-drift.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "README.es.md is now read by scripts/check-doc-drift.mjs.",
+        "subjects": [
+          "README.es.md",
+          "scripts/check-doc-drift.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 12 more new writers and readers of places.",
         "subjects": []
       },
       {
-        "kind": "part",
-        "sentence": "fuzz is a new part, drawn from `fuzz/**`.",
-        "subjects": [
-          "fuzz"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "7 files added and 28 changed content, across 7 parts.",
+        "sentence": "9 files added and 63 changed content, across 8 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "b52efb5d149c20a7fdd11a9b2ee8255df32e425b",
-      "generatedAt": "2026-12-05T18:18:34.117Z"
+      "commit": "528d27a78fbb07b0b4c5d4d17a67ad238ef13e48",
+      "generatedAt": "2026-12-08T19:46:43.741Z"
     },
     "unchanged": false
   },
@@ -137,9 +117,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "528d27a78fbb07b0b4c5d4d17a67ad238ef13e48",
+  "commit": "601a51228b828b1a38c42b06f81a1dcdbf8f7bbe",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly Python (211 files), TypeScript (91), CSS (2), Astro (1) and JavaScript (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
+  "derived": "15 parts, mostly Python (211 files), TypeScript (99), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
     {
       "builds": [
@@ -170,7 +150,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 58
+          "files": 64
         },
         {
           "boundary": "fuzz",
@@ -180,7 +160,12 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 31
+          "files": 33
+        },
+        {
+          "boundary": "scripts",
+          "depth": 0,
+          "files": 1
         },
         {
           "boundary": "tests",
@@ -199,6 +184,7 @@
         }
       ],
       "runs": [
+        "scripts/check-doc-drift.mjs",
         "tests/registrum/",
         "tests/test_audio_events.py",
         "tests/test_compiler.py",
@@ -226,12 +212,13 @@
         "packages/mcp-server/tests/e2e.test.ts",
         "packages/mcp-server/tests/golden-contract.test.ts",
         "packages/mcp-server/tests/guardrails.test.ts",
+        "packages/mcp-server/tests/prosody-security-e2e.test.ts",
         "packages/mcp-server/tests/redact.test.ts",
         "packages/mcp-server/tests/retention.test.ts",
         "packages/mcp-server/tests/validation.test.ts"
       ],
-      "runsCount": 30,
-      "runsMore": 49,
+      "runsCount": 32,
+      "runsMore": 52,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -301,12 +288,12 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 40
+          "files": 45
         },
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 17
+          "files": 18
         }
       ],
       "runs": [],
@@ -420,12 +407,12 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "core",
           "depth": 2,
-          "files": 40
+          "files": 45
         }
       ],
       "runs": [
@@ -451,12 +438,12 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 16
+          "files": 17
         },
         {
           "boundary": "core",
           "depth": 1,
-          "files": 40
+          "files": 45
         }
       ],
       "runs": [
@@ -482,7 +469,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 40
+          "files": 45
         }
       ],
       "runs": [
@@ -549,14 +536,13 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-08T19:46:43.741Z",
+  "generatedAt": "2026-12-12T22:35:00.597Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.",
-    "6 writes and 6 reads use paths built at run time and are not named here.",
-    "9 writes and 84 reads go to a path their caller passes, not to this repository.",
+    "6 writes and 7 reads use paths built at run time and are not named here.",
+    "12 writes and 88 reads go to a path their caller passes, not to this repository.",
     "3 writes go to a temporary directory, not to this repository.",
-    "1 write goes to the home directory (.cache/), not to this repository.",
     "1 command is built at run time and not followed.",
     "There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -639,11 +625,11 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 84,
+  "testFiles": 86,
   "testedBy": {
     "backend-python": 0,
-    "core": 24,
-    "mcp-server": 6,
+    "core": 26,
+    "mcp-server": 7,
     "tools": 0,
     "voice_soundboard": 48
   },

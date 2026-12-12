@@ -1,0 +1,32 @@
+export {
+  COMEDIC_VOICE_DIRECTIVE_SCHEMA,
+  HUMOR_MOODS,
+  type HumorMood,
+  type PublicEmotionSpan,
+  type ProsodySliders,
+  type PiperEngineHint,
+  type KokoroEngineHint,
+  type ChatterboxEngineHint,
+  type ProsodyEngineHints,
+  type ProsodyEnvelope,
+  type ComedicVoiceDirective,
+  type MoodAcousticProfile,
+} from "./types.js";
+
+export {
+  PIPER_SCALE_LIMITS,
+  MOOD_ACOUSTIC_PROFILES,
+  MOOD_TO_KOKORO_VOICE,
+  PIPER_TO_KOKORO_FALLBACK,
+  isHumorMood,
+  resolvePiperToKokoro,
+  kokoroSpeedFromLengthScale,
+  lengthScaleFromKokoroSpeed,
+  clampPiperScales,
+  adaptProsodyForLanguage,
+  chunkLimitForSpeed,
+  escapeVoiceMarkup,
+  type EscapeVoiceMarkupOptions,
+  buildMoodProsodyEnvelope,
+  validateComedicVoiceDirective,
+} from "./compiler.js";

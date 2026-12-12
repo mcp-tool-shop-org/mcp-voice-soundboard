@@ -2,6 +2,13 @@
 
 The full history of the repository, including the Python package, is in the [repository CHANGELOG](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/CHANGELOG.md).
 
+## [1.1.0] - 2026-12-12
+
+- Wired `mood`, `prosody`, `directive` (`ComedicVoiceDirective` v2), two-rate setup→punchline timing, `-18.0 LUFS` stem normalization, and `sfx` tag interleaving in `voice_speak`.
+- Wired structured `{ voice, mood }` cast entries, `mood`, `sfx`, and `concat` output generation in `voice_dialogue`, and bound `McpServer` version dynamically from `package.json`.
+- Forwarded `mood` and `prosody` across `HttpBackend` and `PythonBackend` (including offline flags `VOICE_SOUNDBOARD_DISABLE_AUTO_PIP=1` / `VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD=1` and non-tonal pitch shaping).
+- Hardened HTTP transport (`127.0.0.1` default bind, DNS-rebinding `Host` check, `VOICE_SOUNDBOARD_ALLOWED_ORIGINS` CORS scoping, `VOICE_SOUNDBOARD_MCP_AUTH_TOKEN` Bearer auth) and outbound HTTP TTS (`https://` token enforcement + `--redact-outbound`).
+
 ## [1.0.3] - 2026-10-15
 
 The first npm release of both packages (`1.0.2` was never published to npm).

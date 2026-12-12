@@ -7,6 +7,7 @@
  *   - Optional WAV concatenation
  */
 
+import { readFile, writeFile } from "node:fs/promises";
 import type { SpeechPlan } from "../ssml/types.js";
 import { chunkText } from "../chunking/chunker.js";
 import type { ChunkingOptions } from "../chunking/types.js";
@@ -16,8 +17,11 @@ import type {
   SpeechResult,
   ChunkArtifact,
   OrchestratorWarning,
+  PlanSegmentContext,
 } from "./types.js";
 import { concatWavFiles, concatWavBase64 } from "./concat.js";
+import { buildSilenceWav, normalizeWavToLufs } from "../audio/lufs.js";
+import { chunkLimitForSpeed } from "../prosody/compiler.js";
 
 export interface RunPlanInput {
   /** The speech plan (from SSML parser or plain text). */
@@ -30,23 +34,46 @@ export interface RunPlanInput {
   chunkingOptions?: ChunkingOptions;
 }
 
+interface CompiledWorkItem {
+  readonly kind: "speech" | "silence";
+  readonly text?: string;
+  readonly silenceMs?: number;
+  readonly context?: PlanSegmentContext;
+}
+
+async function normalizeArtifactIfWav(
+  artifact: ChunkArtifact,
+  targetLufs: number | false | undefined,
+): Promise<ChunkArtifact> {
+  if (targetLufs === false || targetLufs === undefined || artifact.format !== "wav") {
+    return artifact;
+  }
+  if (artifact.audioBytesBase64) {
+    const buf = Buffer.from(artifact.audioBytesBase64, "base64");
+    const norm = normalizeWavToLufs(buf, { targetLufs });
+    return { ...artifact, audioBytesBase64: norm.toString("base64") };
+  }
+  if (artifact.audioPath) {
+    const buf = await readFile(artifact.audioPath);
+    const norm = normalizeWavToLufs(buf, { targetLufs });
+    await writeFile(artifact.audioPath, norm, { mode: 0o600 });
+    return artifact;
+  }
+  return artifact;
+}
+
 /**
  * Run a speech plan through the synthesis pipeline.
  *
- * 1. Extract plain text from plan
- * 2. Chunk the text
- * 3. Synthesize each chunk sequentially
- * 4. Optionally concatenate results
+ * When SSML `<break>` or `<prosody rate>` events are present, preserves exact
+ * intra-utterance pause buffers and per-segment rate multipliers instead of
+ * flattening `plan.plainText`.
  */
 export async function runPlan(input: RunPlanInput): Promise<SpeechResult> {
   const { plan, synthesize, options, chunkingOptions } = input;
-  const warnings: OrchestratorWarning[] = [
-    ...plan.warnings,
-  ];
+  const warnings: OrchestratorWarning[] = [...plan.warnings];
 
-  // Extract text to synthesize
-  const text = plan.plainText;
-  if (!text) {
+  if (!plan.plainText && !plan.segments.some((s) => s.type === "event" && s.event.type === "break")) {
     return {
       chunks: [],
       totalDurationMs: 0,
@@ -56,11 +83,63 @@ export async function runPlan(input: RunPlanInput): Promise<SpeechResult> {
     };
   }
 
-  // Chunk the text
-  const chunkResult = chunkText(text, chunkingOptions);
-  warnings.push(...chunkResult.warnings);
+  const hasProsodicEvents = Boolean(options.preserveProsodyEvents) && plan.wasSSML && plan.segments.some(
+    (s) => s.type === "event" && (s.event.type === "break" || s.event.type === "prosody" || s.event.type === "emphasis"),
+  );
 
-  if (chunkResult.chunks.length === 0) {
+  const workItems: CompiledWorkItem[] = [];
+
+  if (!hasProsodicEvents) {
+    const chunkResult = chunkText(plan.plainText, chunkingOptions);
+    warnings.push(...chunkResult.warnings);
+    for (const chunk of chunkResult.chunks) {
+      workItems.push({ kind: "speech", text: chunk, context: { rateMultiplier: 1.0 } });
+    }
+  } else {
+    const rateStack: number[] = [1.0];
+    const emphasisStack: Array<"strong" | "moderate" | "reduced" | "none"> = [];
+
+    for (const seg of plan.segments) {
+      if (seg.type === "event") {
+        if (seg.event.type === "break" && seg.event.timeMs > 0) {
+          workItems.push({ kind: "silence", silenceMs: seg.event.timeMs });
+        } else if (seg.event.type === "prosody") {
+          rateStack.push(seg.event.rate);
+        } else if (seg.event.type === "prosody_end") {
+          if (rateStack.length > 1) rateStack.pop();
+        } else if (seg.event.type === "emphasis") {
+          emphasisStack.push(seg.event.level);
+        } else if (seg.event.type === "emphasis_end") {
+          if (emphasisStack.length > 0) emphasisStack.pop();
+        }
+        continue;
+      }
+
+      const activeRate = rateStack[rateStack.length - 1] ?? 1.0;
+      const activeEmphasis = emphasisStack[emphasisStack.length - 1];
+      const maxChunkChars = chunkLimitForSpeed(
+        activeRate,
+        chunkingOptions?.maxChunkChars,
+      );
+      const chunkResult = chunkText(seg.value, {
+        ...chunkingOptions,
+        maxChunkChars,
+      });
+      warnings.push(...chunkResult.warnings);
+      for (const chunk of chunkResult.chunks) {
+        workItems.push({
+          kind: "speech",
+          text: chunk,
+          context: {
+            rateMultiplier: activeRate,
+            ...(activeEmphasis ? { emphasisLevel: activeEmphasis } : {}),
+          },
+        });
+      }
+    }
+  }
+
+  if (workItems.length === 0) {
     return {
       chunks: [],
       totalDurationMs: 0,
@@ -70,29 +149,46 @@ export async function runPlan(input: RunPlanInput): Promise<SpeechResult> {
     };
   }
 
-  // Synthesize each chunk sequentially
   const artifacts: ChunkArtifact[] = [];
   let interrupted = false;
+  let speechChunkIdx = 0;
+  let detectedSampleRate = 24000;
 
-  for (let i = 0; i < chunkResult.chunks.length; i++) {
-    // Check for abort
+  for (let i = 0; i < workItems.length; i++) {
     if (options.signal?.aborted) {
       interrupted = true;
       warnings.push({
         code: "SYNTHESIS_INTERRUPTED",
-        message: `Synthesis interrupted after ${i} of ${chunkResult.chunks.length} chunks`,
+        message: `Synthesis interrupted after ${speechChunkIdx} chunks`,
       });
       break;
     }
 
-    const chunk = chunkResult.chunks[i];
-    const artifact = await synthesize(chunk, i);
-    artifacts.push(artifact);
+    const item = workItems[i];
+    if (item.kind === "silence" && item.silenceMs && item.silenceMs > 0) {
+      const silenceWav = buildSilenceWav(item.silenceMs, detectedSampleRate);
+      artifacts.push({
+        audioBytesBase64: silenceWav.toString("base64"),
+        durationMs: item.silenceMs,
+        sampleRate: detectedSampleRate,
+        format: "wav",
+      });
+      continue;
+    }
+
+    if (item.kind === "speech" && item.text) {
+      const rawArtifact = await synthesize(item.text, speechChunkIdx, item.context);
+      speechChunkIdx++;
+      if (rawArtifact.sampleRate > 0) {
+        detectedSampleRate = rawArtifact.sampleRate;
+      }
+      const normArtifact = await normalizeArtifactIfWav(rawArtifact, options.normalizeLufs);
+      artifacts.push(normArtifact);
+    }
   }
 
   const totalDurationMs = artifacts.reduce((sum, a) => sum + a.durationMs, 0);
 
-  // Concatenate if requested
   if (options.concat && artifacts.length > 1 && !interrupted) {
     try {
       if (options.artifactMode === "base64") {

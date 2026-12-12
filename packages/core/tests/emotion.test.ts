@@ -14,9 +14,9 @@ import { APPROVED_VOICE_IDS } from "../src/voices.js";
 // ── EMOTION_MAP integrity ──
 
 describe("EMOTION_MAP", () => {
-  it("has exactly 8 emotions", () => {
-    expect(PUBLIC_EMOTIONS).toHaveLength(8);
-    expect(Object.keys(EMOTION_MAP)).toHaveLength(8);
+  it("has all 13 emotions (8 foundational + 5 comedic/ironic registers)", () => {
+    expect(PUBLIC_EMOTIONS).toHaveLength(13);
+    expect(Object.keys(EMOTION_MAP)).toHaveLength(13);
   });
 
   it("all voiceIds are in the approved roster", () => {

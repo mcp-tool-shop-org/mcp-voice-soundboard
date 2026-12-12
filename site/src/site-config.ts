@@ -2,8 +2,8 @@ import type { SiteConfig } from '@mcptoolshop/site-theme';
 
 export const config: SiteConfig = {
   title: 'MCP Voice Soundboard',
-  description: 'Text-to-speech MCP server — 48 voices, 9 languages, 5 presets, emotion spans, SSML-lite, multi-speaker dialogue, SFX tags, and built-in guardrails.',
-  logoBadge: 'v1',
+  description: 'Text-to-speech MCP server — 46 voices, 9 languages, 5 presets, 13 emotions, 6 humor moods, -18 LUFS mastering, SSML-lite, multi-speaker dialogue, SFX tags, and built-in guardrails.',
+  logoBadge: 'v1.1',
   brandName: 'MCP Voice Soundboard',
   repoUrl: 'https://github.com/mcp-tool-shop-org/mcp-voice-soundboard',
   footerText: 'MIT Licensed — built by <a href="https://mcp-tool-shop.github.io/" style="color:var(--color-muted);text-decoration:underline">MCP Tool Shop</a>',
@@ -12,7 +12,7 @@ export const config: SiteConfig = {
     badge: 'TypeScript · Node.js · MCP',
     headline: 'Give your agent',
     headlineAccent: 'a voice.',
-    description: '48 voices, 9 languages, 5 presets, emotion spans, SSML-lite, SFX tags, and multi-speaker dialogue. Ships as a single npx command.',
+    description: '46 voices, 9 languages, 5 presets, 13 emotions, 6 comedic moods, -18 LUFS stem mastering, SSML-lite, SFX tags, and multi-speaker dialogue. Ships as a single npx command.',
     primaryCta: { href: '#usage', label: 'Get started' },
     secondaryCta: { href: 'handbook/', label: 'Read the Handbook' },
     previews: [
@@ -22,7 +22,7 @@ export const config: SiteConfig = {
       },
       {
         label: 'Speak & emote',
-        code: '// synthesize with emotion spans\nvoice_speak({\n  text: "[happy]Great news![/happy] But [sad]I have to go.[/sad]",\n  voice: "narrator",   // preset: calm documentary style\n  sfx: true\n})\n\n// multi-speaker dialogue\nvoice_dialogue({\n  script: "Alice: Hello!\\nBob: [excited]Hey there![/excited]",\n  cast: { Alice: "af_sky", Bob: "am_fenrir" }\n})',
+        code: '// synthesize with emotion spans\nvoice_speak({\n  text: "{joy}Great news!{/joy} But {deadpan}zero assertions ran.{/deadpan} [pop]",\n  voice: "narrator",   // preset: calm documentary style\n  sfx: true\n})\n\n// multi-speaker dialogue\nvoice_dialogue({\n  script: "Alice: Hello!\\nBob: {manic}Ship it on Friday!{/manic}",\n  cast: { Alice: "af_sky", Bob: { voice: "am_puck", mood: "chaotic" } }\n})',
       },
       {
         label: 'Status & control',
@@ -43,7 +43,7 @@ export const config: SiteConfig = {
           desc: 'stdio transport, works with Claude Desktop, Cursor, and any MCP client. Five tools: voice_speak, voice_dialogue, voice_status, voice_interrupt, voice_inner_monologue.',
         },
         {
-          title: '48 voices, 9 languages',
+          title: '46 voices, 9 languages',
           desc: 'English (American + British), Japanese, Mandarin, Spanish, French, Hindi, Italian, Brazilian Portuguese. Five curated presets: narrator, announcer, whisper, storyteller, assistant.',
         },
         {
@@ -77,7 +77,7 @@ export const config: SiteConfig = {
         },
         {
           title: 'Emotion spans',
-          code: '// 8 emotions: happy, sad, angry, fearful,\n// surprised, disgusted, calm, excited\nvoice_speak({\n  text: "[calm]Here is your summary.[/calm]"\n})',
+          code: '// 13 emotions: neutral, serious, friendly, professional,\n// calm, joy, urgent, whisper, deadpan, sarcastic,\n// manic, smug, exasperated\nvoice_speak({\n  text: "{calm}Here is your summary.{/calm}"\n})',
         },
         {
           title: 'Multi-speaker dialogue',
@@ -97,11 +97,11 @@ export const config: SiteConfig = {
       features: [
         {
           title: 'Emotion spans',
-          desc: 'Eight emotions via [happy]...[/happy] inline markup. Wrap any phrase to shift prosody — stack them across a sentence for nuanced delivery.',
+          desc: 'Thirteen emotions via {joy}...{/joy} and {deadpan}...{/deadpan} inline markup. Wrap any phrase to shift voice and prosody across a sentence.',
         },
         {
           title: 'SSML-lite & SFX',
-          desc: '<break>, <emphasis>, <prosody> for timing control. SFX tags [ding], [chime], [whoosh], [tada], [error], [click] for inline sound effects.',
+          desc: '<break>, <emphasis>, <prosody> for timing control. SFX tags [ding], [chime], [whoosh], [tada], [pop], [click] normalized against -18.0 LUFS speech stems.',
         },
         {
           title: 'Swappable backends',

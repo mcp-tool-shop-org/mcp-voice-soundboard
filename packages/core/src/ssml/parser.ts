@@ -69,6 +69,8 @@ interface ParseState {
   warnings: SsmlWarning[];
   nodeCount: number;
   totalChars: number;
+  totalBreakMs: number;
+  breakCapWarned: boolean;
   openStack: string[];
 }
 
@@ -93,6 +95,8 @@ function doParse(input: string): SpeechPlan {
     warnings: [],
     nodeCount: 0,
     totalChars: 0,
+    totalBreakMs: 0,
+    breakCapWarned: false,
     openStack: [],
   };
 
@@ -173,10 +177,26 @@ function doParse(input: string): SpeechPlan {
 
 // ── Tag handlers ──
 
+function pushBreakEvent(state: ParseState, requestedMs: number): void {
+  const remaining = Math.max(0, SSML_LIMITS.maxTotalBreakMs - state.totalBreakMs);
+  const timeMs = Math.min(requestedMs, remaining);
+  if (requestedMs > remaining && !state.breakCapWarned) {
+    state.breakCapWarned = true;
+    state.warnings.push({
+      code: "SSML_TOTAL_BREAK_CAPPED",
+      message: `Cumulative <break> duration capped at ${SSML_LIMITS.maxTotalBreakMs}ms`,
+    });
+  }
+  state.totalBreakMs += timeMs;
+  if (timeMs > 0 || requestedMs === 0) {
+    pushEvent(state, { type: "break", timeMs });
+  }
+}
+
 function handleSelfClosingTag(state: ParseState, tagName: string, attrsStr: string): void {
   if (tagName === "break") {
     const timeMs = parseBreakTime(attrsStr);
-    pushEvent(state, { type: "break", timeMs });
+    pushBreakEvent(state, timeMs);
   }
 }
 
@@ -193,7 +213,7 @@ function handleOpeningTag(
   switch (tagName) {
     case "break": {
       const timeMs = parseBreakTime(attrsStr);
-      pushEvent(state, { type: "break", timeMs });
+      pushBreakEvent(state, timeMs);
       return undefined;
     }
     case "prosody": {
@@ -264,15 +284,26 @@ function parseBreakTime(attrsStr: string): number {
 }
 
 function parseProsodyRate(attrsStr: string): number | undefined {
-  const rate = parseAttr(attrsStr, "rate");
-  if (!rate) return undefined;
+  const raw = parseAttr(attrsStr, "rate");
+  if (!raw) return undefined;
 
-  const numeric = parseFloat(rate);
+  const trimmed = raw.trim().toLowerCase();
+  if (trimmed.endsWith("%")) {
+    const pctNum = parseFloat(trimmed.slice(0, -1));
+    if (!isNaN(pctNum)) {
+      if (trimmed.startsWith("+") || trimmed.startsWith("-")) {
+        return clampRate(1.0 + pctNum / 100);
+      }
+      return clampRate(pctNum / 100);
+    }
+  }
+
+  const numeric = parseFloat(trimmed);
   if (!isNaN(numeric)) {
     return clampRate(numeric);
   }
 
-  switch (rate.toLowerCase()) {
+  switch (trimmed) {
     case "x-slow": return clampRate(0.5);
     case "slow": return clampRate(0.75);
     case "medium": return 1.0;

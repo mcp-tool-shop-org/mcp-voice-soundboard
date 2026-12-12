@@ -371,6 +371,7 @@ LOUDNESS_TARGETS = {
     "broadcast_ebu": -23.0,
     "broadcast_atsc": -24.0,
     "podcast": -16.0,
+    "agent_speech": -18.0,
 }
 
 

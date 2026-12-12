@@ -9,6 +9,7 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "clean": "pnpm -r clean",
-    "verify": "pnpm build && pnpm test"
+    "doc:check": "node scripts/check-doc-drift.mjs",
+    "verify": "pnpm build && pnpm test && node scripts/check-doc-drift.mjs"
   }
 }

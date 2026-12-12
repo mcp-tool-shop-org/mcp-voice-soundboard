@@ -3,6 +3,15 @@
 
 export { createServer, type ServerOptions } from "./server.js";
 export {
+  isLoopbackAddress,
+  isLoopbackUrl,
+  validateOutboundTtsEndpoint,
+  validateHttpBindConfig,
+  validateInboundMcpRequest,
+  type InboundHttpSecurityConfig,
+  type InboundHttpValidationResult,
+} from "./httpSecurity.js";
+export {
   type Backend,
   type BackendType,
   type BackendConfig,

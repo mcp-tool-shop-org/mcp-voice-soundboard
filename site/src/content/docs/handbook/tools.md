@@ -11,14 +11,16 @@ Synthesize speech from text.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `text` | (required) | Text to synthesize |
-| `voice` | — | Voice ID or preset name |
+| `text` | (required unless `directive` is set) | Text to synthesize |
+| `voice` | — | Voice ID, preset name, or Piper ONNX voice alias |
 | `speed` | `1.0` | Speed multiplier (0.5–2.0) |
 | `mood` | — | Humor mood: `dry`, `roast`, `chaotic`, `cheeky`, `cynic`, `zoomer` |
+| `prosody` | — | `ProsodyEnvelope` (setup/punchline rate, F0 shift, contour variance, pre-punch beat) |
+| `directive` | — | `ComedicVoiceDirective` v2 payload from `@mcptoolshop/sensor-humor` |
 | `format` | `"wav"` | Output format: wav, mp3, ogg, raw |
 | `artifactMode` | `"path"` | Delivery mode: path or base64 |
 | `outputDir` | — | Subdirectory within output root |
-| `sfx` | `false` | Enable `[ding]`, `[chime]` etc. |
+| `sfx` | `false` | Enable `[ding]`, `[chime]`, `[pop]`, etc. |
 
 ## voice_dialogue
 
@@ -27,9 +29,11 @@ Multi-speaker dialogue synthesis using `Speaker: line` format.
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `script` | (required) | Dialogue in `Speaker: line` format |
-| `cast` | — | Speaker-to-voice mapping, e.g. `{ "Alice": "af_sky" }` |
+| `cast` | — | Speaker-to-voice/mood mapping, e.g. `{ "Alice": "af_sky", "Bob": { "mood": "dry" } }` |
+| `mood` | — | Default comedic mood for uncast speakers |
+| `sfx` | `false` | Enable inline SFX tags per line |
 | `speed` | `1.0` | Speed multiplier |
-| `concat` | `true` | Combine all lines into a single file |
+| `concat` | `false` | Combine all lines into a single file |
 | `debug` | `false` | Include `cue_sheet` in response |
 | `artifactMode` | `"path"` | Delivery mode: path or base64 |
 | `outputDir` | — | Subdirectory within output root |

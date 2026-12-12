@@ -5,6 +5,8 @@ export const SSML_LIMITS = {
   maxNodes: 400,
   /** Maximum break duration in ms. */
   maxBreakMs: 2_000,
+  /** Maximum cumulative break duration across all <break> tags in ms. */
+  maxTotalBreakMs: 10_000,
   /** Maximum total characters of text content. */
   maxTotalChars: 12_000,
   /** Minimum prosody rate multiplier. */

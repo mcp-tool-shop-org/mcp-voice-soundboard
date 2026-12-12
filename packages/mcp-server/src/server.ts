@@ -1,12 +1,17 @@
 /** MCP server — registers tools and connects transport. */
 
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import {
   AmbientEmitter,
+  HUMOR_MOODS,
   SoundboardError,
   SHIP_LIMITS,
   type ArtifactMode,
+  type ProsodyEnvelope,
 } from "@mcptoolshop/voice-soundboard-core";
 import type { Backend } from "./backend.js";
 import { buildStatusResponse } from "./tools/voiceStatus.js";
@@ -72,6 +77,30 @@ function toToolError(error: unknown): {
   };
 }
 
+const __serverDirname = dirname(fileURLToPath(import.meta.url));
+const SERVER_VERSION: string = (() => {
+  try {
+    const raw = readFileSync(resolve(__serverDirname, "..", "package.json"), "utf-8");
+    return (JSON.parse(raw) as { version?: string }).version ?? "1.1.0";
+  } catch {
+    return "1.1.0";
+  }
+})();
+
+const prosodySchema = z.object({
+  rateMultiplier: z.number().min(0.5).max(2.0),
+  punchlineRateMultiplier: z.number().min(0.5).max(2.0).optional(),
+  pitchShiftSemitones: z.number().min(-6).max(6).optional(),
+  contourVariance: z.number().min(0).max(2).optional(),
+  prePunchBeatMs: z.number().min(0).max(2000).optional(),
+  sliders: z.object({
+    energy: z.number().optional(),
+    sarcasm: z.number().optional(),
+    chaos: z.number().optional(),
+  }).optional(),
+  engineHints: z.record(z.string(), z.unknown()).optional(),
+}).describe("Cross-engine prosody envelope (rate, F0 shift, contour variance, micro-pauses, VITS/Kokoro hints)");
+
 /** @deprecated Use toToolError instead. Kept for backward compatibility. */
 const safeErrorResponse = toToolError;
 
@@ -103,7 +132,7 @@ export function createServer(options: ServerOptions): McpServer {
   const server = new McpServer(
     {
       name: "voice-soundboard",
-      version: "1.0.1",
+      version: SERVER_VERSION,
     },
     {
       capabilities: { tools: {} },
@@ -141,13 +170,16 @@ export function createServer(options: ServerOptions): McpServer {
     {
       description: "Synthesize speech from text",
       inputSchema: {
-        text: z.string().describe("Text to synthesize"),
-        voice: z.string().optional().describe("Voice ID or preset name"),
+        text: z.string().optional().describe("Text to synthesize (optional when directive is provided)"),
+        voice: z.string().optional().describe("Voice ID, preset name, or Piper ONNX voice alias"),
         speed: z.number().min(0.5).max(2.0).optional().describe("Speed multiplier (0.5-2.0)"),
+        mood: z.enum(HUMOR_MOODS).optional().describe("Comedic mood profile: dry | roast | chaotic | cheeky | cynic | zoomer"),
+        prosody: prosodySchema.optional(),
+        directive: z.record(z.string(), z.unknown()).optional().describe("ComedicVoiceDirective v2 payload from sensor-humor"),
         format: z.enum(["wav", "mp3", "ogg", "raw"]).optional().describe("Output audio format"),
         artifactMode: z.enum(["path", "base64"]).optional().describe("Delivery mode: file path or base64"),
         outputDir: z.string().optional().describe("Subdirectory within output root for path mode"),
-        sfx: z.boolean().optional().describe("Enable SFX tags [ding], [chime], etc. (default: false)"),
+        sfx: z.boolean().optional().describe("Enable SFX tags [ding], [chime], [pop], etc. (default: false)"),
       },
       // readOnlyHint:false — invokes the TTS backend and writes new audio files (path mode).
       // destructiveHint:false — additive: each artifact uses a unique name, never overwrites.
@@ -166,7 +198,10 @@ export function createServer(options: ServerOptions): McpServer {
       }
       try {
         const result = await withTimeout(
-          () => semaphore.run(() => handleSpeak(args, backend, {
+          () => semaphore.run(() => handleSpeak({
+            ...args,
+            prosody: args.prosody as ProsodyEnvelope | undefined,
+          }, backend, {
             defaultArtifactMode,
             outputRoot,
           })),
@@ -218,7 +253,18 @@ export function createServer(options: ServerOptions): McpServer {
       description: "Synthesize multi-speaker dialogue from a script",
       inputSchema: {
         script: z.string().describe("Dialogue script: 'Speaker: text' per line, with optional [pause Xms] directives"),
-        cast: z.record(z.string(), z.string()).optional().describe("Speaker → voice/preset mapping (uncast speakers are auto-assigned)"),
+        cast: z.record(
+          z.string(),
+          z.union([
+            z.string(),
+            z.object({
+              voice: z.string().optional(),
+              mood: z.enum(HUMOR_MOODS).optional(),
+            }),
+          ]),
+        ).optional().describe("Speaker → voice/preset/mood mapping (uncast speakers are auto-assigned)"),
+        mood: z.enum(HUMOR_MOODS).optional().describe("Default comedic mood for speakers without an explicit cast mood"),
+        sfx: z.boolean().optional().describe("Enable inline SFX tags [ding], [pop], etc. per line (default: false)"),
         speed: z.number().min(0.5).max(2.0).optional().describe("Base speed multiplier for all lines"),
         concat: z.boolean().optional().describe("Concatenate all audio into a single file"),
         debug: z.boolean().optional().describe("Include cue_sheet and parse_warnings in response"),

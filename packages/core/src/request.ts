@@ -6,18 +6,31 @@ import { validateText, validateSpeed } from "./limits.js";
 import { buildArtifactConfig, type ArtifactConfig, type OutputFormat } from "./artifact.js";
 import { SoundboardError } from "./errors.js";
 import type { ArtifactMode, VoiceErrorResponse, VoiceErrorCode } from "./schemas.js";
+import {
+  adaptProsodyForLanguage,
+  buildMoodProsodyEnvelope,
+  type ComedicVoiceDirective,
+  type HumorMood,
+  type ProsodyEnvelope,
+} from "./prosody/index.js";
 
 export interface SynthesisRequest {
   readonly traceId: string;
   readonly text: string;
   readonly resolved: ResolvedVoice;
   readonly artifact: ArtifactConfig;
+  readonly mood?: HumorMood;
+  readonly prosody?: ProsodyEnvelope;
 }
 
 export interface SpeakInput {
   text: string;
   voice?: string;
   speed?: number;
+  mood?: HumorMood;
+  prosody?: ProsodyEnvelope;
+  directive?: ComedicVoiceDirective;
+  sfx?: boolean;
   artifactMode?: ArtifactMode;
   outputDir?: string;
   format?: OutputFormat;
@@ -30,16 +43,33 @@ export interface SpeakInput {
 export function buildSynthesisRequest(input: SpeakInput): SynthesisRequest {
   const traceId = randomUUID();
   const text = validateText(input.text);
-  // Only pass speed override if explicitly provided (so preset speeds are preserved)
-  const speedOverride = input.speed !== undefined ? validateSpeed(input.speed) : undefined;
-  const resolved = resolveVoiceOrPreset(input.voice, speedOverride);
+  const effectiveMood = input.mood ?? input.directive?.mood;
+  const rawProsody = input.prosody
+    ?? input.directive?.prosody
+    ?? (effectiveMood ? buildMoodProsodyEnvelope(effectiveMood, input.speed) : undefined);
+
+  // Explicit speed > prosody.rateMultiplier > preset/mood default
+  const rawSpeed = input.speed ?? rawProsody?.rateMultiplier;
+  const speedOverride = rawSpeed !== undefined ? validateSpeed(rawSpeed) : undefined;
+  const voiceOrMood = input.voice ?? rawProsody?.engineHints?.kokoro?.voice ?? effectiveMood;
+  const resolved = resolveVoiceOrPreset(voiceOrMood, speedOverride);
+  const adaptedProsody = rawProsody
+    ? adaptProsodyForLanguage(rawProsody, resolved.voice.language)
+    : undefined;
   const artifact = buildArtifactConfig({
     mode: input.artifactMode,
     outputDir: input.outputDir,
     format: input.format,
   });
 
-  return { traceId, text, resolved, artifact };
+  return {
+    traceId,
+    text,
+    resolved,
+    artifact,
+    ...(effectiveMood ? { mood: effectiveMood } : {}),
+    ...(adaptedProsody ? { prosody: adaptedProsody } : {}),
+  };
 }
 
 /** Create a stable error response. */

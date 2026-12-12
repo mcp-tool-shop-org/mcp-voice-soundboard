@@ -26,6 +26,7 @@ export interface VoiceSpeakResponse {
   readonly traceId: string;
   readonly voiceUsed: string;
   readonly presetUsed?: string;
+  readonly moodUsed?: string;
   readonly speed: number;
   readonly artifactMode: ArtifactMode;
   readonly audioPath?: string;
@@ -33,6 +34,7 @@ export interface VoiceSpeakResponse {
   readonly durationMs?: number;
   readonly sampleRate?: number;
   readonly format: string;
+  readonly loudnessLufs?: number;
 }
 
 export type ArtifactMode = "path" | "base64";

@@ -47,7 +47,7 @@ export async function concatWavFiles(
 
   const filename = `vsmcp_concat_${randomUUID().slice(0, 8)}.wav`;
   const outPath = join(outputDir, filename);
-  await writeFile(outPath, wavFile);
+  await writeFile(outPath, wavFile, { mode: 0o600 });
 
   const bytesPerSample = 2; // 16-bit
   const numSamples = dataChunk.length / bytesPerSample;

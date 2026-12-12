@@ -48,6 +48,7 @@ PIPER_VOICES = {
     # English GB
     "en_GB_alan_medium": {"model": "en_GB-alan-medium", "quality": "medium"},
     "en_GB_alba_medium": {"model": "en_GB-alba-medium", "quality": "medium"},
+    "en_GB_cori_high": {"model": "en_GB-cori-high", "quality": "high"},
     "en_GB_aru_medium": {"model": "en_GB-aru-medium", "quality": "medium"},
     "en_GB_jenny_dioco_medium": {"model": "en_GB-jenny_dioco-medium", "quality": "medium"},
     "en_GB_northern_english_male_medium": {"model": "en_GB-northern_english_male-medium", "quality": "medium"},
@@ -76,8 +77,12 @@ PIPER_VOICES = {
 KOKORO_TO_PIPER = {
     "af_bella": "en_US_lessac_medium",      # Female US
     "af_jessica": "en_US_amy_medium",       # Female US alt
-    "am_michael": "en_US_ryan_medium",      # Male US
-    "bm_george": "en_GB_alan_medium",       # Male GB
+    "af_kore": "en_US_libritts_high",       # Youthful US (zoomer)
+    "am_michael": "en_US_ryan_medium",      # Male US deep (cynic)
+    "am_fenrir": "en_US_ryan_high",         # Male US powerful (roast)
+    "am_puck": "en_US_lessac_high",         # Expressive US (chaotic)
+    "bm_george": "en_GB_alan_medium",       # Male GB authoritative (dry)
+    "bf_alice": "en_GB_cori_high",          # Female GB proper (cheeky)
     "bf_emma": "en_GB_alba_medium",         # Female GB
 }
 
@@ -272,18 +277,21 @@ class PiperBackend(BaseTTSBackend):
         
         if speaker.type == "voice_id":
             voice_id = speaker.value
-            
-            # Check if it's already a Piper voice
+            normalized_id = voice_id.replace("-", "_")
+
+            # Check if it's already a Piper voice (underscore or hyphen form)
             if voice_id in PIPER_VOICES:
                 return voice_id
-            
+            if normalized_id in PIPER_VOICES:
+                return normalized_id
+
             # Try mapping from Kokoro voice
             if voice_id in KOKORO_TO_PIPER:
                 return KOKORO_TO_PIPER[voice_id]
-            
+
             # Try fuzzy match
             for piper_voice in PIPER_VOICES:
-                if voice_id in piper_voice or piper_voice in voice_id:
+                if normalized_id in piper_voice or piper_voice in normalized_id:
                     return piper_voice
         
         # Default
@@ -350,7 +358,8 @@ class PiperBackend(BaseTTSBackend):
     
     def supports_voice(self, voice_id: str) -> bool:
         """Check if voice is supported."""
-        if voice_id in PIPER_VOICES:
+        normalized_id = voice_id.replace("-", "_")
+        if voice_id in PIPER_VOICES or normalized_id in PIPER_VOICES:
             return True
         if voice_id in KOKORO_TO_PIPER:
             return True

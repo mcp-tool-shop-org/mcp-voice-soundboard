@@ -1,23 +1,27 @@
-/** voice_dialogue tool — synthesize multi-speaker dialogue. */
+/** voice_dialogue tool — synthesize multi-speaker dialogue with per-speaker mood, SFX, and optional concatenation. */
 
 import {
   parseDialogue,
   errorResponse,
   fromError,
-  buildSynthesisRequest,
   defaultOutputRoot,
   resolveOutputDir,
-  hasEmotionTags,
-  runEmotionPlan,
+  concatWavFiles,
+  concatWavBase64,
+  buildSilenceWav,
   type ArtifactMode,
   type CastMap,
-  type EmotionSynthesisContext,
+  type ChunkArtifact,
+  type HumorMood,
 } from "@mcptoolshop/voice-soundboard-core";
-import type { Backend, SynthesisResult } from "../backend.js";
+import type { Backend } from "../backend.js";
+import { handleSpeak } from "./voiceSpeak.js";
 
 export interface DialogueArgs {
   script: string;
-  cast?: Record<string, string>;
+  cast?: CastMap;
+  mood?: HumorMood;
+  sfx?: boolean;
   speed?: number;
   concat?: boolean;
   debug?: boolean;
@@ -33,6 +37,7 @@ export interface DialogueDefaults {
 export interface DialogueLineResult {
   readonly speaker: string;
   readonly voiceId: string;
+  readonly mood?: HumorMood;
   readonly text: string;
   readonly audioPath?: string;
   readonly audioBytesBase64?: string;
@@ -50,6 +55,8 @@ export interface DialogueResponse {
   readonly cast: Record<string, string>;
   readonly artifacts: readonly (DialogueLineResult | DialoguePauseResult)[];
   readonly totalDurationMs: number;
+  readonly concatAudioPath?: string;
+  readonly concatAudioBytesBase64?: string;
   readonly cueSheet?: readonly Record<string, unknown>[];
   readonly warnings?: readonly Record<string, unknown>[];
 }
@@ -59,22 +66,20 @@ export async function handleDialogue(
   backend: Backend,
   defaults?: DialogueDefaults,
 ): Promise<DialogueResponse | ReturnType<typeof errorResponse>> {
-  // Parse the script
   let cueSheet;
   try {
     cueSheet = parseDialogue(args.script, {
-      cast: args.cast as CastMap,
+      cast: args.cast,
+      defaultMood: args.mood,
     });
   } catch (e) {
     return fromError(e);
   }
 
-  // Resolve artifact mode
   const artifactMode = (args.artifactMode as ArtifactMode)
     ?? defaults?.defaultArtifactMode
     ?? "path";
 
-  // Resolve output dir for path mode
   let resolvedOutputDir: string | undefined;
   if (artifactMode !== "base64") {
     const root = defaults?.outputRoot ?? defaultOutputRoot();
@@ -89,89 +94,69 @@ export async function handleDialogue(
     return errorResponse("BACKEND_UNAVAILABLE", "Backend is not ready");
   }
 
-  // Synthesize each line cue
   const artifacts: (DialogueLineResult | DialoguePauseResult)[] = [];
+  const concatChunks: ChunkArtifact[] = [];
   let totalDurationMs = 0;
 
   for (const cue of cueSheet.cues) {
     if (cue.type === "pause") {
       artifacts.push({ type: "pause", durationMs: cue.durationMs });
       totalDurationMs += cue.durationMs;
-      continue;
-    }
-
-    // If line text contains emotion tags, route through emotion pipeline
-    if (hasEmotionTags(cue.text)) {
-      try {
-        const emotionResult = await runEmotionPlan({
-          text: cue.text,
-          synthesize: async (text: string, _idx: number, ctx: EmotionSynthesisContext) => {
-            const req = buildSynthesisRequest({
-              text,
-              voice: ctx.voiceId,
-              speed: args.speed != null ? args.speed * ctx.speed : ctx.speed,
-              artifactMode,
-              outputDir: resolvedOutputDir,
-            });
-            const sr = await backend.synthesize(req);
-            return {
-              audioPath: sr.audioPath,
-              audioBytesBase64: sr.audioBytesBase64,
-              durationMs: sr.durationMs,
-              sampleRate: sr.sampleRate,
-              format: sr.format,
-            };
-          },
-          options: { artifactMode, outputDir: resolvedOutputDir, concat: true },
+      if (args.concat && cue.durationMs > 0) {
+        const silence = buildSilenceWav(cue.durationMs, 24000);
+        concatChunks.push({
+          audioBytesBase64: silence.toString("base64"),
+          durationMs: cue.durationMs,
+          sampleRate: 24000,
+          format: "wav",
         });
-        artifacts.push({
-          speaker: cue.speaker,
-          voiceId: cue.voiceId,
-          text: cue.text,
-          audioPath: emotionResult.concatPath ?? emotionResult.chunks[0]?.audioPath,
-          audioBytesBase64: emotionResult.concatBase64 ?? emotionResult.chunks[0]?.audioBytesBase64,
-          durationMs: emotionResult.totalDurationMs,
-        });
-        totalDurationMs += emotionResult.totalDurationMs;
-      } catch (e) {
-        return fromError(e);
       }
       continue;
     }
 
-    // Standard (non-emotion) synthesis for this line
-    let request;
-    try {
-      request = buildSynthesisRequest({
+    const lineResult = await handleSpeak(
+      {
         text: cue.text,
         voice: cue.voiceId,
+        mood: cue.mood ?? args.mood,
         speed: args.speed,
+        sfx: args.sfx,
         artifactMode,
-        outputDir: resolvedOutputDir,
-      });
-    } catch (e) {
-      return fromError(e);
+        outputDir: args.outputDir,
+      },
+      backend,
+      defaults,
+    );
+
+    if ("error" in lineResult && lineResult.error === true) {
+      return lineResult;
     }
 
-    let result: SynthesisResult;
-    try {
-      result = await backend.synthesize(request);
-    } catch (e) {
-      return fromError(e, request.traceId);
-    }
+    const speakRes = lineResult as Exclude<typeof lineResult, { error: true }>;
+    const lineDuration = speakRes.durationMs ?? 0;
 
     artifacts.push({
       speaker: cue.speaker,
       voiceId: cue.voiceId,
+      ...(cue.mood ? { mood: cue.mood } : {}),
       text: cue.text,
-      audioPath: result.audioPath,
-      audioBytesBase64: result.audioBytesBase64,
-      durationMs: result.durationMs,
+      audioPath: speakRes.audioPath,
+      audioBytesBase64: speakRes.audioBytesBase64,
+      durationMs: lineDuration,
     });
-    totalDurationMs += result.durationMs;
+    totalDurationMs += lineDuration;
+
+    if (args.concat) {
+      concatChunks.push({
+        audioPath: speakRes.audioPath,
+        audioBytesBase64: speakRes.audioBytesBase64,
+        durationMs: lineDuration,
+        sampleRate: speakRes.sampleRate ?? 24000,
+        format: speakRes.format,
+      });
+    }
   }
 
-  // Build cast as plain object
   const castObj: Record<string, string> = {};
   for (const [speaker, voice] of cueSheet.cast) {
     castObj[speaker] = voice;
@@ -179,22 +164,41 @@ export async function handleDialogue(
 
   const lineCount = cueSheet.cues.filter((c) => c.type === "line").length;
 
+  let concatAudioPath: string | undefined;
+  let concatAudioBytesBase64: string | undefined;
+  if (args.concat && concatChunks.length > 0) {
+    if (artifactMode === "base64") {
+      const merged = await concatWavBase64(concatChunks);
+      concatAudioBytesBase64 = merged.base64;
+    } else if (resolvedOutputDir) {
+      const merged = await concatWavFiles(concatChunks, resolvedOutputDir);
+      concatAudioPath = merged.path;
+    }
+  }
+
   const response: DialogueResponse = {
     lineCount,
     speakers: cueSheet.speakers,
     cast: castObj,
     artifacts,
     totalDurationMs,
+    ...(concatAudioPath ? { concatAudioPath } : {}),
+    ...(concatAudioBytesBase64 ? { concatAudioBytesBase64 } : {}),
   };
 
-  // Optionally include debug info
   if (args.debug) {
-    (response as any).cueSheet = cueSheet.cues.map((c) => {
+    (response as unknown as Record<string, unknown>).cueSheet = cueSheet.cues.map((c) => {
       if (c.type === "pause") return { type: "pause", durationMs: c.durationMs };
-      return { type: "line", speaker: c.speaker, voiceId: c.voiceId, text: c.text };
+      return {
+        type: "line",
+        speaker: c.speaker,
+        voiceId: c.voiceId,
+        ...(c.mood ? { mood: c.mood } : {}),
+        text: c.text,
+      };
     });
     if (cueSheet.warnings.length > 0) {
-      (response as any).warnings = cueSheet.warnings;
+      (response as unknown as Record<string, unknown>).warnings = cueSheet.warnings;
     }
   }
 

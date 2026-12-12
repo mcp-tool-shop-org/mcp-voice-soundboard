@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  48 voices &bull; 9 languages &bull; 5 presets &bull; 8 emotions &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
+  46 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
   Swappable TTS backends. Guardrails built in. Ships as a single <code>npx</code> command.
 </p>
 
@@ -24,10 +24,10 @@
 
 - **Compatibilità nativa con MCP** &mdash; Trasporto tramite stdio, funziona con Claude Desktop, Cursor e qualsiasi client MCP.
 - **5 strumenti** &mdash; `voice_speak`, `voice_dialogue`, `voice_status`, `voice_interrupt`, `voice_inner_monologue`.
-- **48 voci disponibili, 9 lingue** &mdash; Inglese (americano e britannico), giapponese, cinese mandarino, spagnolo, francese, hindi, italiano, portoghese brasiliano. Preset predefiniti: `narratore`, `annunciatore`, `sussurro`, `narratore di storie`, `assistente`.
-- **Indicazioni di emozione** &mdash; 8 emozioni tramite markup inline `[felice]...[/felice]`.
+- **46 voci disponibili, 9 lingue** &mdash; Inglese (americano e britannico), giapponese, cinese mandarino, spagnolo, francese, hindi, italiano, portoghese brasiliano. Preset predefiniti: `narratore`, `annunciatore`, `sussurro`, `narratore di storie`, `assistente`.
+- **Indicazioni di emozione** &mdash; 13 emozioni tramite markup inline `[felice]...[/felice]`.
 - **SSML-lite** &mdash; `<break>`, `<emphasis>`, `<prosody>` senza la complessità completa di SSML.
-- **Tag di effetti sonori (SFX)** &mdash; Effetti sonori inline `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[error]`, `[click]`.
+- **Tag di effetti sonori (SFX)** &mdash; Effetti sonori inline `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[pop]`, `[click]`.
 - **Dialogo con più altoparlanti** &mdash; Formato `Altoparlante: riga` con direttive automatiche di assegnazione e pausa.
 - **Misure di sicurezza** &mdash; Limitazione della velocità, semaforo di concorrenza, timeout delle richieste, protezione contro l'accesso non autorizzato, rimozione di informazioni sensibili.
 - **Backend intercambiabili** &mdash; Mock (integrato), proxy HTTP, bridge Python o utilizzare il proprio.
@@ -130,7 +130,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 
 ## Voci
 
-48 voci in 9 lingue. La lingua viene dedotta automaticamente dal prefisso dell'ID della voce; non è necessaria alcuna configurazione.
+46 voci in 9 lingue. La lingua viene dedotta automaticamente dal prefisso dell'ID della voce; non è necessaria alcuna configurazione.
 
 | Prefisso | Lingua |
 |--------|----------|
@@ -250,19 +250,18 @@ category?:    "thinking"           # general | thinking | observation | debug
 Inserire il testo all'interno di tag di emozione per controllare la prosodia:
 
 ```
-[happy]Great news![/happy] But [sad]I have to go.[/sad]
+{joy}Great news!{/joy} But {deadpan}zero assertions actually ran.{/deadpan}
 ```
 
-Supportato: `felice`, `triste`, `arrabbiato`, `spaventato`, `sorpreso`, `disgustato`, `calmo`, `eccitato`
+Supportato: `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`, `deadpan`, `sarcastic`, `manic`, `smug`, `exasperated`
 
 ## Flag della riga di comando
 
 | Bandiera | Predefinito | Descrizione |
 |------|---------|-------------|
-| `--artifact=path\ | base64` | `path` | Modalità di consegna audio |
+| `--artifact=path\|base64` | `path` | Modalità di consegna audio |
 | `--output-dir=<path>` | `<tmpdir>/voice-soundboard/` | Directory di output |
-| `--backend=mock\ | http | `mock` | Selezione del backend |
-| `--backend-url=<url>` | &mdash; | URL del backend HTTP |
+| `--backend=mock\|http\|python` | `mock` | Selezione del backend |
 | `--ambient` | disattivato | Abilitare il sistema del monologo interiore |
 | `--max-concurrent=<n>` | `1` | Richieste di sintesi concorrenti massime |
 | `--timeout=<ms>` | `20000` | Timeout per richiesta |

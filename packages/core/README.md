@@ -83,7 +83,7 @@ Every error extends `SoundboardError` and carries a `code`, a `hint` and a `retr
 
 | Markup | Syntax | Values |
 |---|---|---|
-| Emotion | `{joy}Great news!{/joy}` | `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper` |
+| Emotion | `{joy}Great news!{/joy}` | `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`, `deadpan`, `sarcastic`, `manic`, `smug`, `exasperated` |
 | Sound effect | `[ding]` | `ding`, `chime`, `whoosh`, `click`, `pop`, `tada` (parsed only when SFX is enabled) |
 | SSML-lite | `<break time="300ms"/>` | `<speak>`, `<break>`, `<prosody>`, `<emphasis>` |
 | Dialogue | `Alice: Hello!` | one line per cue, `[pause 350ms]` between cues |

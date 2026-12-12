@@ -1,10 +1,13 @@
 /** Dialogue types — multi-speaker script parsing and casting. */
 
+import type { HumorMood } from "../prosody/types.js";
+
 export interface DialogueLine {
   readonly type: "line";
   readonly speaker: string;
   readonly text: string;
   readonly voiceId: string;
+  readonly mood?: HumorMood;
 }
 
 export interface DialoguePause {
@@ -19,6 +22,8 @@ export interface CueSheet {
   readonly cues: readonly DialogueCue[];
   /** Speaker → voice mapping used. */
   readonly cast: ReadonlyMap<string, string>;
+  /** Speaker → humor mood mapping when configured. */
+  readonly speakerMoods?: ReadonlyMap<string, HumorMood>;
   /** Unique speakers found in the script. */
   readonly speakers: readonly string[];
   /** Parse warnings. */
@@ -30,5 +35,11 @@ export interface DialogueWarning {
   readonly message: string;
 }
 
-/** Explicit speaker → voice/preset mapping. */
-export type CastMap = Record<string, string>;
+export interface DialogueSpeakerCast {
+  readonly voice?: string;
+  readonly mood?: HumorMood;
+}
+
+/** Explicit speaker → voice/preset/mood or structured cast entry. */
+export type CastEntry = string | DialogueSpeakerCast;
+export type CastMap = Record<string, CastEntry>;

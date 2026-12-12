@@ -13,7 +13,7 @@ Wrap text in curly-brace emotion tags to control prosody and voice routing. Each
 {joy}Great news!{/joy} But {calm}let me explain.{/calm}
 ```
 
-Eight emotions available: `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`.
+Thirteen emotions available: `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`, `deadpan`, `sarcastic`, `manic`, `smug`, `exasperated`.
 
 Emotions can be mixed across a sentence for nuanced delivery. Untagged text defaults to `neutral`. Unknown emotion names fall back to `neutral` with a warning.
 
@@ -38,7 +38,7 @@ Inline sound effects that play alongside speech:
 | `[pop]` | Short pop sound |
 | `[click]` | Button click |
 
-Enable SFX with `sfx: true` in `voice_speak` (on by default).
+Enable SFX with `sfx: true` in `voice_speak` (off by default). Speech stems are automatically normalized to `-18.0 LUFS` before SFX concatenation.
 
 ## Combining expression features
 

@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  48 voices &bull; 9 languages &bull; 5 presets &bull; 8 emotions &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
+  46 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; SSML-lite &bull; SFX tags &bull; multi-speaker dialogue<br>
   Swappable TTS backends. Guardrails built in. Ships as a single <code>npx</code> command.
 </p>
 
@@ -24,10 +24,10 @@
 
 - **原生 MCP 支持**：支持 stdio 传输，可与 Claude Desktop、Cursor 以及任何 MCP 客户端配合使用。
 - **5 个工具**：`voice_speak`、`voice_dialogue`、`voice_status`、`voice_interrupt`、`voice_inner_monologue`。
-- **48 种已批准的语音，9 种语言**：美式英语、英式英语、日语、普通话、西班牙语、法语、印地语、意大利语、巴西葡萄牙语。 预设选项：`narrator`（旁白）、`announcer`（播报员）、`whisper`（低语）、`storyteller`（故事讲述者）、`assistant`（助手）。
-- **情感标记**：通过 `[happy]...[/happy]` 形式添加 8 种情感。
+- **46 种已批准的语音，9 种语言**：美式英语、英式英语、日语、普通话、西班牙语、法语、印地语、意大利语、巴西葡萄牙语。 预设选项：`narrator`（旁白）、`announcer`（播报员）、`whisper`（低语）、`storyteller`（故事讲述者）、`assistant`（助手）。
+- **情感标记**：通过 `{joy}...{/joy}` 形式添加 13 种情感。
 - **简化版 SSML**：支持 `<break>`、`<emphasis>`、`<prosody>` 标签，但简化了 SSML 的复杂性。
-- **音效标签**：支持 `[ding]`、`[chime]`、`[whoosh]`、`[tada]`、`[error]`、`[click]` 等音效。
+- **音效标签**：支持 `[ding]`、`[chime]`、`[whoosh]`、`[tada]`、`[pop]`、`[click]` 等音效。
 - **多说话人对话**：支持 `Speaker: line` 格式，并自动进行角色分配和暂停。
 - **安全机制**：包括速率限制、并发信号量、请求超时、路径遍历保护、敏感信息脱敏等。
 - **可替换的后端**：支持 Mock（内置）、HTTP 代理、Python 桥接，或自定义后端。
@@ -130,7 +130,7 @@ category?:    "thinking"           # general | thinking | observation | debug
 
 ## 语音
 
-提供 48 种语音，涵盖 9 种语言。 语音的语言将自动从语音 ID 前缀推断，无需任何配置。
+提供 46 种语音，涵盖 9 种语言。 语音的语言将自动从语音 ID 前缀推断，无需任何配置。
 
 | 前缀 | 语言 |
 |--------|----------|
@@ -250,19 +250,18 @@ category?:    "thinking"           # general | thinking | observation | debug
 使用情感标签包裹文本以控制韵律：
 
 ```
-[happy]Great news![/happy] But [sad]I have to go.[/sad]
+{joy}Great news!{/joy} But {deadpan}zero assertions actually ran.{/deadpan}
 ```
 
-支持：`happy`（高兴）, `sad`（悲伤）, `angry`（生气）, `fearful`（恐惧）, `surprised`（惊讶）, `disgusted`（厌恶）, `calm`（平静）, `excited`（兴奋）
+支持： `neutral`, `serious`, `friendly`, `professional`, `calm`, `joy`, `urgent`, `whisper`, `deadpan`, `sarcastic`, `manic`, `smug`, `exasperated`
 
 ## 命令行标志
 
 | 旗帜 | 默认值 | 描述 |
 |------|---------|-------------|
-| `--artifact=path\ | base64` | `path` | 音频传输模式 |
+| `--artifact=path\|base64` | `path` | 音频传输模式 |
 | `--output-dir=<path>` | `<tmpdir>/voice-soundboard/` | 输出目录 |
-| `--backend=mock\ | http | `mock` | 后端选择 |
-| `--backend-url=<url>` | &mdash; | HTTP后端URL |
+| `--backend=mock\|http\|python` | `mock` | 后端选择 |
 | `--ambient` | 关闭 | 启用内部独白系统 |
 | `--max-concurrent=<n>` | `1` | 最大并发合成请求数 |
 | `--timeout=<ms>` | `20000` | 每个请求的超时时间 |

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-12
+
+### Added
+- **`ComedicVoiceDirective` v2 & Cross-Engine Prosody (`@mcptoolshop/voice-soundboard-core` 1.1.0):** Shared zero-dependency contract bridging `@mcptoolshop/sensor-humor` and `voice-soundboard-mcp` with reciprocal VITS `length_scale` ↔ Kokoro `speed` conversion, empirical VITS clarity clamps (`noise_scale ∈ [0.35, 0.78]`, `noise_w ∈ [0.40, 0.90]`), Piper ONNX voice alias resolution, slow-rate Kokoro sentence-chunk safety, and cross-linguistic Mandarin (`zf_*`/`zm_*`) tonal F0 protection.
+- **13 Public Emotions & 6 Humor Moods:** Added `deadpan`, `sarcastic`, `manic`, `smug`, and `exasperated` emotion spans across TypeScript (`PUBLIC_EMOTIONS`) and Python (`voice_soundboard.compiler.emotion`), plus first-class `mood`, `prosody`, `directive`, and structured `cast: { voice, mood }` support in `voice_speak` and `voice_dialogue`.
+- **Pure-TS ITU-R BS.1770-4 / EBU R128 (`-18.0 LUFS`) Stem Mastering:** Normalizes vocal WAV stems (`-18.0 LUFS`, `-1.0 dBTP` ceiling) prior to procedural `[ding]` / `[pop]` / `[tada]` SFX concatenation (`LOUDNESS_TARGETS["agent_speech"] = -18.0` in Python).
+- **CI Doc-Drift Gate (`scripts/check-doc-drift.mjs`):** Automated verification locking live voice count (`46`), emotion spans (`13`), SFX tags, and guardrail defaults across `README*.md`, `HANDBOOK.md`, and `site/`.
+
+### Security & Fixed
+- Fixed dropped `sfx` execution in `voice_speak`, added W3C percentage (`90%`, `+10%`, `-15%`) `<prosody rate>` parsing and real `<break>`/`<prosody>` synthesis execution in `runPlan`, wired `concat: true` in `voice_dialogue`, and dynamically bound `McpServer` version from `package.json`.
+- Hardened HTTP MCP mode (`127.0.0.1` default bind, DNS-rebinding `Host` guard, explicit `VOICE_SOUNDBOARD_ALLOWED_ORIGINS` replacing wildcard `*`, and timing-safe `VOICE_SOUNDBOARD_MCP_AUTH_TOKEN` Bearer auth).
+- Enforced `https://` for off-loopback `VOICE_SOUNDBOARD_TTS_TOKEN` HTTP backends, added `--redact-outbound` (`VOICE_SOUNDBOARD_REDACT_OUTBOUND=1`), added `escapeVoiceMarkup` + `10,000 ms` cumulative `<break>`/`[pause]` DoS cap, enforced POSIX `0700`/`0600` artifact permissions, and updated `SECURITY.md` & `PRIVACY.md` disclosures.
+
 ## [2.5.8] - 2026-12-08
 
 ### Security & Hardening

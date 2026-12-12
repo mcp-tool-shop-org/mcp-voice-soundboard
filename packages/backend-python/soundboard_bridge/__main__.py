@@ -90,6 +90,19 @@ def handle_synthesize(id: str, msg: dict) -> None:
     fmt = msg.get("format", "wav")
     output_dir = msg.get("output_dir")
     artifact_mode = msg.get("artifact_mode", "path")
+    mood = msg.get("mood")
+    prosody = msg.get("prosody") if isinstance(msg.get("prosody"), dict) else None
+
+    # Map mood -> emotion hint when voice_soundboard supports emotion=
+    mood_to_emotion = {
+        "dry": "deadpan",
+        "roast": "sarcastic",
+        "chaotic": "manic",
+        "cheeky": "smug",
+        "cynic": "exasperated",
+        "zoomer": "joy",
+    }
+    emotion_hint = mood_to_emotion.get(str(mood), None) if mood else None
 
     # Pass output_dir to engine init (only effective on first load)
     _load_engine(output_dir)
@@ -98,7 +111,15 @@ def handle_synthesize(id: str, msg: dict) -> None:
         return
 
     try:
-        result = _engine.speak(text, voice=voice, speed=speed)
+        speak_kwargs = {"voice": voice, "speed": speed}
+        if emotion_hint:
+            try:
+                import inspect
+                if "emotion" in inspect.signature(_engine.speak).parameters:
+                    speak_kwargs["emotion"] = emotion_hint
+            except Exception:
+                pass
+        result = _engine.speak(text, **speak_kwargs)
 
         if artifact_mode == "base64":
             import base64
@@ -131,6 +152,10 @@ def handle_synthesize(id: str, msg: dict) -> None:
                 if audio_path.parent.resolve() != dest_dir.resolve():
                     shutil.move(str(audio_path), str(dest))
                     audio_path = dest
+            try:
+                os.chmod(audio_path, 0o600)
+            except OSError:
+                pass
 
             _ok(
                 id,
