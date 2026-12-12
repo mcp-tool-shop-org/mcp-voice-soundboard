@@ -50,11 +50,20 @@ def ensure_deps():
 
 
 def download_file(url: str, dest: str):
-    """Download a file with progress."""
+    """Atomically download a file via a PID-scoped temp file so concurrent startups never see partial files."""
     import urllib.request
     filename = os.path.basename(dest)
+    tmp_dest = f"{dest}.{os.getpid()}.part"
     print(f"[bridge] Downloading {filename}...", file=sys.stderr)
-    urllib.request.urlretrieve(url, dest)
+    try:
+        urllib.request.urlretrieve(url, tmp_dest)
+        os.replace(tmp_dest, dest)
+    finally:
+        if os.path.exists(tmp_dest):
+            try:
+                os.remove(tmp_dest)
+            except OSError:
+                pass
     size_mb = os.path.getsize(dest) / (1024 * 1024)
     print(f"[bridge] Downloaded {filename} ({size_mb:.0f} MB)", file=sys.stderr)
 

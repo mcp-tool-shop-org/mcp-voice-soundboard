@@ -35,6 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      VOICE_SOUNDBOARD_DISABLE_AUTO_PIP: "1"
+      VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD: "1"
     strategy:
       matrix:
         node-version: ["20", "22", "24"]
