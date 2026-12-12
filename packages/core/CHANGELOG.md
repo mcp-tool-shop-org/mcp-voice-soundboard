@@ -2,7 +2,7 @@
 
 The full history of the repository, including the Python package, is in the [repository CHANGELOG](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/CHANGELOG.md).
 
-## [1.1.0] - 2026-12-12
+## [1.2.0] - 2026-12-12
 
 - Added `ComedicVoiceDirective` v2 (`comedic-voice-directive/v2`), `ProsodyEnvelope`, `HUMOR_MOODS`, `MOOD_ACOUSTIC_PROFILES`, reciprocal VITS ↔ Kokoro rate conversion, VITS consonant-clarity clamps, Mandarin (`zh`) tonal F0 protection, and `PIPER_TO_KOKORO_FALLBACK` voice alias resolution.
 - Expanded `PUBLIC_EMOTIONS` from 8 to 13 (`+ deadpan, sarcastic, manic, smug, exasperated`) and added structured `{ voice, mood }` `CastEntry` support in `parseDialogue`.

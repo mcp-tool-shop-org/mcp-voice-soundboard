@@ -2,7 +2,7 @@
 
 The full history of the repository, including the Python package, is in the [repository CHANGELOG](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/CHANGELOG.md).
 
-## [1.1.0] - 2026-12-12
+## [1.2.0] - 2026-12-12
 
 - Wired `mood`, `prosody`, `directive` (`ComedicVoiceDirective` v2), two-rate setup→punchline timing, `-18.0 LUFS` stem normalization, and `sfx` tag interleaving in `voice_speak`.
 - Wired structured `{ voice, mood }` cast entries, `mood`, `sfx`, and `concat` output generation in `voice_dialogue`, and bound `McpServer` version dynamically from `package.json`.

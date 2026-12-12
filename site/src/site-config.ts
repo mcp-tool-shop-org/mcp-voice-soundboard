@@ -3,7 +3,7 @@ import type { SiteConfig } from '@mcptoolshop/site-theme';
 export const config: SiteConfig = {
   title: 'MCP Voice Soundboard',
   description: 'Text-to-speech MCP server — 46 voices, 9 languages, 5 presets, 13 emotions, 6 humor moods, -18 LUFS mastering, SSML-lite, multi-speaker dialogue, SFX tags, and built-in guardrails.',
-  logoBadge: 'v1.1',
+  logoBadge: 'v1.2',
   brandName: 'MCP Voice Soundboard',
   repoUrl: 'https://github.com/mcp-tool-shop-org/mcp-voice-soundboard',
   footerText: 'MIT Licensed — built by <a href="https://mcp-tool-shop.github.io/" style="color:var(--color-muted);text-decoration:underline">MCP Tool Shop</a>',

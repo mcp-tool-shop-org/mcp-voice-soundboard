@@ -81,9 +81,9 @@ const __serverDirname = dirname(fileURLToPath(import.meta.url));
 const SERVER_VERSION: string = (() => {
   try {
     const raw = readFileSync(resolve(__serverDirname, "..", "package.json"), "utf-8");
-    return (JSON.parse(raw) as { version?: string }).version ?? "1.1.0";
+    return (JSON.parse(raw) as { version?: string }).version ?? "1.2.0";
   } catch {
-    return "1.1.0";
+    return "1.2.0";
   }
 })();
 

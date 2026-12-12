@@ -4,10 +4,10 @@
 
 | Package | Version | Supported |
 |---------|---------|-----------|
-| `voice-soundboard` (PyPI) | 2.6.x | Yes |
-| `@mcptoolshop/voice-soundboard-core` (npm) | 1.1.x | Yes |
-| `@mcptoolshop/voice-soundboard-mcp` (npm) | 1.1.x | Yes |
-| `< 2.6.0` / `< 1.1.0` | Legacy | Security fixes land on 2.6.x / 1.1.x |
+| `voice-soundboard` (PyPI) | 2.5.x | Yes |
+| `@mcptoolshop/voice-soundboard-core` (npm) | 1.2.x | Yes |
+| `@mcptoolshop/voice-soundboard-mcp` (npm) | 1.2.x | Yes |
+| `< 2.5.9` / `< 1.2.0` | Legacy | Security fixes land on 2.5.x / 1.2.x |
 
 ## Reporting a Vulnerability
 
