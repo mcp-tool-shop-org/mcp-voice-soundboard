@@ -85,8 +85,9 @@ export function resolveVoiceOrPreset(
     };
   }
 
-  // 2. Direct approved Kokoro voice ID
-  const voice = getVoice(trimmed);
+  // 2. Direct approved Kokoro voice ID (plus legacy jf_nezuko -> v1.0 jf_nezumi compatibility alias)
+  const canonicalId = trimmed === "jf_nezuko" ? "jf_nezumi" : trimmed;
+  const voice = getVoice(canonicalId);
   if (voice) {
     return { voice, speed: speedOverride ?? 1.0, source: "voice" };
   }

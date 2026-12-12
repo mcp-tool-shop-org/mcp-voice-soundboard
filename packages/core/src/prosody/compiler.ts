@@ -41,7 +41,7 @@ export const MOOD_ACOUSTIC_PROFILES: Readonly<Record<HumorMood, MoodAcousticProf
   dry: {
     mood: "dry",
     kokoroVoice: "bm_george",
-    kokoroFallbackVoice: "bf_emma",
+    kokoroFallbackVoice: "bm_fable",
     baseSpeed: 0.909,
     setupSpeed: 0.94,
     punchlineSpeed: 0.88,
@@ -61,7 +61,7 @@ export const MOOD_ACOUSTIC_PROFILES: Readonly<Record<HumorMood, MoodAcousticProf
   roast: {
     mood: "roast",
     kokoroVoice: "am_fenrir",
-    kokoroFallbackVoice: "af_jessica",
+    kokoroFallbackVoice: "am_puck",
     baseSpeed: 1.02,
     setupSpeed: 1.02,
     punchlineSpeed: 0.92,
@@ -80,8 +80,8 @@ export const MOOD_ACOUSTIC_PROFILES: Readonly<Record<HumorMood, MoodAcousticProf
   },
   chaotic: {
     mood: "chaotic",
-    kokoroVoice: "am_puck",
-    kokoroFallbackVoice: "af_sky",
+    kokoroVoice: "af_bella",
+    kokoroFallbackVoice: "af_nicole",
     baseSpeed: 1.22,
     setupSpeed: 1.18,
     punchlineSpeed: 1.28,
@@ -100,8 +100,8 @@ export const MOOD_ACOUSTIC_PROFILES: Readonly<Record<HumorMood, MoodAcousticProf
   },
   cheeky: {
     mood: "cheeky",
-    kokoroVoice: "bf_alice",
-    kokoroFallbackVoice: "af_bella",
+    kokoroVoice: "bf_emma",
+    kokoroFallbackVoice: "bf_isabella",
     baseSpeed: 1.053,
     setupSpeed: 1.05,
     punchlineSpeed: 0.96,
@@ -130,7 +130,7 @@ export const MOOD_ACOUSTIC_PROFILES: Readonly<Record<HumorMood, MoodAcousticProf
     prePunchBeatMs: 650,
     emotionSpan: "exasperated",
     piper: {
-      voice: "en_GB-alan-medium",
+      voice: "en_US-norman-medium",
       lengthScale: 1.16,
       noiseScale: 0.48,
       noiseW: 0.55,
@@ -140,8 +140,8 @@ export const MOOD_ACOUSTIC_PROFILES: Readonly<Record<HumorMood, MoodAcousticProf
   },
   zoomer: {
     mood: "zoomer",
-    kokoroVoice: "af_kore",
-    kokoroFallbackVoice: "am_liam",
+    kokoroVoice: "af_heart",
+    kokoroFallbackVoice: "af_kore",
     baseSpeed: 1.19,
     setupSpeed: 1.22,
     punchlineSpeed: 1.08,
@@ -150,7 +150,7 @@ export const MOOD_ACOUSTIC_PROFILES: Readonly<Record<HumorMood, MoodAcousticProf
     prePunchBeatMs: 240,
     emotionSpan: "manic",
     piper: {
-      voice: "en_US-lessac-high",
+      voice: "en_US-kristin-medium",
       lengthScale: 0.84,
       noiseScale: 0.75,
       noiseW: 0.88,
@@ -177,24 +177,52 @@ export const MOOD_TO_KOKORO_VOICE: Readonly<Record<HumorMood, string>> = Object.
 export const PIPER_TO_KOKORO_FALLBACK: Readonly<Record<string, string>> = Object.freeze({
   "en_gb-alan-medium": "bm_george",
   "en_gb_alan_medium": "bm_george",
-  "en_gb-alba-medium": "bf_emma",
-  "en_gb_alba_medium": "bf_emma",
-  "en_gb-cori-high": "bf_alice",
-  "en_gb_cori_high": "bf_alice",
-  "en_gb-northern_english_male-medium": "bm_lewis",
-  "en_gb_northern_english_male_medium": "bm_lewis",
+  "en_gb-alba-medium": "bf_isabella",
+  "en_gb_alba_medium": "bf_isabella",
+  "en_gb-cori-high": "bf_emma",
+  "en_gb_cori_high": "bf_emma",
+  "en_gb-cori-medium": "bf_emma",
+  "en_gb_cori_medium": "bf_emma",
+  "en_gb-jenny_dioco-medium": "bf_lily",
+  "en_gb_jenny_dioco_medium": "bf_lily",
+  "en_gb-northern_english_male-medium": "bm_daniel",
+  "en_gb_northern_english_male_medium": "bm_daniel",
   "en_us-ryan-high": "am_fenrir",
   "en_us_ryan_high": "am_fenrir",
   "en_us-ryan-medium": "am_michael",
   "en_us_ryan_medium": "am_michael",
-  "en_us-lessac-high": "am_puck",
-  "en_us_lessac_high": "am_puck",
+  "en_us-norman-medium": "am_michael",
+  "en_us_norman_medium": "am_michael",
+  "en_us-hfc_male-medium": "am_michael",
+  "en_us_hfc_male_medium": "am_michael",
+  "en_us-lessac-high": "af_bella",
+  "en_us_lessac_high": "af_bella",
   "en_us-lessac-medium": "af_bella",
   "en_us_lessac_medium": "af_bella",
-  "en_us-amy-medium": "af_jessica",
-  "en_us_amy_medium": "af_jessica",
-  "en_us-libritts-high": "af_sarah",
-  "en_us_libritts_high": "af_sarah",
+  "en_us-ljspeech-high": "af_bella",
+  "en_us_ljspeech_high": "af_bella",
+  "en_us-kristin-medium": "af_heart",
+  "en_us_kristin_medium": "af_heart",
+  "en_us-hfc_female-medium": "af_heart",
+  "en_us_hfc_female_medium": "af_heart",
+  "en_us-bryce-medium": "am_puck",
+  "en_us_bryce_medium": "am_puck",
+  "en_us-joe-medium": "am_puck",
+  "en_us_joe_medium": "am_puck",
+  "en_us-john-medium": "am_puck",
+  "en_us_john_medium": "am_puck",
+  "en_us-sam-medium": "am_echo",
+  "en_us_sam_medium": "am_echo",
+  "en_us-reza_ibrahim-medium": "am_echo",
+  "en_us_reza_ibrahim_medium": "am_echo",
+  "en_us-kathleen-medium": "af_nicole",
+  "en_us_kathleen_medium": "af_nicole",
+  "en_us-amy-medium": "af_nova",
+  "en_us_amy_medium": "af_nova",
+  "en_us-libritts-high": "af_alloy",
+  "en_us_libritts_high": "af_alloy",
+  "en_us-libritts_r-medium": "af_alloy",
+  "en_us_libritts_r_medium": "af_alloy",
 });
 
 /**
@@ -211,7 +239,7 @@ export function resolvePiperToKokoro(voiceId: string): string | null {
     return "bm_george";
   }
   if (/^en[-_]us[-_][a-z0-9_-]+(?:-(?:low|medium|high|x_low))?$/.test(lower)) {
-    return "af_jessica";
+    return "af_heart";
   }
   if (/^ja[-_]jp[-_][a-z0-9_-]+$/.test(lower)) return "jf_alpha";
   if (/^zh[-_]cn[-_][a-z0-9_-]+$/.test(lower)) return "zf_xiaobei";

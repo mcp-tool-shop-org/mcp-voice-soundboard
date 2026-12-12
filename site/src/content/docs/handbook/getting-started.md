@@ -66,7 +66,7 @@ The `narrator` preset uses the `bm_george` voice at 0.95x speed — a calm docum
 
 ## What ships in the box
 
-- 46 approved voices across 9 languages (plus Piper ONNX voice alias fallback)
+- 52 approved voices across 9 languages (plus Piper ONNX voice alias fallback)
 - 5 curated presets (narrator, announcer, whisper, storyteller, assistant) + 6 humor moods
 - 13 emotion spans for prosody and voice routing
 - SSML-lite support for timing and emphasis

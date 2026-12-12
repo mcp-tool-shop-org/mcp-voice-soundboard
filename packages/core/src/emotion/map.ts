@@ -24,7 +24,7 @@ export const EMOTION_MAP: Readonly<Record<Emotion, EmotionMapEntry>> = {
   deadpan:      { preset: "narrator",    voiceId: "bm_george",  speed: 0.91 },
   sarcastic:    { preset: undefined,     voiceId: "am_fenrir",  speed: 0.88 },
   manic:        { preset: undefined,     voiceId: "am_puck",    speed: 1.22 },
-  smug:         { preset: undefined,     voiceId: "bf_alice",   speed: 1.05 },
+  smug:         { preset: undefined,     voiceId: "bf_emma",    speed: 1.04 },
   exasperated:  { preset: undefined,     voiceId: "am_michael", speed: 0.86 },
 };
 

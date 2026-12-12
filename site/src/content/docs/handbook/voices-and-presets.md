@@ -1,6 +1,6 @@
 ---
 title: Voices & Presets
-description: 46 voices across 9 languages, plus 5 curated presets and 6 humor moods.
+description: 52 voices across 9 languages, plus 5 curated presets and 6 humor moods.
 sidebar:
   order: 3
 ---
@@ -37,11 +37,11 @@ Six humor presets are also available for sensor-humor integration. Use the `mood
 
 ## Voice catalog highlights
 
-**English (American)** — 14 voices including Aoede (musical), Bella (warm), Heart (caring), Jessica (professional), Eric (confident), Fenrir (powerful), Puck (playful).
+**English (American)** — 18 voices including Aoede (musical), Bella (warm), Heart (caring), Jessica (professional), Eric (confident), Fenrir (powerful), Puck (playful).
 
-**English (British)** — 6 voices including Alice (proper), Emma (refined), Fable (storytelling), George (authoritative).
+**English (British)** — 8 voices including Alice (proper), Emma (refined), Fable (storytelling), George (authoritative).
 
-**Japanese** — 5 voices including Alpha (clear), Gongitsune (storytelling), Nezuko (gentle).
+**Japanese** — 5 voices including Alpha (clear), Gongitsune (storytelling), Nezumi (gentle).
 
 **Mandarin Chinese** — 8 voices including Xiaobei (bright), Yunjian (authoritative), Yunxi (friendly).
 

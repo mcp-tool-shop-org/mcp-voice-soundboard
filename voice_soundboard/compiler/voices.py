@@ -54,10 +54,50 @@ VOICES: dict[str, VoiceInfo] = {
     "bf_lily": VoiceInfo("bf_lily", "Lily", "female", "british", "gentle"),
 
     # British Male
-    "bm_daniel": VoiceInfo("bm_daniel", "Daniel", "male", "british", "sophisticated"),
-    "bm_fable": VoiceInfo("bm_fable", "Fable", "male", "british", "storytelling"),
-    "bm_george": VoiceInfo("bm_george", "George", "male", "british", "authoritative"),
-    "bm_lewis": VoiceInfo("bm_lewis", "Lewis", "male", "british", "friendly"),
+    "bm_daniel": VoiceInfo("bm_daniel", "Daniel", "male", "british", "sophisticated", "en-gb"),
+    "bm_fable": VoiceInfo("bm_fable", "Fable", "male", "british", "storytelling", "en-gb"),
+    "bm_george": VoiceInfo("bm_george", "George", "male", "british", "authoritative", "en-gb"),
+    "bm_lewis": VoiceInfo("bm_lewis", "Lewis", "male", "british", "friendly", "en-gb"),
+
+    # Japanese (Kokoro v1.0 / v1.1)
+    "jf_alpha": VoiceInfo("jf_alpha", "Alpha", "female", "japanese", "clear", "ja"),
+    "jf_gongitsune": VoiceInfo("jf_gongitsune", "Gongitsune", "female", "japanese", "storytelling", "ja"),
+    "jf_nezumi": VoiceInfo("jf_nezumi", "Nezumi", "female", "japanese", "gentle", "ja"),
+    "jf_tebukuro": VoiceInfo("jf_tebukuro", "Tebukuro", "female", "japanese", "warm", "ja"),
+    "jm_kumo": VoiceInfo("jm_kumo", "Kumo", "male", "japanese", "calm", "ja"),
+
+    # Mandarin Chinese
+    "zf_xiaobei": VoiceInfo("zf_xiaobei", "Xiaobei", "female", "chinese", "bright", "zh"),
+    "zf_xiaoni": VoiceInfo("zf_xiaoni", "Xiaoni", "female", "chinese", "gentle", "zh"),
+    "zf_xiaoxiao": VoiceInfo("zf_xiaoxiao", "Xiaoxiao", "female", "chinese", "clear", "zh"),
+    "zf_xiaoyi": VoiceInfo("zf_xiaoyi", "Xiaoyi", "female", "chinese", "warm", "zh"),
+    "zm_yunjian": VoiceInfo("zm_yunjian", "Yunjian", "male", "chinese", "authoritative", "zh"),
+    "zm_yunxi": VoiceInfo("zm_yunxi", "Yunxi", "male", "chinese", "friendly", "zh"),
+    "zm_yunxia": VoiceInfo("zm_yunxia", "Yunxia", "male", "chinese", "calm", "zh"),
+    "zm_yunyang": VoiceInfo("zm_yunyang", "Yunyang", "male", "chinese", "confident", "zh"),
+
+    # Spanish
+    "ef_dora": VoiceInfo("ef_dora", "Dora", "female", "spanish", "warm", "es"),
+    "em_alex": VoiceInfo("em_alex", "Alex", "male", "spanish", "confident", "es"),
+    "em_santa": VoiceInfo("em_santa", "Santa", "male", "spanish", "jolly", "es"),
+
+    # French
+    "ff_siwis": VoiceInfo("ff_siwis", "Siwis", "female", "french", "refined", "fr"),
+
+    # Hindi
+    "hf_alpha": VoiceInfo("hf_alpha", "Alpha", "female", "hindi", "clear", "hi"),
+    "hf_beta": VoiceInfo("hf_beta", "Beta", "female", "hindi", "warm", "hi"),
+    "hm_omega": VoiceInfo("hm_omega", "Omega", "male", "hindi", "deep", "hi"),
+    "hm_psi": VoiceInfo("hm_psi", "Psi", "male", "hindi", "calm", "hi"),
+
+    # Italian
+    "if_sara": VoiceInfo("if_sara", "Sara", "female", "italian", "warm", "it"),
+    "im_nicola": VoiceInfo("im_nicola", "Nicola", "male", "italian", "confident", "it"),
+
+    # Brazilian Portuguese
+    "pf_dora": VoiceInfo("pf_dora", "Dora", "female", "portuguese", "warm", "pt-br"),
+    "pm_alex": VoiceInfo("pm_alex", "Alex", "male", "portuguese", "confident", "pt-br"),
+    "pm_santa": VoiceInfo("pm_santa", "Santa", "male", "portuguese", "jolly", "pt-br"),
 }
 
 

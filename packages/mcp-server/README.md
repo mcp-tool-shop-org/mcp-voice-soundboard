@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  46 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; -18 LUFS mastering &bull; SSML-lite &bull; sound effects &bull; multi-speaker dialogue
+  52 voices &bull; 9 languages &bull; 5 presets &bull; 13 emotions &bull; 6 humor moods &bull; -18 LUFS mastering &bull; SSML-lite &bull; sound effects &bull; multi-speaker dialogue
 </p>
 
 Give an agent a voice. Claude Desktop, Cursor or any MCP client can speak a line, perform a scripted dialogue between several speakers, and drop a chime where it belongs. Speech comes from **Kokoro-82M** (Apache-2.0) through **kokoro-onnx**, so it runs on your own machine with no account and no API key. Every request passes the same guardrails: rate limits, one synthesis at a time, timeouts, a sandboxed output folder and redaction of secrets.
@@ -115,7 +115,7 @@ Each emotion maps to a voice and speed. For example, `joy` uses `am_eric` at 1.0
 
 ## Voices
 
-46 voices in 9 languages. The language follows from the voice ID's prefix, so there's nothing to configure. The default voice is `bm_george`.
+52 voices in 9 languages. The language follows from the voice ID's prefix, so there's nothing to configure. The default voice is `bm_george`.
 
 ### Presets
 
@@ -127,18 +127,22 @@ Each emotion maps to a voice and speed. For example, `joy` uses `am_eric` at 1.0
 | `storyteller` | `bf_emma` | 0.9 | Expressive, varied pacing |
 | `whisper` | `af_sky` | 0.85 | Soft, intimate, gentle |
 
-#### English (American) (14)
+#### English (American) (18)
 
 | Voice | Name | Gender | Style |
 |---|---|---|---|
+| `af_alloy` | Alloy | female | balanced |
 | `af_aoede` | Aoede | female | musical |
 | `af_bella` | Bella | female | warm |
 | `af_heart` | Heart | female | caring |
 | `af_jessica` | Jessica | female | professional |
 | `af_kore` | Kore | female | youthful |
 | `af_nicole` | Nicole | female | soft |
+| `af_nova` | Nova | female | bright |
+| `af_river` | River | female | calm |
 | `af_sarah` | Sarah | female | clear |
 | `af_sky` | Sky | female | airy |
+| `am_echo` | Echo | male | resonant |
 | `am_eric` | Eric | male | confident |
 | `am_fenrir` | Fenrir | male | powerful |
 | `am_liam` | Liam | male | friendly |
@@ -146,13 +150,15 @@ Each emotion maps to a voice and speed. For example, `joy` uses `am_eric` at 1.0
 | `am_onyx` | Onyx | male | smooth |
 | `am_puck` | Puck | male | playful |
 
-#### English (British) (6)
+#### English (British) (8)
 
 | Voice | Name | Gender | Style |
 |---|---|---|---|
 | `bf_alice` | Alice | female | proper |
 | `bf_emma` | Emma | female | refined |
 | `bf_isabella` | Isabella | female | warm |
+| `bf_lily` | Lily | female | gentle |
+| `bm_daniel` | Daniel | male | sophisticated |
 | `bm_fable` | Fable | male | storytelling |
 | `bm_george` | George | male | authoritative |
 | `bm_lewis` | Lewis | male | friendly |
@@ -163,7 +169,7 @@ Each emotion maps to a voice and speed. For example, `joy` uses `am_eric` at 1.0
 |---|---|---|---|
 | `jf_alpha` | Alpha | female | clear |
 | `jf_gongitsune` | Gongitsune | female | storytelling |
-| `jf_nezuko` | Nezuko | female | gentle |
+| `jf_nezumi` | Nezumi | female | gentle |
 | `jf_tebukuro` | Tebukuro | female | warm |
 | `jm_kumo` | Kumo | male | calm |
 

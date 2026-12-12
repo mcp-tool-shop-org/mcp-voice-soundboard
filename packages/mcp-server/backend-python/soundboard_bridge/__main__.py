@@ -25,7 +25,7 @@ import struct
 import os
 
 
-GITHUB_RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0"
+GITHUB_RELEASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1"
 MODEL_FILE = "kokoro-v1.0.onnx"
 VOICES_FILE = "voices-v1.0.bin"
 
@@ -152,7 +152,9 @@ def main():
         elif op == "synthesize":
             try:
                 text = msg.get("text", "")
-                voice = msg.get("voice", "af_bella")
+                voice = msg.get("voice", "bm_george")
+                if voice == "jf_nezuko":
+                    voice = "jf_nezumi"
                 speed = float(msg.get("speed", 1.0))
                 artifact_mode = msg.get("artifact_mode", "base64")
                 prosody = msg.get("prosody") if isinstance(msg.get("prosody"), dict) else None

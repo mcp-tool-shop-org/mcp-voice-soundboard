@@ -23,8 +23,8 @@ const expectedEmotionCount = coreMod.PUBLIC_EMOTIONS.length;
 const expectedMaxConcurrent = coreMod.SHIP_LIMITS.maxConcurrentSynth;
 const expectedTimeoutMs = coreMod.SHIP_LIMITS.requestTimeoutMs;
 
-if (expectedVoiceCount !== 46) {
-  throw new Error(`Expected VOICES.size === 46, got ${expectedVoiceCount}`);
+if (expectedVoiceCount !== 52) {
+  throw new Error(`Expected VOICES.size === 52, got ${expectedVoiceCount}`);
 }
 if (expectedEmotionCount !== 13) {
   throw new Error(`Expected PUBLIC_EMOTIONS.length === 13, got ${expectedEmotionCount}`);
@@ -69,8 +69,10 @@ const docFiles = [
 ];
 
 const FORBIDDEN_PATTERNS = [
-  { re: /\b48\s+(?:approved\s+)?voices\b/i, reason: "Stale '48 voices' count (live roster is 46 voices)" },
-  { re: /\b12\s+(?:approved\s+)?voices\b/i, reason: "Stale '12 voices' count (live roster is 46 voices)" },
+  { re: /\b46\s+(?:approved\s+)?voices\b/i, reason: "Stale '46 voices' count (live roster is 52 voices)" },
+  { re: /\b48\s+(?:approved\s+)?voices\b/i, reason: "Stale '48 voices' count (live roster is 52 voices)" },
+  { re: /\b12\s+(?:approved\s+)?voices\b/i, reason: "Stale '12 voices' count (live roster is 52 voices)" },
+  { re: /\bjf_nezuko\b/, reason: "Stale pre-v1.0 Japanese voice 'jf_nezuko' (Kokoro v1.0/v1.1 is 'jf_nezumi')" },
   { re: /\[happy\]|\[\/happy\]|\[excited\]|\[\/excited\]|\[calm\]|\[\/calm\]/i, reason: "Invalid square-bracket emotion tag (use curly-brace {joy}...{/joy})" },
   { re: /`\[error\]`|\[error\],\s*\[click\]/, reason: "Nonexistent [error] SFX tag (valid SFX: ding, chime, whoosh, click, pop, tada)" },
   { re: /@mcp-tool-shop\//, reason: "Typo npm scope '@mcp-tool-shop/' (must be '@mcptoolshop/')" },
