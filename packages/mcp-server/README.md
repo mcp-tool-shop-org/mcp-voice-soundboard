@@ -38,6 +38,22 @@ Add it to your MCP client, for example `claude_desktop_config.json`:
 
 The server speaks MCP over stdio. Set `PORT` to serve it over HTTP instead.
 
+### Progressive semantic gateway (`tool-compass` v2.6.0+)
+
+Pair Voice Soundboard with sibling studio servers behind a single [`@mcptoolshop/tool-compass`](https://www.npmjs.com/package/@mcptoolshop/tool-compass) semantic gateway:
+
+```bash
+# Generate compass_config.json (presets: jam-studio | creative-worlds | solo | full-studio)
+npx -y @mcptoolshop/voice-soundboard-mcp compass --out compass_config.json
+
+# Emit an MCP client snippet (claude | antigravity | cursor | vscode)
+npx -y @mcptoolshop/voice-soundboard-mcp compass \
+  --mode jam-studio \
+  --embedder npu \
+  --out compass_config.json \
+  --client claude
+```
+
 ## Where the speech comes from
 
 The server picks a backend when it starts and logs which one:

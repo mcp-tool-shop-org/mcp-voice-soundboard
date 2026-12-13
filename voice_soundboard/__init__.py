@@ -173,6 +173,13 @@ from voice_soundboard.compiler.voices import VOICES, PRESETS
 # v2.1: Batch synthesis
 from voice_soundboard.runtime.batch import batch_synthesize
 
+# v2.5.10: Tool Compass progressive semantic gateway builders
+from voice_soundboard.compass import (
+    build_compass_config,
+    build_compass_client_config,
+    write_compass_config_file,
+)
+
 __all__ = [
     # Version
     "__version__",
@@ -187,6 +194,10 @@ __all__ = [
     "PRESETS",
     # v2.1
     "batch_synthesize",
+    # v2.5.10
+    "build_compass_config",
+    "build_compass_client_config",
+    "write_compass_config_file",
 ]
 
 # v2.4 Submodules (lazy import for performance)

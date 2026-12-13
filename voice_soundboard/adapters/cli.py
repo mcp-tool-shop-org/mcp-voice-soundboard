@@ -60,6 +60,73 @@ def main(args: list[str] | None = None) -> int:
     
     # version command
     subparsers.add_parser("version", help="Show version")
+
+    # compass command (v2.5.10+: Tool Compass v2.6.0+ progressive semantic gateway)
+    compass_parser = subparsers.add_parser(
+        "compass",
+        help="Generate Tool Compass (v2.6.0+) gateway or MCP client config",
+    )
+    compass_parser.add_argument(
+        "--mode",
+        default="jam-studio",
+        help="Preset server bundle: jam-studio | creative-worlds | solo | full-studio (default: jam-studio)",
+    )
+    compass_parser.add_argument(
+        "--servers",
+        help="Comma-separated server subset overriding --mode (voice,jam,humor,storyboard,world,intern,knowledge,polyglot)",
+    )
+    compass_parser.add_argument(
+        "--embedder",
+        default="ollama",
+        help="Embedding backend: ollama | npu | openai-compatible | hash (default: ollama)",
+    )
+    compass_parser.add_argument("--embed-url", help="Override embedding endpoint URL")
+    compass_parser.add_argument("--embed-model", help="Override embedding model name")
+    compass_parser.add_argument(
+        "--inline-schemas",
+        type=int,
+        default=2,
+        help="Top-N compass() matches with inlined schemas (0..10, default: 2)",
+    )
+    compass_parser.add_argument(
+        "--local",
+        action="store_true",
+        help="Point voice backend at local packages/mcp-server/dist/cli.js via node",
+    )
+    compass_parser.add_argument(
+        "--local-server-path",
+        help="Explicit path to local cli.js (implies --local)",
+    )
+    compass_parser.add_argument(
+        "--tts-url",
+        help="Set VOICE_SOUNDBOARD_TTS_URL in voice backend env",
+    )
+    compass_parser.add_argument(
+        "--voice-backend",
+        help="Append --backend=<http|python|mock|none> to voice backend args",
+    )
+    compass_parser.add_argument(
+        "--out",
+        help="Atomically write BOM-free UTF-8 compass_config.json to disk",
+    )
+    compass_parser.add_argument(
+        "--client",
+        help="Print MCP client config snippet: claude | antigravity | cursor | vscode",
+    )
+    compass_parser.add_argument(
+        "--runner",
+        default="npx",
+        help="Gateway launcher for --client: npx | uvx | python | docker (default: npx)",
+    )
+    compass_parser.add_argument(
+        "--config-path",
+        help="TOOL_COMPASS_CONFIG path for --client (default: --out path or ./compass_config.json)",
+    )
+    compass_parser.add_argument(
+        "--server-name",
+        default="tool-compass",
+        help="Server key for --client (default: tool-compass)",
+    )
     
     parsed = parser.parse_args(args)
     
@@ -86,7 +153,10 @@ def main(args: list[str] | None = None) -> int:
     
     if parsed.command == "validate-assets":
         return _cmd_validate_assets(parsed)
-    
+
+    if parsed.command == "compass":
+        return _cmd_compass(parsed)
+
     return 1
 
 
@@ -227,6 +297,59 @@ def _cmd_validate_assets(args: argparse.Namespace) -> int:
     print(f"Passed: {passed}, Failed: {failed}, Fixed: {fixed}")
     
     return 0 if failed == 0 else 1
+
+
+def _cmd_compass(args: argparse.Namespace) -> int:
+    """Generate Tool Compass (v2.6.0+) gateway config or MCP client snippet."""
+    import json
+    from voice_soundboard.compass import (
+        CompassOptionError,
+        build_compass_client_config,
+        build_compass_config,
+        write_compass_config_file,
+    )
+
+    try:
+        servers = args.servers.split(",") if args.servers is not None else None
+        gateway_cfg = build_compass_config(
+            mode=args.mode,
+            servers=servers,
+            embedder=args.embedder,
+            embed_url=args.embed_url,
+            embed_model=args.embed_model,
+            inline_schemas_top_n=args.inline_schemas,
+            local=bool(args.local),
+            local_server_path=args.local_server_path,
+            tts_url=args.tts_url,
+            voice_backend=args.voice_backend,
+        )
+
+        written_path: str | None = None
+        if args.out:
+            written_path = write_compass_config_file(args.out, gateway_cfg)
+
+        resolved_config_path = args.config_path or written_path or "./compass_config.json"
+
+        if args.client:
+            snippet = build_compass_client_config(
+                client=args.client,
+                runner=args.runner,
+                config_path=resolved_config_path,
+                server_name=args.server_name,
+            )
+            print(json.dumps(snippet, indent=2))
+            return 0
+
+        if written_path:
+            backends_csv = ", ".join(gateway_cfg["backends"].keys())
+            print(f"Wrote Tool Compass config ({backends_csv}) to {written_path}")
+            return 0
+
+        print(json.dumps(gateway_cfg, indent=2))
+        return 0
+    except CompassOptionError as err:
+        print(f"voice-soundboard: {err}", file=sys.stderr)
+        return 1
 
 
 def _play_audio(path: Path) -> None:

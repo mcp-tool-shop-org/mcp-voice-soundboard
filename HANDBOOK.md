@@ -74,6 +74,16 @@ Point your MCP config at the built CLI:
 }
 ```
 
+### Option 4: Progressive Discovery via Tool Compass (`v2.6.0+`)
+
+If you combine Voice Soundboard with large multi-tool servers (`@mcptoolshop/ai-jam-sessions`, `@mcptoolshop/sensor-humor`, `@storyboard-os/mcp`, `@world-forge/mcp`, `ollama-intern-mcp`, `@mcptoolshop/repo-knowledge`, `@mcptoolshop/polyglot-mcp`), generate a `compass_config.json` manifest and client config for `@mcptoolshop/tool-compass`:
+
+```bash
+voice-soundboard-mcp compass --mode jam-studio --out compass_config.json --client claude
+```
+
+Supported `--mode` bundles: `jam-studio` (default: `voice`, `jam`, `humor`), `creative-worlds` (`voice`, `storyboard`, `world`, `humor`, `intern`), `solo` (`voice`), and `full-studio` (all 8 studio servers). Supported `--embedder` backends: `ollama` (default), `npu` (`127.0.0.1:11491`, `bge-base-en-v1.5`), `openai-compatible`, and `hash`.
+
 ---
 
 ## Features

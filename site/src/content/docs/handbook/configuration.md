@@ -19,6 +19,23 @@ sidebar:
 | `--host=<addr>` | `127.0.0.1` | HTTP bind host when `PORT` is set |
 | `--redact-outbound` | off | Scrub secrets/PII before sending text to HTTP TTS backends |
 
+## Tool Compass subcommand (`voice-soundboard-mcp compass`)
+
+Generate a `compass_config.json` manifest matching `CompassConfig.from_dict()` (`tool-compass >= 2.6.0`) or print an MCP client snippet:
+
+| Flag | Default | Description |
+|------|---------|-------------|
+| `--mode <preset>` | `jam-studio` | `jam-studio` (`voice`, `jam`, `humor`), `creative-worlds` (`voice`, `storyboard`, `world`, `humor`, `intern`), `solo` (`voice`), or `full-studio` (all 8) |
+| `--servers <csv>` | — | Explicit server subset overriding `--mode` (`voice,jam,humor,storyboard,world,intern,knowledge,polyglot`) |
+| `--embedder <backend>` | `ollama` | `ollama` (`nomic-embed-text`), `npu` (`127.0.0.1:11491`, `bge-base-en-v1.5`), `openai-compatible`, or `hash` |
+| `--inline-schemas <0..10>` | `2` | Top-N `compass()` matches that inline full JSON schemas automatically |
+| `--local` | off | Point `voice` backend at local `dist/cli.js` via `node` |
+| `--tts-url <url>` | — | Set `VOICE_SOUNDBOARD_TTS_URL` in `backends.voice.env` |
+| `--out <file.json>` | — | Atomically write BOM-free UTF-8 `compass_config.json` |
+| `--client <client>` | — | Emit MCP client config (`claude`, `antigravity`, `cursor`, or `vscode`) |
+| `--runner <runner>` | `npx` | Gateway launcher for `--client` (`npx`, `uvx`, `python`, or `docker`) |
+| `--config-path <path>` | `./compass_config.json` | `TOOL_COMPASS_CONFIG` path for `--client` |
+
 ## Environment variables
 
 Environment variables have lower precedence than explicit CLI flags.

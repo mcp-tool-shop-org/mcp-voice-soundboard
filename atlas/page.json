@@ -45,81 +45,44 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 9,
+      "added": 4,
       "assigned": 0,
-      "changed": 63,
+      "changed": 48,
       "moved": 0,
-      "parts": 8,
+      "parts": 9,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-added",
-        "sentence": "scripts now imports core.",
-        "subjects": [
-          "scripts",
-          "core"
-        ]
-      },
-      {
         "kind": "door",
-        "sentence": "CI now also runs packages/mcp-server/tests/prosody-security-e2e.test.ts and scripts/check-doc-drift.mjs.",
+        "sentence": "CI now also runs packages/mcp-server/tests/compass.test.ts and tests/test_compass.py.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "packages/mcp-server/tests/prosody-security-e2e.test.ts",
-          "scripts/check-doc-drift.mjs"
+          "packages/mcp-server/tests/compass.test.ts",
+          "tests/test_compass.py"
         ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "HANDBOOK.md is now read by scripts/check-doc-drift.mjs.",
-        "subjects": [
-          "HANDBOOK.md",
-          "scripts/check-doc-drift.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "PRIVACY.md is now read by scripts/check-doc-drift.mjs.",
-        "subjects": [
-          "PRIVACY.md",
-          "scripts/check-doc-drift.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "README.es.md is now read by scripts/check-doc-drift.mjs.",
-        "subjects": [
-          "README.es.md",
-          "scripts/check-doc-drift.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 12 more new writers and readers of places.",
-        "subjects": []
       },
       {
         "kind": "counts",
-        "sentence": "9 files added and 63 changed content, across 8 parts.",
+        "sentence": "4 files added and 48 changed content, across 9 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "528d27a78fbb07b0b4c5d4d17a67ad238ef13e48",
-      "generatedAt": "2026-12-08T19:46:43.741Z"
+      "commit": "601a51228b828b1a38c42b06f81a1dcdbf8f7bbe",
+      "generatedAt": "2026-12-12T22:35:00.597Z"
     },
     "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "601a51228b828b1a38c42b06f81a1dcdbf8f7bbe",
+  "commit": "73d7553687c5bc8da5c06c3086247a4c85bf8cac",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly Python (211 files), TypeScript (99), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
+  "derived": "15 parts, mostly Python (213 files), TypeScript (101), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
     {
       "builds": [
@@ -135,7 +98,7 @@
         "voice_soundboard/"
       ],
       "checksCount": 6,
-      "checksMore": 206,
+      "checksMore": 208,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -160,7 +123,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 33
+          "files": 35
         },
         {
           "boundary": "scripts",
@@ -170,7 +133,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 54
+          "files": 55
         },
         {
           "boundary": "tools",
@@ -180,13 +143,14 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 151
+          "files": 152
         }
       ],
       "runs": [
         "scripts/check-doc-drift.mjs",
         "tests/registrum/",
         "tests/test_audio_events.py",
+        "tests/test_compass.py",
         "tests/test_compiler.py",
         "tests/test_ducking.py",
         "tests/test_engine.py",
@@ -208,6 +172,7 @@
         "packages/mcp-server/tests/abuse.test.ts",
         "packages/mcp-server/tests/annotations.test.ts",
         "packages/mcp-server/tests/backend-http.test.ts",
+        "packages/mcp-server/tests/compass.test.ts",
         "packages/mcp-server/tests/dialogue-e2e.test.ts",
         "packages/mcp-server/tests/e2e.test.ts",
         "packages/mcp-server/tests/golden-contract.test.ts",
@@ -217,8 +182,8 @@
         "packages/mcp-server/tests/retention.test.ts",
         "packages/mcp-server/tests/validation.test.ts"
       ],
-      "runsCount": 32,
-      "runsMore": 52,
+      "runsCount": 34,
+      "runsMore": 54,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -254,7 +219,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 151
+          "files": 152
         }
       ],
       "runs": [
@@ -293,7 +258,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 18
+          "files": 19
         }
       ],
       "runs": [],
@@ -355,7 +320,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 151
+          "files": 152
         }
       ],
       "runs": [],
@@ -407,7 +372,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "core",
@@ -438,7 +403,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "core",
@@ -495,7 +460,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 25
+          "files": 26
         }
       ],
       "runs": [
@@ -536,16 +501,16 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-12T22:35:00.597Z",
+  "generatedAt": "2026-12-13T21:36:49.549Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.",
     "6 writes and 7 reads use paths built at run time and are not named here.",
-    "12 writes and 88 reads go to a path their caller passes, not to this repository.",
+    "18 writes and 88 reads go to a path their caller passes, not to this repository.",
     "3 writes go to a temporary directory, not to this repository.",
     "1 command is built at run time and not followed.",
     "There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -569,6 +534,23 @@
   "readers": [],
   "repo": "mcp-tool-shop-org/mcp-voice-soundboard",
   "sequences": [
+    {
+      "entry": "test_build_compass_config_validation_errors",
+      "file": "tests/test_compass.py",
+      "inner": [],
+      "part": "tests",
+      "partLabel": "tests",
+      "phrase": "`test_build_compass_config_validation_errors`",
+      "steps": [
+        {
+          "count": 8,
+          "name": null,
+          "part": "voice_soundboard",
+          "partLabel": "voice_soundboard",
+          "phrase": "`compass.py`"
+        }
+      ]
+    },
     {
       "entry": "make_graph",
       "file": "tests/test_event_timing.py",
@@ -625,13 +607,13 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 86,
+  "testFiles": 88,
   "testedBy": {
     "backend-python": 0,
-    "core": 26,
-    "mcp-server": 7,
+    "core": 27,
+    "mcp-server": 8,
     "tools": 0,
-    "voice_soundboard": 48
+    "voice_soundboard": 49
   },
   "testedCodeParts": 5,
   "unnamedWrites": 6,

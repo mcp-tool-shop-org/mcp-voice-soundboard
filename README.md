@@ -85,6 +85,24 @@ With options:
 }
 ```
 
+### Tool Compass Progressive Discovery (`v2.6.0+`)
+
+When running Voice Soundboard alongside sibling studio MCP servers (`ai-jam-sessions`, `sensor-humor`, `storyboard-os`, `world-forge`, `ollama-intern-mcp`, `repo-knowledge`, `polyglot-mcp`), use the built-in `compass` subcommand to generate a [`@mcptoolshop/tool-compass`](https://www.npmjs.com/package/@mcptoolshop/tool-compass) progressive semantic gateway manifest and client snippet:
+
+```bash
+# Write compass_config.json (default --mode jam-studio: voice + jam + humor)
+npx @mcptoolshop/voice-soundboard-mcp compass --out compass_config.json
+
+# Intel AI Boost NPU embeddings (npu-serve on 127.0.0.1:11491) + Antigravity client config
+npx @mcptoolshop/voice-soundboard-mcp compass \
+  --mode creative-worlds \
+  --embedder npu \
+  --out compass_config.json \
+  --client antigravity
+```
+
+Available presets (`--mode`): `jam-studio` (`voice`, `jam`, `humor`), `creative-worlds` (`voice`, `storyboard`, `world`, `humor`, `intern`), `solo` (`voice`), and `full-studio` (all 8 servers), or pass `--servers voice,humor` for a custom subset. Python CLI users can run `voice-soundboard compass` with identical flags.
+
 ## MCP Tools
 
 ### `voice_speak`

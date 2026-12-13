@@ -9,11 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "9e7c0bb07113b37a0963305c21412e5c8d837c6e0c30897fdb4b9fe1be0b13a8",
+          "hash": "f3ec46d01f56b80942f74307decfc42f0f8f748c00184806d57b716a8f5fc14e",
           "path": ".claude-plugin/marketplace.json"
         },
         {
-          "hash": "d680a8514ed8d5e61faec535756d6a32e8aef5b25eedd2c022a6a10030bf1339",
+          "hash": "9f9105a13dece8da9e3245b75db8aace6f74d75732dad96e05af6507f5b13921",
           "path": ".claude-plugin/plugin.json"
         }
       ],
@@ -40,7 +40,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "0587a2d24d162a66b05825a47c5cf51c2f75ad42bb29cd2bcfba25e0da97bc79",
+          "hash": "8d1a2e0a02ff1f321470bd62695711d48f1a958c5b555ce034431c95c0387f73",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -48,7 +48,7 @@
           "path": ".github/workflows/docker.yml"
         },
         {
-          "hash": "700e65e8fa6ff03829781364fca3bbc0f10885dfa181d6c523dc9ca85560bd1f",
+          "hash": "4585b5acc02ea59eb67c3c11430cedeb473ecf149647d9707a37b25fb28e5ef6",
           "path": ".github/workflows/npm.yml"
         },
         {
@@ -185,7 +185,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "09709f0b3947c8cefae0c0947e38be076b11b85f4afdc6b8ca31e5a2e0e0bfe2",
+          "hash": "433e2d55130abfbfaeef0637db5cb8bbbc6eb75d17c4608f62189ffce800a5e8",
           "path": "packages/core/CHANGELOG.md"
         },
         {
@@ -193,11 +193,11 @@
           "path": "packages/core/LICENSE"
         },
         {
-          "hash": "4243ef3ee70f8116efc5c4cddfca2a7b65a6084a90732ee3de3c24c99032f98c",
+          "hash": "dffd5e94a216740a62fe9e8debdea6b85f847745beb20f978192d93f7abfcea9",
           "path": "packages/core/README.md"
         },
         {
-          "hash": "f67eda5c505d234a72ddbac8a519f9a6999a4f00da8a47d7035c76e1354a8080",
+          "hash": "67251855623d5eaa4a277042294c8a1781a86dd19ec5e2297a7330d6bdd078e9",
           "path": "packages/core/package.json"
         },
         {
@@ -427,7 +427,7 @@
           "exports": [
             "clampEmotionSpeed"
           ],
-          "hash": "3c069fa7e0cb0bccc0a4748ba19c2ea3c3c675219bee5b7ac3076c8e8216303d",
+          "hash": "3d714cdbfa69226cbed885d676634253fce23b4c3789d83b8dfcaccbeadcff20",
           "importsFiles": [
             "packages/core/src/emotion/types.ts"
           ],
@@ -677,35 +677,35 @@
             {
               "in": "validateComedicVoiceDirective",
               "kind": "throw",
-              "line": 408
+              "line": 436
             },
             {
               "in": "validateComedicVoiceDirective",
               "kind": "throw",
-              "line": 414
+              "line": 442
             },
             {
               "in": "validateComedicVoiceDirective",
               "kind": "throw",
-              "line": 418
+              "line": 446
             },
             {
               "in": "validateComedicVoiceDirective",
               "kind": "throw",
-              "line": 421
+              "line": 449
             },
             {
               "in": "validateComedicVoiceDirective",
               "kind": "throw",
-              "line": 428
+              "line": 456
             },
             {
               "in": "validateComedicVoiceDirective",
               "kind": "throw",
-              "line": 433
+              "line": 461
             }
           ],
-          "hash": "49cdb6aac6410a75073ff7406ca0c0881d942da5c1446915adddc422476256f7",
+          "hash": "1b1e38f73074d172298288881276614a5f5ed751365d647a1d92ef169b07b063",
           "importOrder": [
             "packages/core/src/limits.ts",
             "packages/core/src/chunking/limits.ts",
@@ -945,10 +945,10 @@
             {
               "in": "resolveVoiceOrPreset",
               "kind": "throw",
-              "line": 120
+              "line": 121
             }
           ],
-          "hash": "99f0fd1a968433f74c9ccd0c695f3ccdcd3315f9d6a88c11b178425668f7c539",
+          "hash": "1c51d30b80f1a2604556da0865378b667bb48888fdef089f058c7d7020cad2ef",
           "importOrder": [
             "packages/core/src/voices.ts",
             "packages/core/src/presets.ts",
@@ -969,7 +969,7 @@
             "getVoicesByLanguage",
             "isApprovedVoice"
           ],
-          "hash": "e6eefb05bafa9d39edf1e43d99bafc446ddff8d65eaabd323415e2668d385cb6",
+          "hash": "96468d352b0af74c5a3b23fe646c28c814f61bd6227b8617af25650d55d96825",
           "path": "packages/core/src/voices.ts"
         },
         {
@@ -1383,7 +1383,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "440f78b80b27aef7e7f0a0811c13b2284aac074e2afc1e8697d75706773283a4",
+          "hash": "d211442c8c2a5705edc84eb3b5c79642ef7fd49b784615dffc76dab60e58e035",
           "importNames": [
             {
               "form": "import",
@@ -1644,7 +1644,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "503385c9d3b45fd169679ca3eecd2663cfb37dee3a5c5c55df9212e50411e3a7",
+          "hash": "a3e2ce321cb02434f9067a90f59a7220a5dbde8fc3141fb41a9990ee05f06d2a",
           "importNames": [
             {
               "form": "import",
@@ -1727,7 +1727,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 26,
+      "testedBy": 27,
       "unresolvedSites": 0
     },
     {
@@ -1887,7 +1887,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "0a9a42d5eef125f68208bd1d39e7a724a6602437043743b705799e6f3599a3d0",
+          "hash": "b197c37e36f14870d44e251e0df37890b17c2c9fb15306467e8259a75bc78a67",
           "path": "packages/mcp-server/CHANGELOG.md"
         },
         {
@@ -1895,7 +1895,7 @@
           "path": "packages/mcp-server/LICENSE"
         },
         {
-          "hash": "f61de3235bd5ab7060022631397aaa9933a8e79e3b64bc19181d1a42bfaf0262",
+          "hash": "5ed5c37cb92b6fc2e0a22a91c237694c64c4d921292599e9bcfaae83fbe7793d",
           "path": "packages/mcp-server/README.md"
         },
         {
@@ -1923,36 +1923,41 @@
               "line": 39
             },
             {
+              "in": "download_file",
+              "kind": "except",
+              "line": 65
+            },
+            {
               "in": "download_model",
               "kind": "raise",
-              "line": 76
+              "line": 85
             },
             {
               "in": "download_model",
               "kind": "raise",
-              "line": 81
+              "line": 90
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 141
+              "line": 150
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 203
+              "line": 214
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 217
+              "line": 228
             }
           ],
-          "hash": "d42f5743b143e7a126f290ddce1354e850205d3377f1a4f19759abaf0e080787",
+          "hash": "9c7b58b289203684262cae62cb3f6e6dd1f7948753cc7e5124ba96483e888870",
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "cdd221cfdd3d98afd2a9f0049efbabf918ebc51cec609e89ac68356725599ae1",
+          "hash": "f00d9a9bd03cae85c4dd3956a4e547d903fd8c05680f6017918c6ee8ec48e2a5",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -2169,10 +2174,10 @@
             {
               "in": "drainBuffer",
               "kind": "catch",
-              "line": 253
+              "line": 256
             }
           ],
-          "hash": "d229abdca28910cd4fbb692ac55730dfc998abd25c70dca501f4ad1e6577a1f5",
+          "hash": "55b74b7317ae5dbc5c8d09cb486657c4ddb0f4ca0efa44bc234251edd23d0445",
           "importNames": [
             {
               "form": "import",
@@ -2214,10 +2219,10 @@
             {
               "in": "startHttpServer",
               "kind": "throw",
-              "line": 111
+              "line": 112
             }
           ],
-          "hash": "849d9f0bb7ab7beb7fd3975d7cbc225c5bb35060ce5590b4fa6c0b9564fb79d4",
+          "hash": "dc21e6a32bb92f0be78180bcb63c91aa3a27036e478d805cfc5112d747bf3ff9",
           "importNames": [
             {
               "form": "import",
@@ -2261,7 +2266,7 @@
             },
             {
               "form": "dynamic",
-              "line": 114,
+              "line": 115,
               "names": [
                 {
                   "name": "default"
@@ -2275,6 +2280,7 @@
           "importsFiles": [
             "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts",
+            "packages/mcp-server/src/compass.ts",
             "packages/mcp-server/src/httpSecurity.ts",
             "packages/mcp-server/src/server.ts"
           ],
@@ -2297,7 +2303,7 @@
             {
               "calls": [
                 {
-                  "line": 85,
+                  "line": 86,
                   "name": "defaultOutputRoot",
                   "target": {
                     "file": "packages/core/src/index.ts"
@@ -2312,14 +2318,14 @@
             {
               "calls": [
                 {
-                  "line": 109,
+                  "line": 110,
                   "name": "validateHttpBindConfig",
                   "target": {
                     "file": "packages/mcp-server/src/httpSecurity.ts"
                   }
                 },
                 {
-                  "line": 85,
+                  "line": 86,
                   "name": "defaultOutputRoot",
                   "target": {
                     "file": "packages/core/src/index.ts"
@@ -2327,7 +2333,7 @@
                   "via": "buildServerOptions"
                 },
                 {
-                  "line": 189,
+                  "line": 190,
                   "name": "createServer",
                   "target": {
                     "file": "packages/mcp-server/src/server.ts"
@@ -2342,7 +2348,14 @@
             {
               "calls": [
                 {
-                  "line": 270,
+                  "line": 229,
+                  "name": "runCompassCliArgs",
+                  "target": {
+                    "file": "packages/mcp-server/src/compass.ts"
+                  }
+                },
+                {
+                  "line": 282,
                   "name": "readBackendConfig",
                   "target": {
                     "file": "packages/mcp-server/src/backend.ts"
@@ -2359,14 +2372,14 @@
                       }
                     }
                   ],
-                  "line": 273,
+                  "line": 285,
                   "name": "selectBackend",
                   "target": {
                     "file": "packages/mcp-server/src/backend.ts"
                   }
                 },
                 {
-                  "line": 109,
+                  "line": 110,
                   "name": "validateHttpBindConfig",
                   "target": {
                     "file": "packages/mcp-server/src/httpSecurity.ts"
@@ -2374,7 +2387,7 @@
                   "via": "startHttpServer"
                 },
                 {
-                  "line": 85,
+                  "line": 86,
                   "name": "defaultOutputRoot",
                   "target": {
                     "file": "packages/core/src/index.ts"
@@ -2399,7 +2412,7 @@
                       }
                     }
                   ],
-                  "line": 189,
+                  "line": 190,
                   "name": "createServer",
                   "target": {
                     "file": "packages/mcp-server/src/server.ts"
@@ -2413,6 +2426,132 @@
               "name": "main"
             }
           ]
+        },
+        {
+          "exports": [
+            "buildCompassClientConfig",
+            "buildCompassConfig",
+            "parseCompassCliArgs",
+            "runCompassCliArgs",
+            "writeCompassConfigFile"
+          ],
+          "failurePaths": [
+            {
+              "in": "buildCompassConfig",
+              "kind": "throw",
+              "line": 442
+            },
+            {
+              "in": "buildCompassConfig",
+              "kind": "throw",
+              "line": 449
+            },
+            {
+              "in": "buildCompassConfig",
+              "kind": "throw",
+              "line": 458
+            },
+            {
+              "in": "buildCompassConfig",
+              "kind": "throw",
+              "line": 469
+            },
+            {
+              "in": "buildCompassConfig",
+              "kind": "throw",
+              "line": 478
+            },
+            {
+              "in": "buildCompassConfig",
+              "kind": "throw",
+              "line": 485
+            },
+            {
+              "in": "buildCompassClientConfig",
+              "kind": "throw",
+              "line": 565
+            },
+            {
+              "in": "buildCompassClientConfig",
+              "kind": "throw",
+              "line": 572
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 690
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 702
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 711
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 718
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 725
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 732
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 741
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 754
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 765
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 771
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 785
+            },
+            {
+              "in": "parseCompassCliArgs",
+              "kind": "throw",
+              "line": 792
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "catch",
+              "line": 894
+            },
+            {
+              "in": "runCompassCliArgs",
+              "kind": "throw",
+              "line": 902
+            }
+          ],
+          "hash": "76aa0d4e088df7bed94d5fd99e9ea2dbb11f9285be845a06d81acfe06c9167e6",
+          "importsFiles": [
+            "packages/mcp-server/src/backend.ts"
+          ],
+          "path": "packages/mcp-server/src/compass.ts"
         },
         {
           "failurePaths": [
@@ -2477,9 +2616,10 @@
           "exports": [
             "createSandboxServer"
           ],
-          "hash": "6f953319e8cec85b741132c58adbfc2dc8cefa32fa10c6a96ca435b48270b88e",
+          "hash": "99f396ebd4dba955a261a705a865b65e8a890ae5ad4cf7951db97f978b17904d",
           "importsFiles": [
             "packages/mcp-server/src/backend.ts",
+            "packages/mcp-server/src/compass.ts",
             "packages/mcp-server/src/httpSecurity.ts",
             "packages/mcp-server/src/server.ts"
           ],
@@ -2505,7 +2645,7 @@
                       }
                     }
                   ],
-                  "line": 31,
+                  "line": 59,
                   "name": "createServer",
                   "target": {
                     "file": "packages/mcp-server/src/server.ts"
@@ -2641,7 +2781,7 @@
               "line": 302
             }
           ],
-          "hash": "769bbd31229875bad58c469a034372107ce6385b546d9e1e80d9d1fa034a3f7e",
+          "hash": "a9c325f37f4272709cd310c6517af8105d8fc9fc74990daffaf7000a30c18d7f",
           "importNames": [
             {
               "form": "import",
@@ -3335,7 +3475,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "883db2fdd8610e86408bf5300655cff147585303c25f0f99624595561780b989",
+          "hash": "c8a62ce16a9fb6b5d7bb8407a5c0cd55795b614f77c5c521ad55be864d6feb22",
           "importNames": [
             {
               "form": "import",
@@ -3379,6 +3519,43 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "68dfa5162c1f2d3fb49d20f96dd3be167ea5db86447045f938378d8cefa49acf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/mcp-server/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-server/tests/compass.test.ts",
+          "spawns": [
+            "packages/mcp-server/src/cli.ts"
+          ],
+          "testFramework": "vitest"
+        },
+        {
           "hash": "ac8452861295e027d570508987fffcde00e28759375897f8f6d8ccc170daa1aa",
           "importNames": [
             {
@@ -3416,7 +3593,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "931d2c7a994b1f7d61bdd7d3586ebc0155a41ce9695a929669ab1e55e4a5802b",
+          "hash": "0cc5f0e6400dadd80b81e87a3b66735c0ebc92343a4eb2478bc1dd68b0576322",
           "importNames": [
             {
               "form": "import",
@@ -3782,7 +3959,7 @@
           "where": [
             "caller"
           ],
-          "writes": 2
+          "writes": 6
         },
         {
           "reads": 0,
@@ -3793,12 +3970,12 @@
         }
       ],
       "outsideReads": 7,
-      "outsideWrites": 5,
+      "outsideWrites": 9,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 7,
+      "testedBy": 8,
       "unresolvedSites": 0
     },
     {
@@ -3822,7 +3999,7 @@
           "path": ".mcp.json"
         },
         {
-          "hash": "69bd205506adbe2bc7727a9190a49140deaaa36b3df9dc39c852d1dc6f40a960",
+          "hash": "75c9e3ea277e99823c74396110792082147d53196824fd0a1fa2433e7c2dd17a",
           "path": "CHANGELOG.md"
         },
         {
@@ -3846,7 +4023,7 @@
           "path": "Dockerfile.mcp"
         },
         {
-          "hash": "b28905fb71d86864b715139b6aeb0238a31798dff0c7877592d0563ec28b8613",
+          "hash": "3152a22919f1a5d2082947f2b148981dd62cff0f1ec1144f3db951527df79c71",
           "path": "HANDBOOK.md"
         },
         {
@@ -3858,35 +4035,35 @@
           "path": "PRIVACY.md"
         },
         {
-          "hash": "a478512541da017c057ffdf3fecda86d9a9d639ea05095a8c4d62aa518a267e7",
+          "hash": "3ef6784f71b2989452d10d050db817c040e76c498c0bbe2aad7ed833e0ce63e3",
           "path": "README.es.md"
         },
         {
-          "hash": "f10e532633aa6f8bf4c24fc69786f1b65d57b4f0d4ffdd14087ab54b68319a56",
+          "hash": "8ab8608d5f3b4583309eadd007fe7f9b6991a21a0ba6c1a04d114f49768afbdd",
           "path": "README.fr.md"
         },
         {
-          "hash": "ac069ec06924d565e3c711ca4fcc705d68042ad1d1fc74d552d7d9cdf6958016",
+          "hash": "f86f9d0647a317a7bbb46162e64498922be3925c197250cb9be92b43b3866e78",
           "path": "README.hi.md"
         },
         {
-          "hash": "4dd2196c9c86751591fe094dfd2b82e597423df3cfacb5dfc9f206eea43db062",
+          "hash": "3024fadd3e675e26733fc65404144fcd03bc3abd65be9c90c243f5174f884f69",
           "path": "README.it.md"
         },
         {
-          "hash": "80434c17837833baf85810303370f36710ddb1a9445881db017274be84dd722c",
+          "hash": "52df7b68c804efac52229d48b3056d84614049d94c40524471d22a1bb0469613",
           "path": "README.ja.md"
         },
         {
-          "hash": "aa83d6763e3ae97f2d4d5a1b8eff6c8f97fc31207dc9c303d710940d35a95b0e",
+          "hash": "979c50f405f0fb002c1b36d50cd25ea176e31dcb497d9bd45a59d7643e39e5e2",
           "path": "README.md"
         },
         {
-          "hash": "8b85bb0263e277bdf1bc5286db989b160e16557c70ae1fdc8e7622c96c7ee464",
+          "hash": "37d3c2f7ade6303e93e3c8250211bfc0ad4138aada03ad948c6bc15f38ffb7e4",
           "path": "README.pt-BR.md"
         },
         {
-          "hash": "9fa1932ab095e695de9731cd339ed7ea4b164b66b52050afbef3cfb700742ccb",
+          "hash": "c9b6ba671b1aaa124b58e1254c700bf7723aeb97e7c93182f20a0b964c749d96",
           "path": "README.zh.md"
         },
         {
@@ -3898,7 +4075,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "5bd4d00e8bc61f2812c7453752e98f1e904f75ee86410f029726773bc70ae189",
+          "hash": "ffa5aa1ee3efc90c55c2cbc54d9460ca6b27b9441c12d267d3747e1ed850fcff",
           "path": "SECURITY.md"
         },
         {
@@ -3934,7 +4111,7 @@
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "18d098d36165c03c8d058286317865dd248e76e23f013a185da6c2bdf4d7ed88",
+          "hash": "bfa048c4f315190c486efc89e88b0a1057ef7f34f58d9262b36be6370eacbf8c",
           "path": "pyproject.toml"
         },
         {
@@ -3942,7 +4119,7 @@
           "path": "tsconfig.base.json"
         },
         {
-          "hash": "680607a5dc956679d113615b3b38f4a344f77aa55a43b06027db3365ba20bd0f",
+          "hash": "21762ab91bbf3461f896d6cb0e3d325a4053f634c169ea0b5184fcbf111bfff5",
           "path": "uv.lock"
         }
       ],
@@ -3985,7 +4162,7 @@
               "line": 36
             }
           ],
-          "hash": "cc846fbef34ec5899fdc296feba07e97fc7bb6ffb56469e9942de9150eced16b",
+          "hash": "8b4b59e1c27e26ceaa0bcad5c72dfe20feebdae4a3c1953a06c5f5e9674d9f98",
           "importsFiles": [
             "packages/core/src/index.ts"
           ],
@@ -4121,11 +4298,11 @@
           "path": "site/src/content/docs/handbook/architecture.md"
         },
         {
-          "hash": "5c86806ef8938febfa6bf2b619f839632c78be8e452ded0d8f4e55d56160d437",
+          "hash": "8a9e6aefb637ddab62b3b52ca465b28c07c585669eb7f4e9e7876ab40a3f8c4e",
           "path": "site/src/content/docs/handbook/beginners.md"
         },
         {
-          "hash": "f4ef87ab5f91f29405a5f9831fdfde871e593d75bcd433d44f3105ce59994db2",
+          "hash": "38a5a308dd1b8f9de5cec719e5c6e24454054110a55ff2c15c3bb324c9405be4",
           "path": "site/src/content/docs/handbook/configuration.md"
         },
         {
@@ -4133,11 +4310,11 @@
           "path": "site/src/content/docs/handbook/expression.md"
         },
         {
-          "hash": "b78103ea62666acae18e61125c645f41f71956d25771cd698a6345249e95921b",
+          "hash": "5fa6367d568f330cf9ab6990688b14e6780edc0f8709388df6ab131e0ceafa62",
           "path": "site/src/content/docs/handbook/getting-started.md"
         },
         {
-          "hash": "f7a89a9f206a0ef77cd4d042ba8b8315206c0efe2dd658935d854de018d0cf01",
+          "hash": "d6514d974314f07e4fe1d1106f265b1df11babcd1274ab79d2b20e795d520ab4",
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
@@ -4145,7 +4322,7 @@
           "path": "site/src/content/docs/handbook/tools.md"
         },
         {
-          "hash": "231b5ba4d9a20079c14a630663283e4d6aeed01856ae10cfc723d16f8afceaf8",
+          "hash": "3cb1f9c60eaae2d2b6c4e80fc472ef784bb78cb16a990a66a0299c25f2dfa2c9",
           "path": "site/src/content/docs/handbook/voices-and-presets.md"
         },
         {
@@ -4254,7 +4431,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "c1d7654d73c7d78ca38168f42841035a0b613e207c3e1bb233187f8737f6a560",
+          "hash": "d603cca853a999666b4ccd06b7f8e61c0c1d039c66d90408a2f5b311a3824a78",
           "importNames": [
             {
               "form": "import",
@@ -4599,6 +4776,259 @@
           "testFramework": "pytest"
         },
         {
+          "entry": "test_build_compass_config_validation_errors",
+          "entryRule": 4,
+          "exports": [
+            "test_build_compass_config_embedders_and_local_options",
+            "test_build_compass_config_presets_and_backends",
+            "test_build_compass_config_validation_errors",
+            "test_client_config_and_cli_execution",
+            "test_compass_constants_and_keywords"
+          ],
+          "hash": "bc262709a228d0401abb8cc9c1fcb65816b2feeba6ac0a41423732a2aab451fa",
+          "importsFiles": [
+            "voice_soundboard/__init__.py",
+            "voice_soundboard/adapters/cli.py",
+            "voice_soundboard/compass.py"
+          ],
+          "path": "tests/test_compass.py",
+          "pytestStyle": true,
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 63,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 88,
+                  "name": "STUDIO_SERVER_IDS",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_build_compass_config_presets_and_backends"
+            },
+            {
+              "calls": [
+                {
+                  "line": 111,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_build_compass_config_embedders_and_local_options"
+            },
+            {
+              "calls": [
+                {
+                  "line": 142,
+                  "name": "CompassOptionError",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 143,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 144,
+                  "name": "CompassOptionError",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 145,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 146,
+                  "name": "CompassOptionError",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 147,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 148,
+                  "name": "CompassOptionError",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 149,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 150,
+                  "name": "CompassOptionError",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 151,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 152,
+                  "name": "CompassOptionError",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 153,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 154,
+                  "name": "CompassOptionError",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 155,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 156,
+                  "name": "CompassOptionError",
+                  "passed": true,
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 157,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_build_compass_config_validation_errors"
+            },
+            {
+              "calls": [
+                {
+                  "line": 161,
+                  "name": "build_compass_client_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 170,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 170,
+                  "name": "write_compass_config_file",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 174,
+                  "name": "main",
+                  "target": {
+                    "file": "voice_soundboard/adapters/cli.py"
+                  }
+                },
+                {
+                  "line": 176,
+                  "name": "readouterr",
+                  "target": null
+                },
+                {
+                  "line": 179,
+                  "name": "main",
+                  "target": {
+                    "file": "voice_soundboard/adapters/cli.py"
+                  }
+                },
+                {
+                  "line": 193,
+                  "name": "readouterr",
+                  "target": null
+                },
+                {
+                  "line": 196,
+                  "name": "main",
+                  "target": {
+                    "file": "voice_soundboard/adapters/cli.py"
+                  }
+                },
+                {
+                  "line": 198,
+                  "name": "readouterr",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "test_client_config_and_cli_execution"
+            }
+          ],
+          "testFramework": "pytest"
+        },
+        {
           "hash": "9b6440789bdf12cc591e9e119eb6b3ea1d91da6c4573d54605269abe71de1d1c",
           "importsFiles": [
             "voice_soundboard/compiler/__init__.py",
@@ -4652,7 +5082,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "85e2cd82e89eee9cf7ddfaff9c0a8a14a9463ec904927290067745c5be001f44",
+          "hash": "7998492c486b574a04003f02ffd2363cf6b330d9d90cf81c6c51f5ac486b0869",
           "importOrder": [
             "voice_soundboard/engine/__init__.py",
             "voice_soundboard/graph/__init__.py",
@@ -5411,9 +5841,16 @@
       "externals": 5,
       "files": [
         {
-          "hash": "b17772357af2dff465720e7f1d425735218b6596416589e1eecfcd8d2f527092",
+          "hash": "9cfe154f710f80e5537ed9d331412b8994af9211948746993167fbe4908fae36",
+          "importOrder": [
+            "voice_soundboard/adapters/api.py",
+            "voice_soundboard/compiler/voices.py",
+            "voice_soundboard/runtime/batch.py",
+            "voice_soundboard/compass.py"
+          ],
           "importsFiles": [
             "voice_soundboard/adapters/api.py",
+            "voice_soundboard/compass.py",
             "voice_soundboard/compiler/voices.py",
             "voice_soundboard/runtime/batch.py"
           ],
@@ -5894,23 +6331,29 @@
             {
               "in": "_cmd_speak",
               "kind": "except",
-              "line": 119
+              "line": 189
+            },
+            {
+              "in": "_cmd_compass",
+              "kind": "except",
+              "line": 350
             },
             {
               "in": "_play_audio",
               "kind": "except",
-              "line": 241
+              "line": 364
             },
             {
               "in": "_play_audio",
               "kind": "except",
-              "line": 243
+              "line": 366
             }
           ],
-          "hash": "92a7e98db677f05c6b2a5ae5e97f0d3f675ee87efa6ce233edc7b9c1093e1e24",
+          "hash": "21b4960570afd6fdda2bbefd2808463e63e7bff1ca1fa96310bcc95b11d0d058",
           "importsFiles": [
             "voice_soundboard/__init__.py",
             "voice_soundboard/adapters/asset_validator.py",
+            "voice_soundboard/compass.py",
             "voice_soundboard/compiler/__init__.py"
           ],
           "path": "voice_soundboard/adapters/cli.py",
@@ -5919,7 +6362,7 @@
               "calls": [
                 {
                   "branch": "parsed.command == \"voices\"",
-                  "line": 133,
+                  "line": 203,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -5928,7 +6371,7 @@
                 },
                 {
                   "branch": "parsed.command == \"presets\"",
-                  "line": 154,
+                  "line": 224,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -5937,7 +6380,7 @@
                 },
                 {
                   "branch": "parsed.command == \"emotions\"",
-                  "line": 168,
+                  "line": 238,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -5946,7 +6389,7 @@
                 },
                 {
                   "branch": "parsed.command == \"speak\"",
-                  "line": 97,
+                  "line": 167,
                   "name": "VoiceEngine",
                   "target": {
                     "file": "voice_soundboard/adapters/api.py"
@@ -5955,7 +6398,7 @@
                 },
                 {
                   "branch": "parsed.command == \"speak\"",
-                  "line": 100,
+                  "line": 170,
                   "name": "speak",
                   "receiver": "VoiceEngine",
                   "target": {
@@ -5972,12 +6415,39 @@
                       "target": null
                     }
                   ],
-                  "line": 192,
+                  "line": 262,
                   "name": "validate_assets_directory",
                   "target": {
                     "file": "voice_soundboard/adapters/asset_validator.py"
                   },
                   "via": "_cmd_validate_assets"
+                },
+                {
+                  "branch": "parsed.command == \"compass\"",
+                  "line": 314,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  },
+                  "via": "_cmd_compass"
+                },
+                {
+                  "branch": "parsed.command == \"compass\"",
+                  "line": 329,
+                  "name": "write_compass_config_file",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  },
+                  "via": "_cmd_compass"
+                },
+                {
+                  "branch": "parsed.command == \"compass\"",
+                  "line": 334,
+                  "name": "build_compass_client_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  },
+                  "via": "_cmd_compass"
                 }
               ],
               "exported": true,
@@ -5988,14 +6458,14 @@
             {
               "calls": [
                 {
-                  "line": 97,
+                  "line": 167,
                   "name": "VoiceEngine",
                   "target": {
                     "file": "voice_soundboard/adapters/api.py"
                   }
                 },
                 {
-                  "line": 100,
+                  "line": 170,
                   "name": "speak",
                   "receiver": "VoiceEngine",
                   "target": {
@@ -6011,7 +6481,7 @@
             {
               "calls": [
                 {
-                  "line": 133,
+                  "line": 203,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -6026,7 +6496,7 @@
             {
               "calls": [
                 {
-                  "line": 154,
+                  "line": 224,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -6041,7 +6511,7 @@
             {
               "calls": [
                 {
-                  "line": 168,
+                  "line": 238,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -6056,7 +6526,7 @@
             {
               "calls": [
                 {
-                  "line": 192,
+                  "line": 262,
                   "name": "validate_assets_directory",
                   "target": {
                     "file": "voice_soundboard/adapters/asset_validator.py"
@@ -6067,6 +6537,36 @@
               "invokedAtTopLevel": false,
               "isDefaultExport": false,
               "name": "_cmd_validate_assets"
+            },
+            {
+              "calls": [
+                {
+                  "line": 314,
+                  "name": "build_compass_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "line": 329,
+                  "name": "write_compass_config_file",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                },
+                {
+                  "branch": "args.client",
+                  "line": 334,
+                  "name": "build_compass_client_config",
+                  "target": {
+                    "file": "voice_soundboard/compass.py"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "_cmd_compass"
             }
           ]
         },
@@ -6252,6 +6752,57 @@
             "voice_soundboard/cloning/extractor.py"
           ],
           "path": "voice_soundboard/cloning/storage.py"
+        },
+        {
+          "exports": [
+            "build_compass_client_config",
+            "build_compass_config",
+            "write_compass_config_file"
+          ],
+          "failurePaths": [
+            {
+              "in": "build_compass_config",
+              "kind": "raise",
+              "line": 321
+            },
+            {
+              "in": "build_compass_config",
+              "kind": "raise",
+              "line": 325
+            },
+            {
+              "in": "build_compass_config",
+              "kind": "raise",
+              "line": 329
+            },
+            {
+              "in": "build_compass_config",
+              "kind": "raise",
+              "line": 338
+            },
+            {
+              "in": "build_compass_config",
+              "kind": "raise",
+              "line": 345
+            },
+            {
+              "in": "build_compass_config",
+              "kind": "raise",
+              "line": 351
+            },
+            {
+              "in": "build_compass_client_config",
+              "kind": "raise",
+              "line": 415
+            },
+            {
+              "in": "build_compass_client_config",
+              "kind": "raise",
+              "line": 419
+            }
+          ],
+          "hash": "f290fb7dbc104dc6f93a391b81eff574e4ae0d708bcecbd08aeed71005edd002",
+          "path": "voice_soundboard/compass.py"
         },
         {
           "hash": "01235f8299e11f6f894524a3e504ff7785b2c7141d4c847b389815558322a4bf",
@@ -6721,7 +7272,7 @@
           "exports": [
             "find_voice_by_style"
           ],
-          "hash": "a3dc3e82a09a71e1a09e9bb3adbc81fd16dbfa7a13988031fc8366c399f34c41",
+          "hash": "9c0f3f02f00acf705e6ddd253ac5269d8e13b2d4e199b841629272887d840d54",
           "path": "voice_soundboard/compiler/voices.py"
         },
         {
@@ -7294,40 +7845,40 @@
             {
               "in": "_get_voice",
               "kind": "except",
-              "line": 148
+              "line": 164
             },
             {
               "in": "_get_voice",
               "kind": "raise",
-              "line": 149
+              "line": 165
             },
             {
               "in": "_get_voice",
               "kind": "raise",
-              "line": 157
+              "line": 173
             },
             {
               "in": "_get_voice",
               "kind": "raise",
-              "line": 167
+              "line": 183
             },
             {
               "in": "synthesize",
               "kind": "except",
-              "line": 232
+              "line": 248
             },
             {
               "in": "synthesize_stream",
               "kind": "except",
-              "line": 261
+              "line": 277
             },
             {
               "in": "is_available",
               "kind": "except",
-              "line": 374
+              "line": 390
             }
           ],
-          "hash": "9b5487a6287ea77b1c666c0010ebfbc5a85079a0b05d0304a7467c8bf6625c6a",
+          "hash": "a250bdb92c27515831982056b7a6939b6179e387721ee923b02da9321ff5d3fe",
           "importsFiles": [
             "voice_soundboard/engine/base.py",
             "voice_soundboard/graph/__init__.py"
@@ -9248,16 +9799,16 @@
           "where": [
             "caller"
           ],
-          "writes": 7
+          "writes": 9
         }
       ],
       "outsideReads": 73,
-      "outsideWrites": 7,
+      "outsideWrites": 9,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 48,
+      "testedBy": 49,
       "unresolvedNamed": [
         {
           "path": "voice_soundboard/accessibility/screen_readers/detection.py",
@@ -9533,7 +10084,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 33
+          "files": 35
         },
         {
           "boundary": "scripts",
@@ -9543,7 +10094,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 54
+          "files": 55
         },
         {
           "boundary": "tools",
@@ -9553,7 +10104,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 151
+          "files": 152
         }
       ],
       "readers": [],
@@ -9650,6 +10201,13 @@
         {
           "job": "node-test",
           "matched": true,
+          "path": "packages/mcp-server/tests/compass.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/mcp-server/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
           "path": "packages/mcp-server/tests/dialogue-e2e.test.ts",
           "runKind": "executes",
           "via": "vitest packages/mcp-server/vitest.config.ts"
@@ -9725,6 +10283,11 @@
         {
           "job": "python-test",
           "path": "tests/test_audio_events.py",
+          "runKind": "executes"
+        },
+        {
+          "job": "python-test",
+          "path": "tests/test_compass.py",
           "runKind": "executes"
         },
         {
@@ -9830,7 +10393,7 @@
           "via": "ruff"
         }
       ],
-      "runsCount": 40,
+      "runsCount": 42,
       "secrets": [
         "CODECOV_TOKEN"
       ],
@@ -9860,7 +10423,7 @@
         {
           "config": "packages/mcp-server/vitest.config.ts",
           "dir": "packages/mcp-server",
-          "files": 11,
+          "files": 12,
           "job": "node-test",
           "runner": "vitest",
           "step": "Test MCP server",
@@ -9884,7 +10447,7 @@
           "config": "packages/mcp-server/vitest.config.ts",
           "coverage": true,
           "dir": "packages/mcp-server",
-          "files": 11,
+          "files": 12,
           "job": "node-test",
           "runner": "vitest",
           "step": "Coverage (mcp-server)",
@@ -9894,7 +10457,7 @@
         },
         {
           "config": "pyproject.toml",
-          "files": 36,
+          "files": 37,
           "job": "python-test",
           "runner": "pytest",
           "step": "Run offline Python test & fuzz suite"
@@ -9991,7 +10554,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 151
+          "files": 152
         }
       ],
       "readers": [],
@@ -10167,7 +10730,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 18
+          "files": 19
         }
       ],
       "readers": [],
@@ -10465,7 +11028,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 151
+          "files": 152
         }
       ],
       "readers": [],
@@ -10639,7 +11202,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "core",
@@ -10690,7 +11253,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 17
+          "files": 18
         },
         {
           "boundary": "core",
@@ -10741,7 +11304,7 @@
         {
           "boundary": "voice_soundboard",
           "depth": 0,
-          "files": 25
+          "files": 26
         }
       ],
       "readers": [],
@@ -10799,8 +11362,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "601a51228b828b1a38c42b06f81a1dcdbf8f7bbe",
-    "tracked": 408
+    "commit": "73d7553687c5bc8da5c06c3086247a4c85bf8cac",
+    "tracked": 412
   },
   "landings": [
     {
@@ -11102,14 +11665,14 @@
       "path": "packages/core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "path": "packages/mcp-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.1.0"
+      "version": "1.3.0"
     },
     {
       "name": "site",
@@ -11324,7 +11887,7 @@
       "name": "@mcptoolshop/voice-soundboard-core",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     {
       "doors": [
@@ -11335,12 +11898,12 @@
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.1.0"
+      "version": "1.3.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 86,
+  "testFiles": 88,
   "testsNotRun": [
     "tests/test_batch.py",
     "tests/test_cache.py",
