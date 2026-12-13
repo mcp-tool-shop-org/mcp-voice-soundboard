@@ -21,6 +21,7 @@ import {
   validateInboundMcpRequest,
   type InboundHttpSecurityConfig,
 } from "./httpSecurity.js";
+import { runCompassCliArgs } from "./compass.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(readFileSync(resolve(__dirname, "..", "package.json"), "utf-8"));
@@ -224,6 +225,16 @@ async function startHttpServer(backend: Backend, flags: ReturnType<typeof parseC
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
 
+  if (argv[0] === "compass") {
+    const result = runCompassCliArgs(argv.slice(1));
+    if (result.action === "error") {
+      console.error(result.message);
+    } else {
+      console.log(result.message);
+    }
+    process.exit(result.exitCode);
+  }
+
   if (argv.includes("--version") || argv.includes("-V")) {
     console.log(`voice-soundboard-mcp ${pkg.version}`);
     process.exit(0);
@@ -235,6 +246,7 @@ async function main(): Promise<void> {
 Usage:
   voice-soundboard-mcp [options]         Start MCP server (stdio)
   PORT=8080 voice-soundboard-mcp         Start MCP server (HTTP)
+  voice-soundboard-mcp compass [options] Generate Tool Compass (v2.6.0+) gateway or client config
 
 Options:
   --version, -V                  Print version and exit

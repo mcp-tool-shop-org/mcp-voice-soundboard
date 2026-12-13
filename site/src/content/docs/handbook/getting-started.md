@@ -54,6 +54,18 @@ With options:
 }
 ```
 
+## Progressive discovery via Tool Compass (`v2.6.0+`)
+
+When running Voice Soundboard alongside sibling studio MCP servers (`ai-jam-sessions`, `sensor-humor`, `storyboard-os`, `world-forge`, `ollama-intern-mcp`, `repo-knowledge`, `polyglot-mcp`), generate a `@mcptoolshop/tool-compass` semantic gateway config and client snippet:
+
+```bash
+npx @mcptoolshop/voice-soundboard-mcp compass \
+  --mode jam-studio \
+  --embedder npu \
+  --out compass_config.json \
+  --client antigravity
+```
+
 ## Your first synthesis
 
 Once connected, ask your AI agent to speak:

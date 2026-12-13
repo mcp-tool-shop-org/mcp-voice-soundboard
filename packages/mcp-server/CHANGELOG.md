@@ -2,6 +2,11 @@
 
 The full history of the repository, including the Python package, is in the [repository CHANGELOG](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/CHANGELOG.md).
 
+## [1.3.0] - 2026-12-13
+
+- Added `voice-soundboard-mcp compass` CLI subcommand and exported `tool-compass` v2.6.0+ builders (`buildCompassConfig`, `buildCompassClientConfig`, `writeCompassConfigFile`, `parseCompassCliArgs`, `runCompassCliArgs`).
+- Added `--mode <jam-studio|creative-worlds|solo|full-studio>` presets, `--servers <csv>` selection across all 8 verified studio MCP backends, `--embedder <ollama|npu|openai-compatible|hash>`, `--local` / `--tts-url` / `--voice-backend` overrides, and `--client <claude|antigravity|cursor|vscode>` x `--runner <npx|uvx|python|docker>` snippet generation while keeping the 5 registered MCP tools and 4-hint annotations unchanged.
+
 ## [1.2.0] - 2026-12-12
 
 - Wired `mood`, `prosody`, `directive` (`ComedicVoiceDirective` v2), two-rate setup→punchline timing, `-18.0 LUFS` stem normalization, and `sfx` tag interleaving in `voice_speak`.

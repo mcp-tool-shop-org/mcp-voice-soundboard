@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.10] - 2026-12-13
+
+### Added
+- **Tool Compass (`v2.6.0+`) Progressive Semantic Gateway (`@mcptoolshop/voice-soundboard-mcp` 1.3.0 / `voice-soundboard` 2.5.10):** Added `voice-soundboard-mcp compass` and `voice-soundboard compass` CLI subcommands plus exported TypeScript/Python builders (`buildCompassConfig`, `buildCompassClientConfig`, `writeCompassConfigFile` / `build_compass_config`, `build_compass_client_config`, `write_compass_config_file`) matching `CompassConfig.from_dict()`.
+- **4 Studio Presets & 8 Verified Backends:** Supports `--mode jam-studio` (default: `voice`, `jam`, `humor`), `--mode creative-worlds` (`voice`, `storyboard`, `world`, `humor`, `intern`), `--mode solo` (`voice`), `--mode full-studio` (all 8 studio MCP servers), and `--servers <csv>`.
+- **Pluggable Embedders & Client Snippets:** Supports `--embedder <ollama|npu|openai-compatible|hash>` (including Intel AI Boost `npu-serve` on `127.0.0.1:11491` with `bge-base-en-v1.5`), atomic BOM-free UTF-8 `--out` manifest generation, and `--client <claude|antigravity|cursor|vscode>` across `--runner <npx|uvx|python|docker>`.
+
 ## [2.5.9] - 2026-12-12
 
 ### Added

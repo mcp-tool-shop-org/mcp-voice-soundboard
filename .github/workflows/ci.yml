@@ -149,6 +149,7 @@ jobs:
       - name: Run offline Python test & fuzz suite
         run: >
           uv run --no-sync pytest -W error -q
+          tests/test_compass.py
           tests/test_fuzz_properties.py
           tests/test_timeline_properties.py
           tests/test_compiler.py
