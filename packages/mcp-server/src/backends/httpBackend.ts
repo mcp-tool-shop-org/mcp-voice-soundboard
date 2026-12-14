@@ -120,6 +120,7 @@ export class HttpBackend implements Backend {
       trace_id: request.traceId,
       artifact_mode: request.artifact.mode,
       ...(request.mood ? { mood: request.mood } : {}),
+      ...(request.archetype ? { archetype: request.archetype } : {}),
       ...(request.prosody ? { prosody: request.prosody } : {}),
     };
 

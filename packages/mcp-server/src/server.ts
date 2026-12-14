@@ -8,6 +8,7 @@ import { z } from "zod";
 import {
   AmbientEmitter,
   HUMOR_MOODS,
+  JAZZ_VOCAL_ARCHETYPES,
   SoundboardError,
   SHIP_LIMITS,
   type ArtifactMode,
@@ -81,9 +82,9 @@ const __serverDirname = dirname(fileURLToPath(import.meta.url));
 const SERVER_VERSION: string = (() => {
   try {
     const raw = readFileSync(resolve(__serverDirname, "..", "package.json"), "utf-8");
-    return (JSON.parse(raw) as { version?: string }).version ?? "1.3.0";
+    return (JSON.parse(raw) as { version?: string }).version ?? "1.4.0";
   } catch {
-    return "1.3.0";
+    return "1.4.0";
   }
 })();
 
@@ -170,12 +171,13 @@ export function createServer(options: ServerOptions): McpServer {
     {
       description: "Synthesize speech from text",
       inputSchema: {
-        text: z.string().optional().describe("Text to synthesize (optional when directive is provided)"),
-        voice: z.string().optional().describe("Voice ID, preset name, or Piper ONNX voice alias"),
+        text: z.string().optional().describe("Text to synthesize (optional when directive or musicalDirective is provided)"),
+        voice: z.string().optional().describe("Voice ID, preset name, mood, jazz archetype, or Piper ONNX voice alias"),
         speed: z.number().min(0.5).max(2.0).optional().describe("Speed multiplier (0.5-2.0)"),
         mood: z.enum(HUMOR_MOODS).optional().describe("Comedic mood profile: dry | roast | chaotic | cheeky | cynic | zoomer"),
         prosody: prosodySchema.optional(),
-        directive: z.record(z.string(), z.unknown()).optional().describe("ComedicVoiceDirective v2 payload from sensor-humor"),
+        directive: z.record(z.string(), z.unknown()).optional().describe("ComedicVoiceDirective v2 or MusicalVoiceDirective v1 payload"),
+        musicalDirective: z.record(z.string(), z.unknown()).optional().describe("MusicalVoiceDirective v1 payload for swung-pocket, F0 pitch centering, and ribbon-mic club staging"),
         format: z.enum(["wav", "mp3", "ogg", "raw"]).optional().describe("Output audio format"),
         artifactMode: z.enum(["path", "base64"]).optional().describe("Delivery mode: file path or base64"),
         outputDir: z.string().optional().describe("Subdirectory within output root for path mode"),
@@ -260,10 +262,12 @@ export function createServer(options: ServerOptions): McpServer {
             z.object({
               voice: z.string().optional(),
               mood: z.enum(HUMOR_MOODS).optional(),
+              archetype: z.enum(JAZZ_VOCAL_ARCHETYPES).optional(),
             }),
           ]),
-        ).optional().describe("Speaker → voice/preset/mood mapping (uncast speakers are auto-assigned)"),
+        ).optional().describe("Speaker → voice/preset/mood/archetype mapping (uncast speakers are auto-assigned)"),
         mood: z.enum(HUMOR_MOODS).optional().describe("Default comedic mood for speakers without an explicit cast mood"),
+        musicalDirective: z.record(z.string(), z.unknown()).optional().describe("Shared MusicalVoiceDirective v1 context (pocket, harmony, mix) applied across dialogue lines"),
         sfx: z.boolean().optional().describe("Enable inline SFX tags [ding], [pop], etc. per line (default: false)"),
         speed: z.number().min(0.5).max(2.0).optional().describe("Base speed multiplier for all lines"),
         concat: z.boolean().optional().describe("Concatenate all audio into a single file"),

@@ -30,7 +30,7 @@
 - **MCP native** &mdash; stdio and hardened loopback HTTP transport, works with Claude Desktop, Cursor, and any MCP client
 - **5 tools** &mdash; `voice_speak`, `voice_dialogue`, `voice_status`, `voice_interrupt`, `voice_inner_monologue`
 - **52 approved voices, 9 languages** &mdash; English (American + British), Japanese, Mandarin, Spanish, French, Hindi, Italian, Brazilian Portuguese. Curated presets: `narrator`, `announcer`, `whisper`, `storyteller`, `assistant`
-- **Emotion spans & comedic prosody** &mdash; 13 emotions via `{joy}...{/joy}` / `{deadpan}...{/deadpan}` inline markup, 6 comedic moods (`dry`, `roast`, `chaotic`, `cheeky`, `cynic`, `zoomer`), and `ComedicVoiceDirective` v2 (`sensor-humor` integration)
+- **Emotion spans, comedic & musical/jazz prosody** &mdash; 13 emotions via `{joy}...{/joy}` / `{deadpan}...{/deadpan}` inline markup, 6 comedic moods (`dry`, `roast`, `chaotic`, `cheeky`, `cynic`, `zoomer`), `ComedicVoiceDirective` v2 (`sensor-humor`), and `MusicalVoiceDirective` v1 (`midnight_aside`, `bandstand_affirm`, `bandstand_breath`, `beat_poet` with KTH swung-pocket scheduling, YIN + TD-PSOLA pitch centering, and 48 kHz 3-biquad ribbon-mic staging for `ai-jam-sessions`)
 - **EBU R128 (`-18.0 LUFS`) stem mastering** &mdash; zero-dependency ITU-R BS.1770-4 loudness normalization before `[ding]` / `[pop]` / `[tada]` SFX stitching
 - **SSML-lite** &mdash; `<break>`, `<emphasis>`, `<prosody>` with exact intra-utterance pause buffers and per-clause rate changes
 - **SFX tags** &mdash; `[ding]`, `[chime]`, `[whoosh]`, `[tada]`, `[pop]`, `[click]` inline sound effects
@@ -110,12 +110,13 @@ Available presets (`--mode`): `jam-studio` (`voice`, `jam`, `humor`), `creative-
 Synthesize speech from text.
 
 ```
-text?:        "Hello world!"       # Optional when directive is supplied
-voice?:       "am_fenrir"          # Voice ID, preset name, or Piper ONNX voice alias
+text?:        "Hello world!"       # Optional when directive or musicalDirective is supplied
+voice?:       "am_fenrir"          # Voice ID, preset, mood, jazz archetype, or Piper ONNX voice alias
 speed?:       1.0                  # 0.5 - 2.0
 mood?:        "dry"                # Humor mood: dry | roast | chaotic | cheeky | cynic | zoomer
 prosody?:     { ... }              # Cross-engine ProsodyEnvelope (setup/punchline rates, F0, beat ms)
-directive?:   { ... }              # ComedicVoiceDirective v2 payload from @mcptoolshop/sensor-humor
+directive?:   { ... }              # ComedicVoiceDirective v2 or MusicalVoiceDirective v1 payload
+musicalDirective?: { ... }         # MusicalVoiceDirective v1 (pocket, harmony, TD-PSOLA, 48 kHz ribbon EQ)
 format?:      "wav"                # wav | mp3 | ogg | raw
 artifactMode?: "path"              # path | base64
 outputDir?:   "subdir"             # Subdirectory within output root

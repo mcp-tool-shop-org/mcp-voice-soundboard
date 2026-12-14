@@ -9,10 +9,15 @@ import {
   concatWavFiles,
   concatWavBase64,
   buildSilenceWav,
+  MUSICAL_SESSION_SAMPLE_RATE,
+  validateMusicalVoiceDirective,
   type ArtifactMode,
   type CastMap,
   type ChunkArtifact,
   type HumorMood,
+  type JazzVocalArchetype,
+  type MusicalCueReceipt,
+  type MusicalVoiceDirective,
 } from "@mcptoolshop/voice-soundboard-core";
 import type { Backend } from "../backend.js";
 import { handleSpeak } from "./voiceSpeak.js";
@@ -21,6 +26,7 @@ export interface DialogueArgs {
   script: string;
   cast?: CastMap;
   mood?: HumorMood;
+  musicalDirective?: MusicalVoiceDirective | Record<string, unknown>;
   sfx?: boolean;
   speed?: number;
   concat?: boolean;
@@ -38,10 +44,12 @@ export interface DialogueLineResult {
   readonly speaker: string;
   readonly voiceId: string;
   readonly mood?: HumorMood;
+  readonly archetype?: JazzVocalArchetype;
   readonly text: string;
   readonly audioPath?: string;
   readonly audioBytesBase64?: string;
   readonly durationMs: number;
+  readonly musicalReceipt?: MusicalCueReceipt;
 }
 
 export interface DialoguePauseResult {
@@ -76,12 +84,29 @@ export async function handleDialogue(
     return fromError(e);
   }
 
+  let baseMusical: MusicalVoiceDirective | undefined;
+  if (args.musicalDirective !== undefined) {
+    try {
+      baseMusical = validateMusicalVoiceDirective({
+        ...args.musicalDirective,
+        // Provide fallback rawText if caller omitted rawText on shared dialogue template
+        rawText:
+          typeof (args.musicalDirective as Record<string, unknown>)?.rawText === "string" &&
+          String((args.musicalDirective as Record<string, unknown>).rawText).trim()
+            ? (args.musicalDirective as Record<string, unknown>).rawText
+            : "dialogue",
+      });
+    } catch (e) {
+      return fromError(e);
+    }
+  }
+
   const artifactMode = (args.artifactMode as ArtifactMode)
     ?? defaults?.defaultArtifactMode
     ?? "path";
 
   let resolvedOutputDir: string | undefined;
-  if (artifactMode !== "base64") {
+  if (artifactMode !== "base64" || baseMusical?.mix?.exportDryStem) {
     const root = defaults?.outputRoot ?? defaultOutputRoot();
     try {
       resolvedOutputDir = await resolveOutputDir(args.outputDir, root);
@@ -97,26 +122,40 @@ export async function handleDialogue(
   const artifacts: (DialogueLineResult | DialoguePauseResult)[] = [];
   const concatChunks: ChunkArtifact[] = [];
   let totalDurationMs = 0;
+  let spokenLineIdx = 0;
+  const pauseSampleRate = baseMusical ? MUSICAL_SESSION_SAMPLE_RATE : 24000;
 
   for (const cue of cueSheet.cues) {
     if (cue.type === "pause") {
       artifacts.push({ type: "pause", durationMs: cue.durationMs });
       totalDurationMs += cue.durationMs;
       if (args.concat && cue.durationMs > 0) {
-        const silence = buildSilenceWav(cue.durationMs, 24000);
+        const silence = buildSilenceWav(cue.durationMs, pauseSampleRate);
         concatChunks.push({
           audioBytesBase64: silence.toString("base64"),
           durationMs: cue.durationMs,
-          sampleRate: 24000,
+          sampleRate: pauseSampleRate,
           format: "wav",
         });
       }
       continue;
     }
 
+    spokenLineIdx++;
+    const lineMusical: MusicalVoiceDirective | undefined = baseMusical
+      ? {
+          ...baseMusical,
+          rawText: cue.text,
+          archetype: cue.archetype ?? baseMusical.archetype,
+          ...(baseMusical.cueId
+            ? { cueId: `${baseMusical.cueId}_${String(spokenLineIdx).padStart(2, "0")}` }
+            : {}),
+        }
+      : undefined;
+
     const lineResult = await handleSpeak(
       {
-        text: cue.text,
+        ...(lineMusical ? { musicalDirective: lineMusical } : { text: cue.text }),
         voice: cue.voiceId,
         mood: cue.mood ?? args.mood,
         speed: args.speed,
@@ -139,10 +178,14 @@ export async function handleDialogue(
       speaker: cue.speaker,
       voiceId: cue.voiceId,
       ...(cue.mood ? { mood: cue.mood } : {}),
+      ...(cue.archetype || lineMusical?.archetype
+        ? { archetype: cue.archetype ?? lineMusical?.archetype }
+        : {}),
       text: cue.text,
       audioPath: speakRes.audioPath,
       audioBytesBase64: speakRes.audioBytesBase64,
       durationMs: lineDuration,
+      ...(speakRes.musicalReceipt ? { musicalReceipt: speakRes.musicalReceipt } : {}),
     });
     totalDurationMs += lineDuration;
 

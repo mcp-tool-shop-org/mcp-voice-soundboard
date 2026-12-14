@@ -1,19 +1,18 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2026-12-13 from commit 73d7553 by Atlas 1.28.0.
+Mapped at 2026-12-14 from commit df0ea94 by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly Python (213 files), TypeScript (101), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
+15 parts, mostly Python (213 files), TypeScript (108), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2026-12-12 (601a512)
+## What changed since 2026-12-14 (c157249)
 
-- CI now also runs packages/mcp-server/tests/compass.test.ts and tests/test_compass.py.
-- 4 files added and 48 changed content, across 9 parts.
+Nothing structural changed since 2026-12-14; 18 files changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, tests/registrum/, tests/test_audio_events.py and 54 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 208 more.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, tests/registrum/, tests/test_audio_events.py and 56 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 208 more.
 2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 153 more into an image.
 3. **Publish to npm.** When a release is published; or by hand. Builds packages/core/src/ and packages/mcp-server/src/.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
@@ -26,7 +25,7 @@ Mapped at 2026-12-13 from commit 73d7553 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs packages/core/tests/ in core, 12 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and 37 files in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks packages/backend-python/ in backend-python, fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tests/ in tests, tools/ in tools and voice_soundboard/ in voice_soundboard.
+1. The workflow runs packages/core/tests/ in core, 13 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and 37 files in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks packages/backend-python/ in backend-python, fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tests/ in tests, tools/ in tools and voice_soundboard/ in voice_soundboard.
    1. Inside tests/test_compass.py, `test_build_compass_config_validation_errors` does, in order: `compass.py` (voice_soundboard, 8 steps).
    2. Inside tests/test_event_timing.py, `make_graph` does, in order: `TokenEvent` (voice_soundboard), `from_voice` and `ControlGraph`.
    3. Inside tests/test_fuzz_properties.py, `test_fuzz_spatial_binaural_bounds` does, in order: `spatial.py` (voice_soundboard, 6 steps).
@@ -66,7 +65,7 @@ CI writes nothing this map can see.
 
 No two source files changed together often enough to name.
 
-Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
+Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits.
 
 ## What no test touches
 
@@ -89,11 +88,11 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root, scripts/, site/ and skills/. The data in .claude-plugin/ and assets/ is written by no code this map names; 6 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root, scripts/, site/ and skills/. The data in .claude-plugin/ and assets/ is written by no code this map names; 11 writes with paths built at run time may land here.
 
 ## Where to start
 
-.github/workflows/ci.yml → packages/core/src/index.ts → packages/core/src/errors.ts → packages/core/src/schemas.ts → packages/core/src/voices.ts
+.github/workflows/ci.yml → packages/core/src/index.ts → packages/core/src/errors.ts → packages/core/src/schemas.ts → packages/core/src/prosody/musical-types.ts → packages/core/src/prosody/types.ts
 
 Read those in order to follow one pull request end to end.
 
@@ -101,11 +100,11 @@ Read those in order to follow one pull request end to end.
 
 - 5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.
 - 16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.
-- 6 writes and 7 reads use paths built at run time and are not named here.
-- 18 writes and 88 reads go to a path their caller passes, not to this repository.
+- 11 writes and 9 reads use paths built at run time and are not named here.
+- 20 writes and 90 reads go to a path their caller passes, not to this repository.
 - 3 writes go to a temporary directory, not to this repository.
 - 1 command is built at run time and not followed.
 - There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.
-- Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
+- Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.

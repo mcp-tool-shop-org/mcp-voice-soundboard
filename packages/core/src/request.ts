@@ -7,11 +7,17 @@ import { buildArtifactConfig, type ArtifactConfig, type OutputFormat } from "./a
 import { SoundboardError } from "./errors.js";
 import type { ArtifactMode, VoiceErrorResponse, VoiceErrorCode } from "./schemas.js";
 import {
+  MUSICAL_VOICE_DIRECTIVE_SCHEMA,
   adaptProsodyForLanguage,
   buildMoodProsodyEnvelope,
+  compileMusicalVoiceDirective,
+  validateMusicalVoiceDirective,
   type ComedicVoiceDirective,
   type HumorMood,
+  type JazzVocalArchetype,
+  type MusicalVoiceDirective,
   type ProsodyEnvelope,
+  type VoiceProsodyDirective,
 } from "./prosody/index.js";
 
 export interface SynthesisRequest {
@@ -20,16 +26,19 @@ export interface SynthesisRequest {
   readonly resolved: ResolvedVoice;
   readonly artifact: ArtifactConfig;
   readonly mood?: HumorMood;
+  readonly archetype?: JazzVocalArchetype;
   readonly prosody?: ProsodyEnvelope;
+  readonly musicalDirective?: MusicalVoiceDirective;
 }
 
 export interface SpeakInput {
-  text: string;
+  text?: string;
   voice?: string;
   speed?: number;
   mood?: HumorMood;
   prosody?: ProsodyEnvelope;
-  directive?: ComedicVoiceDirective;
+  directive?: VoiceProsodyDirective;
+  musicalDirective?: MusicalVoiceDirective;
   sfx?: boolean;
   artifactMode?: ArtifactMode;
   outputDir?: string;
@@ -42,11 +51,75 @@ export interface SpeakInput {
  */
 export function buildSynthesisRequest(input: SpeakInput): SynthesisRequest {
   const traceId = randomUUID();
-  const text = validateText(input.text);
-  const effectiveMood = input.mood ?? input.directive?.mood;
-  const rawProsody = input.prosody
-    ?? input.directive?.prosody
-    ?? (effectiveMood ? buildMoodProsodyEnvelope(effectiveMood, input.speed) : undefined);
+  const artifact = buildArtifactConfig({
+    mode: input.artifactMode,
+    outputDir: input.outputDir,
+    format: input.format,
+  });
+
+  const incomingMusical =
+    input.musicalDirective ??
+    (input.directive?.schemaVersion === MUSICAL_VOICE_DIRECTIVE_SCHEMA
+      ? input.directive
+      : undefined);
+
+  if (incomingMusical !== undefined) {
+    const validMusical = validateMusicalVoiceDirective(incomingMusical);
+    const speedChecked = input.speed !== undefined ? validateSpeed(input.speed) : undefined;
+    const prelimVoice = input.voice ? resolveVoiceOrPreset(input.voice, speedChecked) : undefined;
+    const compiled = compileMusicalVoiceDirective(validMusical, {
+      voiceId: prelimVoice?.voice.id,
+      gender: prelimVoice?.voice.gender,
+      language: prelimVoice?.voice.language,
+      speedOverride: speedChecked,
+    });
+
+    const text =
+      input.text !== undefined && input.text.trim() !== ""
+        ? validateText(input.text)
+        : validateText(compiled.ssmlLiteText);
+
+    const resolved = prelimVoice
+      ? {
+          ...prelimVoice,
+          speed: speedChecked ?? compiled.backends.kokoro.speed,
+        }
+      : resolveVoiceOrPreset(
+          compiled.backends.kokoro.primaryVoice,
+          speedChecked ?? compiled.backends.kokoro.speed,
+        );
+
+    const adaptedProsody = adaptProsodyForLanguage(
+      input.prosody ?? compiled.prosody,
+      resolved.voice.language,
+    );
+
+    return {
+      traceId,
+      text,
+      resolved,
+      artifact,
+      archetype: validMusical.archetype,
+      prosody: adaptedProsody,
+      musicalDirective: validMusical,
+    };
+  }
+
+  const comedicDirective =
+    input.directive && input.directive.schemaVersion !== MUSICAL_VOICE_DIRECTIVE_SCHEMA
+      ? (input.directive as ComedicVoiceDirective)
+      : undefined;
+
+  const rawTextSource =
+    input.text !== undefined
+      ? input.text
+      : (comedicDirective?.ssmlLiteText ?? comedicDirective?.plainText ?? "");
+  const text = validateText(rawTextSource);
+  const effectiveMood = input.mood ?? comedicDirective?.mood;
+  const rawProsody =
+    input.prosody ??
+    comedicDirective?.prosody ??
+    (effectiveMood ? buildMoodProsodyEnvelope(effectiveMood, input.speed) : undefined);
 
   // Explicit speed > prosody.rateMultiplier > preset/mood default
   const rawSpeed = input.speed ?? rawProsody?.rateMultiplier;
@@ -56,11 +129,6 @@ export function buildSynthesisRequest(input: SpeakInput): SynthesisRequest {
   const adaptedProsody = rawProsody
     ? adaptProsodyForLanguage(rawProsody, resolved.voice.language)
     : undefined;
-  const artifact = buildArtifactConfig({
-    mode: input.artifactMode,
-    outputDir: input.outputDir,
-    format: input.format,
-  });
 
   return {
     traceId,

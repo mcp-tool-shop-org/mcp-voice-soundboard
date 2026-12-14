@@ -9,11 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f3ec46d01f56b80942f74307decfc42f0f8f748c00184806d57b716a8f5fc14e",
+          "hash": "7257af080a911470e9b435a227107012a66724c8b3e7372ac6ae52879c4e615f",
           "path": ".claude-plugin/marketplace.json"
         },
         {
-          "hash": "9f9105a13dece8da9e3245b75db8aace6f74d75732dad96e05af6507f5b13921",
+          "hash": "391e56ca93d282d4b3eb5f7b1fb4ff7f6f3f8397728327b916b6d0ce5613fd5b",
           "path": ".claude-plugin/plugin.json"
         }
       ],
@@ -175,17 +175,17 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 2,
+      "dynamicReads": 3,
       "dynamicSpawns": 0,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 0,
+      "dynamicWrites": 4,
       "entryPoints": [
         "packages/core/src/index.ts"
       ],
       "externals": 0,
       "files": [
         {
-          "hash": "433e2d55130abfbfaeef0637db5cb8bbbc6eb75d17c4608f62189ffce800a5e8",
+          "hash": "1d834dd9bc54b6eb9354d2c8d7a87c6a6aa33454f7831139d629a3e9714647ce",
           "path": "packages/core/CHANGELOG.md"
         },
         {
@@ -193,11 +193,11 @@
           "path": "packages/core/LICENSE"
         },
         {
-          "hash": "dffd5e94a216740a62fe9e8debdea6b85f847745beb20f978192d93f7abfcea9",
+          "hash": "43f0f4cfa8a881be9c9f0ab1a466fca0965919e45e05fd9c79d76e5c3f7fc2e3",
           "path": "packages/core/README.md"
         },
         {
-          "hash": "67251855623d5eaa4a277042294c8a1781a86dd19ec5e2297a7330d6bdd078e9",
+          "hash": "8b585dfb80502c44bf6b53868e807e9ec4a609dd83d45a2b010dd9273e165a2b",
           "path": "packages/core/package.json"
         },
         {
@@ -285,9 +285,10 @@
           "path": "packages/core/src/artifact.ts"
         },
         {
-          "hash": "c0c918d9361fac9c0382a8149541ba1b0fabfe438a13d58d1f379fb82acddfd0",
+          "hash": "f1c353d3854526afdecd9753be90cd6688287390a16aaf345c98ee43d6c325ec",
           "importsFiles": [
-            "packages/core/src/audio/lufs.ts"
+            "packages/core/src/audio/lufs.ts",
+            "packages/core/src/audio/ribbon-eq.ts"
           ],
           "path": "packages/core/src/audio/index.ts",
           "reexportsOnly": true
@@ -295,14 +296,62 @@
         {
           "exports": [
             "buildSilenceWav",
+            "encodePcmWavBuffer",
+            "measureActiveSpeechLoudness",
+            "measureChannelsLoudness",
+            "measureTruePeakDbtp",
+            "measureTruePeakLinear",
             "measureWavLoudness",
-            "normalizeWavToLufs"
+            "normalizeActiveSpeechWavToLufs",
+            "normalizeMonoPcmActiveSpeech",
+            "normalizeWavToLufs",
+            "parsePcmWavBuffer"
           ],
-          "hash": "58e3cc85691c1745c346f83d0362856c7cc4aecf41f9ad15e7d7a5aed05e3360",
+          "hash": "f5d422be8965ce59e3b28af88f4971709c5569d959f52e5ce1575ce41ac32733",
           "importsFiles": [
             "packages/core/src/orchestrator/concat.ts"
           ],
           "path": "packages/core/src/audio/lufs.ts"
+        },
+        {
+          "exports": [
+            "applyRibbonMicEq",
+            "computeClubStagePreDelayMs",
+            "computeEqualPowerPanGains",
+            "computeRawSphericalProximityDb",
+            "computeRibbonProximityPeakingDb",
+            "conditionMusicalStem",
+            "designRibbonMicEqChain",
+            "evaluateRibbonEqMagnitudeDb",
+            "measureRibbonImpulseResponseDb",
+            "panMonoToStereoEqualPower",
+            "renderSharedClubReverbStereo",
+            "resampleMonoPcm",
+            "runBiquadDf2T"
+          ],
+          "failurePaths": [
+            {
+              "in": "conditionMusicalStem",
+              "kind": "throw",
+              "line": 577
+            }
+          ],
+          "hash": "cd86ca1b42816a1c234ac07eaf3bd1af97808616d668cbc9e2964db04c602c13",
+          "importOrder": [
+            "packages/core/src/audio/lufs.ts",
+            "packages/core/src/prosody/musical-types.ts",
+            "packages/core/src/prosody/musical-pocket.ts",
+            "packages/core/src/prosody/musical-pitch.ts",
+            "packages/core/src/prosody/musical-compiler.ts"
+          ],
+          "importsFiles": [
+            "packages/core/src/audio/lufs.ts",
+            "packages/core/src/prosody/musical-compiler.ts",
+            "packages/core/src/prosody/musical-pitch.ts",
+            "packages/core/src/prosody/musical-pocket.ts",
+            "packages/core/src/prosody/musical-types.ts"
+          ],
+          "path": "packages/core/src/audio/ribbon-eq.ts"
         },
         {
           "exports": [
@@ -364,25 +413,25 @@
             {
               "in": "parseDialogue",
               "kind": "throw",
-              "line": 101
+              "line": 104
             },
             {
               "in": "parseDialogue",
               "kind": "throw",
-              "line": 124
+              "line": 127
             },
             {
               "in": "parseDialogue",
               "kind": "throw",
-              "line": 131
+              "line": 134
             },
             {
               "in": "parseDialogue",
               "kind": "throw",
-              "line": 144
+              "line": 147
             }
           ],
-          "hash": "4ce64f06117ced025f56cdb7a95aa40889b6ceee12c35bde46877e87c806a9f5",
+          "hash": "b1f8714365a9ce03a7d517c6275ffe4135042c8298397957f3e3ad92ed802e7b",
           "importOrder": [
             "packages/core/src/voices.ts",
             "packages/core/src/presets.ts",
@@ -402,8 +451,13 @@
           "path": "packages/core/src/dialogue/parser.ts"
         },
         {
-          "hash": "b7116d4e08f0ac09158c6d741017d44cbad6ed31ec9d207517dcdd08e5c662bc",
+          "hash": "f7b0fe0ca8f4521081237c21375e5ce829433d035173ac0252f1bc24cff26eb3",
+          "importOrder": [
+            "packages/core/src/prosody/types.ts",
+            "packages/core/src/prosody/musical-types.ts"
+          ],
           "importsFiles": [
+            "packages/core/src/prosody/musical-types.ts",
             "packages/core/src/prosody/types.ts"
           ],
           "path": "packages/core/src/dialogue/types.ts"
@@ -464,7 +518,7 @@
           "path": "packages/core/src/errors.ts"
         },
         {
-          "hash": "dd705d21f8e6a89c593a7b9039faa43672432064ca0b4be15525bfd720561f09",
+          "hash": "b9d9e5d30cacfe123b8d225bd35760b8ca616e9e2dfa457789955dbc55c73468",
           "importOrder": [
             "packages/core/src/errors.ts",
             "packages/core/src/voices.ts",
@@ -615,10 +669,10 @@
             {
               "in": "runPlan",
               "kind": "catch",
-              "line": 215
+              "line": 265
             }
           ],
-          "hash": "7a92087c4b1a26205d0ada66f8b2755e99ba8f704211b2c2e5377b73b79f6298",
+          "hash": "a9c5827144d365466adb5c17dac86429b4e668d3608e475f0d3e29d23620a5aa",
           "importOrder": [
             "packages/core/src/ssml/types.ts",
             "packages/core/src/chunking/chunker.ts",
@@ -626,10 +680,12 @@
             "packages/core/src/orchestrator/types.ts",
             "packages/core/src/orchestrator/concat.ts",
             "packages/core/src/audio/lufs.ts",
+            "packages/core/src/audio/ribbon-eq.ts",
             "packages/core/src/prosody/compiler.ts"
           ],
           "importsFiles": [
             "packages/core/src/audio/lufs.ts",
+            "packages/core/src/audio/ribbon-eq.ts",
             "packages/core/src/chunking/chunker.ts",
             "packages/core/src/chunking/types.ts",
             "packages/core/src/orchestrator/concat.ts",
@@ -640,14 +696,16 @@
           "path": "packages/core/src/orchestrator/runner.ts"
         },
         {
-          "hash": "c0bbc27ed7a76787ebb9692a38d7954b758d69fbb6cd62b146467368ebfa5eab",
+          "hash": "d9664e25a97d006eae73f2e271abf1bfdabedc4e5ec642938db26997a061faee",
           "importOrder": [
             "packages/core/src/ssml/types.ts",
             "packages/core/src/chunking/types.ts",
-            "packages/core/src/schemas.ts"
+            "packages/core/src/schemas.ts",
+            "packages/core/src/prosody/musical-types.ts"
           ],
           "importsFiles": [
             "packages/core/src/chunking/types.ts",
+            "packages/core/src/prosody/musical-types.ts",
             "packages/core/src/schemas.ts",
             "packages/core/src/ssml/types.ts"
           ],
@@ -719,17 +777,169 @@
           "path": "packages/core/src/prosody/compiler.ts"
         },
         {
-          "hash": "fdc3a024e2b86ed44b2689b694ef7c92098570d8720312429f12fc31f503dcea",
+          "hash": "ced06a74ff49af8e71cd7a1f23363bcb91167f0a3d819e35b33cc24e98ea55b6",
           "importOrder": [
             "packages/core/src/prosody/types.ts",
-            "packages/core/src/prosody/compiler.ts"
+            "packages/core/src/prosody/compiler.ts",
+            "packages/core/src/prosody/musical-types.ts",
+            "packages/core/src/prosody/musical-pocket.ts",
+            "packages/core/src/prosody/musical-pitch.ts",
+            "packages/core/src/prosody/musical-compiler.ts"
           ],
           "importsFiles": [
             "packages/core/src/prosody/compiler.ts",
+            "packages/core/src/prosody/musical-compiler.ts",
+            "packages/core/src/prosody/musical-pitch.ts",
+            "packages/core/src/prosody/musical-pocket.ts",
+            "packages/core/src/prosody/musical-types.ts",
             "packages/core/src/prosody/types.ts"
           ],
           "path": "packages/core/src/prosody/index.ts",
           "reexportsOnly": true
+        },
+        {
+          "exports": [
+            "compileMusicalVoiceDirective",
+            "enforceChatterboxTurboTokenGuard",
+            "resolveRibbonMixConfig",
+            "validateMusicalVoiceDirective",
+            "validateVoiceProsodyDirective"
+          ],
+          "failurePaths": [
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 290
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 297
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 305
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 308
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 315
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 318
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 327
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 333
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 363
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 366
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 377
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 395
+            },
+            {
+              "in": "validateMusicalVoiceDirective",
+              "kind": "throw",
+              "line": 401
+            }
+          ],
+          "hash": "9432c0e321c023fb2825b35924ba23dc775cd59b42c22cdbf6d989094d4aab66",
+          "importOrder": [
+            "packages/core/src/limits.ts",
+            "packages/core/src/prosody/compiler.ts",
+            "packages/core/src/prosody/types.ts",
+            "packages/core/src/prosody/musical-types.ts",
+            "packages/core/src/prosody/musical-pocket.ts",
+            "packages/core/src/prosody/musical-pitch.ts"
+          ],
+          "importsFiles": [
+            "packages/core/src/limits.ts",
+            "packages/core/src/prosody/compiler.ts",
+            "packages/core/src/prosody/musical-pitch.ts",
+            "packages/core/src/prosody/musical-pocket.ts",
+            "packages/core/src/prosody/musical-types.ts",
+            "packages/core/src/prosody/types.ts"
+          ],
+          "path": "packages/core/src/prosody/musical-compiler.ts"
+        },
+        {
+          "exports": [
+            "computePitchCenteringPlan",
+            "estimateLpcFormants",
+            "hzToMidi",
+            "isMandarinTonalVoice",
+            "midiToHz",
+            "resolveChordScaleTargets",
+            "resolveStanzaHarmonicTargets",
+            "schellenbergIrCost",
+            "selectHarmonicTargetMidi",
+            "tdPsolaPitchShift",
+            "trackVoicedMedianF0",
+            "trackYinF0Frames"
+          ],
+          "hash": "29ab72e2c930d2c28dc2eeb3370274961261cb3a00c521717d15c2a5d4a6b0c7",
+          "importsFiles": [
+            "packages/core/src/prosody/musical-types.ts"
+          ],
+          "path": "packages/core/src/prosody/musical-pitch.ts"
+        },
+        {
+          "exports": [
+            "bjorklundEuclidean",
+            "computeSwungPocketTiming",
+            "estimateAcousticPCenter",
+            "extractVoidMluRestSlots",
+            "isJapaneseMoraicVoice",
+            "schedulePocketSlot"
+          ],
+          "hash": "55ece7f01d3d04fc11a60632899b997740177a202280143dafdfbe2609965b75",
+          "importsFiles": [
+            "packages/core/src/prosody/musical-types.ts"
+          ],
+          "path": "packages/core/src/prosody/musical-pocket.ts"
+        },
+        {
+          "exports": [
+            "isChatterboxTurboVerifiedToken",
+            "isJazzMode",
+            "isJazzVocalArchetype",
+            "isParalinguisticIntent",
+            "mulberry32"
+          ],
+          "hash": "6fed09759dc03705492247ecca125bd376157093472b1bb61ae9cc78324d128d",
+          "importsFiles": [
+            "packages/core/src/prosody/types.ts"
+          ],
+          "path": "packages/core/src/prosody/musical-types.ts"
         },
         {
           "hash": "5bbd532c1962c2159c32b5a7b7fba5f54c61bf20cacd78be2efe347db0aba4ae",
@@ -741,7 +951,7 @@
             "errorResponse",
             "fromError"
           ],
-          "hash": "4194f3991fafaeabe899e685015ffc79d1afe52da14a72a526698bc4808cd3db",
+          "hash": "4c5c9ae30290ae51d70b3176ae124df5159af228b272cff7be24f9e61f474610",
           "importOrder": [
             "packages/core/src/validate.ts",
             "packages/core/src/limits.ts",
@@ -779,13 +989,17 @@
           "path": "packages/core/src/sandbox.ts"
         },
         {
-          "hash": "c3e427e0128898789507a15ef8398c2bfaadb66aa154c52945e9602096c2d53a",
+          "hash": "fde3a03444da853f0cf62f9b982da892e4cf528059c46faed7c6fbf4c3ec65e0",
           "importOrder": [
             "packages/core/src/voices.ts",
-            "packages/core/src/presets.ts"
+            "packages/core/src/presets.ts",
+            "packages/core/src/prosody/types.ts",
+            "packages/core/src/prosody/musical-types.ts"
           ],
           "importsFiles": [
             "packages/core/src/presets.ts",
+            "packages/core/src/prosody/musical-types.ts",
+            "packages/core/src/prosody/types.ts",
             "packages/core/src/voices.ts"
           ],
           "path": "packages/core/src/schemas.ts"
@@ -940,15 +1154,15 @@
             {
               "in": "assertApprovedVoice",
               "kind": "throw",
-              "line": 35
+              "line": 39
             },
             {
               "in": "resolveVoiceOrPreset",
               "kind": "throw",
-              "line": 121
+              "line": 138
             }
           ],
-          "hash": "1c51d30b80f1a2604556da0865378b667bb48888fdef089f058c7d7020cad2ef",
+          "hash": "fdbb51bd93b998563dab3f8d692a097acbd5591747687a3e1c6e3a97a9d7940d",
           "importOrder": [
             "packages/core/src/voices.ts",
             "packages/core/src/presets.ts",
@@ -1187,7 +1401,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "2b3d21141b49dc17cc8ef83bd79a48dd91ab92cdb971bedc0addfe0518f0b44f",
+          "hash": "9a82d5c009698a6781801771f2e1436b8c96bc9264d969ee562493b695ef7e4e",
           "importNames": [
             {
               "form": "import",
@@ -1309,6 +1523,43 @@
             }
           ],
           "path": "packages/core/tests/limits.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "0cbc831f9286a3d42883ba55a084f088b5eede196c0ef206a0fc18e7545a9411",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/core/src/index.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/core/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/core/tests/musical-prosody.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -1714,20 +1965,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 6,
+          "reads": 8,
           "where": [
             "caller"
           ],
-          "writes": 3
+          "writes": 5
         }
       ],
-      "outsideReads": 6,
-      "outsideWrites": 3,
+      "outsideReads": 8,
+      "outsideWrites": 5,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 27,
+      "testedBy": 29,
       "unresolvedSites": 0
     },
     {
@@ -1876,10 +2127,10 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 0,
+      "dynamicReads": 1,
       "dynamicSpawns": 1,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 2,
+      "dynamicWrites": 3,
       "entryPoints": [
         "packages/mcp-server/src/cli.ts",
         "packages/mcp-server/src/index.ts"
@@ -1887,7 +2138,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b197c37e36f14870d44e251e0df37890b17c2c9fb15306467e8259a75bc78a67",
+          "hash": "4c7e75ea00e56a10f9529963917e256cb76b64f11ef274e45098687a12edc2dd",
           "path": "packages/mcp-server/CHANGELOG.md"
         },
         {
@@ -1895,7 +2146,7 @@
           "path": "packages/mcp-server/LICENSE"
         },
         {
-          "hash": "5ed5c37cb92b6fc2e0a22a91c237694c64c4d921292599e9bcfaae83fbe7793d",
+          "hash": "757f3f736d0b56691910c3f303c5dbbaedc64f0399e2f01f54d83be60db80293",
           "path": "packages/mcp-server/README.md"
         },
         {
@@ -1957,7 +2208,7 @@
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "f00d9a9bd03cae85c4dd3956a4e547d903fd8c05680f6017918c6ee8ec48e2a5",
+          "hash": "0638f5a0bc21131c3c324b529f9b2a748e48796923323e155c77776ad27b26a0",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -2041,80 +2292,80 @@
             {
               "in": "synthesize",
               "kind": "catch",
-              "line": 140
+              "line": 141
             },
             {
               "in": "synthesize",
               "kind": "throw",
-              "line": 143
+              "line": 144
             },
             {
               "in": "synthesize",
               "kind": "throw",
-              "line": 148
+              "line": 149
             },
             {
               "in": "synthesize",
               "kind": "catch",
-              "line": 156
-            },
-            {
-              "in": "synthesize",
-              "kind": "throw",
               "line": 157
             },
             {
               "in": "synthesize",
               "kind": "throw",
-              "line": 167
+              "line": 158
+            },
+            {
+              "in": "synthesize",
+              "kind": "throw",
+              "line": 168
             },
             {
               "in": "readResponseBody",
               "kind": "throw",
-              "line": 191
+              "line": 192
             },
             {
               "in": "readResponseBody",
               "kind": "catch",
-              "line": 198
-            },
-            {
-              "in": "readResponseBody",
-              "kind": "throw",
               "line": 199
             },
             {
               "in": "readResponseBody",
               "kind": "throw",
-              "line": 210
+              "line": 200
             },
             {
               "in": "readResponseBody",
               "kind": "throw",
-              "line": 220
+              "line": 211
+            },
+            {
+              "in": "readResponseBody",
+              "kind": "throw",
+              "line": 221
             },
             {
               "in": "parseResponse",
               "kind": "throw",
-              "line": 264
+              "line": 265
             },
             {
               "in": "parseResponse",
               "kind": "throw",
-              "line": 281
+              "line": 282
             },
             {
               "in": "parseResponse",
               "kind": "throw",
-              "line": 305
+              "line": 306
             },
             {
               "in": "validateWavHeader",
               "kind": "throw",
-              "line": 321
+              "line": 322
             }
           ],
-          "hash": "9687b5d085ba3a5a9928ed7ac3d3ad89967e3e732da7299a89d0f79f5bcd97ec",
+          "hash": "6935a4d070ce2a61f039b0d6c723042be6e91c3471b5b94ef9fafe050f762bc9",
           "importNames": [
             {
               "form": "import",
@@ -2164,20 +2415,20 @@
             {
               "in": "synthesize",
               "kind": "throw",
-              "line": 106
+              "line": 107
             },
             {
               "in": "interrupt",
               "kind": "catch",
-              "line": 125
+              "line": 126
             },
             {
               "in": "drainBuffer",
               "kind": "catch",
-              "line": 256
+              "line": 257
             }
           ],
-          "hash": "55b74b7317ae5dbc5c8d09cb486657c4ddb0f4ca0efa44bc234251edd23d0445",
+          "hash": "d42c57ee24ef4eea51ca927fd9fee65fb84984a8722228415aaffa0436f42180",
           "importNames": [
             {
               "form": "import",
@@ -2397,14 +2648,30 @@
                 {
                   "inner": [
                     {
-                      "line": 129,
+                      "line": 130,
                       "name": "startRetentionTimer",
                       "target": {
                         "file": "packages/mcp-server/src/retention.ts"
                       }
                     },
                     {
-                      "line": 176,
+                      "line": 177,
+                      "name": "HUMOR_MOODS",
+                      "passed": true,
+                      "target": {
+                        "file": "packages/core/src/index.ts"
+                      }
+                    },
+                    {
+                      "line": 265,
+                      "name": "JAZZ_VOCAL_ARCHETYPES",
+                      "passed": true,
+                      "target": {
+                        "file": "packages/core/src/index.ts"
+                      }
+                    },
+                    {
+                      "line": 269,
                       "name": "HUMOR_MOODS",
                       "passed": true,
                       "target": {
@@ -2630,14 +2897,30 @@
                 {
                   "inner": [
                     {
-                      "line": 129,
+                      "line": 130,
                       "name": "startRetentionTimer",
                       "target": {
                         "file": "packages/mcp-server/src/retention.ts"
                       }
                     },
                     {
-                      "line": 176,
+                      "line": 177,
+                      "name": "HUMOR_MOODS",
+                      "passed": true,
+                      "target": {
+                        "file": "packages/core/src/index.ts"
+                      }
+                    },
+                    {
+                      "line": 265,
+                      "name": "JAZZ_VOCAL_ARCHETYPES",
+                      "passed": true,
+                      "target": {
+                        "file": "packages/core/src/index.ts"
+                      }
+                    },
+                    {
+                      "line": 269,
                       "name": "HUMOR_MOODS",
                       "passed": true,
                       "target": {
@@ -2768,20 +3051,20 @@
           "failurePaths": [
             {
               "kind": "catch",
-              "line": 85
+              "line": 86
             },
             {
               "in": "createServer",
               "kind": "catch",
-              "line": 215
+              "line": 217
             },
             {
               "in": "createServer",
               "kind": "catch",
-              "line": 302
+              "line": 306
             }
           ],
-          "hash": "a9c325f37f4272709cd310c6517af8105d8fc9fc74990daffaf7000a30c18d7f",
+          "hash": "7f839966a13ba9ce403e991c2cd8e2c903e66b704a513d09990813a83ab0f81f",
           "importNames": [
             {
               "form": "import",
@@ -2816,6 +3099,9 @@
                 },
                 {
                   "name": "HUMOR_MOODS"
+                },
+                {
+                  "name": "JAZZ_VOCAL_ARCHETYPES"
                 },
                 {
                   "name": "SoundboardError"
@@ -2871,7 +3157,7 @@
             {
               "calls": [
                 {
-                  "line": 69,
+                  "line": 70,
                   "name": "redactForLog",
                   "target": {
                     "file": "packages/mcp-server/src/redact.ts"
@@ -2886,14 +3172,30 @@
             {
               "calls": [
                 {
-                  "line": 129,
+                  "line": 130,
                   "name": "startRetentionTimer",
                   "target": {
                     "file": "packages/mcp-server/src/retention.ts"
                   }
                 },
                 {
-                  "line": 176,
+                  "line": 177,
+                  "name": "HUMOR_MOODS",
+                  "passed": true,
+                  "target": {
+                    "file": "packages/core/src/index.ts"
+                  }
+                },
+                {
+                  "line": 265,
+                  "name": "JAZZ_VOCAL_ARCHETYPES",
+                  "passed": true,
+                  "target": {
+                    "file": "packages/core/src/index.ts"
+                  }
+                },
+                {
+                  "line": 269,
                   "name": "HUMOR_MOODS",
                   "passed": true,
                   "target": {
@@ -2946,15 +3248,20 @@
             {
               "in": "handleDialogue",
               "kind": "catch",
-              "line": 75
+              "line": 83
             },
             {
               "in": "handleDialogue",
               "kind": "catch",
-              "line": 88
+              "line": 99
+            },
+            {
+              "in": "handleDialogue",
+              "kind": "catch",
+              "line": 113
             }
           ],
-          "hash": "17b47bc7868715514bcc3dd9efc375552d2828ed076c4ae50d57f41ec98a2127",
+          "hash": "29f7d609e7c5ce8148768b9d911c1de3064299d8e1939a7d82d060c714c6da83",
           "importNames": [
             {
               "form": "import",
@@ -2985,6 +3292,12 @@
                   "name": "buildSilenceWav"
                 },
                 {
+                  "name": "MUSICAL_SESSION_SAMPLE_RATE"
+                },
+                {
+                  "name": "validateMusicalVoiceDirective"
+                },
+                {
                   "name": "ArtifactMode",
                   "type": true
                 },
@@ -2998,6 +3311,18 @@
                 },
                 {
                   "name": "HumorMood",
+                  "type": true
+                },
+                {
+                  "name": "JazzVocalArchetype",
+                  "type": true
+                },
+                {
+                  "name": "MusicalCueReceipt",
+                  "type": true
+                },
+                {
+                  "name": "MusicalVoiceDirective",
                   "type": true
                 }
               ],
@@ -3096,25 +3421,30 @@
             {
               "in": "handleSpeak",
               "kind": "catch",
-              "line": 368
+              "line": 378
             },
             {
               "in": "handleSpeak",
               "kind": "catch",
-              "line": 377
+              "line": 391
             },
             {
               "in": "handleSpeak",
               "kind": "catch",
-              "line": 400
+              "line": 402
             },
             {
               "in": "handleSpeak",
               "kind": "catch",
-              "line": 499
+              "line": 429
+            },
+            {
+              "in": "handleSpeak",
+              "kind": "catch",
+              "line": 574
             }
           ],
-          "hash": "6b864eeaaf6a21a2e18eef48c4464a8e8e8d1c3480483fe60d8b5e53fa049d40",
+          "hash": "0c19f07f1bd9bdd1de58fc0814f35ebd12da81d56153486b1916c61bb4bbd276",
           "importNames": [
             {
               "form": "import",
@@ -3175,10 +3505,22 @@
                   "name": "DEFAULT_SPEECH_LUFS"
                 },
                 {
+                  "name": "MUSICAL_SESSION_SAMPLE_RATE"
+                },
+                {
+                  "name": "MUSICAL_VOICE_DIRECTIVE_SCHEMA"
+                },
+                {
                   "name": "chunkLimitForSpeed"
                 },
                 {
+                  "name": "conditionMusicalStem"
+                },
+                {
                   "name": "validateComedicVoiceDirective"
+                },
+                {
+                  "name": "validateMusicalVoiceDirective"
                 },
                 {
                   "name": "VoiceSpeakResponse",
@@ -3218,6 +3560,10 @@
                 },
                 {
                   "name": "ComedicVoiceDirective",
+                  "type": true
+                },
+                {
+                  "name": "MusicalVoiceDirective",
                   "type": true
                 }
               ],
@@ -3726,6 +4072,86 @@
           "path": "packages/mcp-server/tests/httpTestServer.ts"
         },
         {
+          "hash": "f7ce8809d04a4b21252ecdc784b54ab7b7b1ac814ca7de6a6b81e64aada0c90e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 9,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 13,
+              "names": [
+                {
+                  "name": "MUSICAL_SESSION_SAMPLE_RATE"
+                },
+                {
+                  "name": "MUSICAL_VOICE_DIRECTIVE_SCHEMA"
+                },
+                {
+                  "name": "buildWavFile"
+                },
+                {
+                  "name": "measureActiveSpeechLoudness"
+                },
+                {
+                  "name": "parsePcmWavBuffer"
+                },
+                {
+                  "name": "MusicalVoiceDirective",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core",
+              "specifier": "@mcptoolshop/voice-soundboard-core",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/core/src/index.ts",
+            "packages/mcp-server/src/tools/voiceSpeak.ts",
+            "packages/mcp-server/src/tools/voiceDialogue.ts",
+            "packages/mcp-server/src/backend.ts",
+            "packages/mcp-server/tests/helpers.ts"
+          ],
+          "importsFiles": [
+            "packages/core/src/index.ts",
+            "packages/mcp-server/src/backend.ts",
+            "packages/mcp-server/src/tools/voiceDialogue.ts",
+            "packages/mcp-server/src/tools/voiceSpeak.ts",
+            "packages/mcp-server/tests/helpers.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-server/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core"
+            },
+            {
+              "manifest": "packages/mcp-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-server/tests/musical-prosody-e2e.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "23b02433f4a3354cbcbdc108ab5a2b4d3d9090b363f50880d61fdbe1344dc511",
           "importNames": [
             {
@@ -3975,7 +4401,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 8,
+      "testedBy": 9,
       "unresolvedSites": 0
     },
     {
@@ -3999,7 +4425,7 @@
           "path": ".mcp.json"
         },
         {
-          "hash": "75c9e3ea277e99823c74396110792082147d53196824fd0a1fa2433e7c2dd17a",
+          "hash": "df89014d08d37c2fa8f34eee0b22e68b2effad0432711baa913e1d94bb899d81",
           "path": "CHANGELOG.md"
         },
         {
@@ -4023,7 +4449,7 @@
           "path": "Dockerfile.mcp"
         },
         {
-          "hash": "3152a22919f1a5d2082947f2b148981dd62cff0f1ec1144f3db951527df79c71",
+          "hash": "4c8cd393a72f5a942d46f9e04761dd5c3ee032cf52b9156221648824c6668470",
           "path": "HANDBOOK.md"
         },
         {
@@ -4055,7 +4481,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "979c50f405f0fb002c1b36d50cd25ea176e31dcb497d9bd45a59d7643e39e5e2",
+          "hash": "3edb3e70f9b8f505286a738b41591a77d1057dfd7d2fbfeeb287f8c8d0cbb982",
           "path": "README.md"
         },
         {
@@ -4075,7 +4501,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "ffa5aa1ee3efc90c55c2cbc54d9460ca6b27b9441c12d267d3747e1ed850fcff",
+          "hash": "0820806e489635ea4c72107c8cc6754dab4e7faada0d7f893eef6ff01bb5470b",
           "path": "SECURITY.md"
         },
         {
@@ -4111,7 +4537,7 @@
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "bfa048c4f315190c486efc89e88b0a1057ef7f34f58d9262b36be6370eacbf8c",
+          "hash": "18d098d36165c03c8d058286317865dd248e76e23f013a185da6c2bdf4d7ed88",
           "path": "pyproject.toml"
         },
         {
@@ -4119,7 +4545,7 @@
           "path": "tsconfig.base.json"
         },
         {
-          "hash": "21762ab91bbf3461f896d6cb0e3d325a4053f634c169ea0b5184fcbf111bfff5",
+          "hash": "680607a5dc956679d113615b3b38f4a344f77aa55a43b06027db3365ba20bd0f",
           "path": "uv.lock"
         }
       ],
@@ -4306,7 +4732,7 @@
           "path": "site/src/content/docs/handbook/configuration.md"
         },
         {
-          "hash": "5beefb4b7af2ab6fe73fd6040a6bb69ca2a45af63768ce5d98829ad83cb0e399",
+          "hash": "94b37157cb81cdde4da9d6cf8397ccafdc3cce789de82ed06580b20a1d2d6796",
           "path": "site/src/content/docs/handbook/expression.md"
         },
         {
@@ -4318,7 +4744,7 @@
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "7ba3d919319c8d39a2279ce83d815a9a46e4d2c87dd3a2f4f9a157d642490075",
+          "hash": "2b1c611edc0c38fc4eb4aeb0f6cd32dea6e74ad7102334d4407cf5d9020ca679",
           "path": "site/src/content/docs/handbook/tools.md"
         },
         {
@@ -4431,7 +4857,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "d603cca853a999666b4ccd06b7f8e61c0c1d039c66d90408a2f5b311a3824a78",
+          "hash": "dc2e9ac7c4cb726eca4a793bf09e54d743d258cd4fc3d1415178fa60706c023f",
           "importNames": [
             {
               "form": "import",
@@ -10074,7 +10500,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 64
+          "files": 70
         },
         {
           "boundary": "fuzz",
@@ -10084,7 +10510,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 35
+          "files": 36
         },
         {
           "boundary": "scripts",
@@ -10230,6 +10656,13 @@
           "job": "node-test",
           "matched": true,
           "path": "packages/mcp-server/tests/guardrails.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/mcp-server/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/mcp-server/tests/musical-prosody-e2e.test.ts",
           "runKind": "executes",
           "via": "vitest packages/mcp-server/vitest.config.ts"
         },
@@ -10393,7 +10826,7 @@
           "via": "ruff"
         }
       ],
-      "runsCount": 42,
+      "runsCount": 43,
       "secrets": [
         "CODECOV_TOKEN"
       ],
@@ -10412,7 +10845,7 @@
         {
           "config": "packages/core/vitest.config.ts",
           "dir": "packages/core",
-          "files": 19,
+          "files": 20,
           "job": "node-test",
           "runner": "vitest",
           "step": "Test core",
@@ -10423,7 +10856,7 @@
         {
           "config": "packages/mcp-server/vitest.config.ts",
           "dir": "packages/mcp-server",
-          "files": 12,
+          "files": 13,
           "job": "node-test",
           "runner": "vitest",
           "step": "Test MCP server",
@@ -10435,7 +10868,7 @@
           "config": "packages/core/vitest.config.ts",
           "coverage": true,
           "dir": "packages/core",
-          "files": 19,
+          "files": 20,
           "job": "node-test",
           "runner": "vitest",
           "step": "Coverage (core)",
@@ -10447,7 +10880,7 @@
           "config": "packages/mcp-server/vitest.config.ts",
           "coverage": true,
           "dir": "packages/mcp-server",
-          "files": 12,
+          "files": 13,
           "job": "node-test",
           "runner": "vitest",
           "step": "Coverage (mcp-server)",
@@ -10725,7 +11158,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 45
+          "files": 50
         },
         {
           "boundary": "mcp-server",
@@ -11159,7 +11592,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 45
+          "files": 50
         }
       ],
       "readers": [],
@@ -11211,7 +11644,7 @@
             "file": "packages/core/src/index.ts",
             "from": "packages/mcp-server/src/backend.ts"
           },
-          "files": 45
+          "files": 50
         }
       ],
       "readers": [],
@@ -11262,7 +11695,7 @@
             "file": "packages/core/src/index.ts",
             "from": "packages/mcp-server/src/cli.ts"
           },
-          "files": 45
+          "files": 50
         }
       ],
       "readers": [],
@@ -11362,8 +11795,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "73d7553687c5bc8da5c06c3086247a4c85bf8cac",
-    "tracked": 412
+    "commit": "df0ea94ab065b0e3311b264cf3595dc9c42fdd45",
+    "tracked": 419
   },
   "landings": [
     {
@@ -11665,14 +12098,14 @@
       "path": "packages/core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "path": "packages/mcp-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.0"
+      "version": "1.4.0"
     },
     {
       "name": "site",
@@ -11887,7 +12320,7 @@
       "name": "@mcptoolshop/voice-soundboard-core",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "doors": [
@@ -11898,12 +12331,12 @@
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.3.0"
+      "version": "1.4.0"
     }
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 88,
+  "testFiles": 90,
   "testsNotRun": [
     "tests/test_batch.py",
     "tests/test_cache.py",

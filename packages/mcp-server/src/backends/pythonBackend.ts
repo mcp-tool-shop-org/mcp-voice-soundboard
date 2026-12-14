@@ -98,6 +98,7 @@ export class PythonBackend implements Backend {
       output_dir: request.artifact.outputDir,
       artifact_mode: request.artifact.mode,
       ...(request.mood ? { mood: request.mood } : {}),
+      ...(request.archetype ? { archetype: request.archetype } : {}),
       ...(request.prosody ? { prosody: request.prosody } : {}),
     });
 

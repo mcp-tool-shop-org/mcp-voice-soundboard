@@ -84,7 +84,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "core",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 4,
       "rebaseline": null
     },
     {
@@ -132,7 +132,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "mcp-server",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -212,7 +212,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -248,7 +248,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "voice_soundboard",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     }
   ],
@@ -257,32 +257,42 @@
     "files": [
       {
         "commits": 1,
+        "lines": 4,
+        "path": ".claude-plugin/marketplace.json"
+      },
+      {
+        "commits": 1,
+        "lines": 4,
+        "path": ".claude-plugin/plugin.json"
+      },
+      {
+        "commits": 1,
         "lines": 32,
         "path": ".github/dependabot.yml"
       },
       {
         "commits": 12,
-        "lines": 129,
+        "lines": 124,
         "path": ".github/workflows/ci.yml"
       },
       {
-        "commits": 3,
-        "lines": 20,
+        "commits": 2,
+        "lines": 14,
         "path": ".github/workflows/docker.yml"
       },
       {
-        "commits": 4,
-        "lines": 70,
+        "commits": 3,
+        "lines": 68,
         "path": ".github/workflows/npm.yml"
       },
       {
-        "commits": 3,
-        "lines": 54,
+        "commits": 2,
+        "lines": 52,
         "path": ".github/workflows/pages.yml"
       },
       {
-        "commits": 4,
-        "lines": 68,
+        "commits": 3,
+        "lines": 17,
         "path": ".github/workflows/release.yml"
       },
       {
@@ -291,8 +301,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 9,
-        "lines": 72,
+        "commits": 10,
+        "lines": 79,
         "path": "CHANGELOG.md"
       },
       {
@@ -311,8 +321,8 @@
         "path": "Dockerfile.mcp"
       },
       {
-        "commits": 2,
-        "lines": 56,
+        "commits": 3,
+        "lines": 66,
         "path": "HANDBOOK.md"
       },
       {
@@ -346,8 +356,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 5,
-        "lines": 63,
+        "commits": 6,
+        "lines": 81,
         "path": "README.md"
       },
       {
@@ -361,13 +371,13 @@
         "path": "README.zh.md"
       },
       {
-        "commits": 3,
-        "lines": 68,
+        "commits": 4,
+        "lines": 72,
         "path": "SECURITY.md"
       },
       {
-        "commits": 8,
-        "lines": 320,
+        "commits": 10,
+        "lines": 380,
         "path": "atlas/README.md"
       },
       {
@@ -376,18 +386,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 8,
-        "lines": 1437,
+        "commits": 10,
+        "lines": 1614,
         "path": "atlas/page.json"
       },
       {
-        "commits": 8,
-        "lines": 1394,
+        "commits": 10,
+        "lines": 1998,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 8,
-        "lines": 20325,
+        "commits": 10,
+        "lines": 21739,
         "path": "atlas/structure.json"
       },
       {
@@ -431,14 +441,19 @@
         "path": "packages/core/src/artifact.ts"
       },
       {
-        "commits": 1,
-        "lines": 9,
+        "commits": 2,
+        "lines": 45,
         "path": "packages/core/src/audio/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 316,
+        "commits": 2,
+        "lines": 764,
         "path": "packages/core/src/audio/lufs.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 808,
+        "path": "packages/core/src/audio/ribbon-eq.ts"
       },
       {
         "commits": 1,
@@ -446,13 +461,13 @@
         "path": "packages/core/src/dialogue/index.ts"
       },
       {
-        "commits": 2,
-        "lines": 96,
+        "commits": 3,
+        "lines": 143,
         "path": "packages/core/src/dialogue/parser.ts"
       },
       {
-        "commits": 1,
-        "lines": 15,
+        "commits": 2,
+        "lines": 18,
         "path": "packages/core/src/dialogue/types.ts"
       },
       {
@@ -471,8 +486,8 @@
         "path": "packages/core/src/emotion/types.ts"
       },
       {
-        "commits": 1,
-        "lines": 43,
+        "commits": 2,
+        "lines": 163,
         "path": "packages/core/src/index.ts"
       },
       {
@@ -491,13 +506,13 @@
         "path": "packages/core/src/orchestrator/index.ts"
       },
       {
-        "commits": 1,
-        "lines": 140,
+        "commits": 2,
+        "lines": 245,
         "path": "packages/core/src/orchestrator/runner.ts"
       },
       {
-        "commits": 1,
-        "lines": 12,
+        "commits": 2,
+        "lines": 21,
         "path": "packages/core/src/orchestrator/types.ts"
       },
       {
@@ -506,9 +521,29 @@
         "path": "packages/core/src/prosody/compiler.ts"
       },
       {
-        "commits": 1,
-        "lines": 32,
+        "commits": 2,
+        "lines": 131,
         "path": "packages/core/src/prosody/index.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 1062,
+        "path": "packages/core/src/prosody/musical-compiler.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 1255,
+        "path": "packages/core/src/prosody/musical-pitch.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 764,
+        "path": "packages/core/src/prosody/musical-pocket.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 318,
+        "path": "packages/core/src/prosody/musical-types.ts"
       },
       {
         "commits": 1,
@@ -516,13 +551,13 @@
         "path": "packages/core/src/prosody/types.ts"
       },
       {
-        "commits": 1,
-        "lines": 38,
+        "commits": 2,
+        "lines": 130,
         "path": "packages/core/src/request.ts"
       },
       {
-        "commits": 1,
-        "lines": 2,
+        "commits": 2,
+        "lines": 12,
         "path": "packages/core/src/schemas.ts"
       },
       {
@@ -541,8 +576,8 @@
         "path": "packages/core/src/ssml/parser.ts"
       },
       {
-        "commits": 2,
-        "lines": 70,
+        "commits": 3,
+        "lines": 90,
         "path": "packages/core/src/validate.ts"
       },
       {
@@ -561,9 +596,14 @@
         "path": "packages/core/tests/emotion.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 94,
+        "commits": 2,
+        "lines": 259,
         "path": "packages/core/tests/fuzz.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 1035,
+        "path": "packages/core/tests/musical-prosody.test.ts"
       },
       {
         "commits": 2,
@@ -581,8 +621,8 @@
         "path": "packages/core/tests/voices.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 24,
+        "commits": 4,
+        "lines": 29,
         "path": "packages/mcp-server/CHANGELOG.md"
       },
       {
@@ -591,8 +631,8 @@
         "path": "packages/mcp-server/LICENSE"
       },
       {
-        "commits": 3,
-        "lines": 497,
+        "commits": 4,
+        "lines": 513,
         "path": "packages/mcp-server/README.md"
       },
       {
@@ -601,8 +641,8 @@
         "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
       },
       {
-        "commits": 8,
-        "lines": 42,
+        "commits": 9,
+        "lines": 44,
         "path": "packages/mcp-server/package.json"
       },
       {
@@ -611,19 +651,24 @@
         "path": "packages/mcp-server/src/backend.ts"
       },
       {
-        "commits": 1,
-        "lines": 35,
+        "commits": 2,
+        "lines": 36,
         "path": "packages/mcp-server/src/backends/httpBackend.ts"
       },
       {
-        "commits": 2,
-        "lines": 7,
+        "commits": 3,
+        "lines": 8,
         "path": "packages/mcp-server/src/backends/pythonBackend.ts"
       },
       {
-        "commits": 2,
-        "lines": 117,
+        "commits": 3,
+        "lines": 129,
         "path": "packages/mcp-server/src/cli.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 904,
+        "path": "packages/mcp-server/src/compass.ts"
       },
       {
         "commits": 1,
@@ -631,23 +676,23 @@
         "path": "packages/mcp-server/src/httpSecurity.ts"
       },
       {
-        "commits": 1,
-        "lines": 9,
+        "commits": 2,
+        "lines": 37,
         "path": "packages/mcp-server/src/index.ts"
       },
       {
-        "commits": 3,
-        "lines": 179,
+        "commits": 5,
+        "lines": 195,
         "path": "packages/mcp-server/src/server.ts"
       },
       {
-        "commits": 1,
-        "lines": 148,
+        "commits": 2,
+        "lines": 199,
         "path": "packages/mcp-server/src/tools/voiceDialogue.ts"
       },
       {
-        "commits": 1,
-        "lines": 497,
+        "commits": 2,
+        "lines": 596,
         "path": "packages/mcp-server/src/tools/voiceSpeak.ts"
       },
       {
@@ -662,6 +707,11 @@
       },
       {
         "commits": 1,
+        "lines": 495,
+        "path": "packages/mcp-server/tests/compass.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 6,
         "path": "packages/mcp-server/tests/e2e.test.ts"
       },
@@ -669,6 +719,11 @@
         "commits": 1,
         "lines": 32,
         "path": "packages/mcp-server/tests/helpers.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 237,
+        "path": "packages/mcp-server/tests/musical-prosody-e2e.test.ts"
       },
       {
         "commits": 1,
@@ -721,8 +776,8 @@
         "path": "site/src/content/docs/handbook/beginners.md"
       },
       {
-        "commits": 1,
-        "lines": 26,
+        "commits": 2,
+        "lines": 43,
         "path": "site/src/content/docs/handbook/configuration.md"
       },
       {
@@ -731,8 +786,8 @@
         "path": "site/src/content/docs/handbook/expression.md"
       },
       {
-        "commits": 2,
-        "lines": 8,
+        "commits": 3,
+        "lines": 20,
         "path": "site/src/content/docs/handbook/getting-started.md"
       },
       {
@@ -762,6 +817,11 @@
       },
       {
         "commits": 1,
+        "lines": 198,
+        "path": "tests/test_compass.py"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "tests/test_engine.py"
       },
@@ -776,9 +836,14 @@
         "path": "tests/test_integration.py"
       },
       {
-        "commits": 4,
-        "lines": 6672,
+        "commits": 5,
+        "lines": 6674,
         "path": "uv.lock"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "voice_soundboard/__init__.py"
       },
       {
         "commits": 1,
@@ -789,6 +854,16 @@
         "commits": 1,
         "lines": 2,
         "path": "voice_soundboard/accessibility/visual.py"
+      },
+      {
+        "commits": 1,
+        "lines": 125,
+        "path": "voice_soundboard/adapters/cli.py"
+      },
+      {
+        "commits": 1,
+        "lines": 469,
+        "path": "voice_soundboard/compass.py"
       },
       {
         "commits": 1,
@@ -844,11 +919,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 25 source files reach 10 revisions in the window"
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-13T21:36:49.549Z",
+  "generatedAt": "2026-12-14T18:02:05.646Z",
   "generatedFrom": {
-    "commit": "73d7553687c5bc8da5c06c3086247a4c85bf8cac"
+    "commit": "df0ea94ab065b0e3311b264cf3595dc9c42fdd45"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -862,65 +937,65 @@
     {
       "a": "CHANGELOG.md",
       "b": "packages/mcp-server/package.json",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
     },
     {
       "a": "CHANGELOG.md",
       "b": "pyproject.toml",
       "either": 10,
-      "shared": 7,
-      "strength": 0.7
+      "shared": 8,
+      "strength": 0.8
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 6,
-      "shared": 6,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 6,
-      "shared": 6,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 6,
-      "shared": 6,
+      "either": 8,
+      "shared": 8,
       "strength": 1
     },
     {
       "a": "packages/core/package.json",
       "b": "packages/mcp-server/package.json",
-      "either": 9,
+      "either": 10,
       "shared": 6,
-      "strength": 0.666667
+      "strength": 0.6
     }
   ],
   "parameters": {
@@ -932,17 +1007,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "revision-depth",
-    "headDate": "2026-12-12T18:02:04-05:00",
-    "inScopeFiles": 417,
+    "floorTrigger": "both",
+    "headDate": "2026-12-14T12:32:03-05:00",
+    "inScopeFiles": 424,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 30,
+    "qualifyingCommits": 29,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-15T23:02:04.000Z",
+    "since": "2026-06-17T17:32:03.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

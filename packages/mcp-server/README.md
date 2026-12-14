@@ -73,10 +73,13 @@ Choose one explicitly with `--backend=http|python|mock|none`.
 Speak text with one voice.
 
 ```
-text:          "Hello world!"
-voice?:        "am_fenrir"     # a voice ID or a preset name
-speed?:        1.0             # 0.5 to 2.0
-format?:       "wav"           # wav | mp3 | ogg | raw
+text?:            "Hello world!"   # optional when directive or musicalDirective is provided
+voice?:           "am_fenrir"      # a voice ID, preset, mood, jazz archetype, or Piper ONNX alias
+speed?:           1.0              # 0.5 to 2.0
+mood?:            "dry"            # dry | roast | chaotic | cheeky | cynic | zoomer
+directive?:       { ... }          # ComedicVoiceDirective v2 or MusicalVoiceDirective v1
+musicalDirective?: { ... }         # MusicalVoiceDirective v1 (pocket, harmony, TD-PSOLA, 48 kHz ribbon EQ)
+format?:          "wav"            # wav | mp3 | ogg | raw
 artifactMode?: "path"          # path | base64
 outputDir?:    "clips"         # a subfolder of the output root, in path mode
 sfx?:          true            # turn on [ding], [chime] and the other sound-effect tags

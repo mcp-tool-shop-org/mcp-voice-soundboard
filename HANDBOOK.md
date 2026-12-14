@@ -97,11 +97,14 @@ These are the tools your AI assistant sees and can call:
 The main tool. Give it text, get audio back.
 
 ```
-text:    "Hello, world!"       (required)
-voice:   "am_fenrir"           (optional — voice ID or preset name)
-speed:   1.2                   (optional — 0.5 to 2.0)
-format:  "wav"                 (optional — wav, mp3, ogg, raw)
-sfx:     true                  (optional — enable sound effect tags)
+text:             "Hello, world!"  (required unless directive or musicalDirective is provided)
+voice:            "am_fenrir"      (optional — voice ID, preset, mood, jazz archetype, or Piper alias)
+speed:            1.2              (optional — 0.5 to 2.0)
+mood:             "dry"            (optional — dry, roast, chaotic, cheeky, cynic, zoomer)
+directive:        { ... }          (optional — ComedicVoiceDirective v2 or MusicalVoiceDirective v1)
+musicalDirective: { ... }          (optional — 48 kHz swung-pocket, TD-PSOLA pitch centering & ribbon EQ)
+format:           "wav"            (optional — wav, mp3, ogg, raw)
+sfx:              true             (optional — enable sound effect tags)
 ```
 
 #### `voice_dialogue` — Multi-speaker conversation

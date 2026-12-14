@@ -3,6 +3,7 @@
 import type { SpeechPlan, SsmlWarning } from "../ssml/types.js";
 import type { ChunkWarning } from "../chunking/types.js";
 import type { ArtifactMode } from "../schemas.js";
+import type { MusicalCueReceipt, MusicalVoiceDirective } from "../prosody/musical-types.js";
 
 export interface PlanSegmentContext {
   /** Per-segment SSML `<prosody rate="...">` multiplier (1.0 when unmodified). */
@@ -39,8 +40,14 @@ export interface RunPlanOptions {
   readonly signal?: AbortSignal;
   /** Normalize synthesized WAV stems to target LUFS (e.g. -18.0) before concatenation. */
   readonly normalizeLufs?: number | false;
+  /** Engage sub-500 ms Active-Speech 20 ms K-weighted VAD loudness gating when normalizing WAV chunks. */
+  readonly activeSpeechLufsGate?: boolean;
   /** Execute SSML `<break>` silence buffers and per-segment `<prosody rate>` multipliers instead of flattening plainText. */
   readonly preserveProsodyEvents?: boolean;
+  /** Optional MusicalVoiceDirective v1 post-concatenation 48 kHz stem conditioning configuration. */
+  readonly musicalDirective?: MusicalVoiceDirective;
+  /** Voice ID used for musical prosody conditioning metadata & cross-linguistic guards. */
+  readonly voiceUsed?: string;
 }
 
 /** Full result of running a speech plan through the orchestrator. */
@@ -59,6 +66,8 @@ export interface SpeechResult {
   readonly interrupted: boolean;
   /** All warnings from SSML parsing + chunking + synthesis. */
   readonly warnings: readonly (SsmlWarning | ChunkWarning | OrchestratorWarning)[];
+  /** Optional cue receipt when `musicalDirective` conditioning is applied. */
+  readonly musicalReceipt?: MusicalCueReceipt;
 }
 
 export interface OrchestratorWarning {
