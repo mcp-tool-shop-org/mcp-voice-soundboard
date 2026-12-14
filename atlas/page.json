@@ -45,41 +45,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 7,
+      "added": 0,
       "assigned": 0,
-      "changed": 17,
+      "changed": 18,
       "moved": 0,
-      "parts": 2,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI now also runs packages/mcp-server/tests/musical-prosody-e2e.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/mcp-server/tests/musical-prosody-e2e.test.ts"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "7 files added and 17 changed content, across 2 parts.",
+        "sentence": "Nothing structural changed since 2026-12-14; 18 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "73d7553687c5bc8da5c06c3086247a4c85bf8cac",
-      "generatedAt": "2026-12-13T21:36:49.549Z"
+      "commit": "c1572498285d8ea802054823fe798a10d3c72454",
+      "generatedAt": "2026-12-14T17:31:11.032Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "c1572498285d8ea802054823fe798a10d3c72454",
+  "commit": "df0ea94ab065b0e3311b264cf3595dc9c42fdd45",
   "defaultBranch": "main",
   "derived": "15 parts, mostly Python (213 files), TypeScript (108), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
@@ -501,7 +493,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-14T17:31:11.032Z",
+  "generatedAt": "2026-12-14T18:02:05.646Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.",

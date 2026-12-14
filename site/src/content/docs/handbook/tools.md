@@ -11,12 +11,13 @@ Synthesize speech from text.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `text` | (required unless `directive` is set) | Text to synthesize |
-| `voice` | — | Voice ID, preset name, or Piper ONNX voice alias |
+| `text` | (required unless `directive` or `musicalDirective` is set) | Text to synthesize |
+| `voice` | — | Voice ID, preset name, mood, jazz archetype, or Piper ONNX voice alias |
 | `speed` | `1.0` | Speed multiplier (0.5–2.0) |
 | `mood` | — | Humor mood: `dry`, `roast`, `chaotic`, `cheeky`, `cynic`, `zoomer` |
 | `prosody` | — | `ProsodyEnvelope` (setup/punchline rate, F0 shift, contour variance, pre-punch beat) |
-| `directive` | — | `ComedicVoiceDirective` v2 payload from `@mcptoolshop/sensor-humor` |
+| `directive` | — | `ComedicVoiceDirective` v2 or `MusicalVoiceDirective` v1 payload |
+| `musicalDirective` | — | `MusicalVoiceDirective` v1 payload (swung pocket, YIN + TD-PSOLA pitch centering, 48 kHz ribbon-mic EQ) |
 | `format` | `"wav"` | Output format: wav, mp3, ogg, raw |
 | `artifactMode` | `"path"` | Delivery mode: path or base64 |
 | `outputDir` | — | Subdirectory within output root |
@@ -29,8 +30,9 @@ Multi-speaker dialogue synthesis using `Speaker: line` format.
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `script` | (required) | Dialogue in `Speaker: line` format |
-| `cast` | — | Speaker-to-voice/mood mapping, e.g. `{ "Alice": "af_sky", "Bob": { "mood": "dry" } }` |
+| `cast` | — | Speaker-to-voice/mood/archetype mapping, e.g. `{ "Host": { "archetype": "midnight_aside" }, "Bob": { "mood": "dry" } }` |
 | `mood` | — | Default comedic mood for uncast speakers |
+| `musicalDirective` | — | Shared `MusicalVoiceDirective` v1 context (pocket, harmony, mix) across lines |
 | `sfx` | `false` | Enable inline SFX tags per line |
 | `speed` | `1.0` | Speed multiplier |
 | `concat` | `false` | Combine all lines into a single file |

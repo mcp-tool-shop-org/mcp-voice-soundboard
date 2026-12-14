@@ -74,7 +74,8 @@ const { chunks } = chunkText(text);
 | Emotion spans | `parseEmotionSpans`, `hasEmotionTags`, `PUBLIC_EMOTIONS`, `EMOTION_MAP` |
 | Sound effects | `parseSfxTags`, `hasSfxTags`, `SFX_TAGS`, `generateSfxWav` |
 | Dialogue | `parseDialogue` |
-| Planning and audio | `chunkText`, `runPlan`, `runEmotionPlan`, `buildWavFile`, `concatWavFiles` |
+| Planning and audio | `chunkText`, `runPlan`, `runEmotionPlan`, `buildWavFile`, `concatWavFiles`, `measureWavLoudness`, `measureActiveSpeechLoudness`, `normalizeWavToLufs`, `normalizeActiveSpeechWavToLufs` |
+| Comedic & musical prosody | `validateComedicVoiceDirective`, `validateMusicalVoiceDirective`, `compileMusicalVoiceDirective`, `computeSwungPocketTiming`, `estimateAcousticPCenter`, `extractVoidMluRestSlots`, `schedulePocketSlot`, `trackVoicedMedianF0`, `tdPsolaPitchShift`, `designRibbonMicEqChain`, `conditionMusicalStem` |
 | Ambient narration | `AmbientEmitter`, `redactSensitive` |
 
 Every error extends `SoundboardError` and carries a `code`, a `hint` and a `retryable` flag. `fromError()` turns any caught error into the response shape the server sends to MCP clients.

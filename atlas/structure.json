@@ -9,11 +9,11 @@
       "externals": 0,
       "files": [
         {
-          "hash": "f3ec46d01f56b80942f74307decfc42f0f8f748c00184806d57b716a8f5fc14e",
+          "hash": "7257af080a911470e9b435a227107012a66724c8b3e7372ac6ae52879c4e615f",
           "path": ".claude-plugin/marketplace.json"
         },
         {
-          "hash": "9f9105a13dece8da9e3245b75db8aace6f74d75732dad96e05af6507f5b13921",
+          "hash": "391e56ca93d282d4b3eb5f7b1fb4ff7f6f3f8397728327b916b6d0ce5613fd5b",
           "path": ".claude-plugin/plugin.json"
         }
       ],
@@ -185,7 +185,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "433e2d55130abfbfaeef0637db5cb8bbbc6eb75d17c4608f62189ffce800a5e8",
+          "hash": "1d834dd9bc54b6eb9354d2c8d7a87c6a6aa33454f7831139d629a3e9714647ce",
           "path": "packages/core/CHANGELOG.md"
         },
         {
@@ -193,11 +193,11 @@
           "path": "packages/core/LICENSE"
         },
         {
-          "hash": "dffd5e94a216740a62fe9e8debdea6b85f847745beb20f978192d93f7abfcea9",
+          "hash": "43f0f4cfa8a881be9c9f0ab1a466fca0965919e45e05fd9c79d76e5c3f7fc2e3",
           "path": "packages/core/README.md"
         },
         {
-          "hash": "67251855623d5eaa4a277042294c8a1781a86dd19ec5e2297a7330d6bdd078e9",
+          "hash": "8b585dfb80502c44bf6b53868e807e9ec4a609dd83d45a2b010dd9273e165a2b",
           "path": "packages/core/package.json"
         },
         {
@@ -2138,7 +2138,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "b197c37e36f14870d44e251e0df37890b17c2c9fb15306467e8259a75bc78a67",
+          "hash": "4c7e75ea00e56a10f9529963917e256cb76b64f11ef274e45098687a12edc2dd",
           "path": "packages/mcp-server/CHANGELOG.md"
         },
         {
@@ -2146,7 +2146,7 @@
           "path": "packages/mcp-server/LICENSE"
         },
         {
-          "hash": "5ed5c37cb92b6fc2e0a22a91c237694c64c4d921292599e9bcfaae83fbe7793d",
+          "hash": "757f3f736d0b56691910c3f303c5dbbaedc64f0399e2f01f54d83be60db80293",
           "path": "packages/mcp-server/README.md"
         },
         {
@@ -2208,7 +2208,7 @@
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "f00d9a9bd03cae85c4dd3956a4e547d903fd8c05680f6017918c6ee8ec48e2a5",
+          "hash": "0638f5a0bc21131c3c324b529f9b2a748e48796923323e155c77776ad27b26a0",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -3064,7 +3064,7 @@
               "line": 306
             }
           ],
-          "hash": "f6ee20e6875d82f24384b8bb7c58098959962a912361736c049c403eeea8617c",
+          "hash": "7f839966a13ba9ce403e991c2cd8e2c903e66b704a513d09990813a83ab0f81f",
           "importNames": [
             {
               "form": "import",
@@ -4425,7 +4425,7 @@
           "path": ".mcp.json"
         },
         {
-          "hash": "75c9e3ea277e99823c74396110792082147d53196824fd0a1fa2433e7c2dd17a",
+          "hash": "df89014d08d37c2fa8f34eee0b22e68b2effad0432711baa913e1d94bb899d81",
           "path": "CHANGELOG.md"
         },
         {
@@ -4449,7 +4449,7 @@
           "path": "Dockerfile.mcp"
         },
         {
-          "hash": "3152a22919f1a5d2082947f2b148981dd62cff0f1ec1144f3db951527df79c71",
+          "hash": "4c8cd393a72f5a942d46f9e04761dd5c3ee032cf52b9156221648824c6668470",
           "path": "HANDBOOK.md"
         },
         {
@@ -4481,7 +4481,7 @@
           "path": "README.ja.md"
         },
         {
-          "hash": "979c50f405f0fb002c1b36d50cd25ea176e31dcb497d9bd45a59d7643e39e5e2",
+          "hash": "3edb3e70f9b8f505286a738b41591a77d1057dfd7d2fbfeeb287f8c8d0cbb982",
           "path": "README.md"
         },
         {
@@ -4501,7 +4501,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "ffa5aa1ee3efc90c55c2cbc54d9460ca6b27b9441c12d267d3747e1ed850fcff",
+          "hash": "0820806e489635ea4c72107c8cc6754dab4e7faada0d7f893eef6ff01bb5470b",
           "path": "SECURITY.md"
         },
         {
@@ -4537,7 +4537,7 @@
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "bfa048c4f315190c486efc89e88b0a1057ef7f34f58d9262b36be6370eacbf8c",
+          "hash": "18d098d36165c03c8d058286317865dd248e76e23f013a185da6c2bdf4d7ed88",
           "path": "pyproject.toml"
         },
         {
@@ -4545,7 +4545,7 @@
           "path": "tsconfig.base.json"
         },
         {
-          "hash": "21762ab91bbf3461f896d6cb0e3d325a4053f634c169ea0b5184fcbf111bfff5",
+          "hash": "680607a5dc956679d113615b3b38f4a344f77aa55a43b06027db3365ba20bd0f",
           "path": "uv.lock"
         }
       ],
@@ -4732,7 +4732,7 @@
           "path": "site/src/content/docs/handbook/configuration.md"
         },
         {
-          "hash": "5beefb4b7af2ab6fe73fd6040a6bb69ca2a45af63768ce5d98829ad83cb0e399",
+          "hash": "94b37157cb81cdde4da9d6cf8397ccafdc3cce789de82ed06580b20a1d2d6796",
           "path": "site/src/content/docs/handbook/expression.md"
         },
         {
@@ -4744,7 +4744,7 @@
           "path": "site/src/content/docs/handbook/index.md"
         },
         {
-          "hash": "7ba3d919319c8d39a2279ce83d815a9a46e4d2c87dd3a2f4f9a157d642490075",
+          "hash": "2b1c611edc0c38fc4eb4aeb0f6cd32dea6e74ad7102334d4407cf5d9020ca679",
           "path": "site/src/content/docs/handbook/tools.md"
         },
         {
@@ -4857,7 +4857,7 @@
         },
         {
           "constantOnly": true,
-          "hash": "d603cca853a999666b4ccd06b7f8e61c0c1d039c66d90408a2f5b311a3824a78",
+          "hash": "dc2e9ac7c4cb726eca4a793bf09e54d743d258cd4fc3d1415178fa60706c023f",
           "importNames": [
             {
               "form": "import",
@@ -11795,7 +11795,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "c1572498285d8ea802054823fe798a10d3c72454",
+    "commit": "df0ea94ab065b0e3311b264cf3595dc9c42fdd45",
     "tracked": 419
   },
   "landings": [
@@ -12098,14 +12098,14 @@
       "path": "packages/core/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "path": "packages/mcp-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.3.0"
+      "version": "1.4.0"
     },
     {
       "name": "site",
@@ -12320,7 +12320,7 @@
       "name": "@mcptoolshop/voice-soundboard-core",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "doors": [
@@ -12331,7 +12331,7 @@
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.3.0"
+      "version": "1.4.0"
     }
   ],
   "submodules": [],

@@ -2,6 +2,11 @@
 
 The full history of the repository, including the Python package, is in the [repository CHANGELOG](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/CHANGELOG.md).
 
+## [1.4.0] - 2026-12-14
+
+- Wired `musicalDirective` (`MusicalVoiceDirective` v1) and discriminated `directive` (`ComedicVoiceDirective | MusicalVoiceDirective`) into `voice_speak` and `voice_dialogue`, plus `{ archetype }` speaker casting (`midnight_aside`, `bandstand_affirm`, `bandstand_breath`, `beat_poet`) and `archetype` forwarding on HTTP and Python backends.
+- Added post-synthesis 48 kHz stem conditioning (`conditionMusicalStem`) in `voice_speak` and `voice_dialogue`, returning `archetypeUsed`, `musicalReceipt`, sub-400 ms Active-Speech LUFS parity, 3-biquad Figure-8 Ribbon-Mic EQ staging, and optional sandboxed `<cueId>.dry.wav`, `<cueId>.ribbon-dry.wav`, and `<cueId>.receipt.json` exports.
+
 ## [1.3.0] - 2026-12-13
 
 - Added `voice-soundboard-mcp compass` CLI subcommand and exported `tool-compass` v2.6.0+ builders (`buildCompassConfig`, `buildCompassClientConfig`, `writeCompassConfigFile`, `parseCompassCliArgs`, `runCompassCliArgs`).
