@@ -1,6 +1,7 @@
 /** Dialogue types — multi-speaker script parsing and casting. */
 
 import type { HumorMood } from "../prosody/types.js";
+import type { JazzVocalArchetype } from "../prosody/musical-types.js";
 
 export interface DialogueLine {
   readonly type: "line";
@@ -8,6 +9,7 @@ export interface DialogueLine {
   readonly text: string;
   readonly voiceId: string;
   readonly mood?: HumorMood;
+  readonly archetype?: JazzVocalArchetype;
 }
 
 export interface DialoguePause {
@@ -38,6 +40,7 @@ export interface DialogueWarning {
 export interface DialogueSpeakerCast {
   readonly voice?: string;
   readonly mood?: HumorMood;
+  readonly archetype?: JazzVocalArchetype;
 }
 
 /** Explicit speaker → voice/preset/mood or structured cast entry. */

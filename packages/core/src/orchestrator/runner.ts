@@ -21,6 +21,7 @@ import type {
 } from "./types.js";
 import { concatWavFiles, concatWavBase64 } from "./concat.js";
 import { buildSilenceWav, normalizeWavToLufs } from "../audio/lufs.js";
+import { conditionMusicalStem, MUSICAL_SESSION_SAMPLE_RATE } from "../audio/ribbon-eq.js";
 import { chunkLimitForSpeed } from "../prosody/compiler.js";
 
 export interface RunPlanInput {
@@ -44,18 +45,27 @@ interface CompiledWorkItem {
 async function normalizeArtifactIfWav(
   artifact: ChunkArtifact,
   targetLufs: number | false | undefined,
+  activeSpeechGate?: boolean,
 ): Promise<ChunkArtifact> {
   if (targetLufs === false || targetLufs === undefined || artifact.format !== "wav") {
     return artifact;
   }
   if (artifact.audioBytesBase64) {
     const buf = Buffer.from(artifact.audioBytesBase64, "base64");
-    const norm = normalizeWavToLufs(buf, { targetLufs });
+    const norm = normalizeWavToLufs(buf, {
+      targetLufs,
+      activeSpeechGate,
+      useTruePeak: activeSpeechGate,
+    });
     return { ...artifact, audioBytesBase64: norm.toString("base64") };
   }
   if (artifact.audioPath) {
     const buf = await readFile(artifact.audioPath);
-    const norm = normalizeWavToLufs(buf, { targetLufs });
+    const norm = normalizeWavToLufs(buf, {
+      targetLufs,
+      activeSpeechGate,
+      useTruePeak: activeSpeechGate,
+    });
     await writeFile(artifact.audioPath, norm, { mode: 0o600 });
     return artifact;
   }
@@ -182,7 +192,11 @@ export async function runPlan(input: RunPlanInput): Promise<SpeechResult> {
       if (rawArtifact.sampleRate > 0) {
         detectedSampleRate = rawArtifact.sampleRate;
       }
-      const normArtifact = await normalizeArtifactIfWav(rawArtifact, options.normalizeLufs);
+      const normArtifact = await normalizeArtifactIfWav(
+        rawArtifact,
+        options.musicalDirective ? false : options.normalizeLufs,
+        options.activeSpeechLufsGate,
+      );
       artifacts.push(normArtifact);
     }
   }
@@ -193,6 +207,23 @@ export async function runPlan(input: RunPlanInput): Promise<SpeechResult> {
     try {
       if (options.artifactMode === "base64") {
         const { base64, durationMs } = await concatWavBase64(artifacts);
+        if (options.musicalDirective) {
+          const cond = await conditionMusicalStem({
+            rawWav: Buffer.from(base64, "base64"),
+            directive: options.musicalDirective,
+            voiceUsed: options.voiceUsed ?? "bm_george",
+            outputDir: options.outputDir,
+          });
+          return {
+            chunks: artifacts,
+            concatBase64: cond.ribbonDryWav.toString("base64"),
+            totalDurationMs: Math.max(1, Math.round(cond.receipt.wavDurationMs)),
+            chunkCount: artifacts.length,
+            interrupted,
+            warnings,
+            musicalReceipt: cond.receipt,
+          };
+        }
         return {
           chunks: artifacts,
           concatBase64: base64,
@@ -203,6 +234,25 @@ export async function runPlan(input: RunPlanInput): Promise<SpeechResult> {
         };
       } else if (options.outputDir) {
         const { path, durationMs } = await concatWavFiles(artifacts, options.outputDir);
+        if (options.musicalDirective) {
+          const rawBuf = await readFile(path);
+          const cond = await conditionMusicalStem({
+            rawWav: rawBuf,
+            directive: options.musicalDirective,
+            voiceUsed: options.voiceUsed ?? "bm_george",
+            outputDir: options.outputDir,
+          });
+          await writeFile(path, cond.ribbonDryWav, { mode: 0o600 });
+          return {
+            chunks: artifacts,
+            concatPath: path,
+            totalDurationMs: Math.max(1, Math.round(cond.receipt.wavDurationMs)),
+            chunkCount: artifacts.length,
+            interrupted,
+            warnings,
+            musicalReceipt: cond.receipt,
+          };
+        }
         return {
           chunks: artifacts,
           concatPath: path,
@@ -217,6 +267,55 @@ export async function runPlan(input: RunPlanInput): Promise<SpeechResult> {
         code: "CONCAT_FAILED",
         message: `WAV concatenation failed: ${err instanceof Error ? err.message : String(err)}`,
       });
+    }
+  }
+
+  if (options.musicalDirective && artifacts.length === 1 && !interrupted && artifacts[0].format === "wav") {
+    const single = artifacts[0];
+    if (single.audioBytesBase64) {
+      const cond = await conditionMusicalStem({
+        rawWav: Buffer.from(single.audioBytesBase64, "base64"),
+        directive: options.musicalDirective,
+        voiceUsed: options.voiceUsed ?? "bm_george",
+        outputDir: options.outputDir,
+      });
+      const updatedChunk: ChunkArtifact = {
+        ...single,
+        audioBytesBase64: cond.ribbonDryWav.toString("base64"),
+        durationMs: Math.max(1, Math.round(cond.receipt.wavDurationMs)),
+        sampleRate: MUSICAL_SESSION_SAMPLE_RATE,
+      };
+      return {
+        chunks: [updatedChunk],
+        totalDurationMs: updatedChunk.durationMs,
+        chunkCount: 1,
+        interrupted,
+        warnings,
+        musicalReceipt: cond.receipt,
+      };
+    }
+    if (single.audioPath) {
+      const rawBuf = await readFile(single.audioPath);
+      const cond = await conditionMusicalStem({
+        rawWav: rawBuf,
+        directive: options.musicalDirective,
+        voiceUsed: options.voiceUsed ?? "bm_george",
+        outputDir: options.outputDir,
+      });
+      await writeFile(single.audioPath, cond.ribbonDryWav, { mode: 0o600 });
+      const updatedChunk: ChunkArtifact = {
+        ...single,
+        durationMs: Math.max(1, Math.round(cond.receipt.wavDurationMs)),
+        sampleRate: MUSICAL_SESSION_SAMPLE_RATE,
+      };
+      return {
+        chunks: [updatedChunk],
+        totalDurationMs: updatedChunk.durationMs,
+        chunkCount: 1,
+        interrupted,
+        warnings,
+        musicalReceipt: cond.receipt,
+      };
     }
   }
 

@@ -19,10 +19,13 @@ import { getPreset } from "../presets.js";
 import { SHIP_LIMITS } from "../limits.js";
 import { SoundboardError } from "../errors.js";
 import {
+  ARCHETYPE_TO_KOKORO_VOICE,
   MOOD_TO_KOKORO_VOICE,
   isHumorMood,
+  isJazzVocalArchetype,
   resolvePiperToKokoro,
   type HumorMood,
+  type JazzVocalArchetype,
 } from "../prosody/index.js";
 import type {
   CueSheet,
@@ -146,14 +149,25 @@ export function parseDialogue(script: string, options?: ParseDialogueOptions): C
 
   // Resolve casting
   const speakers = [...speakerSet];
-  const { resolvedCast, speakerMoods } = resolveCast(speakers, cast, options?.defaultMood, warnings);
+  const { resolvedCast, speakerMoods, speakerArchetypes } = resolveCast(
+    speakers,
+    cast,
+    options?.defaultMood,
+    warnings,
+  );
 
-  // Apply voice IDs and moods to line cues
+  // Apply voice IDs, moods, and archetypes to line cues
   const resolvedCues = cues.map((cue): DialogueCue => {
     if (cue.type === "line") {
       const voiceId = resolvedCast.get(cue.speaker) ?? "";
       const mood = speakerMoods.get(cue.speaker);
-      return mood ? { ...cue, voiceId, mood } : { ...cue, voiceId };
+      const archetype = speakerArchetypes.get(cue.speaker);
+      return {
+        ...cue,
+        voiceId,
+        ...(mood ? { mood } : {}),
+        ...(archetype ? { archetype } : {}),
+      };
     }
     return cue;
   });
@@ -199,9 +213,14 @@ function resolveCast(
   explicitCast: CastMap,
   defaultMood: HumorMood | undefined,
   warnings: DialogueWarning[],
-): { resolvedCast: Map<string, string>; speakerMoods: Map<string, HumorMood> } {
+): {
+  resolvedCast: Map<string, string>;
+  speakerMoods: Map<string, HumorMood>;
+  speakerArchetypes: Map<string, JazzVocalArchetype>;
+} {
   const result = new Map<string, string>();
   const speakerMoods = new Map<string, HumorMood>();
+  const speakerArchetypes = new Map<string, JazzVocalArchetype>();
   const usedVoices = new Set<string>();
   let autoIdx = 0;
 
@@ -213,9 +232,18 @@ function resolveCast(
       : (typeof explicit === "string" && isHumorMood(explicit.trim().toLowerCase())
           ? (explicit.trim().toLowerCase() as HumorMood)
           : undefined);
+    const castArchetype = typeof explicit === "object" && explicit !== null
+      ? explicit.archetype
+      : (typeof explicit === "string" && isJazzVocalArchetype(explicit.trim().toLowerCase())
+          ? (explicit.trim().toLowerCase() as JazzVocalArchetype)
+          : undefined);
+
     const effectiveMood = castMood ?? defaultMood;
     if (effectiveMood) {
       speakerMoods.set(speaker, effectiveMood);
+    }
+    if (castArchetype) {
+      speakerArchetypes.set(speaker, castArchetype);
     }
 
     if (castVoice) {
@@ -233,6 +261,10 @@ function resolveCast(
         usedVoices.add(auto.voiceId);
         autoIdx = auto.nextIdx;
       }
+    } else if (castArchetype) {
+      const archVoice = ARCHETYPE_TO_KOKORO_VOICE[castArchetype];
+      result.set(speaker, archVoice);
+      usedVoices.add(archVoice);
     } else if (castMood) {
       const moodVoice = MOOD_TO_KOKORO_VOICE[castMood];
       result.set(speaker, moodVoice);
@@ -245,7 +277,7 @@ function resolveCast(
     }
   }
 
-  return { resolvedCast: result, speakerMoods };
+  return { resolvedCast: result, speakerMoods, speakerArchetypes };
 }
 
 function resolveToVoiceId(input: string): string | null {
@@ -265,6 +297,11 @@ function resolveToVoiceId(input: string): string | null {
   // Humor mood → voice ID
   if (isHumorMood(lower)) {
     return MOOD_TO_KOKORO_VOICE[lower];
+  }
+
+  // Jazz vocal archetype → voice ID
+  if (isJazzVocalArchetype(lower)) {
+    return ARCHETYPE_TO_KOKORO_VOICE[lower];
   }
 
   // Piper ONNX voice alias → Kokoro counterpart

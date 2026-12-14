@@ -45,44 +45,43 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 7,
       "assigned": 0,
-      "changed": 48,
+      "changed": 17,
       "moved": 0,
-      "parts": 9,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI now also runs packages/mcp-server/tests/compass.test.ts and tests/test_compass.py.",
+        "sentence": "CI now also runs packages/mcp-server/tests/musical-prosody-e2e.test.ts.",
         "subjects": [
           ".github/workflows/ci.yml",
-          "packages/mcp-server/tests/compass.test.ts",
-          "tests/test_compass.py"
+          "packages/mcp-server/tests/musical-prosody-e2e.test.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "4 files added and 48 changed content, across 9 parts.",
+        "sentence": "7 files added and 17 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "601a51228b828b1a38c42b06f81a1dcdbf8f7bbe",
-      "generatedAt": "2026-12-12T22:35:00.597Z"
+      "commit": "73d7553687c5bc8da5c06c3086247a4c85bf8cac",
+      "generatedAt": "2026-12-13T21:36:49.549Z"
     },
     "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "73d7553687c5bc8da5c06c3086247a4c85bf8cac",
+  "commit": "c1572498285d8ea802054823fe798a10d3c72454",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly Python (213 files), TypeScript (101), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
+  "derived": "15 parts, mostly Python (213 files), TypeScript (108), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
     {
       "builds": [
@@ -113,7 +112,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 64
+          "files": 70
         },
         {
           "boundary": "fuzz",
@@ -123,7 +122,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 35
+          "files": 36
         },
         {
           "boundary": "scripts",
@@ -177,13 +176,14 @@
         "packages/mcp-server/tests/e2e.test.ts",
         "packages/mcp-server/tests/golden-contract.test.ts",
         "packages/mcp-server/tests/guardrails.test.ts",
+        "packages/mcp-server/tests/musical-prosody-e2e.test.ts",
         "packages/mcp-server/tests/prosody-security-e2e.test.ts",
         "packages/mcp-server/tests/redact.test.ts",
         "packages/mcp-server/tests/retention.test.ts",
         "packages/mcp-server/tests/validation.test.ts"
       ],
-      "runsCount": 34,
-      "runsMore": 54,
+      "runsCount": 35,
+      "runsMore": 56,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -253,7 +253,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 45
+          "files": 50
         },
         {
           "boundary": "mcp-server",
@@ -377,7 +377,7 @@
         {
           "boundary": "core",
           "depth": 2,
-          "files": 45
+          "files": 50
         }
       ],
       "runs": [
@@ -408,7 +408,7 @@
         {
           "boundary": "core",
           "depth": 1,
-          "files": 45
+          "files": 50
         }
       ],
       "runs": [
@@ -434,7 +434,7 @@
         {
           "boundary": "core",
           "depth": 0,
-          "files": 45
+          "files": 50
         }
       ],
       "runs": [
@@ -501,16 +501,16 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-13T21:36:49.549Z",
+  "generatedAt": "2026-12-14T17:31:11.032Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.",
-    "6 writes and 7 reads use paths built at run time and are not named here.",
-    "18 writes and 88 reads go to a path their caller passes, not to this repository.",
+    "11 writes and 9 reads use paths built at run time and are not named here.",
+    "20 writes and 90 reads go to a path their caller passes, not to this repository.",
     "3 writes go to a temporary directory, not to this repository.",
     "1 command is built at run time and not followed.",
     "There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
-    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -603,20 +603,21 @@
     "packages/core/src/index.ts",
     "packages/core/src/errors.ts",
     "packages/core/src/schemas.ts",
-    "packages/core/src/voices.ts"
+    "packages/core/src/prosody/musical-types.ts",
+    "packages/core/src/prosody/types.ts"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 88,
+  "testFiles": 90,
   "testedBy": {
     "backend-python": 0,
-    "core": 27,
-    "mcp-server": 8,
+    "core": 29,
+    "mcp-server": 9,
     "tools": 0,
     "voice_soundboard": 49
   },
   "testedCodeParts": 5,
-  "unnamedWrites": 6,
+  "unnamedWrites": 11,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],

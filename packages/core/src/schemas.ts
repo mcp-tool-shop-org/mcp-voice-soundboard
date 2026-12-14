@@ -2,6 +2,14 @@
 
 import type { VoiceInfo } from "./voices.js";
 import type { PresetConfig } from "./presets.js";
+import type { ComedicVoiceDirective } from "./prosody/types.js";
+import type {
+  MusicalCueReceipt,
+  MusicalVoiceDirective,
+} from "./prosody/musical-types.js";
+
+/** Discriminated union of comedic v2 and musical v1 prosody directives. */
+export type VoiceProsodyDirective = ComedicVoiceDirective | MusicalVoiceDirective;
 
 // ── voice.status ──
 
@@ -27,6 +35,7 @@ export interface VoiceSpeakResponse {
   readonly voiceUsed: string;
   readonly presetUsed?: string;
   readonly moodUsed?: string;
+  readonly archetypeUsed?: string;
   readonly speed: number;
   readonly artifactMode: ArtifactMode;
   readonly audioPath?: string;
@@ -35,6 +44,7 @@ export interface VoiceSpeakResponse {
   readonly sampleRate?: number;
   readonly format: string;
   readonly loudnessLufs?: number;
+  readonly musicalReceipt?: MusicalCueReceipt;
 }
 
 export type ArtifactMode = "path" | "base64";

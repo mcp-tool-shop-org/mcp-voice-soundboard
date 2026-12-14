@@ -20,8 +20,12 @@ import {
   concatWavBase64,
   normalizeWavToLufs,
   DEFAULT_SPEECH_LUFS,
+  MUSICAL_SESSION_SAMPLE_RATE,
+  MUSICAL_VOICE_DIRECTIVE_SCHEMA,
   chunkLimitForSpeed,
+  conditionMusicalStem,
   validateComedicVoiceDirective,
+  validateMusicalVoiceDirective,
   type VoiceSpeakResponse,
   type VoiceErrorResponse,
   type ArtifactMode,
@@ -32,6 +36,7 @@ import {
   type HumorMood,
   type ProsodyEnvelope,
   type ComedicVoiceDirective,
+  type MusicalVoiceDirective,
 } from "@mcptoolshop/voice-soundboard-core";
 import type { Backend, SynthesisResult } from "../backend.js";
 
@@ -41,7 +46,8 @@ export interface SpeakArgs {
   speed?: number;
   mood?: HumorMood;
   prosody?: ProsodyEnvelope;
-  directive?: ComedicVoiceDirective | Record<string, unknown>;
+  directive?: ComedicVoiceDirective | MusicalVoiceDirective | Record<string, unknown>;
+  musicalDirective?: MusicalVoiceDirective | Record<string, unknown>;
   sfx?: boolean;
   format?: string;
   artifactMode?: string;
@@ -141,11 +147,15 @@ async function synthesizeSegment(
   backend: Backend,
   artifactMode: ArtifactMode,
   outputDir: string | undefined,
+  skipLufsNormalization: boolean = false,
 ): Promise<{
   result: SynthesisResult;
   voiceUsed: string;
 }> {
-  const targetLufs = baseRequest.artifact.format === "wav" ? DEFAULT_SPEECH_LUFS : false;
+  const targetLufs =
+    !skipLufsNormalization && baseRequest.artifact.format === "wav"
+      ? DEFAULT_SPEECH_LUFS
+      : false;
 
   // 1. Inline `{emotion}...{/emotion}` markup
   if (hasEmotionTags(segmentText)) {
@@ -359,9 +369,33 @@ export async function handleSpeak(
     ?? defaults?.defaultArtifactMode
     ?? undefined;
 
-  // Resolve output dir with sandboxing (only for path mode)
+  let validatedDirective: ComedicVoiceDirective | undefined;
+  let validatedMusical: MusicalVoiceDirective | undefined;
+
+  if (args.musicalDirective !== undefined) {
+    try {
+      validatedMusical = validateMusicalVoiceDirective(args.musicalDirective);
+    } catch (e) {
+      return fromError(e);
+    }
+  }
+
+  if (args.directive !== undefined) {
+    try {
+      const rawSchema = (args.directive as Record<string, unknown> | null)?.schemaVersion;
+      if (rawSchema === MUSICAL_VOICE_DIRECTIVE_SCHEMA && !validatedMusical) {
+        validatedMusical = validateMusicalVoiceDirective(args.directive);
+      } else {
+        validatedDirective = validateComedicVoiceDirective(args.directive);
+      }
+    } catch (e) {
+      return fromError(e);
+    }
+  }
+
+  // Resolve output dir with sandboxing (for path mode or dry-stem musical export)
   let resolvedOutputDir: string | undefined;
-  if (artifactMode !== "base64") {
+  if (artifactMode !== "base64" || validatedMusical?.mix?.exportDryStem) {
     const root = defaults?.outputRoot ?? defaultOutputRoot();
     try {
       resolvedOutputDir = await resolveOutputDir(args.outputDir, root);
@@ -370,18 +404,12 @@ export async function handleSpeak(
     }
   }
 
-  let validatedDirective: ComedicVoiceDirective | undefined;
-  if (args.directive !== undefined) {
-    try {
-      validatedDirective = validateComedicVoiceDirective(args.directive);
-    } catch (e) {
-      return fromError(e);
-    }
-  }
-
-  const effectiveText = args.text !== undefined
-    ? args.text
-    : (validatedDirective?.ssmlLiteText || validatedDirective?.plainText || "");
+  const effectiveText =
+    args.text !== undefined
+      ? args.text
+      : validatedMusical
+        ? undefined
+        : (validatedDirective?.ssmlLiteText || validatedDirective?.plainText || "");
 
   let baseRequest: SynthesisRequest;
   try {
@@ -392,6 +420,7 @@ export async function handleSpeak(
       mood: args.mood,
       prosody: args.prosody,
       directive: validatedDirective,
+      musicalDirective: validatedMusical,
       sfx: args.sfx,
       format: (args.format as OutputFormat) ?? undefined,
       artifactMode,
@@ -475,18 +504,64 @@ export async function handleSpeak(
       }
     }
 
+    const isMusicalWav = Boolean(validatedMusical && baseRequest.artifact.format === "wav");
+
     const { result, voiceUsed } = await synthesizeSegment(
       baseRequest.text,
       baseRequest,
       backend,
       baseRequest.artifact.mode,
       resolvedOutputDir,
+      isMusicalWav,
     );
+
+    if (validatedMusical && isMusicalWav) {
+      let rawWavBuf: Buffer | undefined;
+      if (result.audioBytesBase64) {
+        rawWavBuf = Buffer.from(result.audioBytesBase64, "base64");
+      } else if (result.audioPath) {
+        rawWavBuf = await readFile(result.audioPath);
+      }
+
+      if (rawWavBuf) {
+        const conditioned = await conditionMusicalStem({
+          rawWav: rawWavBuf,
+          directive: validatedMusical,
+          voiceUsed: baseRequest.resolved.voice.id,
+          language: baseRequest.resolved.voice.language,
+          gender: baseRequest.resolved.voice.gender,
+          outputDir: resolvedOutputDir,
+        });
+
+        if (baseRequest.artifact.mode === "path" && result.audioPath) {
+          await writeFile(result.audioPath, conditioned.ribbonDryWav, { mode: 0o600 });
+        }
+
+        return {
+          traceId: baseRequest.traceId,
+          voiceUsed,
+          presetUsed: baseRequest.resolved.presetName,
+          archetypeUsed: validatedMusical.archetype,
+          speed: baseRequest.resolved.speed,
+          artifactMode: baseRequest.artifact.mode,
+          ...(baseRequest.artifact.mode === "path"
+            ? { audioPath: result.audioPath }
+            : { audioBytesBase64: conditioned.ribbonDryWav.toString("base64") }),
+          durationMs: Math.max(1, Math.round(conditioned.receipt.wavDurationMs)),
+          sampleRate: MUSICAL_SESSION_SAMPLE_RATE,
+          format: result.format,
+          loudnessLufs: conditioned.receipt.loudness.ribbonLufs,
+          musicalReceipt: conditioned.receipt,
+          ...(baseRequest.mood ? { moodUsed: baseRequest.mood } : {}),
+        };
+      }
+    }
 
     return {
       traceId: baseRequest.traceId,
       voiceUsed,
       presetUsed: baseRequest.resolved.presetName,
+      ...(validatedMusical ? { archetypeUsed: validatedMusical.archetype } : {}),
       speed: baseRequest.resolved.speed,
       artifactMode: baseRequest.artifact.mode,
       audioPath: result.audioPath,

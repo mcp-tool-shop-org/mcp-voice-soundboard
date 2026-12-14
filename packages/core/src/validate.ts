@@ -5,10 +5,14 @@ import { getPreset, PRESET_NAMES } from "./presets.js";
 import { SoundboardError } from "./errors.js";
 import {
   HUMOR_MOODS,
+  JAZZ_ARCHETYPE_PROFILES,
+  JAZZ_VOCAL_ARCHETYPES,
   MOOD_ACOUSTIC_PROFILES,
   isHumorMood,
+  isJazzVocalArchetype,
   resolvePiperToKokoro,
   type HumorMood,
+  type JazzVocalArchetype,
 } from "./prosody/index.js";
 
 export class VoiceValidationError extends SoundboardError {
@@ -44,9 +48,10 @@ export function assertApprovedVoice(voiceId: string): VoiceInfo {
 export interface ResolvedVoice {
   readonly voice: VoiceInfo;
   readonly speed: number;
-  readonly source: "voice" | "preset" | "default" | "mood" | "piper-alias";
+  readonly source: "voice" | "preset" | "default" | "mood" | "piper-alias" | "archetype";
   readonly presetName?: string;
   readonly moodName?: HumorMood;
+  readonly archetypeName?: JazzVocalArchetype;
   readonly piperVoice?: string;
 }
 
@@ -104,6 +109,18 @@ export function resolveVoiceOrPreset(
     };
   }
 
+  // 3b. Jazz vocal archetype shorthand
+  if (isJazzVocalArchetype(trimmed)) {
+    const archProfile = JAZZ_ARCHETYPE_PROFILES[trimmed];
+    const archVoice = getVoice(archProfile.kokoroMalePrimary) ?? getVoice(DEFAULT_VOICE)!;
+    return {
+      voice: archVoice,
+      speed: speedOverride ?? archProfile.baseSpeed,
+      source: "archetype",
+      archetypeName: trimmed,
+    };
+  }
+
   // 4. Piper ONNX voice alias (en_US-*, en_GB-*, etc.)
   const piperKokoro = resolvePiperToKokoro(rawTrimmed);
   if (piperKokoro) {
@@ -126,6 +143,7 @@ export function resolveVoiceOrPreset(
       approved: [...APPROVED_VOICE_IDS],
       presets: [...PRESET_NAMES],
       moods: [...HUMOR_MOODS],
+      archetypes: [...JAZZ_VOCAL_ARCHETYPES],
     },
   );
 }
