@@ -4425,7 +4425,7 @@
           "path": ".mcp.json"
         },
         {
-          "hash": "df89014d08d37c2fa8f34eee0b22e68b2effad0432711baa913e1d94bb899d81",
+          "hash": "793de666341c56e84ca03b528c2cd04d573cf8b05008f6d00697a9654a98488a",
           "path": "CHANGELOG.md"
         },
         {
@@ -4501,7 +4501,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "0820806e489635ea4c72107c8cc6754dab4e7faada0d7f893eef6ff01bb5470b",
+          "hash": "0e74dcbb89e6b60733a784e383d2fd467e86a62ca88c235d01782910ef202c3a",
           "path": "SECURITY.md"
         },
         {
@@ -4537,7 +4537,7 @@
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "18d098d36165c03c8d058286317865dd248e76e23f013a185da6c2bdf4d7ed88",
+          "hash": "e088ab3a7a43abb04397c49b683b36252ccef7cdd7c2e1a6218a89e4905b30d3",
           "path": "pyproject.toml"
         },
         {
@@ -4545,7 +4545,7 @@
           "path": "tsconfig.base.json"
         },
         {
-          "hash": "680607a5dc956679d113615b3b38f4a344f77aa55a43b06027db3365ba20bd0f",
+          "hash": "c86647894d11ec73d4d6c883c0c9999301900eea18ca774ee4364c287c5864dd",
           "path": "uv.lock"
         }
       ],
@@ -11795,7 +11795,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "df0ea94ab065b0e3311b264cf3595dc9c42fdd45",
+    "commit": "7d681381cc0a09909174504b22991c461a9a375b",
     "tracked": 419
   },
   "landings": [

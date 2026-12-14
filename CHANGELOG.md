@@ -7,10 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.6.0] - 2026-12-14
+## [2.5.11] - 2026-12-14
 
 ### Added
-- **Musical & Jazz Prosody Lane (`MusicalVoiceDirective` v1, `@mcptoolshop/voice-soundboard-core` 1.3.0 / `@mcptoolshop/voice-soundboard-mcp` 1.4.0):** Zero-dependency TypeScript compiler and 48 kHz post-synthesis DSP pipeline (`schemaVersion: "musical-voice-directive/v1"`, discriminated union `VoiceProsodyDirective`) bridging `ai-jam-sessions` and `dogfood-jazz-sessions` across Kokoro-82M, Piper ONNX VITS, and Chatterbox / Chatterbox-Turbo with deterministic `mulberry32` seeding (`20260710`).
+- **Musical & Jazz Prosody Lane (`MusicalVoiceDirective` v1, `@mcptoolshop/voice-soundboard-core` 1.3.0 / `@mcptoolshop/voice-soundboard-mcp` 1.4.0 / `voice-soundboard` 2.5.11):** Zero-dependency TypeScript compiler and 48 kHz post-synthesis DSP pipeline (`schemaVersion: "musical-voice-directive/v1"`, discriminated union `VoiceProsodyDirective`) bridging `ai-jam-sessions` and `dogfood-jazz-sessions` across Kokoro-82M, Piper ONNX VITS, and Chatterbox / Chatterbox-Turbo with deterministic `mulberry32` seeding (`20260710`).
 - **Swung-Pocket, 4-Step Acoustic P-Center Pre-Roll & Void-MLU Rest-Slot Scheduler:** KTH tempo-dependent ride-cymbal swing ratios paired with WJD soloist downbeat lag multipliers, Björklund Euclidean `E(5,16)` bossa clave and `E(3,8)` tresillo filters, zero-phase `300–1200 Hz` vowel-band P-center pre-roll estimation (with Japanese `jf_*`/`jm_*` `<= 25 ms` moraic cap), and `150 ms` / `250 ms` guarded Void-MLU rest-slot scheduling.
 - **Key/Mode-Aware YIN + TD-PSOLA Formant-Preserving F0 Pitch Centering:** Chord-scale target resolution across 13 jazz modes (`b9` avoid-note exclusion, `bandstand_breath` strict Root/5th lock, Schellenberg two-factor I-R stanza voice-leading), FFT-accelerated YIN CMNDF voiced median F0 tracking, Mandarin (`zf_*`/`zm_*`) lexical-tone protection (`eta = 0`), and Pure-TS `2 * T0` Hann-grain TD-PSOLA pitch shifting.
 - **Four Jazz-Club Vocal Archetypes & Chatterbox-Turbo 9-Token Guard:** Coordinated timing, harmonic, timbral, and spatial profiles (`midnight_aside`, `bandstand_affirm`, `bandstand_breath`, `beat_poet`) with `escapeVoiceMarkup` sanitization, `10,000 ms` cumulative `<break>` cap, reciprocal VITS ↔ Kokoro rates, and Chatterbox-Turbo's 9-token acoustic allowlist (`<= 2` per sentence, zero literal bracket leakage to Kokoro/Piper).

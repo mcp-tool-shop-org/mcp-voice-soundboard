@@ -180,7 +180,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "site",
-      "qualifyingSourceCommits": 2,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -256,13 +256,13 @@
     "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
     "files": [
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 8,
         "path": ".claude-plugin/marketplace.json"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 8,
         "path": ".claude-plugin/plugin.json"
       },
       {
@@ -301,8 +301,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 10,
-        "lines": 79,
+        "commits": 11,
+        "lines": 88,
         "path": "CHANGELOG.md"
       },
       {
@@ -321,8 +321,8 @@
         "path": "Dockerfile.mcp"
       },
       {
-        "commits": 3,
-        "lines": 66,
+        "commits": 4,
+        "lines": 79,
         "path": "HANDBOOK.md"
       },
       {
@@ -356,8 +356,8 @@
         "path": "README.ja.md"
       },
       {
-        "commits": 6,
-        "lines": 81,
+        "commits": 7,
+        "lines": 90,
         "path": "README.md"
       },
       {
@@ -371,13 +371,13 @@
         "path": "README.zh.md"
       },
       {
-        "commits": 4,
-        "lines": 72,
+        "commits": 5,
+        "lines": 80,
         "path": "SECURITY.md"
       },
       {
         "commits": 10,
-        "lines": 380,
+        "lines": 379,
         "path": "atlas/README.md"
       },
       {
@@ -387,17 +387,17 @@
       },
       {
         "commits": 10,
-        "lines": 1614,
+        "lines": 1620,
         "path": "atlas/page.json"
       },
       {
         "commits": 10,
-        "lines": 1998,
+        "lines": 2099,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 10,
-        "lines": 21739,
+        "lines": 21781,
         "path": "atlas/structure.json"
       },
       {
@@ -416,8 +416,8 @@
         "path": "packages/backend-python/soundboard_bridge/__main__.py"
       },
       {
-        "commits": 3,
-        "lines": 24,
+        "commits": 4,
+        "lines": 32,
         "path": "packages/core/CHANGELOG.md"
       },
       {
@@ -426,13 +426,13 @@
         "path": "packages/core/LICENSE"
       },
       {
-        "commits": 3,
-        "lines": 305,
+        "commits": 4,
+        "lines": 308,
         "path": "packages/core/README.md"
       },
       {
-        "commits": 10,
-        "lines": 39,
+        "commits": 11,
+        "lines": 43,
         "path": "packages/core/package.json"
       },
       {
@@ -621,8 +621,8 @@
         "path": "packages/core/tests/voices.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 29,
+        "commits": 5,
+        "lines": 34,
         "path": "packages/mcp-server/CHANGELOG.md"
       },
       {
@@ -631,8 +631,8 @@
         "path": "packages/mcp-server/LICENSE"
       },
       {
-        "commits": 4,
-        "lines": 513,
+        "commits": 5,
+        "lines": 524,
         "path": "packages/mcp-server/README.md"
       },
       {
@@ -641,8 +641,8 @@
         "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
       },
       {
-        "commits": 9,
-        "lines": 44,
+        "commits": 10,
+        "lines": 48,
         "path": "packages/mcp-server/package.json"
       },
       {
@@ -682,7 +682,7 @@
       },
       {
         "commits": 5,
-        "lines": 195,
+        "lines": 199,
         "path": "packages/mcp-server/src/server.ts"
       },
       {
@@ -746,8 +746,8 @@
         "path": "pnpm-workspace.yaml"
       },
       {
-        "commits": 10,
-        "lines": 45,
+        "commits": 11,
+        "lines": 47,
         "path": "pyproject.toml"
       },
       {
@@ -781,8 +781,8 @@
         "path": "site/src/content/docs/handbook/configuration.md"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 8,
         "path": "site/src/content/docs/handbook/expression.md"
       },
       {
@@ -796,8 +796,8 @@
         "path": "site/src/content/docs/handbook/index.md"
       },
       {
-        "commits": 1,
-        "lines": 14,
+        "commits": 2,
+        "lines": 24,
         "path": "site/src/content/docs/handbook/tools.md"
       },
       {
@@ -806,8 +806,8 @@
         "path": "site/src/content/docs/handbook/voices-and-presets.md"
       },
       {
-        "commits": 2,
-        "lines": 24,
+        "commits": 3,
+        "lines": 28,
         "path": "site/src/site-config.ts"
       },
       {
@@ -836,8 +836,8 @@
         "path": "tests/test_integration.py"
       },
       {
-        "commits": 5,
-        "lines": 6674,
+        "commits": 6,
+        "lines": 6676,
         "path": "uv.lock"
       },
       {
@@ -921,9 +921,9 @@
     "level": "low",
     "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
   },
-  "generatedAt": "2026-12-14T18:02:05.646Z",
+  "generatedAt": "2026-12-14T18:11:40.659Z",
   "generatedFrom": {
-    "commit": "df0ea94ab065b0e3311b264cf3595dc9c42fdd45"
+    "commit": "7d681381cc0a09909174504b22991c461a9a375b"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -937,16 +937,23 @@
     {
       "a": "CHANGELOG.md",
       "b": "packages/mcp-server/package.json",
-      "either": 11,
-      "shared": 6,
-      "strength": 0.545455
+      "either": 12,
+      "shared": 7,
+      "strength": 0.583333
     },
     {
       "a": "CHANGELOG.md",
       "b": "pyproject.toml",
-      "either": 10,
-      "shared": 8,
-      "strength": 0.8
+      "either": 11,
+      "shared": 9,
+      "strength": 0.818182
+    },
+    {
+      "a": "README.md",
+      "b": "uv.lock",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
     },
     {
       "a": "atlas/README.md",
@@ -993,9 +1000,16 @@
     {
       "a": "packages/core/package.json",
       "b": "packages/mcp-server/package.json",
+      "either": 11,
+      "shared": 7,
+      "strength": 0.636364
+    },
+    {
+      "a": "pyproject.toml",
+      "b": "uv.lock",
       "either": 10,
-      "shared": 6,
-      "strength": 0.6
+      "shared": 5,
+      "strength": 0.5
     }
   ],
   "parameters": {
@@ -1008,7 +1022,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "both",
-    "headDate": "2026-12-14T12:32:03-05:00",
+    "headDate": "2026-12-14T13:05:09-05:00",
     "inScopeFiles": 424,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -1017,7 +1031,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-17T17:32:03.000Z",
+    "since": "2026-06-17T18:05:09.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
