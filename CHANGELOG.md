@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.5.12] - 2026-12-29
+
+### Security
+- **`PluginSandbox` RestrictedPython + Subprocess Isolation (`voice-soundboard` 2.5.12, `#60`):** Replaced raw CPython `compile()`/`exec()` in `voice_soundboard/security/sandbox.py` with `RestrictedPython.compile_restricted` running inside a `multiprocessing.get_context("spawn")` worker with wall-clock termination, POSIX `RLIMIT_CPU`/`RLIMIT_AS` limits, `_RestrictedUnpickler`, and fail-closed enforcement when `RestrictedPython` is absent or unimplemented strategies (`WASM`, `CONTAINER`) are requested.
+- **Output Path Confinement & Embedded Python `MCPServer` Auth/Policy (`#61`):** Confined `VoiceEngine._save_audio` strictly inside `config.output_dir` and validated voice identifiers across `api.py`, `compile.py`, and `mcp/tools.py`; hardened Python `MCPServer` with constant-time bearer token auth, `Origin` checks, fail-closed `MCPPolicy.allows_tool`, `"__anonymous__"` rate-limit bucketing, full `PolicyEnforcer.check_all` + stream tracking, and `CapabilityFlags.ADMIN`-gated `shutdown`.
+- **Serverless Callback SSRF, Storage Confinement, VoiceOver `argv` & Audit Severity (`#60`):** Added HTTPS-only DNS-validated IP-pinned no-redirect callback validation and GCS/Azure bucket/prefix confinement in `voice_soundboard/serverless/`; replaced AppleScript string interpolation with static `on run argv` + `--` in `voiceover.py`; fixed `AuditSeverity` numeric rank comparison in `audit.py` so `ERROR`/`CRITICAL` events are never dropped.
+- **TypeScript MCP Server Redaction & Guarded Handlers (`@mcptoolshop/voice-soundboard-mcp` 1.4.1, `#62`):** Routed `voice_speak` and `voice_dialogue` `fromError()` / `HttpBackendError` payloads through hardened `redactForLog()` (preserving `traceId` and golden JSON envelope) and wrapped `voice_status`, `voice_interrupt`, and `voice_inner_monologue` in structured error guards.
+
+### Fixed & Changed
+- **TypeScript MCP Server Teardown, Interrupt & Env Config (`@mcptoolshop/voice-soundboard-mcp` 1.4.1, `#62`):** Exposed `PythonBackend.close()`, wired idempotent stdio EOF / `transport.onclose` / `SIGINT` / `SIGTERM` teardown, fixed HTTP session retention timer leaks, wired `voice_interrupt` to `backend.interrupt()`, honored `VOICE_SOUNDBOARD_BACKEND` (with `--backend` precedence), and migrated CLI option parsing to strict `node:util` `parseArgs`.
+- **Python `ListVoicesTool`, Debug Visualizer & Realtime Buffer (`#61`, `#63`):** Fixed inverted language prefix filter in `ListVoicesTool.execute()`, replaced `HTML_TEMPLATE.format()` in `debug/visualizer.py` with CSS-safe literal replacement + `</script>` escaping, fixed `RealtimeBuffer.write` zero-sample guard when full with `allow_drop=False`, and repaired `voice_soundboard/testing/fixtures.py`.
+- **Full Python CI Matrix, Real Node V8 Coverage & Bridge Dedup (`#63`):** Removed stray `--` separator so Node CI emits real V8 `lcov` reports (`packages/mcp-server` coverage raised to `83.27%`, ratcheted at `78/70/78/78`); switched Python CI to full discovery across Python `3.11`, `3.12`, and `3.13` with `pytest-cov` (`1,052` non-soak tests, `0` quarantined, `63%` coverage); deleted orphaned `packages/backend-python/` and synced `atlas/`.
+
 ## [2.5.11] - 2026-12-14
 
 ### Added

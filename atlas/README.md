@@ -1,15 +1,14 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2026-12-29 from commit d72d39c by Atlas 1.28.0.
+Mapped at 2026-12-29 from commit 926118b by Atlas 1.28.0.
 
 ## What this is
 
 14 parts, mostly Python (220 files), TypeScript (112), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2026-12-29 (c42772c)
+## What changed since 2026-12-29 (d72d39c)
 
-- CI now also runs packages/mcp-server/tests/contracts-redaction-interrupt.test.ts, packages/mcp-server/tests/http-and-lifecycle.test.ts, packages/mcp-server/tests/pythonBackend.test.ts and 1 more.
-- 11 files added and 20 changed content, across 3 parts.
+Nothing structural changed since 2026-12-29; 13 files changed content.
 
 ## What comes in
 
