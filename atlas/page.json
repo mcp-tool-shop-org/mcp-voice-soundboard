@@ -45,35 +45,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 5,
       "assigned": 0,
-      "changed": 4,
+      "changed": 7,
       "moved": 0,
-      "parts": 1,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-14; 4 files changed content.",
+        "sentence": "Nothing structural changed since 2026-12-14; 5 files added and 7 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "df0ea94ab065b0e3311b264cf3595dc9c42fdd45",
-      "generatedAt": "2026-12-14T18:02:05.646Z"
+      "commit": "7d681381cc0a09909174504b22991c461a9a375b",
+      "generatedAt": "2026-12-14T18:11:40.659Z"
     },
     "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "7d681381cc0a09909174504b22991c461a9a375b",
+  "commit": "2731d513b994db7f35a049d28b2158ce403ccc42",
   "defaultBranch": "main",
-  "derived": "15 parts, mostly Python (213 files), TypeScript (108), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
+  "derived": "15 parts, mostly Python (218 files), TypeScript (108), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
     {
       "builds": [
@@ -89,7 +89,7 @@
         "voice_soundboard/"
       ],
       "checksCount": 6,
-      "checksMore": 208,
+      "checksMore": 213,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -124,7 +124,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 55
+          "files": 60
         },
         {
           "boundary": "tools",
@@ -493,16 +493,16 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-14T18:11:40.659Z",
+  "generatedAt": "2026-12-29T05:14:50.626Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
-    "16 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.",
+    "15 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 12 more.",
     "11 writes and 9 reads use paths built at run time and are not named here.",
-    "20 writes and 90 reads go to a path their caller passes, not to this repository.",
+    "20 writes and 92 reads go to a path their caller passes, not to this repository.",
     "3 writes go to a temporary directory, not to this repository.",
     "1 command is built at run time and not followed.",
     "There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -600,13 +600,13 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 90,
+  "testFiles": 95,
   "testedBy": {
     "backend-python": 0,
     "core": 29,
     "mcp-server": 9,
     "tools": 0,
-    "voice_soundboard": 49
+    "voice_soundboard": 54
   },
   "testedCodeParts": 5,
   "unnamedWrites": 11,
