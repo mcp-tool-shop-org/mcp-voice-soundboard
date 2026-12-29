@@ -16,6 +16,13 @@ from voice_soundboard.accessibility.screen_readers.base import (
 )
 
 
+_VOICEOVER_SPEAK_SCRIPT = """on run argv
+    tell application "VoiceOver"
+        output (item 1 of argv)
+    end tell
+end run"""
+
+
 class VoiceOverAdapter(ScreenReaderAdapter):
     """Adapter for Apple VoiceOver screen reader.
     
@@ -73,22 +80,14 @@ class VoiceOverAdapter(ScreenReaderAdapter):
             interrupt: If True, cancel current speech first
         """
         try:
-            # Escape text for AppleScript
-            escaped_text = text.replace('"', '\\"').replace("'", "\\'")
-            
             if interrupt:
                 # Stop current speech first
                 self.stop()
-            
-            # Use AppleScript to speak through VoiceOver
-            script = f'''
-            tell application "VoiceOver"
-                output "{escaped_text}"
-            end tell
-            '''
-            
+
+            # Pass text strictly via argv after '--' so untrusted text is
+            # never interpolated into AppleScript source code.
             subprocess.run(
-                ["osascript", "-e", script],
+                ["osascript", "-e", _VOICEOVER_SPEAK_SCRIPT, "--", text],
                 capture_output=True,
                 timeout=5.0,
             )
@@ -100,7 +99,7 @@ class VoiceOverAdapter(ScreenReaderAdapter):
         """Fallback to macOS 'say' command."""
         try:
             subprocess.run(
-                ["say", text],
+                ["say", "--", text],
                 capture_output=True,
                 timeout=30.0,
             )

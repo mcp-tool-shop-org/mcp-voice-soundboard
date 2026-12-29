@@ -60,6 +60,15 @@ class AuditEventType(Enum):
     INTRUSION_ATTEMPT = auto()
 
 
+_SEVERITY_LEVELS: dict[str, int] = {
+    "debug": 10,
+    "info": 20,
+    "warning": 30,
+    "error": 40,
+    "critical": 50,
+}
+
+
 class AuditSeverity(Enum):
     """Severity levels for audit events."""
     DEBUG = "debug"
@@ -67,6 +76,11 @@ class AuditSeverity(Enum):
     WARNING = "warning"
     ERROR = "error"
     CRITICAL = "critical"
+
+    @property
+    def level(self) -> int:
+        """Numeric severity rank (DEBUG=10 < INFO=20 < WARNING=30 < ERROR=40 < CRITICAL=50)."""
+        return _SEVERITY_LEVELS[self.value]
 
 
 @dataclass
@@ -304,7 +318,7 @@ class AuditLogger:
         event_type: AuditEventType,
         severity: AuditSeverity = AuditSeverity.INFO,
         **kwargs: Any,
-    ) -> AuditEvent:
+    ) -> AuditEvent | None:
         """
         Log an audit event.
         
@@ -314,10 +328,10 @@ class AuditLogger:
             **kwargs: Event attributes
             
         Returns:
-            The created AuditEvent
+            The created AuditEvent, or None if filtered out
         """
-        # Check severity filter
-        if severity.value < self.config.min_severity.value:
+        # Check severity filter using numeric severity rank
+        if severity.level < self.config.min_severity.level:
             return None
         
         # Check event type filter
@@ -400,6 +414,8 @@ class AuditLogger:
     def close(self) -> None:
         """Close the audit logger."""
         self._stop_event.set()
+        if self._flush_thread and self._flush_thread.is_alive():
+            self._flush_thread.join(timeout=1.0)
         self.flush()
         
         for backend in self._backends:
