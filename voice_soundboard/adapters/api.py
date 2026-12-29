@@ -12,7 +12,7 @@ import logging
 import os
 import time
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Optional
 
 import numpy as np
@@ -20,9 +20,43 @@ import soundfile as sf
 
 from voice_soundboard.graph import ControlGraph
 from voice_soundboard.compiler import compile_request
+from voice_soundboard.compiler.compile import validate_voice_id
 from voice_soundboard.engine import load_backend, TTSBackend
 
 logger = logging.getLogger(__name__)
+
+_WINDOWS_RESERVED_STEMS = frozenset({
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+})
+
+
+def _validate_output_filename(name: str, *, label: str = "filename") -> str:
+    """Validate that a single output filename component cannot traverse paths."""
+    if not isinstance(name, str) or not name or not name.strip():
+        raise ValueError(f"Invalid {label}: must be a non-empty filename")
+    if name != name.strip():
+        raise ValueError(f"Invalid {label} (leading/trailing whitespace): {name!r}")
+    if "\x00" in name or any(ord(ch) < 32 or ord(ch) == 127 for ch in name):
+        raise ValueError(f"Invalid {label} (control or null byte): {name!r}")
+    if "/" in name or "\\" in name:
+        raise ValueError(f"Invalid {label} (path separators not allowed): {name!r}")
+    if ":" in name:
+        raise ValueError(f"Invalid {label} (drive prefix or colon not allowed): {name!r}")
+    if (
+        Path(name).is_absolute()
+        or PurePosixPath(name).is_absolute()
+        or PureWindowsPath(name).is_absolute()
+    ):
+        raise ValueError(f"Invalid {label} (absolute path not allowed): {name!r}")
+    if ".." in name or name in (".", "..") or name.startswith(".") or name.endswith("."):
+        raise ValueError(f"Invalid {label} (traversal or dot segment not allowed): {name!r}")
+    if PurePosixPath(name).parts != (name,) or PureWindowsPath(name).parts != (name,):
+        raise ValueError(f"Invalid {label} (must be a single filename component): {name!r}")
+    if Path(name).stem.upper() in _WINDOWS_RESERVED_STEMS:
+        raise ValueError(f"Invalid {label} (reserved device name): {name!r}")
+    return name
 
 
 @dataclass
@@ -156,7 +190,8 @@ class VoiceEngine:
         realtime_factor = duration / synth_time if synth_time > 0 else 0
         
         # 4. Save audio
-        output_path = self._save_audio(audio, backend.sample_rate, save_as, text, graph.speaker.value)
+        voice_name = graph.speaker.value if isinstance(graph.speaker.value, str) else "custom"
+        output_path = self._save_audio(audio, backend.sample_rate, save_as, text, voice_name)
         
         total_time = time.perf_counter() - start_time
         logger.debug(
@@ -168,7 +203,7 @@ class VoiceEngine:
             audio_path=output_path,
             duration_seconds=duration,
             generation_time=synth_time,
-            voice_used=graph.speaker.value if isinstance(graph.speaker.value, str) else "custom",
+            voice_used=voice_name,
             sample_rate=backend.sample_rate,
             realtime_factor=realtime_factor,
             graph=graph,
@@ -182,15 +217,38 @@ class VoiceEngine:
         text: str,
         voice: str,
     ) -> Path:
-        """Save audio to file."""
-        if save_as:
-            filename = save_as if save_as.endswith('.wav') else f"{save_as}.wav"
+        """Save audio to a confined path inside ``self.config.output_dir``."""
+        if save_as is not None:
+            _validate_output_filename(save_as, label="save_as")
+            filename = save_as if save_as.endswith(".wav") else f"{save_as}.wav"
+            _validate_output_filename(filename, label="save_as")
         else:
+            safe_voice = validate_voice_id(voice)
             # Generate filename from text hash
             text_hash = hashlib.sha256(text.encode()).hexdigest()[:8]
-            filename = f"{voice}_{text_hash}.wav"
-        
-        output_path = self.config.output_dir / filename
+            filename = f"{safe_voice}_{text_hash}.wav"
+            _validate_output_filename(filename, label="filename")
+
+        self.config.output_dir.mkdir(parents=True, exist_ok=True)
+        base_dir = self.config.output_dir.resolve()
+        candidate_path = base_dir / filename
+
+        # Reject symlink targets so pre-existing symlinks inside output_dir cannot escape
+        if candidate_path.is_symlink():
+            raise ValueError(
+                f"Refusing to write audio through symlink: {filename!r}"
+            )
+
+        output_path = candidate_path.resolve()
+        if output_path == base_dir or not output_path.is_relative_to(base_dir):
+            raise ValueError(
+                f"Output path escapes configured output_dir: {filename!r}"
+            )
+        if output_path.parent != base_dir:
+            raise ValueError(
+                f"Output path must stay directly inside output_dir: {filename!r}"
+            )
+
         sf.write(str(output_path), audio, sample_rate)
         
         return output_path

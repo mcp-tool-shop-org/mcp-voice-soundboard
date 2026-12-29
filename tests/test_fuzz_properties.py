@@ -9,6 +9,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from voice_soundboard.compiler import compile_request
+from voice_soundboard.compiler.compile import validate_voice_id
 from voice_soundboard.compiler.text import normalize_text, number_to_words, tokenize
 from voice_soundboard.formats.converter import AudioFormat, FormatConverter, convert_format
 from voice_soundboard.formats.loudness import measure_loudness, normalize_loudness
@@ -41,15 +42,25 @@ def test_fuzz_compile_request_never_crashes(
     assert isinstance(norm, str)
     tokens = tokenize(text, normalize=normalize)
     assert isinstance(tokens, list)
-    graph = compile_request(
-        text,
-        voice=voice,
-        preset=preset,
-        emotion=emotion,
-        style=style,
-        speed=speed,
-        normalize=normalize,
-    )
+    try:
+        graph = compile_request(
+            text,
+            voice=voice,
+            preset=preset,
+            emotion=emotion,
+            style=style,
+            speed=speed,
+            normalize=normalize,
+        )
+    except ValueError:
+        assert voice is not None and voice != ""
+        try:
+            validate_voice_id(voice)
+        except ValueError:
+            return
+        raise AssertionError(
+            f"compile_request raised ValueError for valid voice {voice!r}"
+        ) from None
     assert isinstance(graph.tokens, list)
 
 
