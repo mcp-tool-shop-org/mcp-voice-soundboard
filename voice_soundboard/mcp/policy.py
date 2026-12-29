@@ -15,6 +15,8 @@ from typing import Any, Dict, List, Optional, Set
 
 logger = logging.getLogger(__name__)
 
+ANONYMOUS_AGENT_ID = "__anonymous__"
+
 
 class CapabilityFlags(Flag):
     """
@@ -182,7 +184,7 @@ class MCPPolicy:
         if required:
             return bool(self.capabilities & required)
         
-        return True  # Unknown tools allowed by default
+        return False  # Fail closed for unknown tools
     
     def allows_voice(self, voice: str) -> bool:
         """
@@ -413,6 +415,38 @@ class PolicyEnforcer:
                 violation_type="text_length",
             )
     
+    def _bucket_key(self, agent_id: Optional[str]) -> str:
+        """Resolve rate-limit / stream tracking bucket key (shared anonymous bucket when absent)."""
+        return agent_id if agent_id else ANONYMOUS_AGENT_ID
+
+    def check_capability(
+        self,
+        capability: CapabilityFlags,
+        agent_id: Optional[str],
+        action: Optional[str] = None,
+    ) -> None:
+        """
+        Check if an agent holds a required capability flag.
+
+        Args:
+            capability: Required capability flag
+            agent_id: Agent identifier
+            action: Optional action/method name for error reporting
+
+        Raises:
+            PolicyViolation: If the capability is not granted
+        """
+        policy = self.get_policy(agent_id)
+        if not policy.has_capability(capability):
+            self._record_violation(agent_id, "capability")
+            target = action or str(capability.name)
+            raise PolicyViolation(
+                f"Access denied: missing capability {capability.name} for {target}",
+                tool=action,
+                agent_id=agent_id,
+                violation_type="capability",
+            )
+
     def check_rate_limit(
         self,
         agent_id: Optional[str],
@@ -428,11 +462,9 @@ class PolicyEnforcer:
         Raises:
             PolicyViolation: If rate limit exceeded
         """
-        if not agent_id:
-            return
-        
+        bucket_id = self._bucket_key(agent_id)
         policy = self.get_policy(agent_id)
-        record = self._get_or_create_record(agent_id)
+        record = self._get_or_create_record(bucket_id)
         
         # Clean old timestamps
         now = time.time()
@@ -486,11 +518,9 @@ class PolicyEnforcer:
         Raises:
             PolicyViolation: If limit exceeded
         """
-        if not agent_id:
-            return
-        
+        bucket_id = self._bucket_key(agent_id)
         policy = self.get_policy(agent_id)
-        record = self._get_or_create_record(agent_id)
+        record = self._get_or_create_record(bucket_id)
         
         if record.active_streams >= policy.rate_limit.concurrent_streams:
             self._record_violation(agent_id, "concurrent_streams")
@@ -512,24 +542,22 @@ class PolicyEnforcer:
             agent_id: Agent identifier
             character_count: Characters in request
         """
-        if not agent_id:
-            return
-        
-        record = self._get_or_create_record(agent_id)
+        bucket_id = self._bucket_key(agent_id)
+        record = self._get_or_create_record(bucket_id)
         record.request_timestamps.append(time.time())
         record.character_count += character_count
     
     def record_stream_start(self, agent_id: Optional[str]) -> None:
         """Record stream start for concurrent limit tracking."""
-        if agent_id:
-            record = self._get_or_create_record(agent_id)
-            record.active_streams += 1
+        bucket_id = self._bucket_key(agent_id)
+        record = self._get_or_create_record(bucket_id)
+        record.active_streams += 1
     
     def record_stream_end(self, agent_id: Optional[str]) -> None:
         """Record stream end for concurrent limit tracking."""
-        if agent_id:
-            record = self._get_or_create_record(agent_id)
-            record.active_streams = max(0, record.active_streams - 1)
+        bucket_id = self._bucket_key(agent_id)
+        record = self._get_or_create_record(bucket_id)
+        record.active_streams = max(0, record.active_streams - 1)
     
     def _get_or_create_record(self, agent_id: str) -> AgentRecord:
         """Get or create agent record."""
@@ -543,12 +571,12 @@ class PolicyEnforcer:
         violation_type: str,
     ) -> None:
         """Record a policy violation."""
-        if agent_id:
-            record = self._get_or_create_record(agent_id)
-            record.violations += 1
+        bucket_id = self._bucket_key(agent_id)
+        record = self._get_or_create_record(bucket_id)
+        record.violations += 1
         
         logger.warning(
-            f"Policy violation: type={violation_type}, agent={agent_id}"
+            f"Policy violation: type={violation_type}, agent={bucket_id}"
         )
     
     def get_agent_stats(
@@ -599,9 +627,9 @@ class PolicyEnforcer:
         """
         self.check_tool_access(tool_name, agent_id)
         
-        if text:
+        if text is not None:
             self.check_text_length(text, agent_id)
-            self.check_rate_limit(agent_id, len(text))
+        self.check_rate_limit(agent_id, len(text) if text else 0)
         
         if voice:
             self.check_voice_access(voice, agent_id)

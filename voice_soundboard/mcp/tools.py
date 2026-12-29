@@ -15,6 +15,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, List, Optional, TYPE_CHECKING
 
+from voice_soundboard.compiler.compile import validate_voice_id
+
 if TYPE_CHECKING:
     from voice_soundboard.adapters import VoiceEngine
     from voice_soundboard.mcp.sessions import MCPSession
@@ -234,6 +236,9 @@ class SpeakTool(MCPTool):
         speed = arguments.get("speed", 1.0)
         pitch = arguments.get("pitch", 1.0)
         
+        if voice is not None:
+            validate_voice_id(voice)
+        
         # Build synthesis parameters
         params = {}
         if voice:
@@ -250,13 +255,16 @@ class SpeakTool(MCPTool):
         result = engine.speak(text, **params)
         
         latency_ms = (time.time() - start_time) * 1000
+        duration = getattr(result, "duration", None)
+        if duration is None:
+            duration = getattr(result, "duration_seconds", None)
         
         # Build response with observability metadata
         return {
             "audio_path": str(result.audio_path) if result.audio_path else None,
-            "duration_ms": result.duration * 1000 if hasattr(result, "duration") else None,
+            "duration_ms": duration * 1000 if duration is not None else None,
             "text": text,
-            "voice": voice or engine.config.default_voice if hasattr(engine, "config") else None,
+            "voice": voice or (engine.config.default_voice if hasattr(engine, "config") else None),
             "emotion": emotion,
             "latency_ms": round(latency_ms, 2),
             "backend": getattr(engine, "_backend_name", "unknown"),
@@ -325,6 +333,9 @@ class StreamTool(MCPTool):
         voice = arguments.get("voice")
         chunk_size_ms = arguments.get("chunk_size_ms", 100)
         
+        if voice is not None:
+            validate_voice_id(voice)
+        
         # Generate stream ID for tracking
         stream_id = str(uuid.uuid4())
         
@@ -362,12 +373,15 @@ class StreamTool(MCPTool):
             # Fallback to non-streaming synthesis
             result = engine.speak(text, voice=voice)
             latency_ms = (time.time() - start_time) * 1000
+            duration = getattr(result, "duration", None)
+            if duration is None:
+                duration = getattr(result, "duration_seconds", None)
             
             return {
                 "stream_id": stream_id,
                 "status": "completed",
                 "audio_path": str(result.audio_path) if result.audio_path else None,
-                "duration_ms": result.duration * 1000 if hasattr(result, "duration") else None,
+                "duration_ms": duration * 1000 if duration is not None else None,
                 "latency_ms": round(latency_ms, 2),
                 "streaming_supported": False,
             }
@@ -514,24 +528,11 @@ class ListVoicesTool(MCPTool):
         backend = arguments.get("backend")
         
         # Get voices from engine
-        voices = []
-        
         if hasattr(engine, "list_voices"):
             all_voices = engine.list_voices()
-            
-            for voice in all_voices:
-                # Apply filters
-                if language and voice.get("language", "").startswith(language):
-                    continue
-                if gender and voice.get("gender") != gender:
-                    continue
-                if backend and voice.get("backend") != backend:
-                    continue
-                
-                voices.append(voice)
         else:
             # Default voices if engine doesn't support listing
-            voices = [
+            all_voices = [
                 {
                     "id": "af_bella",
                     "name": "Bella",
@@ -549,6 +550,17 @@ class ListVoicesTool(MCPTool):
                     "styles": ["conversational", "news"],
                 },
             ]
+
+        voices = []
+        for voice in all_voices:
+            # Apply filters
+            if language and not str(voice.get("language", "")).lower().startswith(language.lower()):
+                continue
+            if gender and voice.get("gender") != gender:
+                continue
+            if backend and voice.get("backend") != backend:
+                continue
+            voices.append(voice)
         
         return {
             "voices": voices,

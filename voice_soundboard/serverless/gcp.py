@@ -9,17 +9,23 @@ Features:
 
 from __future__ import annotations
 
-import os
 import json
+import logging
+import os
 from dataclasses import dataclass
 from typing import Any, Callable
 
 from voice_soundboard.serverless.handler import (
-    ServerlessHandler,
+    CallbackURLValidationError,
     ServerlessConfig,
+    ServerlessHandler,
     ServerlessRequest,
     ServerlessResponse,
+    normalize_storage_object_path,
+    send_validated_callback,
 )
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -148,51 +154,87 @@ class CloudFunctionHandler(ServerlessHandler):
             pass
     
     def _send_callback(self, url: str, response: ServerlessResponse) -> None:
-        """Send response to callback URL."""
-        import urllib.request
-        
-        req = urllib.request.Request(
-            url,
-            data=response.to_json().encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        
+        """Send response to a validated callback URL."""
         try:
-            urllib.request.urlopen(req, timeout=10)
+            send_validated_callback(
+                url,
+                response.to_json().encode("utf-8"),
+                allowed_hosts=self.gcp_config.allowed_callback_hosts,
+                allow_http=self.gcp_config.allow_insecure_http_callbacks,
+                timeout=10.0,
+            )
+        except CallbackURLValidationError as exc:
+            logger.warning("Rejected GCP callback URL: %s", exc)
         except Exception:
-            pass
+            logger.warning("GCP callback delivery failed")
     
     def _store_to_gcs(self, response: ServerlessResponse, gcs_path: str) -> None:
-        """Store audio to Cloud Storage."""
+        """Store audio to the configured GCS bucket and prefix only."""
+        if not response.audio_base64:
+            return
+
+        configured_bucket = self.gcp_config.gcs_bucket
+        if not configured_bucket:
+            logger.warning("GCS bucket is not configured; refusing upload")
+            return
+
+        if not isinstance(gcs_path, str) or not gcs_path.strip():
+            logger.warning("Rejected empty GCS output path")
+            return
+
+        if gcs_path.startswith("gs://"):
+            remainder = gcs_path[5:]
+            if "/" not in remainder:
+                logger.warning("Rejected malformed gs:// URI")
+                return
+            bucket_name, raw_key = remainder.split("/", 1)
+            if bucket_name != configured_bucket:
+                logger.warning("Rejected GCS upload targeting unconfigured bucket")
+                return
+        elif "://" in gcs_path:
+            logger.warning("Rejected unsupported storage URI scheme")
+            return
+        else:
+            raw_key = gcs_path
+
         try:
-            from google.cloud import storage
+            blob_path = normalize_storage_object_path(
+                raw_key,
+                prefix=self.gcp_config.gcs_prefix,
+            )
+        except ValueError as exc:
+            logger.warning("Rejected GCS object path: %s", exc)
+            return
+
+        try:
             import base64
+            from google.cloud import storage
             
             client = storage.Client()
-            
-            # Parse GCS path
-            if gcs_path.startswith("gs://"):
-                gcs_path = gcs_path[5:]
-            
-            bucket_name, blob_path = gcs_path.split("/", 1)
-            bucket = client.bucket(bucket_name)
+            bucket = client.bucket(configured_bucket)
             blob = bucket.blob(blob_path)
             
             audio_bytes = base64.b64decode(response.audio_base64)
             blob.upload_from_string(audio_bytes, content_type="audio/mpeg")
             
         except Exception:
-            pass
+            logger.warning("GCS upload failed")
     
     def upload_to_gcs(self, audio_bytes: bytes, blob_name: str) -> str:
         """Upload audio to GCS and return signed URL."""
+        if not self.gcp_config.gcs_bucket:
+            raise ValueError("gcs_bucket must be configured before uploading to GCS")
+
         from google.cloud import storage
         from datetime import timedelta
         
         client = storage.Client()
         bucket = client.bucket(self.gcp_config.gcs_bucket)
         
-        full_path = f"{self.gcp_config.gcs_prefix}{blob_name}"
+        full_path = normalize_storage_object_path(
+            blob_name,
+            prefix=self.gcp_config.gcs_prefix,
+        )
         blob = bucket.blob(full_path)
         
         blob.upload_from_string(audio_bytes, content_type="audio/mpeg")

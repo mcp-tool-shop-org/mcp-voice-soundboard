@@ -1,24 +1,19 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2026-12-29 from commit c42772c by Atlas 1.28.0.
+Mapped at 2026-12-29 from commit d72d39c by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly Python (213 files), TypeScript (108), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
+14 parts, mostly Python (220 files), TypeScript (112), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2026-12-14 (7d68138)
+## What changed since 2026-12-29 (c42772c)
 
-- tests now imports mcp-server.
-- backend-python no longer imports voice_soundboard.
-- CI no longer runs tests/registrum/, tests/test_audio_events.py, tests/test_compass.py and 17 more.
-- CI no longer checks packages/backend-python/.
-- packages/mcp-server/backend-python/soundboard_bridge/__main__.py is now read by tests/test_soundboard_bridge.py.
-- backend-python is no longer a part.
-- 2 files added, 2 removed and 20 changed content, across 7 parts.
+- CI now also runs packages/mcp-server/tests/contracts-redaction-interrupt.test.ts, packages/mcp-server/tests/http-and-lifecycle.test.ts, packages/mcp-server/tests/pythonBackend.test.ts and 1 more.
+- 11 files added and 20 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, packages/core/tests/, packages/mcp-server/tests/abuse.test.ts and 69 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/mcp-server/backend-python/, tools/ and 152 more.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, packages/core/tests/, packages/mcp-server/tests/abuse.test.ts and 80 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/mcp-server/backend-python/, tools/ and 152 more.
 2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 153 more into an image.
 3. **Publish to npm.** When a release is published; or by hand. Builds packages/core/src/ and packages/mcp-server/src/.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
@@ -31,7 +26,7 @@ Mapped at 2026-12-29 from commit c42772c by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs packages/core/tests/ in core, 13 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and tests/ in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tools/ in tools and voice_soundboard/ in voice_soundboard.
+1. The workflow runs packages/core/tests/ in core, 17 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and tests/ in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tools/ in tools and voice_soundboard/ in voice_soundboard.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -99,9 +94,9 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.
-- 17 imports could not be resolved: `tests/test_subpackage_imports.py` imports a path built at run time; `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 13 more.
+- 16 imports could not be resolved: `tests/test_subpackage_imports.py` imports a path built at run time; `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 12 more.
 - 10 writes and 8 reads use paths built at run time and are not named here.
-- 20 writes and 90 reads go to a path their caller passes, not to this repository.
+- 20 writes and 92 reads go to a path their caller passes, not to this repository.
 - 3 writes go to a temporary directory, not to this repository.
 - 1 command is built at run time and not followed.
 - There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.

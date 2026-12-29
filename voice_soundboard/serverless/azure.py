@@ -9,17 +9,23 @@ Features:
 
 from __future__ import annotations
 
-import os
 import json
+import logging
+import os
 from dataclasses import dataclass
 from typing import Any, Callable
 
 from voice_soundboard.serverless.handler import (
-    ServerlessHandler,
+    CallbackURLValidationError,
     ServerlessConfig,
+    ServerlessHandler,
     ServerlessRequest,
     ServerlessResponse,
+    normalize_storage_object_path,
+    send_validated_callback,
 )
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -29,6 +35,7 @@ class AzureFunctionConfig(ServerlessConfig):
     # Azure settings
     storage_account: str | None = None
     storage_container: str = "voice-soundboard"
+    blob_prefix: str = ""
     
     # Blob storage
     blob_sas_expiry: int = 3600
@@ -155,25 +162,40 @@ class AzureFunctionHandler(ServerlessHandler):
             return self.handle(request)
     
     def _send_callback(self, url: str, response: ServerlessResponse) -> None:
-        """Send response to callback URL."""
-        import urllib.request
-        
-        req = urllib.request.Request(
-            url,
-            data=response.to_json().encode(),
-            headers={"Content-Type": "application/json"},
-        )
-        
+        """Send response to a validated callback URL."""
         try:
-            urllib.request.urlopen(req, timeout=10)
+            send_validated_callback(
+                url,
+                response.to_json().encode("utf-8"),
+                allowed_hosts=self.azure_config.allowed_callback_hosts,
+                allow_http=self.azure_config.allow_insecure_http_callbacks,
+                timeout=10.0,
+            )
+        except CallbackURLValidationError as exc:
+            logger.warning("Rejected Azure callback URL: %s", exc)
         except Exception:
-            pass
+            logger.warning("Azure callback delivery failed")
     
     def _store_to_blob(self, response: ServerlessResponse, blob_path: str) -> None:
-        """Store audio to Azure Blob Storage."""
+        """Store audio to Azure Blob Storage under the configured container and prefix."""
+        if not response.audio_base64:
+            return
+        if not self.azure_config.storage_container:
+            logger.warning("Azure storage_container is not configured; skipping upload")
+            return
+
         try:
-            from azure.storage.blob import BlobServiceClient
+            safe_blob_path = normalize_storage_object_path(
+                blob_path,
+                prefix=self.azure_config.blob_prefix,
+            )
+        except ValueError as exc:
+            logger.warning("Rejected Azure blob path: %s", exc)
+            return
+
+        try:
             import base64
+            from azure.storage.blob import BlobServiceClient
             
             connection_string = os.environ.get("AzureWebJobsStorage")
             if not connection_string:
@@ -185,16 +207,20 @@ class AzureFunctionHandler(ServerlessHandler):
                 self.azure_config.storage_container
             )
             
-            blob_client = container_client.get_blob_client(blob_path)
+            blob_client = container_client.get_blob_client(safe_blob_path)
             
             audio_bytes = base64.b64decode(response.audio_base64)
             blob_client.upload_blob(audio_bytes, overwrite=True)
             
         except Exception:
-            pass
+            logger.warning("Azure blob upload failed")
     
     def upload_to_blob(self, audio_bytes: bytes, blob_name: str) -> str:
         """Upload audio to Blob Storage and return SAS URL."""
+        safe_blob_name = normalize_storage_object_path(
+            blob_name,
+            prefix=self.azure_config.blob_prefix,
+        )
         from azure.storage.blob import BlobServiceClient, generate_blob_sas, BlobSasPermissions
         from datetime import datetime, timedelta, timezone
         
@@ -205,14 +231,14 @@ class AzureFunctionHandler(ServerlessHandler):
             self.azure_config.storage_container
         )
         
-        blob_client = container_client.get_blob_client(blob_name)
+        blob_client = container_client.get_blob_client(safe_blob_name)
         blob_client.upload_blob(audio_bytes, overwrite=True)
         
         # Generate SAS URL
         sas_token = generate_blob_sas(
             account_name=blob_service.account_name,
             container_name=self.azure_config.storage_container,
-            blob_name=blob_name,
+            blob_name=safe_blob_name,
             account_key=blob_service.credential.account_key,
             permission=BlobSasPermissions(read=True),
             expiry=datetime.now(timezone.utc) + timedelta(seconds=self.azure_config.blob_sas_expiry),

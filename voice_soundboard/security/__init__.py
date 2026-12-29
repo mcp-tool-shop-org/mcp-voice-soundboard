@@ -38,6 +38,7 @@ Usage:
 from voice_soundboard.security.sandbox import (
     PluginSandbox,
     SandboxConfig,
+    SandboxStrategy,
     SandboxViolation,
     SandboxExecutionResult,
 )
@@ -53,6 +54,7 @@ from voice_soundboard.security.audit import (
     AuditLogger,
     AuditEvent,
     AuditEventType,
+    AuditSeverity,
     AuditConfig,
 )
 
@@ -74,6 +76,7 @@ __all__ = [
     # Sandbox
     "PluginSandbox",
     "SandboxConfig",
+    "SandboxStrategy",
     "SandboxViolation",
     "SandboxExecutionResult",
     # Validation
@@ -85,6 +88,7 @@ __all__ = [
     "AuditLogger",
     "AuditEvent",
     "AuditEventType",
+    "AuditSeverity",
     "AuditConfig",
     # Rate Limiting
     "RateLimiter",

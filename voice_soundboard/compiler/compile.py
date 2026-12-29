@@ -12,6 +12,7 @@ Usage:
 
 from __future__ import annotations
 
+import re
 from typing import Iterator
 
 from voice_soundboard.graph import ControlGraph, TokenEvent, SpeakerRef
@@ -19,6 +20,33 @@ from voice_soundboard.compiler.text import tokenize, tokenize_streaming
 from voice_soundboard.compiler.emotion import apply_emotion, get_emotion
 from voice_soundboard.compiler.style import apply_style, suggest_voice_from_style
 from voice_soundboard.compiler.voices import PRESETS, VOICES
+
+SAFE_VOICE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+
+
+def validate_voice_id(voice: str) -> str:
+    """Validate that a voice identifier is safe and free of path traversal.
+
+    Accepts standard ASCII voice identifiers (letters, digits, ``_``, ``-``,
+    and internal ``.``), rejecting path separators, null bytes, drive prefixes,
+    ``..`` traversal sequences, and leading/trailing dots.
+    """
+    if not isinstance(voice, str) or not voice:
+        raise ValueError("Voice identifier must be a non-empty string")
+    if "\x00" in voice or "/" in voice or "\\" in voice or ":" in voice:
+        raise ValueError(
+            f"Invalid voice identifier (unsafe path characters): {voice!r}"
+        )
+    if ".." in voice or voice.startswith(".") or voice.endswith("."):
+        raise ValueError(
+            f"Invalid voice identifier (invalid dot sequence): {voice!r}"
+        )
+    if not SAFE_VOICE_ID_RE.fullmatch(voice):
+        raise ValueError(
+            f"Invalid voice identifier {voice!r}: "
+            "must contain only ASCII letters, digits, '_', '-', and internal '.'"
+        )
+    return voice
 
 
 def compile_request(
@@ -145,11 +173,11 @@ def _resolve_speaker(
     """
     # Explicit voice wins
     if voice:
-        return SpeakerRef.from_voice(voice)
+        return SpeakerRef.from_voice(validate_voice_id(voice))
     
     # Style interpretation suggested a voice
     if style_voice_hint:
-        return SpeakerRef.from_voice(style_voice_hint)
+        return SpeakerRef.from_voice(validate_voice_id(style_voice_hint))
     
     # Preset specifies a voice
     if preset and preset in PRESETS:
