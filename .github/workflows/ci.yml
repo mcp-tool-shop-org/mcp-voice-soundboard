@@ -161,34 +161,9 @@ jobs:
       - name: Run offline Python test & fuzz suite
         run: >
           uv run --no-sync pytest -W error -q
-          -m "not soak and not quarantine"
+          -m "not soak"
           --cov=voice_soundboard
           --cov-report=term-missing
-
-  python-test-quarantine:
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    permissions:
-      contents: read
-    env:
-      VOICE_SOUNDBOARD_DISABLE_AUTO_PIP: "1"
-      VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD: "1"
-
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          python-version: "3.12"
-
-      - name: Install Python dependencies
-        run: uv sync --locked --extra dev --extra security --extra websocket
-
-      - name: Run quarantined Python tests (visibility-only)
-        run: uv run --no-sync pytest -q -m quarantine
 
   python-soak:
     if: github.event_name == 'workflow_dispatch' && inputs.run_soak

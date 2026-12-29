@@ -10,9 +10,17 @@ Performance Requirements:
 """
 
 import pytest
+import sys
 import time
 import math
 from dataclasses import dataclass
+
+
+def _under_coverage() -> bool:
+    if sys.gettrace() is not None:
+        return True
+    mon = getattr(sys, "monitoring", None)
+    return bool(mon is not None and mon.get_tool(mon.COVERAGE_ID) is not None)
 
 from voice_soundboard.v3.spatial import (
     Position3D,
@@ -183,9 +191,10 @@ class TestPositionUpdatePerformance:
         elapsed_us = (time.perf_counter() - start) * 1_000_000
         
         per_eval_us = elapsed_us / iterations
-        
-        assert per_eval_us < 5.0, \
-            f"Path evaluation too slow: {per_eval_us:.2f}µs"
+        budget_us = 20.0 if _under_coverage() else 5.0
+
+        assert per_eval_us < budget_us, \
+            f"Path evaluation too slow: {per_eval_us:.2f}µs (budget {budget_us:g}µs)"
 
 
 class TestGraphOperationPerformance:

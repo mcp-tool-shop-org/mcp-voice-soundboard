@@ -167,13 +167,8 @@ class TestBackpressurePolicies:
         data = buf.read(10)
         np.testing.assert_allclose(data, np.arange(1, 11, dtype=np.float32))
 
-    @pytest.mark.quarantine
     def test_drop_newest_when_allow_drop_false(self):
-        """When buffer is full and allow_drop=False, write returns 0 without crashing.
-
-        Quarantined: voice_soundboard/realtime/buffer.py:207-211 falls into the
-        wrap-around slice branch when n_samples == 0 (ValueError broadcast mismatch).
-        """
+        """When buffer is full and allow_drop=False, write returns 0 without crashing."""
         buf = RealtimeBuffer(size_samples=10, crossfade_samples=2, sample_rate=1000)
 
         buf.write(np.arange(1, 11, dtype=np.float32), allow_drop=False)

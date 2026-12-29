@@ -308,21 +308,27 @@ class GraphVisualizer:
             "global_pitch": graph.global_pitch,
         }
         
-        # Format HTML
+        # Format HTML using literal placeholder replacement so CSS/JS braces never
+        # collide with str.format, and escape </script> sequences in embedded JSON.
         speaker_val = graph.speaker.value if isinstance(graph.speaker.value, str) else "custom embedding"
         source = getattr(graph, 'source_text', '') or "[no source text]"
-        
-        return HTML_TEMPLATE.format(
-            tokens_html="\n".join(tokens_html),
-            token_count=len(graph.tokens),
-            event_count=len(events),
-            speaker=html.escape(str(speaker_val)),
-            speed=graph.global_speed,
-            pitch=graph.global_pitch,
-            sample_rate=graph.sample_rate or "auto",
-            source_text=html.escape(source),
-            graph_json=json.dumps(graph_data, indent=2),
-        )
+        safe_json = json.dumps(graph_data, indent=2).replace("</", "<\\/")
+
+        replacements = {
+            "{tokens_html}": "\n".join(tokens_html),
+            "{token_count}": str(len(graph.tokens)),
+            "{event_count}": str(len(events)),
+            "{speaker}": html.escape(str(speaker_val)),
+            "{speed}": str(graph.global_speed),
+            "{pitch}": str(graph.global_pitch),
+            "{sample_rate}": str(graph.sample_rate or "auto"),
+            "{source_text}": html.escape(source),
+            "{graph_json}": safe_json,
+        }
+        rendered = HTML_TEMPLATE
+        for key, value in replacements.items():
+            rendered = rendered.replace(key, value)
+        return rendered
 
 
 def visualize_graph(

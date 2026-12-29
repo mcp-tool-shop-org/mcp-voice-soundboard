@@ -104,13 +104,8 @@ class TestDebugContext:
 class TestGraphVisualizer:
     """Tests for GraphVisualizer."""
 
-    @pytest.mark.quarantine
     def test_visualizer_renders_html(self, sample_graph):
-        """Render ControlGraph to HTML string.
-
-        Quarantined: voice_soundboard/debug/visualizer.py:315 calls
-        HTML_TEMPLATE.format(...) with unescaped CSS braces (KeyError: ' box-sizing').
-        """
+        """Render ControlGraph to HTML string."""
         viz = GraphVisualizer()
         html_doc = viz.render(sample_graph)
 
@@ -120,14 +115,10 @@ class TestGraphVisualizer:
         assert "world" in html_doc
         assert "af_bella" in html_doc
 
-    @pytest.mark.quarantine
     def test_visualize_graph_writes_file_without_browser(
         self, sample_graph, tmp_path: Path
     ):
-        """visualize_graph writes HTML output offline when open_browser=False.
-
-        Quarantined: depends on GraphVisualizer.render() (voice_soundboard/debug/visualizer.py:315).
-        """
+        """visualize_graph writes HTML output offline when open_browser=False."""
         out_path = tmp_path / "graph.html"
         returned = visualize_graph(
             sample_graph,
