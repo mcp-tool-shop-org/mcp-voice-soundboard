@@ -11,8 +11,12 @@ export interface PythonBackendConfig {
   command?: string;
   /** Bridge module to run (default: "soundboard_bridge"). */
   module?: string;
+  /** Explicit spawn arguments (default: ["-m", module]). */
+  args?: string[];
   /** Synthesis timeout in ms (default: 30000). */
   timeout?: number;
+  /** Startup health handshake timeout in ms (default: 10000). */
+  startupTimeout?: number;
 }
 
 const PYTHON_HINTS: Record<string, string> = {
@@ -40,6 +44,7 @@ interface PendingRequest {
 }
 
 const DEFAULT_TIMEOUT = 30_000;
+const DEFAULT_STARTUP_TIMEOUT = 10_000;
 const BRIDGE_MODULE_DIR = import.meta.dirname
   ? resolve(import.meta.dirname, "..", "..", "backend-python")
   : resolve("backend-python");
@@ -49,7 +54,9 @@ export class PythonBackend implements Backend {
   private proc: ChildProcess | null = null;
   private readonly pythonCommand: string;
   private readonly bridgeModule: string;
+  private readonly spawnArgs: string[];
   private readonly timeout: number;
+  private readonly startupTimeout: number;
   private pending = new Map<string, PendingRequest>();
   private buffer = "";
   private _ready = false;
@@ -61,7 +68,9 @@ export class PythonBackend implements Backend {
   constructor(config: PythonBackendConfig) {
     this.pythonCommand = config.command ?? "python";
     this.bridgeModule = config.module ?? "soundboard_bridge";
+    this.spawnArgs = config.args ?? ["-m", this.bridgeModule];
     this.timeout = config.timeout ?? DEFAULT_TIMEOUT;
+    this.startupTimeout = config.startupTimeout ?? DEFAULT_STARTUP_TIMEOUT;
   }
 
   async health(): Promise<BackendHealth> {
@@ -128,6 +137,11 @@ export class PythonBackend implements Backend {
     }
   }
 
+  /** Stop the Python child process, clear pending timeouts, and reject in-flight requests. */
+  close(): void {
+    this.kill("Python backend closed");
+  }
+
   /** Ensure the Python process is running. */
   private async ensureProcess(): Promise<void> {
     if (this.proc && !this.proc.killed) return;
@@ -151,26 +165,47 @@ export class PythonBackend implements Backend {
       if (process.env.VOICE_SOUNDBOARD_DISABLE_AUTO_PIP) env.VOICE_SOUNDBOARD_DISABLE_AUTO_PIP = process.env.VOICE_SOUNDBOARD_DISABLE_AUTO_PIP;
       if (process.env.VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD) env.VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD = process.env.VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD;
 
-      this.proc = spawn(this.pythonCommand, ["-m", this.bridgeModule], {
+      const child = spawn(this.pythonCommand, this.spawnArgs, {
         stdio: ["pipe", "pipe", "pipe"],
         env,
         cwd: BRIDGE_MODULE_DIR,
       });
+      this.proc = child;
+      this.buffer = "";
+
+      const healthId = randomUUID();
+      let settled = false;
+      const settleResolve = (): void => {
+        if (settled) return;
+        settled = true;
+        resolve();
+      };
+      const settleReject = (err: Error): void => {
+        if (settled) return;
+        settled = true;
+        reject(err);
+      };
 
       const startTimer = setTimeout(() => {
-        reject(new PythonBackendError(
-          "Python backend did not start within 10s",
+        this.pending.delete(healthId);
+        this.kill(`Python backend did not start within ${this.startupTimeout}ms`);
+        settleReject(new PythonBackendError(
+          `Python backend did not start within ${this.startupTimeout}ms`,
           "BACKEND_TIMEOUT",
         ));
-        this.kill();
-      }, 10_000);
+      }, this.startupTimeout);
 
-      this.proc.stdout!.on("data", (chunk: Buffer) => {
+      child.stdin!.on("error", () => {
+        // Ignore broken-pipe write errors; handled via process error/exit events
+      });
+
+      child.stdout!.on("data", (chunk: Buffer) => {
+        if (this.proc !== child) return;
         this.buffer += chunk.toString();
         this.drainBuffer();
       });
 
-      this.proc.stderr!.on("data", (chunk: Buffer) => {
+      child.stderr!.on("data", (chunk: Buffer) => {
         // Log stderr but don't treat as protocol data
         const text = chunk.toString().trim();
         if (text) {
@@ -178,47 +213,53 @@ export class PythonBackend implements Backend {
         }
       });
 
-      this.proc.on("error", (err) => {
+      child.on("error", (err) => {
         clearTimeout(startTimer);
-        this._ready = false;
-        reject(new PythonBackendError(
+        const startError = new PythonBackendError(
           `Failed to start python: ${err.message}`,
+          "BACKEND_UNREACHABLE",
+        );
+        if (this.proc === child) {
+          this.pending.delete(healthId);
+          this.rejectAllPending(`Failed to start python: ${err.message}`);
+          this.proc = null;
+          this._ready = false;
+          this.buffer = "";
+        }
+        settleReject(startError);
+      });
+
+      child.on("exit", (code) => {
+        clearTimeout(startTimer);
+        if (this.proc === child) {
+          this._ready = false;
+          this.proc = null;
+          this.buffer = "";
+          this.rejectAllPending(`Python process exited with code ${code}`);
+        }
+        settleReject(new PythonBackendError(
+          `Python process exited with code ${code}`,
           "BACKEND_UNREACHABLE",
         ));
       });
 
-      this.proc.on("exit", (code) => {
-        this._ready = false;
-        // Reject all pending requests
-        for (const [id, pending] of this.pending) {
-          clearTimeout(pending.timer);
-          pending.reject(new PythonBackendError(
-            `Python process exited with code ${code}`,
-            "BACKEND_UNREACHABLE",
-          ));
-        }
-        this.pending.clear();
-        this.proc = null;
-      });
-
       // Send a health check to confirm startup
-      const healthId = randomUUID();
       const healthMsg = JSON.stringify({ id: healthId, op: "health" }) + "\n";
 
       this.pending.set(healthId, {
         resolve: () => {
           clearTimeout(startTimer);
           this._ready = true;
-          resolve();
+          settleResolve();
         },
         reject: (err) => {
           clearTimeout(startTimer);
-          reject(err);
+          settleReject(err);
         },
         timer: startTimer,
       });
 
-      this.proc.stdin!.write(healthMsg);
+      child.stdin!.write(healthMsg);
     });
   }
 
@@ -270,13 +311,32 @@ export class PythonBackend implements Backend {
     }
   }
 
-  /** Kill the Python process. */
-  private kill(): void {
-    if (this.proc && !this.proc.killed) {
-      this.proc.stdin!.end();
-      this.proc.kill();
+  /** Reject all pending requests and clear their timers. */
+  private rejectAllPending(reason: string): void {
+    const entries = [...this.pending.values()];
+    this.pending.clear();
+    for (const pending of entries) {
+      clearTimeout(pending.timer);
+      pending.reject(new PythonBackendError(reason, "BACKEND_UNREACHABLE"));
     }
+  }
+
+  /** Kill the Python process and clean up pending requests. */
+  private kill(reason = "Python process terminated"): void {
+    const child = this.proc;
     this.proc = null;
     this._ready = false;
+    this.buffer = "";
+
+    this.rejectAllPending(reason);
+
+    if (child && !child.killed) {
+      try {
+        child.stdin?.end();
+      } catch {
+        // Ignore broken-pipe errors during shutdown
+      }
+      child.kill();
+    }
   }
 }

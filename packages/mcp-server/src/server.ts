@@ -66,8 +66,9 @@ function toToolError(error: unknown): {
     message = error.message;
   }
 
-  // Redact any secrets that may have leaked into error messages
+  // Redact any secrets that may have leaked into error messages or hints
   message = redactForLog(message);
+  hint = redactForLog(hint);
 
   return {
     content: [{
@@ -75,6 +76,41 @@ function toToolError(error: unknown): {
       text: JSON.stringify({ error: true, code, message, hint, retryable }, null, 2),
     }],
     isError: true,
+  };
+}
+
+function sanitizeUnknown(value: unknown): unknown {
+  if (typeof value === "string") {
+    return redactForLog(value);
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => sanitizeUnknown(item));
+  }
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      out[k] = sanitizeUnknown(v);
+    }
+    return out;
+  }
+  return value;
+}
+
+/**
+ * Redact secrets inside structured VoiceErrorResponse payloads returned by
+ * handleSpeak/handleDialogue (e.g. fromError(HttpBackendError)) while
+ * preserving the existing JSON envelope and traceId.
+ */
+function sanitizeToolErrorResult<
+  T extends { error: true; message: string; hint?: string; context?: Record<string, unknown> },
+>(result: T): T {
+  return {
+    ...result,
+    message: redactForLog(result.message),
+    ...(typeof result.hint === "string" ? { hint: redactForLog(result.hint) } : {}),
+    ...(result.context
+      ? { context: sanitizeUnknown(result.context) as Record<string, unknown> }
+      : {}),
   };
 }
 
@@ -105,7 +141,9 @@ const prosodySchema = z.object({
 /** @deprecated Use toToolError instead. Kept for backward compatibility. */
 const safeErrorResponse = toToolError;
 
-export function createServer(options: ServerOptions): McpServer {
+export function createServer(
+  options: ServerOptions,
+): McpServer & { stopRetention(): void } {
   const {
     backend,
     defaultArtifactMode,
@@ -126,9 +164,17 @@ export function createServer(options: ServerOptions): McpServer {
   const rateLimiter = new ToolRateLimiter();
 
   // Retention cleanup (start timer if output root is provided and retention > 0)
+  let retentionHandle: RetentionHandle | undefined;
   if (outputRoot && retentionMinutes > 0) {
-    startRetentionTimer(outputRoot, retentionMinutes);
+    retentionHandle = startRetentionTimer(outputRoot, retentionMinutes);
   }
+
+  const stopRetention = (): void => {
+    if (retentionHandle) {
+      retentionHandle.stop();
+      retentionHandle = undefined;
+    }
+  };
 
   const server = new McpServer(
     {
@@ -139,6 +185,13 @@ export function createServer(options: ServerOptions): McpServer {
       capabilities: { tools: {} },
     },
   );
+
+  // Ensure closing the server also stops any owned retention timer
+  const originalClose = server.close.bind(server);
+  server.close = async () => {
+    stopRetention();
+    return originalClose();
+  };
 
   // voice_status — no arguments, lightweight, not rate-limited
   server.registerTool(
@@ -158,10 +211,14 @@ export function createServer(options: ServerOptions): McpServer {
       },
     },
     async () => {
-      const status = await buildStatusResponse(backend);
-      return {
-        content: [{ type: "text", text: JSON.stringify(status, null, 2) }],
-      };
+      try {
+        const status = await buildStatusResponse(backend);
+        return {
+          content: [{ type: "text", text: JSON.stringify(status, null, 2) }],
+        };
+      } catch (error) {
+        return toToolError(error);
+      }
     },
   );
 
@@ -209,10 +266,16 @@ export function createServer(options: ServerOptions): McpServer {
           })),
           requestTimeoutMs,
         );
-        const isError = "error" in result && result.error === true;
+        if ("error" in result && result.error === true) {
+          const sanitized = sanitizeToolErrorResult(result);
+          return {
+            content: [{ type: "text", text: JSON.stringify(sanitized, null, 2) }],
+            isError: true,
+          };
+        }
         return {
           content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
-          isError,
+          isError: false,
         };
       } catch (error) {
         return safeErrorResponse(error);
@@ -241,10 +304,14 @@ export function createServer(options: ServerOptions): McpServer {
       },
     },
     async (args) => {
-      const result = await handleInterrupt(args);
-      return {
-        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
-      };
+      try {
+        const result = await handleInterrupt(args, backend);
+        return {
+          content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+        };
+      } catch (error) {
+        return toToolError(error);
+      }
     },
   );
 
@@ -298,10 +365,16 @@ export function createServer(options: ServerOptions): McpServer {
           })),
           requestTimeoutMs,
         );
-        const isError = "error" in result && result.error === true;
+        if ("error" in result && result.error === true) {
+          const sanitized = sanitizeToolErrorResult(result);
+          return {
+            content: [{ type: "text", text: JSON.stringify(sanitized, null, 2) }],
+            isError: true,
+          };
+        }
         return {
           content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
-          isError,
+          isError: false,
         };
       } catch (error) {
         return safeErrorResponse(error);
@@ -330,14 +403,18 @@ export function createServer(options: ServerOptions): McpServer {
       },
     },
     async (args) => {
-      const result = handleInnerMonologue(args, ambientEmitter);
-      const isError = !result.accepted;
-      return {
-        content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
-        isError,
-      };
+      try {
+        const result = handleInnerMonologue(args, ambientEmitter);
+        const isError = !result.accepted;
+        return {
+          content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+          isError,
+        };
+      } catch (error) {
+        return toToolError(error);
+      }
     },
   );
 
-  return server;
+  return Object.assign(server, { stopRetention });
 }
