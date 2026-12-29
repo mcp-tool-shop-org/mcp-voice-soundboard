@@ -290,12 +290,14 @@ class TestSceneMultiSpeakerReadiness:
                 action=TransitionAction.START,
                 actor=agent,
             )
-            stream_id = start.effects[0].new_state.stream_id if start.effects else str(uuid4())
+            assert start.allowed
+            stream_id = start.state_id or str(uuid4())
             stream_ids.append(stream_id)
-            
-            # Advance to PLAYING
-            for action in [TransitionAction.COMPILE, TransitionAction.SYNTHESIZE, TransitionAction.PLAY]:
-                registrar.request(action=action, actor=agent, target=stream_id)
+
+            # Advance to PLAYING (START->COMPILING, COMPILE->SYNTHESIZING, SYNTHESIZE->PLAYING)
+            for action in [TransitionAction.COMPILE, TransitionAction.SYNTHESIZE]:
+                res = registrar.request(action=action, actor=agent, target=stream_id)
+                assert res.allowed
         
         # Check multiple streams can be PLAYING
         playing_count = sum(
@@ -366,8 +368,8 @@ class TestRegistrarMultiTrackSupport:
                 metadata={"track": track},
             )
             assert result.allowed
-            if result.effects:
-                stream_ids.append(result.effects[0].new_state.stream_id)
+            if result.state_id:
+                stream_ids.append(result.state_id)
         
         # All tracks should be manageable
         assert len(stream_ids) == len(tracks)
@@ -405,25 +407,21 @@ class TestRegistrarMultiTrackSupport:
         agent = "lifecycle_agent"
         
         # Create two tracks
-        track1 = registrar.request(
+        start1 = registrar.request(
             action=TransitionAction.START,
             actor=agent,
             metadata={"track": "dialogue"},
-        ).effects[0].new_state.stream_id if registrar.request(
-            action=TransitionAction.START,
-            actor=agent,
-            metadata={"track": "dialogue"},
-        ).effects else str(uuid4())
-        
-        track2 = registrar.request(
-            action=TransitionAction.START,
-            actor=agent,
-            metadata={"track": "music"},
-        ).effects[0].new_state.stream_id if registrar.request(
+        )
+        assert start1.allowed
+        track1 = start1.state_id or str(uuid4())
+
+        start2 = registrar.request(
             action=TransitionAction.START,
             actor=agent,
             metadata={"track": "music"},
-        ).effects else str(uuid4())
+        )
+        assert start2.allowed
+        track2 = start2.state_id or str(uuid4())
         
         # Advance track1 only
         registrar.request(action=TransitionAction.COMPILE, actor=agent, target=track1)
@@ -501,9 +499,11 @@ class TestNoSingleVoiceAssumption:
         assert result.allowed
         
         # One owner for the stream, regardless of voice count
-        if result.effects:
-            state = result.effects[0].new_state
-            assert state.ownership.agent_id == agent
+        assert result.state_id is not None
+        state = registrar.get_state(result.state_id)
+        assert state is not None
+        assert state.ownership is not None
+        assert state.ownership.agent_id == agent
 
 
 # =============================================================================

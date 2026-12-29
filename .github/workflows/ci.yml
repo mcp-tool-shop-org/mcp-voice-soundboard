@@ -23,6 +23,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_soak:
+        description: "Run long-running Python soak test suites"
+        required: false
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -72,11 +78,11 @@ jobs:
 
       - name: Coverage (core)
         if: matrix.node-version == '22'
-        run: pnpm --filter @mcptoolshop/voice-soundboard-core test -- --coverage
+        run: pnpm --filter @mcptoolshop/voice-soundboard-core test --coverage
 
       - name: Coverage (mcp-server)
         if: matrix.node-version == '22'
-        run: pnpm --filter @mcptoolshop/voice-soundboard-mcp test -- --coverage
+        run: pnpm --filter @mcptoolshop/voice-soundboard-mcp test --coverage
 
       - name: Upload coverage
         if: matrix.node-version == '22'
@@ -129,6 +135,45 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      VOICE_SOUNDBOARD_DISABLE_AUTO_PIP: "1"
+      VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD: "1"
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Python dependencies
+        run: uv sync --locked --extra dev --extra security --extra websocket
+
+      - name: Ruff lint
+        run: uv run --no-sync ruff check .
+
+      - name: Run offline Python test & fuzz suite
+        run: >
+          uv run --no-sync pytest -W error -q
+          -m "not soak"
+          --cov=voice_soundboard
+          --cov-report=term-missing
+
+  python-soak:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_soak
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      VOICE_SOUNDBOARD_DISABLE_AUTO_PIP: "1"
+      VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD: "1"
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -141,31 +186,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: uv sync --locked --extra dev
+        run: uv sync --locked --extra dev --extra security --extra websocket
 
-      - name: Ruff lint
-        run: uv run --no-sync ruff check .
-
-      - name: Run offline Python test & fuzz suite
-        run: >
-          uv run --no-sync pytest -W error -q
-          tests/test_compass.py
-          tests/test_fuzz_properties.py
-          tests/test_timeline_properties.py
-          tests/test_compiler.py
-          tests/test_audio_events.py
-          tests/test_ducking.py
-          tests/test_engine.py
-          tests/test_event_timing.py
-          tests/test_formats.py
-          tests/test_golden_timeline.py
-          tests/test_graph.py
-          tests/test_incremental.py
-          tests/test_integration.py
-          tests/test_quality.py
-          tests/test_streaming.py
-          tests/registrum
-          tests/v32_spatial
-          tests/v31_hardening/test_conversation.py
-          tests/v31_hardening/test_graph_validation.py
-          tests/v31_hardening/test_presets.py
+      - name: Run Python soak suite
+        run: uv run --no-sync pytest -q -m soak

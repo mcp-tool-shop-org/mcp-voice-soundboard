@@ -128,25 +128,27 @@ def create_test_graph(
     Returns:
         ControlGraph
     """
-    from voice_soundboard.graph import ControlGraph, ControlToken
-    
+    from voice_soundboard.graph import ControlGraph, SpeakerRef, TokenEvent
+
     # Tokenize text (simplified)
     words = text.split()
     tokens = []
-    
+
     for i, word in enumerate(words):
-        token = ControlToken(
+        token = TokenEvent(
             text=word,
-            speed_scale=speed,
             pitch_scale=pitch,
             energy_scale=energy,
-            pause_before=0.1 if i > 0 else 0.0,
+            duration_scale=1.0,
+            pause_after=0.1 if i < len(words) - 1 else 0.0,
         )
         tokens.append(token)
-    
+
     return ControlGraph(
         tokens=tokens,
-        voice_id=voice_id,
+        speaker=SpeakerRef.from_voice(voice_id),
+        global_speed=speed,
+        source_text=text,
     )
 
 

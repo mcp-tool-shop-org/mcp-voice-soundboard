@@ -34,6 +34,8 @@ from voice_soundboard.v3.plugins import (
     PeakDetector,
 )
 
+pytestmark = pytest.mark.soak
+
 
 class SoakMetrics:
     """Metrics collector for soak tests."""

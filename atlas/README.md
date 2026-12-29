@@ -1,18 +1,19 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2026-12-29 from commit 2731d51 by Atlas 1.28.0.
+Mapped at 2026-12-29 from commit d72d39c by Atlas 1.28.0.
 
 ## What this is
 
-15 parts, mostly Python (218 files), TypeScript (108), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
+14 parts, mostly Python (220 files), TypeScript (112), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2026-12-14 (7d68138)
+## What changed since 2026-12-29 (c42772c)
 
-Nothing structural changed since 2026-12-14; 5 files added and 7 changed content.
+- CI now also runs packages/mcp-server/tests/contracts-redaction-interrupt.test.ts, packages/mcp-server/tests/http-and-lifecycle.test.ts, packages/mcp-server/tests/pythonBackend.test.ts and 1 more.
+- 11 files added and 20 changed content, across 3 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, tests/registrum/, tests/test_audio_events.py and 56 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/backend-python/, packages/mcp-server/backend-python/ and 213 more.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, packages/core/tests/, packages/mcp-server/tests/abuse.test.ts and 80 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/mcp-server/backend-python/, tools/ and 152 more.
 2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 153 more into an image.
 3. **Publish to npm.** When a release is published; or by hand. Builds packages/core/src/ and packages/mcp-server/src/.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
@@ -25,10 +26,7 @@ Nothing structural changed since 2026-12-14; 5 files added and 7 changed content
 
 ## What happens through CI
 
-1. The workflow runs packages/core/tests/ in core, 13 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and 37 files in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks packages/backend-python/ in backend-python, fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tests/ in tests, tools/ in tools and voice_soundboard/ in voice_soundboard.
-   1. Inside tests/test_compass.py, `test_build_compass_config_validation_errors` does, in order: `compass.py` (voice_soundboard, 8 steps).
-   2. Inside tests/test_event_timing.py, `make_graph` does, in order: `TokenEvent` (voice_soundboard), `from_voice` and `ControlGraph`.
-   3. Inside tests/test_fuzz_properties.py, `test_fuzz_spatial_binaural_bounds` does, in order: `spatial.py` (voice_soundboard, 6 steps).
+1. The workflow runs packages/core/tests/ in core, 17 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and tests/ in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks fuzz/ in fuzz, packages/mcp-server/backend-python/ in mcp-server, tools/ in tools and voice_soundboard/ in voice_soundboard.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -58,8 +56,8 @@ CI writes nothing this map can see.
 ## What breaks what
 
 - **core** is imported by 2 parts (mcp-server, scripts) and sits on the path of 5 doors.
-- **voice_soundboard** is imported by 2 parts (backend-python, fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
-- **mcp-server** is imported by no other part and sits on the path of 4 doors.
+- **voice_soundboard** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
+- **mcp-server** is imported only from tests, by 1 part (tests), and sits on the path of 4 doors.
 
 ## What tends to change together
 
@@ -69,7 +67,6 @@ Window: 180 days; a pair counts from 3 shared commits, since 0 source files reac
 
 ## What no test touches
 
-- **backend-python** is imported by no test.
 - **tools** is imported by no test.
 
 ## Written but never read
@@ -78,9 +75,7 @@ No place this map can see is written, so none goes unread.
 
 ## Helpers that look duplicated
 
-These are candidates from names and call order, not a judgement.
-
-- **main** is exported by packages/backend-python/soundboard_bridge/__main__.py (backend-python) and packages/mcp-server/backend-python/soundboard_bridge/__main__.py (mcp-server); the two look alike.
+No two parts export a helper that looks alike.
 
 ## Generated, never hand-edited
 
@@ -88,7 +83,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root, scripts/, site/ and skills/. The data in .claude-plugin/ and assets/ is written by no code this map names; 11 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root, scripts/, site/ and skills/. The data in .claude-plugin/ and assets/ is written by no code this map names; 10 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -99,8 +94,8 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.
-- 15 imports could not be resolved: `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 12 more.
-- 11 writes and 9 reads use paths built at run time and are not named here.
+- 16 imports could not be resolved: `tests/test_subpackage_imports.py` imports a path built at run time; `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 12 more.
+- 10 writes and 8 reads use paths built at run time and are not named here.
 - 20 writes and 92 reads go to a path their caller passes, not to this repository.
 - 3 writes go to a temporary directory, not to this repository.
 - 1 command is built at run time and not followed.

@@ -252,21 +252,33 @@ class TestPluginRegistry:
             registry.register(plugin)
     
     def test_register_external_state_plugin_raises(self):
-        """Should reject plugins with external state."""
+        """Should reject plugins with external state (validation and sandbox guard)."""
         registry = PluginRegistry()
-        
+
         class ExternalStatePlugin(AudioPlugin):
             name = "external_state"
-            
+
             @property
             def has_external_state(self):
                 return True
-            
+
             def process(self, samples, ctx):
                 return samples
-        
-        with pytest.raises(PluginSandboxViolation):
+
+        # Default AudioPlugin.validate() flags external state during registration
+        with pytest.raises(PluginValidationError):
             registry.register(ExternalStatePlugin())
+
+        # Defense-in-depth: even if validate() is overridden to bypass checks,
+        # PluginRegistry.register() still rejects external state with PluginSandboxViolation.
+        class SneakyExternalStatePlugin(ExternalStatePlugin):
+            name = "sneaky_external_state"
+
+            def validate(self) -> list[str]:
+                return []
+
+        with pytest.raises(PluginSandboxViolation):
+            registry.register(SneakyExternalStatePlugin())
     
     def test_list_by_category(self):
         """Should filter plugins by category."""

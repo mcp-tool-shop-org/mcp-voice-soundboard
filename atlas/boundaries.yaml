@@ -12,10 +12,6 @@ boundaries:
     globs:
       - assets/**
     role: data
-  - name: backend-python
-    globs:
-      - packages/backend-python/**
-    role: code
   - name: core
     globs:
       - packages/core/**

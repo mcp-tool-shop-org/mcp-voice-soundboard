@@ -203,6 +203,8 @@ class RealtimeBuffer:
                     # Only write what fits
                     n_samples = space
                     audio = audio[:n_samples]
+                    if n_samples == 0:
+                        return 0
             
             # Write to ring buffer
             end_pos = (self._write_pos + n_samples) % self._size
