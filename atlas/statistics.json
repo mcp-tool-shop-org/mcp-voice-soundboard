@@ -118,7 +118,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "mcp-server",
-      "qualifyingSourceCommits": 7,
+      "qualifyingSourceCommits": 8,
       "rebaseline": null
     },
     {
@@ -198,7 +198,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "tests",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -233,7 +233,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "voice_soundboard",
-      "qualifyingSourceCommits": 4,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     }
   ],
@@ -262,7 +262,7 @@
       },
       {
         "commits": 13,
-        "lines": 218,
+        "lines": 193,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -366,8 +366,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 12,
-        "lines": 425,
+        "commits": 13,
+        "lines": 434,
         "path": "atlas/README.md"
       },
       {
@@ -376,18 +376,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 12,
-        "lines": 1879,
+        "commits": 13,
+        "lines": 1860,
         "path": "atlas/page.json"
       },
       {
-        "commits": 12,
-        "lines": 2340,
+        "commits": 13,
+        "lines": 2621,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 12,
-        "lines": 23291,
+        "commits": 13,
+        "lines": 24937,
         "path": "atlas/structure.json"
       },
       {
@@ -646,8 +646,8 @@
         "path": "packages/mcp-server/package.json"
       },
       {
-        "commits": 1,
-        "lines": 21,
+        "commits": 2,
+        "lines": 89,
         "path": "packages/mcp-server/src/backend.ts"
       },
       {
@@ -656,13 +656,13 @@
         "path": "packages/mcp-server/src/backends/httpBackend.ts"
       },
       {
-        "commits": 3,
-        "lines": 8,
+        "commits": 4,
+        "lines": 130,
         "path": "packages/mcp-server/src/backends/pythonBackend.ts"
       },
       {
-        "commits": 3,
-        "lines": 129,
+        "commits": 4,
+        "lines": 862,
         "path": "packages/mcp-server/src/cli.ts"
       },
       {
@@ -681,14 +681,24 @@
         "path": "packages/mcp-server/src/index.ts"
       },
       {
-        "commits": 5,
-        "lines": 199,
+        "commits": 1,
+        "lines": 26,
+        "path": "packages/mcp-server/src/redact.ts"
+      },
+      {
+        "commits": 6,
+        "lines": 320,
         "path": "packages/mcp-server/src/server.ts"
       },
       {
         "commits": 2,
         "lines": 199,
         "path": "packages/mcp-server/src/tools/voiceDialogue.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "packages/mcp-server/src/tools/voiceInterrupt.ts"
       },
       {
         "commits": 2,
@@ -712,6 +722,11 @@
       },
       {
         "commits": 1,
+        "lines": 377,
+        "path": "packages/mcp-server/tests/contracts-redaction-interrupt.test.ts"
+      },
+      {
+        "commits": 1,
         "lines": 6,
         "path": "packages/mcp-server/tests/e2e.test.ts"
       },
@@ -719,6 +734,11 @@
         "commits": 1,
         "lines": 32,
         "path": "packages/mcp-server/tests/helpers.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 627,
+        "path": "packages/mcp-server/tests/http-and-lifecycle.test.ts"
       },
       {
         "commits": 1,
@@ -732,8 +752,18 @@
       },
       {
         "commits": 1,
-        "lines": 3,
+        "lines": 399,
+        "path": "packages/mcp-server/tests/pythonBackend.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 38,
         "path": "packages/mcp-server/tests/redact.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 59,
+        "path": "packages/mcp-server/tests/voiceInnerMonologue.test.ts"
       },
       {
         "commits": 1,
@@ -822,6 +852,11 @@
       },
       {
         "commits": 1,
+        "lines": 19,
+        "path": "tests/registrum/test_latency.py"
+      },
+      {
+        "commits": 1,
         "lines": 285,
         "path": "tests/test_batch.py"
       },
@@ -847,7 +882,7 @@
       },
       {
         "commits": 1,
-        "lines": 247,
+        "lines": 238,
         "path": "tests/test_debug.py"
       },
       {
@@ -856,8 +891,8 @@
         "path": "tests/test_engine.py"
       },
       {
-        "commits": 1,
-        "lines": 206,
+        "commits": 2,
+        "lines": 235,
         "path": "tests/test_fuzz_properties.py"
       },
       {
@@ -867,8 +902,18 @@
       },
       {
         "commits": 1,
+        "lines": 1230,
+        "path": "tests/test_mcp_security_and_contracts.py"
+      },
+      {
+        "commits": 1,
         "lines": 394,
         "path": "tests/test_monitoring.py"
+      },
+      {
+        "commits": 1,
+        "lines": 259,
+        "path": "tests/test_path_confinement.py"
       },
       {
         "commits": 1,
@@ -877,8 +922,28 @@
       },
       {
         "commits": 1,
-        "lines": 293,
+        "lines": 288,
         "path": "tests/test_realtime.py"
+      },
+      {
+        "commits": 1,
+        "lines": 186,
+        "path": "tests/test_security_audit.py"
+      },
+      {
+        "commits": 1,
+        "lines": 267,
+        "path": "tests/test_security_rate_limit_secrets.py"
+      },
+      {
+        "commits": 1,
+        "lines": 313,
+        "path": "tests/test_security_sandbox.py"
+      },
+      {
+        "commits": 1,
+        "lines": 491,
+        "path": "tests/test_serverless_security.py"
       },
       {
         "commits": 1,
@@ -897,6 +962,11 @@
       },
       {
         "commits": 1,
+        "lines": 109,
+        "path": "tests/test_voiceover_injection.py"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "tests/v29_soak/test_soak.py"
       },
@@ -909,6 +979,11 @@
         "commits": 1,
         "lines": 2,
         "path": "tests/v31_hardening/test_soak.py"
+      },
+      {
+        "commits": 1,
+        "lines": 15,
+        "path": "tests/v32_spatial/test_spatial_performance.py"
       },
       {
         "commits": 1,
@@ -932,8 +1007,18 @@
       },
       {
         "commits": 1,
+        "lines": 25,
+        "path": "voice_soundboard/accessibility/screen_readers/voiceover.py"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "voice_soundboard/accessibility/visual.py"
+      },
+      {
+        "commits": 1,
+        "lines": 76,
+        "path": "voice_soundboard/adapters/api.py"
       },
       {
         "commits": 1,
@@ -947,6 +1032,11 @@
       },
       {
         "commits": 1,
+        "lines": 32,
+        "path": "voice_soundboard/compiler/compile.py"
+      },
+      {
+        "commits": 1,
         "lines": 79,
         "path": "voice_soundboard/compiler/emotion.py"
       },
@@ -954,6 +1044,11 @@
         "commits": 1,
         "lines": 48,
         "path": "voice_soundboard/compiler/voices.py"
+      },
+      {
+        "commits": 1,
+        "lines": 32,
+        "path": "voice_soundboard/debug/visualizer.py"
       },
       {
         "commits": 2,
@@ -972,6 +1067,26 @@
       },
       {
         "commits": 1,
+        "lines": 78,
+        "path": "voice_soundboard/mcp/policy.py"
+      },
+      {
+        "commits": 1,
+        "lines": 367,
+        "path": "voice_soundboard/mcp/server.py"
+      },
+      {
+        "commits": 1,
+        "lines": 46,
+        "path": "voice_soundboard/mcp/tools.py"
+      },
+      {
+        "commits": 1,
+        "lines": 2,
+        "path": "voice_soundboard/realtime/buffer.py"
+      },
+      {
+        "commits": 1,
         "lines": 6,
         "path": "voice_soundboard/runtime/registrar/registrar.py"
       },
@@ -987,13 +1102,38 @@
       },
       {
         "commits": 1,
+        "lines": 4,
+        "path": "voice_soundboard/security/__init__.py"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "voice_soundboard/security/audit.py"
+      },
+      {
+        "commits": 1,
+        "lines": 948,
+        "path": "voice_soundboard/security/sandbox.py"
+      },
+      {
+        "commits": 1,
         "lines": 90,
         "path": "voice_soundboard/security/validation.py"
       },
       {
-        "commits": 1,
-        "lines": 4,
+        "commits": 2,
+        "lines": 68,
         "path": "voice_soundboard/serverless/azure.py"
+      },
+      {
+        "commits": 1,
+        "lines": 90,
+        "path": "voice_soundboard/serverless/gcp.py"
+      },
+      {
+        "commits": 1,
+        "lines": 477,
+        "path": "voice_soundboard/serverless/handler.py"
       },
       {
         "commits": 1,
@@ -1006,9 +1146,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-29T05:18:18.697Z",
+  "generatedAt": "2026-12-29T05:27:49.938Z",
   "generatedFrom": {
-    "commit": "d72d39cf3a0f0fa97ec0115e660dd899d96ee649"
+    "commit": "926118b4d04fecf6df567264bc0a7bd38aca09f0"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1050,43 +1190,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 10,
-      "shared": 10,
+      "either": 11,
+      "shared": 11,
       "strength": 1
     },
     {
@@ -1114,16 +1254,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-29T00:17:11-05:00",
-    "inScopeFiles": 443,
+    "headDate": "2026-12-29T00:26:27-05:00",
+    "inScopeFiles": 435,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 31,
+    "qualifyingCommits": 34,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-02T05:17:11.000Z",
+    "since": "2026-07-02T05:26:27.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

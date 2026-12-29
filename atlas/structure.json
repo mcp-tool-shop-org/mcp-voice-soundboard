@@ -40,7 +40,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "e135afc2c4f0ac91e8f6ca75803680c6b7039bb261c7fcf58a0463c84f1b85fe",
+          "hash": "53dace0798c9701d1cfc296a523b357c387b9ace5a739f7bd3dc768f9a100f22",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -2139,7 +2139,7 @@
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "0638f5a0bc21131c3c324b529f9b2a748e48796923323e155c77776ad27b26a0",
+          "hash": "620d64e622af64ed8e42030a6957a095e99c9cb2c7a54d5735b7e6868c35e1ec",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -4941,7 +4941,7 @@
           "path": "packages/mcp-server/tsconfig.json"
         },
         {
-          "hash": "4b3c800f2c8389534f420273711b371627d27cc8bc5caac3d6a1c9d2c14a5ded",
+          "hash": "90c237d24af32180d743be49573332e0932ff4ed4fc752c60819a5c41d19cadb",
           "importNames": [
             {
               "form": "import",
@@ -5021,7 +5021,7 @@
           "path": ".mcp.json"
         },
         {
-          "hash": "793de666341c56e84ca03b528c2cd04d573cf8b05008f6d00697a9654a98488a",
+          "hash": "2606dc6620603c86319d2ec31d60d1bef7843cc5d9c156e7ef1abdcd94a3a339",
           "path": "CHANGELOG.md"
         },
         {
@@ -5097,7 +5097,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "0e74dcbb89e6b60733a784e383d2fd467e86a62ca88c235d01782910ef202c3a",
+          "hash": "ac0adec992a33c39f2ebf4cb343c4285678950a7a3435e3fb1e30ecf0d771667",
           "path": "SECURITY.md"
         },
         {
@@ -5133,7 +5133,7 @@
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "1de2c02e3eb84f2c3d43770097bcbb9ac6d09c325902d3a9a5e05c44df24243d",
+          "hash": "8ce2db9f94f3b0adf56bde2cfe0cb132cd91ce7c12fb59c226dc37988f96e9b9",
           "path": "pyproject.toml"
         },
         {
@@ -5141,7 +5141,7 @@
           "path": "tsconfig.base.json"
         },
         {
-          "hash": "1ed5436f5d7fe37c1c7c92f422f6ed66c24891a2c23f5ee1d35fbf0053689d6e",
+          "hash": "bd3429c48becae67557bfef81f0612b2fe38225705c51d004943688d58f4c1df",
           "path": "uv.lock"
         }
       ],
@@ -5619,7 +5619,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "6480a318a2ef5c4f28b968f18e93275b8b63cd17133c118b813d8c5a152f9cde",
+          "hash": "52aad7eec02ac136f514c8f63fd33841f2cdeefbc5c173028436610c6bc0e909",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5832,7 +5832,7 @@
           "exports": [
             "sample_graph"
           ],
-          "hash": "30a5ef7f100dfb4aad104ece7c6ee6f102ff213b7f59807acf1191782d0af825",
+          "hash": "6fb86f1b7ba2b0b85e3c2fed87ade6902a9d4e626c923461ed6191e528ccb4c7",
           "importsFiles": [
             "voice_soundboard/debug/__init__.py",
             "voice_soundboard/debug/diff.py",
@@ -6041,7 +6041,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "6c6176f513046cf84af24dc6e887a1b85df8d86c81f45b6809dc86c400289e75",
+          "hash": "64e35e6dbdd421140fa3da00c067c1c5895197226829161433623f73490393fd",
           "importsFiles": [
             "voice_soundboard/realtime/__init__.py",
             "voice_soundboard/realtime/engine.py"
@@ -6312,7 +6312,7 @@
           "exports": [
             "benchmark"
           ],
-          "hash": "e00fb42a3e05f18aaac2b2569bd40340522af109ee9ec55b0dcb960da0f9028f",
+          "hash": "5b06c162f4f22a28e0de33630ad2ca1a4f48d169d1e5d2695701ba5af20de863",
           "importsFiles": [
             "voice_soundboard/v3/spatial.py"
           ],
@@ -7675,7 +7675,7 @@
           "exports": [
             "visualize_graph"
           ],
-          "hash": "df6e890d508e69c093c166e26dc82d0a01747cad2f5e4818453a4693d8df5e93",
+          "hash": "9a94aeee0e42d1c45db07c614a914dbb2267fcb4557520aec80fcf499a5d3c27",
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
@@ -9061,10 +9061,10 @@
             {
               "in": "rollback",
               "kind": "raise",
-              "line": 328
+              "line": 330
             }
           ],
-          "hash": "d5f2299c30de9cb58e0e6dd4f895aa9e0b1148baed64f19d591cdaf9a5b02517",
+          "hash": "ef625f6fcbf97ab276234db06676e30c28629ad3f806543400dfca45856f869e",
           "path": "voice_soundboard/realtime/buffer.py"
         },
         {
@@ -10657,22 +10657,6 @@
         },
         {
           "dir": "",
-          "job": "python-test-quarantine",
-          "programs": [
-            "uv"
-          ],
-          "step": "Install Python dependencies"
-        },
-        {
-          "dir": "",
-          "job": "python-test-quarantine",
-          "programs": [
-            "uv"
-          ],
-          "step": "Run quarantined Python tests (visibility-only)"
-        },
-        {
-          "dir": "",
           "job": "python-soak",
           "programs": [
             "uv"
@@ -10760,22 +10744,6 @@
         {
           "basis": "declared",
           "name": "python-test",
-          "runsOn": [
-            {
-              "labels": [
-                "ubuntu-latest"
-              ],
-              "platform": {
-                "cpu": "x64",
-                "libc": "glibc",
-                "os": "linux"
-              }
-            }
-          ]
-        },
-        {
-          "basis": "declared",
-          "name": "python-test-quarantine",
           "runsOn": [
             {
               "labels": [
@@ -11060,14 +11028,6 @@
         },
         {
           "directory": true,
-          "job": "python-test-quarantine",
-          "matched": true,
-          "path": "tests/",
-          "runKind": "executes",
-          "via": "pytest pyproject.toml"
-        },
-        {
-          "directory": true,
           "job": "python-test",
           "matched": true,
           "path": "tools/",
@@ -11156,13 +11116,6 @@
         {
           "config": "pyproject.toml",
           "files": 64,
-          "job": "python-test-quarantine",
-          "runner": "pytest",
-          "step": "Run quarantined Python tests (visibility-only)"
-        },
-        {
-          "config": "pyproject.toml",
-          "files": 64,
           "job": "python-soak",
           "runner": "pytest",
           "step": "Run Python soak suite"
@@ -11211,15 +11164,6 @@
         },
         {
           "job": "python-test",
-          "manifest": "pyproject.toml",
-          "requires": ">=3.11",
-          "rule": "D1-python",
-          "step": "Install Python dependencies",
-          "tool": "uv sync",
-          "why": "no setup-python step before it"
-        },
-        {
-          "job": "python-test-quarantine",
           "manifest": "pyproject.toml",
           "requires": ">=3.11",
           "rule": "D1-python",
@@ -12086,7 +12030,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d72d39cf3a0f0fa97ec0115e660dd899d96ee649",
+    "commit": "926118b4d04fecf6df567264bc0a7bd38aca09f0",
     "tracked": 430
   },
   "landings": [
@@ -12408,7 +12352,7 @@
       "path": "packages/mcp-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.4.0"
+      "version": "1.4.1"
     },
     {
       "name": "site",
@@ -12634,7 +12578,7 @@
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.4.0"
+      "version": "1.4.1"
     }
   ],
   "submodules": [],
