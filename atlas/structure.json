@@ -5974,6 +5974,46 @@
           "testFramework": "pytest"
         },
         {
+          "hash": "11097fb41b95f9cacab22c01df284bd6f60a5a7f86613386d1c17e72c555de15",
+          "importsFiles": [
+            "voice_soundboard/security/__init__.py"
+          ],
+          "path": "tests/test_security_audit.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "hash": "1fb03b198ccc13a86c86dbd143e21ff6da7e9e7371dcce0520db5b8637e088d9",
+          "importsFiles": [
+            "voice_soundboard/security/rate_limit.py",
+            "voice_soundboard/security/secrets.py"
+          ],
+          "path": "tests/test_security_rate_limit_secrets.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "hash": "43e3ec726cb735318388823f6ca08af278434eed667ee9561175ff0d5afa22b2",
+          "importsFiles": [
+            "voice_soundboard/security/__init__.py",
+            "voice_soundboard/security/sandbox.py"
+          ],
+          "path": "tests/test_security_sandbox.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "hash": "a94959262f0adccde4f8e734aeaf0c837a6fcbf55a46321671c3b93a1ecacdeb",
+          "importsFiles": [
+            "voice_soundboard/serverless/azure.py",
+            "voice_soundboard/serverless/gcp.py",
+            "voice_soundboard/serverless/handler.py"
+          ],
+          "path": "tests/test_serverless_security.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "2fb36acf490c68f9e8a9d82b8c7620b621fd353d4b63f52de7611da2a8ddf313",
           "importsFiles": [
             "voice_soundboard/speakers/__init__.py"
@@ -6006,6 +6046,16 @@
             "voice_soundboard/runtime/timeline.py"
           ],
           "path": "tests/test_timeline_properties.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "hash": "d43e730a5192224cf4b83b8dd2b7aa96640359cf98ba8d766874bd638d69a7b6",
+          "importsFiles": [
+            "voice_soundboard/accessibility/__init__.py",
+            "voice_soundboard/accessibility/screen_readers/voiceover.py"
+          ],
+          "path": "tests/test_voiceover_injection.py",
           "pytestStyle": true,
           "testFramework": "pytest"
         },
@@ -6584,30 +6634,30 @@
             {
               "in": "is_active",
               "kind": "except",
-              "line": 49
+              "line": 56
             },
             {
               "in": "speak",
               "kind": "except",
-              "line": 95
+              "line": 94
             },
             {
               "in": "_fallback_speak",
               "kind": "except",
-              "line": 107
+              "line": 106
             },
             {
               "in": "stop",
               "kind": "except",
-              "line": 123
+              "line": 122
             },
             {
               "in": "set_rate",
               "kind": "except",
-              "line": 158
+              "line": 157
             }
           ],
-          "hash": "54eaee5f4bf2c69a18317fa638f3e77d0140732955a8adadda2807163cdfb268",
+          "hash": "e5e3d7dad5d571fc321c9f73e55b35502819e3effccf6e351e31ae5ac6823ce7",
           "importsFiles": [
             "voice_soundboard/accessibility/screen_readers/base.py"
           ],
@@ -9521,7 +9571,7 @@
           "path": "voice_soundboard/scenes/scene.py"
         },
         {
-          "hash": "e7c2af240f04d93cd372a431f798d1254d623f4f23f706cba0713b06d901f857",
+          "hash": "1f5c934bb8facdc38b12a7fd40c6d0c762a05eb83ea0a2e5a93c860520edc96c",
           "importOrder": [
             "voice_soundboard/security/sandbox.py",
             "voice_soundboard/security/validation.py",
@@ -9543,15 +9593,15 @@
             {
               "in": "log",
               "kind": "except",
-              "line": 356
+              "line": 370
             },
             {
               "in": "_write_event",
               "kind": "except",
-              "line": 378
+              "line": 392
             }
           ],
-          "hash": "0f7c95fff8a840f00a157dba0539b43b24fb1f0cac27e990afb8b52974cf47f6",
+          "hash": "e9ff4c7c85da4dd20e62b4a558dbdd1c4fd7c856ca4a7c4a11fb35d37b3a5e90",
           "path": "voice_soundboard/security/audit.py"
         },
         {
@@ -9568,57 +9618,237 @@
         {
           "failurePaths": [
             {
-              "in": "restricted_import",
-              "kind": "raise",
-              "line": 147
-            },
-            {
-              "in": "restricted_import",
-              "kind": "raise",
-              "line": 153
-            },
-            {
-              "in": "_monitor_loop",
-              "kind": "raise",
-              "line": 206
-            },
-            {
-              "in": "_monitor_loop",
-              "kind": "raise",
-              "line": 213
-            },
-            {
-              "in": "execute",
+              "in": "_load_restricted_python",
               "kind": "except",
-              "line": 281
+              "line": 230
             },
             {
-              "in": "execute",
+              "in": "_load_restricted_python",
               "kind": "raise",
+              "line": 231
+            },
+            {
+              "in": "_compile_sandbox_code",
+              "kind": "except",
               "line": 284
             },
             {
-              "in": "execute",
-              "kind": "except",
-              "line": 286
-            },
-            {
-              "in": "execute",
+              "in": "_compile_sandbox_code",
               "kind": "raise",
-              "line": 288
+              "line": 285
             },
             {
-              "in": "execute_code",
+              "in": "_compile_sandbox_code",
+              "kind": "raise",
+              "line": 291
+            },
+            {
+              "in": "_guarded_write",
+              "kind": "raise",
+              "line": 302
+            },
+            {
+              "in": "_guarded_inplacevar",
+              "kind": "raise",
+              "line": 312
+            },
+            {
+              "in": "_guarded_getattr",
+              "kind": "raise",
+              "line": 321
+            },
+            {
+              "in": "_guarded_getattr",
+              "kind": "raise",
+              "line": 326
+            },
+            {
+              "in": "_guarded_getattr",
               "kind": "except",
               "line": 334
             },
             {
+              "in": "_guarded_getattr",
+              "kind": "raise",
+              "line": 338
+            },
+            {
+              "in": "_guarded_getattr",
+              "kind": "raise",
+              "line": 339
+            },
+            {
+              "in": "find_class",
+              "kind": "raise",
+              "line": 373
+            },
+            {
+              "in": "_serialize_result",
+              "kind": "raise",
+              "line": 386
+            },
+            {
+              "in": "_serialize_result",
+              "kind": "except",
+              "line": 394
+            },
+            {
+              "in": "_serialize_result",
+              "kind": "raise",
+              "line": 395
+            },
+            {
+              "in": "restricted_import",
+              "kind": "raise",
+              "line": 462
+            },
+            {
+              "in": "restricted_import",
+              "kind": "raise",
+              "line": 468
+            },
+            {
+              "in": "restricted_import",
+              "kind": "raise",
+              "line": 472
+            },
+            {
+              "in": "restricted_import",
+              "kind": "raise",
+              "line": 480
+            },
+            {
+              "in": "restricted_import",
+              "kind": "raise",
+              "line": 488
+            },
+            {
+              "in": "restricted_import",
+              "kind": "raise",
+              "line": 494
+            },
+            {
+              "in": "check_limits",
+              "kind": "raise",
+              "line": 536
+            },
+            {
+              "in": "check_limits",
+              "kind": "raise",
+              "line": 544
+            },
+            {
+              "in": "_apply_posix_rlimits",
+              "kind": "except",
+              "line": 556
+            },
+            {
+              "in": "_apply_posix_rlimits",
+              "kind": "except",
+              "line": 570
+            },
+            {
+              "in": "_apply_posix_rlimits",
+              "kind": "except",
+              "line": 580
+            },
+            {
+              "in": "_sandbox_worker",
+              "kind": "except",
+              "line": 636
+            },
+            {
+              "in": "_sandbox_worker",
+              "kind": "except",
+              "line": 645
+            },
+            {
+              "in": "_sandbox_worker",
+              "kind": "except",
+              "line": 654
+            },
+            {
+              "in": "_sandbox_worker",
+              "kind": "except",
+              "line": 666
+            },
+            {
+              "in": "_validate_strategy",
+              "kind": "raise",
+              "line": 710
+            },
+            {
+              "in": "execute",
+              "kind": "raise",
+              "line": 749
+            },
+            {
+              "in": "execute",
+              "kind": "raise",
+              "line": 758
+            },
+            {
+              "in": "execute",
+              "kind": "except",
+              "line": 762
+            },
+            {
+              "in": "execute",
+              "kind": "raise",
+              "line": 766
+            },
+            {
+              "in": "execute",
+              "kind": "except",
+              "line": 768
+            },
+            {
+              "in": "execute",
+              "kind": "raise",
+              "line": 770
+            },
+            {
               "in": "execute_code",
               "kind": "except",
-              "line": 338
+              "line": 815
+            },
+            {
+              "in": "execute_code",
+              "kind": "except",
+              "line": 824
+            },
+            {
+              "in": "execute_code",
+              "kind": "except",
+              "line": 871
+            },
+            {
+              "in": "execute_code",
+              "kind": "except",
+              "line": 879
+            },
+            {
+              "in": "execute_code",
+              "kind": "except",
+              "line": 896
+            },
+            {
+              "in": "execute_code",
+              "kind": "except",
+              "line": 900
+            },
+            {
+              "in": "execute_code",
+              "kind": "except",
+              "line": 904
+            },
+            {
+              "in": "execute_code",
+              "kind": "except",
+              "line": 948
             }
           ],
-          "hash": "ad174b1d6e542c3008a1871c80d028a59180de23157e6cd982474f40b2cfc015",
+          "hash": "20a826f2f07977572e98ae453feea9f96b4c06c81c2bf8877643c7d5678ecc1a",
           "path": "voice_soundboard/security/sandbox.py"
         },
         {
@@ -9694,30 +9924,40 @@
             {
               "in": "handle_http_trigger",
               "kind": "except",
-              "line": 73
+              "line": 80
             },
             {
               "in": "handle_http_trigger",
               "kind": "except",
-              "line": 93
+              "line": 100
             },
             {
               "in": "_handle_with_insights",
               "kind": "except",
-              "line": 154
+              "line": 161
             },
             {
               "in": "_send_callback",
               "kind": "except",
-              "line": 169
+              "line": 174
+            },
+            {
+              "in": "_send_callback",
+              "kind": "except",
+              "line": 176
             },
             {
               "in": "_store_to_blob",
               "kind": "except",
-              "line": 193
+              "line": 192
+            },
+            {
+              "in": "_store_to_blob",
+              "kind": "except",
+              "line": 215
             }
           ],
-          "hash": "36faab6b0b3429a73a8187249cff161259d558217e6e2ea39828807b6dbdd14b",
+          "hash": "77803415d6e17d13a0100f331396a1a6ce7da0dc3b266569c295a096aa931ad2",
           "importsFiles": [
             "voice_soundboard/serverless/handler.py"
           ],
@@ -9731,25 +9971,40 @@
             {
               "in": "_handle_with_trace",
               "kind": "except",
-              "line": 133
+              "line": 139
             },
             {
               "in": "_emit_metrics",
               "kind": "except",
-              "line": 147
+              "line": 153
             },
             {
               "in": "_send_callback",
               "kind": "except",
-              "line": 162
+              "line": 166
+            },
+            {
+              "in": "_send_callback",
+              "kind": "except",
+              "line": 168
             },
             {
               "in": "_store_to_gcs",
               "kind": "except",
-              "line": 184
+              "line": 205
+            },
+            {
+              "in": "_store_to_gcs",
+              "kind": "except",
+              "line": 220
+            },
+            {
+              "in": "upload_to_gcs",
+              "kind": "raise",
+              "line": 226
             }
           ],
-          "hash": "377b725489332bd7ec82abf06a5b23ec7631341b2b7ca9da09eef3f2409f3cc7",
+          "hash": "8049c426413c5bad0e9358a4074c57f951c56c0becd17a81dba283595e5223ef",
           "importsFiles": [
             "voice_soundboard/serverless/handler.py"
           ],
@@ -9757,26 +10012,175 @@
         },
         {
           "exports": [
-            "create_handler"
+            "build_safe_callback_opener",
+            "create_handler",
+            "normalize_storage_object_path",
+            "send_validated_callback",
+            "validate_callback_url"
           ],
           "failurePaths": [
             {
-              "in": "handle",
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 91
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 94
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 100
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 103
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 107
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 111
+            },
+            {
+              "in": "validate_callback_url",
               "kind": "except",
-              "line": 252
+              "line": 115
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 116
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 125
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "except",
+              "line": 130
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 135
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "except",
+              "line": 140
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 141
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 144
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "except",
+              "line": 152
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 153
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 158
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
+              "line": 167
+            },
+            {
+              "in": "redirect_request",
+              "kind": "raise",
+              "line": 184
+            },
+            {
+              "in": "connect",
+              "kind": "except",
+              "line": 232
+            },
+            {
+              "in": "connect",
+              "kind": "raise",
+              "line": 234
+            },
+            {
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 323
+            },
+            {
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 326
+            },
+            {
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 329
+            },
+            {
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 332
+            },
+            {
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 335
+            },
+            {
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 339
+            },
+            {
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 348
+            },
+            {
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 351
             },
             {
               "in": "handle",
               "kind": "except",
-              "line": 257
+              "line": 595
+            },
+            {
+              "in": "handle",
+              "kind": "except",
+              "line": 600
             },
             {
               "in": "warmup",
               "kind": "except",
-              "line": 303
+              "line": 641
             }
           ],
-          "hash": "e8610cfea24cd8825e4ef4799035f402a9af3f8427320fb9bd6602e748be1268",
+          "hash": "7d72941bcc2b9d9bbf6c20deeace5c7a455b93ee6850cadf275b3792c073558b",
           "importsFiles": [
             "voice_soundboard/__init__.py",
             "voice_soundboard/intelligence/__init__.py"
@@ -10221,20 +10625,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 73,
+          "reads": 75,
           "where": [
             "caller"
           ],
           "writes": 9
         }
       ],
-      "outsideReads": 73,
+      "outsideReads": 75,
       "outsideWrites": 9,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 49,
+      "testedBy": 54,
       "unresolvedNamed": [
         {
           "path": "voice_soundboard/accessibility/screen_readers/detection.py",
@@ -10252,7 +10656,7 @@
           "why": "unplaced"
         }
       ],
-      "unresolvedSites": 16
+      "unresolvedSites": 15
     }
   ],
   "doors": [
@@ -10520,7 +10924,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 55
+          "files": 60
         },
         {
           "boundary": "tools",
@@ -11795,8 +12199,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "7d681381cc0a09909174504b22991c461a9a375b",
-    "tracked": 419
+    "commit": "2731d513b994db7f35a049d28b2158ce403ccc42",
+    "tracked": 424
   },
   "landings": [
     {
@@ -12336,7 +12740,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 90,
+  "testFiles": 95,
   "testsNotRun": [
     "tests/test_batch.py",
     "tests/test_cache.py",
@@ -12346,7 +12750,12 @@
     "tests/test_monitoring.py",
     "tests/test_plugins.py",
     "tests/test_realtime.py",
+    "tests/test_security_audit.py",
+    "tests/test_security_rate_limit_secrets.py",
+    "tests/test_security_sandbox.py",
+    "tests/test_serverless_security.py",
     "tests/test_speakers.py",
+    "tests/test_voiceover_injection.py",
     "tests/v29_soak/test_soak.py",
     "tests/v31_hardening/test_plugins.py",
     "tests/v31_hardening/test_soak.py",
