@@ -11,6 +11,20 @@ import type { SynthesisRequest } from "@mcptoolshop/voice-soundboard-core";
 
 export type BackendType = "mock" | "python" | "http" | "none";
 
+export const VALID_BACKEND_TYPES: readonly BackendType[] = ["mock", "python", "http", "none"];
+
+export function isBackendType(value: string): value is BackendType {
+  return (VALID_BACKEND_TYPES as readonly string[]).includes(value);
+}
+
+/** Error raised when backend CLI/env configuration contains an invalid value. */
+export class BackendConfigError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "BackendConfigError";
+  }
+}
+
 export interface SynthesisResult {
   readonly audioPath?: string;
   readonly audioBytesBase64?: string;
@@ -32,6 +46,7 @@ export interface Backend {
   health(): Promise<BackendHealth>;
   synthesize(request: SynthesisRequest): Promise<SynthesisResult>;
   interrupt?(): Promise<void>;
+  close?(): Promise<void> | void;
 }
 
 // ── Selection ──
@@ -62,17 +77,49 @@ export interface BackendConfig {
 export function readBackendConfig(argv: string[]): BackendConfig {
   const config: BackendConfig = {};
 
-  // Parse --backend=<type> and --redact-outbound
-  for (const arg of argv) {
+  // Parse --backend=<type>, --backend <type>, and --redact-outbound
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
     if (arg.startsWith("--backend=")) {
-      config.backend = arg.slice("--backend=".length) as BackendType;
-    }
-    if (arg === "--redact-outbound") {
+      const raw = arg.slice("--backend=".length).trim();
+      if (!isBackendType(raw)) {
+        throw new BackendConfigError(
+          `Invalid --backend value "${raw}". Expected one of: ${VALID_BACKEND_TYPES.join(", ")}`,
+        );
+      }
+      config.backend = raw;
+    } else if (arg === "--backend") {
+      const next = argv[i + 1];
+      if (!next || next.startsWith("-")) {
+        throw new BackendConfigError(
+          `Missing value for --backend. Expected one of: ${VALID_BACKEND_TYPES.join(", ")}`,
+        );
+      }
+      const raw = next.trim();
+      if (!isBackendType(raw)) {
+        throw new BackendConfigError(
+          `Invalid --backend value "${raw}". Expected one of: ${VALID_BACKEND_TYPES.join(", ")}`,
+        );
+      }
+      config.backend = raw;
+      i++;
+    } else if (arg === "--redact-outbound") {
       config.redactOutbound = true;
     }
   }
 
-  // Env vars (lower precedence than explicit flags)
+  // Env vars (strictly lower precedence than explicit CLI flags)
+  if (config.backend === undefined) {
+    const envBackend = process.env.VOICE_SOUNDBOARD_BACKEND?.trim();
+    if (envBackend) {
+      if (!isBackendType(envBackend)) {
+        throw new BackendConfigError(
+          `Invalid VOICE_SOUNDBOARD_BACKEND value "${envBackend}". Expected one of: ${VALID_BACKEND_TYPES.join(", ")}`,
+        );
+      }
+      config.backend = envBackend;
+    }
+  }
   config.ttsUrl = process.env.VOICE_SOUNDBOARD_TTS_URL;
   config.ttsToken = process.env.VOICE_SOUNDBOARD_TTS_TOKEN;
   config.pythonCommand = process.env.VOICE_SOUNDBOARD_PYTHON;
@@ -137,6 +184,12 @@ export async function selectBackend(config: BackendConfig): Promise<Backend> {
       }
       case "none":
         return new NoneBackend();
+      default: {
+        const unknownBackend: never = config.backend;
+        throw new BackendConfigError(
+          `Unknown backend "${String(unknownBackend)}". Expected one of: ${VALID_BACKEND_TYPES.join(", ")}`,
+        );
+      }
     }
   }
 
@@ -159,9 +212,10 @@ export async function selectBackend(config: BackendConfig): Promise<Backend> {
       command: config.pythonCommand,
       module: config.pythonModule,
     });
-    // Try health check — if python is not usable, fall through to mock
+    // Try health check — if python is not usable, close child and fall through to mock
     const health = await backend.health();
     if (health.ready) return backend;
+    backend.close();
   }
 
   return new MockBackend();
