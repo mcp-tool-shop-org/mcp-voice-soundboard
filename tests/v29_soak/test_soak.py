@@ -31,6 +31,8 @@ from voice_soundboard.runtime.registrar import (
     TransitionAction,
 )
 
+pytestmark = pytest.mark.soak
+
 
 # =============================================================================
 # Configuration

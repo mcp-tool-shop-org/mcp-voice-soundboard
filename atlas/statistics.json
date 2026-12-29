@@ -58,22 +58,6 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
-      },
-      "cohesion": null,
-      "cohesionDropped": false,
-      "confidence": "low",
-      "highWater": null,
-      "name": "backend-python",
-      "qualifyingSourceCommits": 0,
-      "rebaseline": null
-    },
-    {
-      "breakage": {
-        "coChangesOnly": [],
-        "collapsed": false,
-        "confidence": "low",
-        "importsAndCoChanges": [],
         "importsOnly": [
           "mcp-server",
           "scripts"
@@ -125,7 +109,9 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
+        "importsOnly": [
+          "tests"
+        ]
       },
       "cohesion": null,
       "cohesionDropped": false,
@@ -238,7 +224,6 @@
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": [
-          "backend-python",
           "fuzz",
           "tests"
         ]
@@ -301,8 +286,8 @@
         "path": ".github/workflows/scorecard.yml"
       },
       {
-        "commits": 11,
-        "lines": 88,
+        "commits": 12,
+        "lines": 92,
         "path": "CHANGELOG.md"
       },
       {
@@ -371,13 +356,13 @@
         "path": "README.zh.md"
       },
       {
-        "commits": 5,
-        "lines": 80,
+        "commits": 6,
+        "lines": 84,
         "path": "SECURITY.md"
       },
       {
-        "commits": 10,
-        "lines": 379,
+        "commits": 11,
+        "lines": 385,
         "path": "atlas/README.md"
       },
       {
@@ -386,18 +371,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 10,
-        "lines": 1620,
+        "commits": 11,
+        "lines": 1634,
         "path": "atlas/page.json"
       },
       {
-        "commits": 10,
-        "lines": 2099,
+        "commits": 11,
+        "lines": 2217,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 10,
-        "lines": 21781,
+        "commits": 11,
+        "lines": 21791,
         "path": "atlas/structure.json"
       },
       {
@@ -746,8 +731,8 @@
         "path": "pnpm-workspace.yaml"
       },
       {
-        "commits": 11,
-        "lines": 47,
+        "commits": 12,
+        "lines": 49,
         "path": "pyproject.toml"
       },
       {
@@ -836,8 +821,8 @@
         "path": "tests/test_integration.py"
       },
       {
-        "commits": 6,
-        "lines": 6676,
+        "commits": 7,
+        "lines": 6678,
         "path": "uv.lock"
       },
       {
@@ -919,11 +904,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+    "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2026-12-14T18:11:40.659Z",
+  "generatedAt": "2026-12-29T05:15:11.804Z",
   "generatedFrom": {
-    "commit": "7d681381cc0a09909174504b22991c461a9a375b"
+    "commit": "c42772c0a78d8aa17ec0faee420dc44fd784ca44"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -937,64 +922,78 @@
     {
       "a": "CHANGELOG.md",
       "b": "packages/mcp-server/package.json",
-      "either": 12,
+      "either": 13,
       "shared": 7,
-      "strength": 0.583333
+      "strength": 0.538462
     },
     {
       "a": "CHANGELOG.md",
       "b": "pyproject.toml",
-      "either": 11,
-      "shared": 9,
-      "strength": 0.818182
+      "either": 12,
+      "shared": 10,
+      "strength": 0.833333
     },
     {
       "a": "README.md",
-      "b": "uv.lock",
+      "b": "SECURITY.md",
       "either": 7,
       "shared": 4,
       "strength": 0.571429
     },
     {
+      "a": "README.md",
+      "b": "uv.lock",
+      "either": 8,
+      "shared": 4,
+      "strength": 0.5
+    },
+    {
+      "a": "SECURITY.md",
+      "b": "uv.lock",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    },
+    {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 8,
-      "shared": 8,
+      "either": 9,
+      "shared": 9,
       "strength": 1
     },
     {
@@ -1007,9 +1006,9 @@
     {
       "a": "pyproject.toml",
       "b": "uv.lock",
-      "either": 10,
-      "shared": 5,
-      "strength": 0.5
+      "either": 11,
+      "shared": 6,
+      "strength": 0.545455
     }
   ],
   "parameters": {
@@ -1021,17 +1020,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "both",
-    "headDate": "2026-12-14T13:05:09-05:00",
+    "floorTrigger": "revision-depth",
+    "headDate": "2026-12-14T13:13:43-05:00",
     "inScopeFiles": 424,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 29,
+    "qualifyingCommits": 30,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-06-17T18:05:09.000Z",
+    "since": "2026-06-17T18:13:43.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

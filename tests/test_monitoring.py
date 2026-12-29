@@ -2,287 +2,293 @@
 Tests for v2.3 monitoring module.
 """
 
-import pytest
+import io
 import json
-import time
-from unittest.mock import Mock, patch
+from unittest.mock import patch
+
+import pytest
 
 from voice_soundboard.monitoring import (
-    HealthCheck,
-    HealthStatus,
     ComponentHealth,
     Counter,
     Gauge,
+    HealthCheck,
+    HealthStatus,
     Histogram,
+    LogLevel,
     MetricsCollector,
     StructuredLogger,
-    LogLevel,
 )
 
 
 class TestHealthCheck:
     """Tests for HealthCheck."""
-    
+
     def test_health_check_creation(self):
         health = HealthCheck()
         assert health is not None
-        
+        assert health.is_ready() is True
+
     def test_register_component(self):
         health = HealthCheck()
-        
+
         def backend_check():
             return ComponentHealth(
-                name="backend",
+                name="custom_backend",
                 status=HealthStatus.HEALTHY,
                 message="Backend operational",
             )
-        
-        health.register("backend", backend_check)
-        
-        # Check that component is registered
-        result = health.check()
-        assert "backend" in result.components
-        assert result.components["backend"].status == HealthStatus.HEALTHY
-        
+
+        health.register_checker("custom_backend", backend_check)
+
+        result = health.check(force=True)
+        assert "custom_backend" in result["components"]
+        assert result["components"]["custom_backend"]["status"] == "healthy"
+        assert result["status"] == "healthy"
+        assert health.is_healthy() is True
+
     def test_overall_health_degraded(self):
         health = HealthCheck()
-        
-        health.register("healthy", lambda: ComponentHealth(
-            name="healthy",
-            status=HealthStatus.HEALTHY,
-        ))
-        health.register("degraded", lambda: ComponentHealth(
-            name="degraded",
-            status=HealthStatus.DEGRADED,
-            message="High latency",
-        ))
-        
-        result = health.check()
-        # Overall should be degraded if any component is degraded
-        assert result.status == HealthStatus.DEGRADED
-        
+
+        health.register_checker(
+            "healthy",
+            lambda: ComponentHealth(
+                name="healthy",
+                status=HealthStatus.HEALTHY,
+            ),
+        )
+        health.register_checker(
+            "degraded",
+            lambda: ComponentHealth(
+                name="degraded",
+                status=HealthStatus.DEGRADED,
+                message="High latency",
+            ),
+        )
+
+        result = health.check(force=True)
+        assert result["status"] == "degraded"
+
     def test_overall_health_unhealthy(self):
         health = HealthCheck()
-        
-        health.register("healthy", lambda: ComponentHealth(
-            name="healthy",
-            status=HealthStatus.HEALTHY,
-        ))
-        health.register("unhealthy", lambda: ComponentHealth(
-            name="unhealthy",
-            status=HealthStatus.UNHEALTHY,
-            message="Connection failed",
-        ))
-        
-        result = health.check()
-        assert result.status == HealthStatus.UNHEALTHY
+
+        health.register_checker(
+            "healthy",
+            lambda: ComponentHealth(
+                name="healthy",
+                status=HealthStatus.HEALTHY,
+            ),
+        )
+        health.register_checker(
+            "unhealthy",
+            lambda: ComponentHealth(
+                name="unhealthy",
+                status=HealthStatus.UNHEALTHY,
+                message="Connection failed",
+            ),
+        )
+
+        result = health.check(force=True)
+        assert result["status"] == "unhealthy"
 
 
 class TestCounter:
     """Tests for Counter metric."""
-    
+
     def test_counter_increment(self):
         counter = Counter("requests", "Total requests")
-        
-        assert counter.value == 0
-        
+
+        assert counter.get() == 0
+
         counter.inc()
-        assert counter.value == 1
-        
+        assert counter.get() == 1
+
         counter.inc(5)
-        assert counter.value == 6
-        
+        assert counter.get() == 6
+
     def test_counter_with_labels(self):
         counter = Counter("requests", "Total requests", labels=["method", "status"])
-        
-        counter.inc(labels={"method": "GET", "status": "200"})
-        counter.inc(labels={"method": "POST", "status": "201"})
-        counter.inc(labels={"method": "GET", "status": "200"})
-        
-        # Get value for specific labels
-        assert counter.value_for({"method": "GET", "status": "200"}) == 2
-        assert counter.value_for({"method": "POST", "status": "201"}) == 1
+
+        counter.inc(method="GET", status="200")
+        counter.inc(method="POST", status="201")
+        counter.inc(method="GET", status="200")
+
+        assert counter.get(method="GET", status="200") == 2
+        assert counter.get(method="POST", status="201") == 1
 
 
 class TestGauge:
     """Tests for Gauge metric."""
-    
+
     def test_gauge_set(self):
         gauge = Gauge("temperature", "Current temperature")
-        
+
         gauge.set(25.5)
-        assert gauge.value == 25.5
-        
+        assert gauge.get() == 25.5
+
         gauge.set(30.0)
-        assert gauge.value == 30.0
-        
+        assert gauge.get() == 30.0
+
     def test_gauge_inc_dec(self):
         gauge = Gauge("connections", "Active connections")
-        
+
         gauge.set(10)
         gauge.inc()
-        assert gauge.value == 11
-        
+        assert gauge.get() == 11
+
         gauge.dec(3)
-        assert gauge.value == 8
+        assert gauge.get() == 8
 
 
 class TestHistogram:
     """Tests for Histogram metric."""
-    
+
     def test_histogram_observe(self):
         histogram = Histogram(
             "latency",
             "Request latency",
             buckets=[0.01, 0.05, 0.1, 0.5, 1.0],
         )
-        
-        # Record some observations
-        histogram.observe(0.008)  # < 0.01
-        histogram.observe(0.03)   # < 0.05
-        histogram.observe(0.07)   # < 0.1
-        histogram.observe(0.3)    # < 0.5
-        histogram.observe(0.8)    # < 1.0
-        
-        assert histogram.count == 5
-        assert histogram.sum == pytest.approx(1.188, rel=0.01)
-        
+
+        histogram.observe(0.008)
+        histogram.observe(0.03)
+        histogram.observe(0.07)
+        histogram.observe(0.3)
+        histogram.observe(0.8)
+
+        stats = histogram.get_stats()
+        assert stats["count"] == 5
+        assert stats["sum"] == pytest.approx(1.208, rel=0.01)
+
     def test_histogram_percentiles(self):
         histogram = Histogram("response_time", "Response time")
-        
-        # Add known values
+
         for i in range(100):
-            histogram.observe(i / 100)  # 0.0 to 0.99
-        
-        # Check percentiles (approximate)
-        p50 = histogram.percentile(50)
-        p99 = histogram.percentile(99)
-        
-        assert 0.4 <= p50 <= 0.6
-        assert p99 > 0.9
+            histogram.observe(i / 100)
+
+        stats = histogram.get_stats()
+        assert 0.4 <= stats["p50"] <= 0.6
+        assert stats["p99"] > 0.9
 
 
 class TestMetricsCollector:
     """Tests for MetricsCollector."""
-    
-    def test_create_metrics(self):
+
+    def test_register_custom_metrics(self):
         collector = MetricsCollector()
-        
-        counter = collector.counter("test_counter", "A test counter")
-        gauge = collector.gauge("test_gauge", "A test gauge")
-        histogram = collector.histogram("test_histogram", "A test histogram")
-        
+
+        counter = collector.register_counter("test_counter", "A test counter")
+        gauge = collector.register_gauge("test_gauge", "A test gauge")
+        histogram = collector.register_histogram("test_histogram", "A test histogram")
+
         assert isinstance(counter, Counter)
         assert isinstance(gauge, Gauge)
         assert isinstance(histogram, Histogram)
-        
-    def test_collect_all(self):
+
+    def test_record_and_report(self):
         collector = MetricsCollector()
-        
-        counter = collector.counter("requests", "Total requests")
-        gauge = collector.gauge("active", "Active connections")
-        
-        counter.inc(10)
-        gauge.set(5)
-        
-        metrics = collector.collect()
-        
-        assert "requests" in metrics
-        assert metrics["requests"]["value"] == 10
-        assert "active" in metrics
-        assert metrics["active"]["value"] == 5
-        
+
+        collector.record_synthesis(latency_ms=42.0, backend="mock", voice="af_bella")
+        collector.set_queue_depth(3)
+        collector.set_buffer_fill(0.5)
+
+        report = collector.get_report()
+        assert report["synthesis"]["total"] == 1
+        assert report["queue_depth"] == 3
+        assert report["buffer_fill"] == 0.5
+
     def test_export_prometheus(self):
         collector = MetricsCollector()
-        
-        counter = collector.counter("http_requests_total", "Total HTTP requests")
-        counter.inc(100)
-        
+
+        collector.record_synthesis(latency_ms=25.0, backend="mock", voice="af_bella")
+        collector.record_error("timeout")
+        collector.set_queue_depth(2)
+
         output = collector.export_prometheus()
-        
-        assert "http_requests_total" in output
-        assert "100" in output
+
+        assert "voice_soundboard_synthesis_total" in output
+        assert 'backend="mock"' in output
+        assert "voice_soundboard_errors_total" in output
+        assert 'type="timeout"' in output
+        assert "voice_soundboard_queue_depth 2" in output
 
 
 class TestStructuredLogger:
     """Tests for StructuredLogger."""
-    
+
     def test_log_levels(self):
-        logger = StructuredLogger("test")
-        
-        # Should not raise
-        logger.debug("debug message")
-        logger.info("info message")
-        logger.warning("warning message")
-        logger.error("error message")
-        
+        stream = io.StringIO()
+        logger = StructuredLogger("test", level=LogLevel.DEBUG, output=stream)
+
+        logger.debug("evt_debug", "debug message")
+        logger.info("evt_info", "info message")
+        logger.warning("evt_warn", "warning message")
+        logger.error("evt_err", "error message")
+
+        lines = [line for line in stream.getvalue().splitlines() if line]
+        assert len(lines) == 4
+
     def test_structured_fields(self):
-        logger = StructuredLogger("test")
-        
-        # Capture output
-        with patch.object(logger, '_emit') as mock_emit:
-            logger.info("User logged in", user_id=123, ip="192.168.1.1")
-            
-            call_args = mock_emit.call_args
-            if call_args:
-                entry = call_args[0][0]
-                assert entry["user_id"] == 123
-                assert entry["ip"] == "192.168.1.1"
-                
-    def test_log_context(self):
-        logger = StructuredLogger("test")
-        
-        # Add context that persists
-        logger.set_context(request_id="abc123")
-        
-        with patch.object(logger, '_emit') as mock_emit:
-            logger.info("Processing")
-            
-            call_args = mock_emit.call_args
-            if call_args:
-                entry = call_args[0][0]
-                assert entry.get("request_id") == "abc123"
-                
+        stream = io.StringIO()
+        logger = StructuredLogger("test", output=stream)
+
+        with patch.object(logger, "_emit") as mock_emit:
+            logger.info("user_login", "User logged in", user_id=123, ip="192.168.1.1")
+
+            mock_emit.assert_called_once()
+            record = mock_emit.call_args[0][0]
+            assert record.event == "user_login"
+            assert record.data["user_id"] == 123
+            assert record.data["ip"] == "192.168.1.1"
+
+    def test_bind_context(self):
+        stream = io.StringIO()
+        logger = StructuredLogger("test", output=stream)
+
+        bound = logger.bind(request_id="abc123")
+
+        with patch.object(bound, "_emit") as mock_emit:
+            bound.info("processing", "Processing")
+
+            mock_emit.assert_called_once()
+            record = mock_emit.call_args[0][0]
+            assert record.data.get("request_id") == "abc123"
+
     def test_json_output(self):
-        logger = StructuredLogger("test", format="json")
-        
-        with patch.object(logger, '_write') as mock_write:
-            logger.info("Test message", key="value")
-            
-            call_args = mock_write.call_args
-            if call_args:
-                output = call_args[0][0]
-                # Should be valid JSON
-                parsed = json.loads(output)
-                assert parsed["message"] == "Test message"
-                assert parsed["key"] == "value"
+        stream = io.StringIO()
+        logger = StructuredLogger("test", output=stream, json_format=True)
+
+        logger.info("test_event", "Test message", key="value")
+
+        parsed = json.loads(stream.getvalue().strip())
+        assert parsed["event"] == "test_event"
+        assert parsed["message"] == "Test message"
+        assert parsed["key"] == "value"
 
 
 class TestLogLevel:
     """Tests for LogLevel enum."""
-    
+
     def test_log_level_ordering(self):
-        assert LogLevel.DEBUG.value < LogLevel.INFO.value
-        assert LogLevel.INFO.value < LogLevel.WARNING.value
-        assert LogLevel.WARNING.value < LogLevel.ERROR.value
-        assert LogLevel.ERROR.value < LogLevel.CRITICAL.value
-        
+        assert LogLevel.DEBUG.numeric < LogLevel.INFO.numeric
+        assert LogLevel.INFO.numeric < LogLevel.WARNING.numeric
+        assert LogLevel.WARNING.numeric < LogLevel.ERROR.numeric
+        assert LogLevel.ERROR.numeric < LogLevel.CRITICAL.numeric
+
     def test_level_filtering(self):
-        logger = StructuredLogger("test", level=LogLevel.WARNING)
-        
-        # Track emissions
+        stream = io.StringIO()
+        logger = StructuredLogger("test", level=LogLevel.WARNING, output=stream)
+
         emissions = []
-        original_emit = logger._emit
-        logger._emit = lambda e: emissions.append(e)
-        
-        logger.debug("debug")
-        logger.info("info")
-        logger.warning("warning")
-        logger.error("error")
-        
-        # Only WARNING and above should be emitted
-        levels = [e["level"] for e in emissions]
-        assert "DEBUG" not in levels
-        assert "INFO" not in levels
-        assert "WARNING" in levels
-        assert "ERROR" in levels
+        logger._emit = lambda record: emissions.append(record)
+
+        logger.debug("d", "debug")
+        logger.info("i", "info")
+        logger.warning("w", "warning")
+        logger.error("e", "error")
+
+        levels = [r.level for r in emissions]
+        assert "debug" not in levels
+        assert "info" not in levels
+        assert "warning" in levels
+        assert "error" in levels
