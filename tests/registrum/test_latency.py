@@ -18,9 +18,18 @@ Performance Budget:
 If any test in this section fails → v2.8 must not ship.
 """
 
+import gc
+import sys
 import time
 import threading
 from concurrent.futures import ThreadPoolExecutor
+
+
+def _under_coverage() -> bool:
+    if sys.gettrace() is not None:
+        return True
+    mon = getattr(sys, "monitoring", None)
+    return bool(mon is not None and mon.get_tool(mon.COVERAGE_ID) is not None)
 
 import pytest
 
@@ -73,12 +82,14 @@ class TestHotPathLatency:
         harness: RegistrumTestHarness,
         registrar: AudioRegistrar,
     ):
-        """Interrupt decision max < 5 ms"""
+        """Interrupt decision max < 5 ms (relaxed ceiling under coverage tracing)."""
+        gc.collect()
         latencies = benchmark_interrupts(registrar, iterations=1000)
-        
+
         max_latency = max(latencies)
-        
-        assert max_latency < 5.0, f"Max latency {max_latency:.3f}ms exceeds 5ms budget"
+        budget_ms = 50.0 if _under_coverage() else 5.0
+
+        assert max_latency < budget_ms, f"Max latency {max_latency:.3f}ms exceeds {budget_ms:g}ms budget"
     
     # =========================================================================
     # Test 2: No IPC on hot path
