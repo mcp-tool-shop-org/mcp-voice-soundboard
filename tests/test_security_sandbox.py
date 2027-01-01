@@ -72,13 +72,57 @@ class TestRestrictedGlobalsHardening:
         assert exc_info.value.violation_type == "attribute"
 
 
-class TestPluginSandboxIsolation:
-    """Verify RestrictedPython compilation, subprocess isolation, and fail-closed gates."""
+class TestUntrustedBoundary:
+    @pytest.mark.parametrize("strategy", [SandboxStrategy.RESTRICTED_PYTHON, SandboxStrategy.PROCESS])
+    @pytest.mark.parametrize("request_access", [False, True])
+    def test_refuses_before_processing_input(
+        self, strategy: SandboxStrategy, request_access: bool, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from voice_soundboard.security import sandbox as module
+
+        def unexpected(*args: Any, **kwargs: Any) -> None:
+            pytest.fail("untrusted input reached the worker pipeline")
+
+        monkeypatch.setattr(module, "_serialize_result", unexpected)
+        monkeypatch.setattr(module, "_compile_sandbox_code", unexpected)
+        monkeypatch.setattr(module.multiprocessing, "get_context", unexpected)
+        config = SandboxConfig(
+            strategy=strategy,
+            network_access=request_access,
+            filesystem_access=request_access,
+            environment_access=request_access,
+        )
+        sandbox = PluginSandbox(config=config)
+        result = sandbox.execute_code("__result__ = 42", {"value": 42}, plugin_id="example")
+        assert not result.success and result.result is None
+        assert isinstance(result.error, SandboxViolation)
+        assert result.error.violation_type == "isolation_unavailable"
+        assert result.error.plugin_id == "example"
+
+    def test_explicit_trust_is_per_call(self) -> None:
+        sandbox = PluginSandbox()
+        code = "__result__ = 6 * 7"
+        reviewed = sandbox.execute_trusted_code(code)
+        assert reviewed.success and reviewed.result == 42
+        denied = sandbox.execute_code(code)
+        assert not denied.success and isinstance(denied.error, SandboxViolation)
+        assert denied.error.violation_type == "isolation_unavailable"
+
+    def test_empty_allowlist_stays_empty(self) -> None:
+        sandbox = PluginSandbox(allowed_imports=[])
+        assert sandbox.config.allowed_imports == []
+        result = sandbox.execute_trusted_code("import math")
+        assert not result.success and isinstance(result.error, SandboxViolation)
+        assert result.error.violation_type == "import"
+
+
+class TestTrustedWorkerGuards:
+    """Exercise the worker guards directly so default refusal cannot mask a regression."""
 
     def test_dunder_traversal_blocked(self) -> None:
         """Exact spec regression check: object.__subclasses__() must be blocked."""
         sandbox = PluginSandbox()
-        res = sandbox.execute_code("__result__ = len(object.__subclasses__())")
+        res = sandbox.execute_trusted_code("__result__ = len(object.__subclasses__())")
         assert not res.success, "dunder access must be blocked"
         assert isinstance(res.error, SandboxViolation)
 
@@ -98,7 +142,7 @@ class TestPluginSandboxIsolation:
     )
     def test_escape_vectors_blocked(self, payload: str) -> None:
         sandbox = PluginSandbox()
-        res = sandbox.execute_code(payload)
+        res = sandbox.execute_trusted_code(payload)
         assert not res.success, f"Payload unexpectedly succeeded: {payload}"
         assert isinstance(res.error, SandboxViolation)
 
@@ -116,13 +160,13 @@ class TestPluginSandboxIsolation:
     )
     def test_blocked_and_unlisted_imports_rejected(self, payload: str) -> None:
         sandbox = PluginSandbox()
-        res = sandbox.execute_code(payload)
+        res = sandbox.execute_trusted_code(payload)
         assert not res.success
         assert isinstance(res.error, SandboxViolation)
 
     def test_module_mutation_blocked(self) -> None:
         sandbox = PluginSandbox()
-        res = sandbox.execute_code("import math\nmath.sqrt = None\n__result__ = 1")
+        res = sandbox.execute_trusted_code("import math\nmath.sqrt = None\n__result__ = 1")
         assert not res.success
         assert isinstance(res.error, SandboxViolation)
 
@@ -130,7 +174,7 @@ class TestPluginSandboxIsolation:
         """Exact spec regression check: infinite loop is killed within wall-clock timeout."""
         cfg = SandboxConfig(max_execution_time_seconds=0.1, max_cpu_seconds=10.0)
         start = time.perf_counter()
-        res_timeout = PluginSandbox(config=cfg).execute_code("while True: pass")
+        res_timeout = PluginSandbox(config=cfg).execute_trusted_code("while True: pass")
         elapsed = time.perf_counter() - start
 
         assert not res_timeout.success
@@ -156,7 +200,7 @@ matches = re.findall(r"\\d+", "a1b22c333")
 payload = json.dumps({"sqrt": math.sqrt(16), "total": total, "matches": matches})
 __result__ = json.loads(payload)
 """
-        res = sandbox.execute_code(code)
+        res = sandbox.execute_trusted_code(code)
         assert res.success, f"Unexpected error: {res.error}"
         assert res.error is None
         assert res.result == {"sqrt": 4.0, "total": 34, "matches": ["1", "22", "333"]}
@@ -168,20 +212,20 @@ import numpy as np
 arr = np.array(values, dtype=float)
 __result__ = {"scaled": (arr * factor).tolist(), "arr": arr * factor}
 """
-        res = sandbox.execute_code(code, context={"values": [1.0, 2.0, 3.0], "factor": 2.5})
+        res = sandbox.execute_trusted_code(code, context={"values": [1.0, 2.0, 3.0], "factor": 2.5})
         assert res.success, f"Unexpected error: {res.error}"
         assert res.result["scaled"] == [2.5, 5.0, 7.5]
         assert np.allclose(res.result["arr"], np.array([2.5, 5.0, 7.5]))
 
     def test_print_works_inside_sandbox(self) -> None:
         sandbox = PluginSandbox()
-        res = sandbox.execute_code("print('hello sandbox')\n__result__ = 'ok'")
+        res = sandbox.execute_trusted_code("print('hello sandbox')\n__result__ = 'ok'")
         assert res.success, f"Unexpected error: {res.error}"
         assert res.result == "ok"
 
     def test_private_context_key_rejected(self) -> None:
         sandbox = PluginSandbox()
-        res = sandbox.execute_code("__result__ = 1", context={"__builtins__": {}})
+        res = sandbox.execute_trusted_code("__result__ = 1", context={"__builtins__": {}})
         assert not res.success
         assert isinstance(res.error, SandboxViolation)
         assert res.error.violation_type == "context"
@@ -197,7 +241,7 @@ __result__ = {"scaled": (arr * factor).tolist(), "arr": arr * factor}
     )
     def test_non_serializable_result_returns_sandbox_violation(self, code: str) -> None:
         sandbox = PluginSandbox()
-        res = sandbox.execute_code(code)
+        res = sandbox.execute_trusted_code(code)
         assert not res.success
         assert isinstance(res.error, SandboxViolation)
         assert res.error.violation_type == "serialization"
@@ -208,9 +252,10 @@ __result__ = {"scaled": (arr * factor).tolist(), "arr": arr * factor}
     )
     def test_unimplemented_strategies_fail_closed(self, strategy: SandboxStrategy) -> None:
         sandbox = PluginSandbox(strategy=strategy)
-        with pytest.raises(SandboxViolation) as exc_info:
-            sandbox.execute_code("__result__ = 1")
-        assert exc_info.value.violation_type == "unsupported_strategy"
+        for run in (sandbox.execute_code, sandbox.execute_trusted_code):
+            with pytest.raises(SandboxViolation) as exc_info:
+                run("__result__ = 1")
+            assert exc_info.value.violation_type == "unsupported_strategy"
 
         plugin = _DummyPlugin()
         with pytest.raises(SandboxViolation) as ctx_exc:
@@ -233,9 +278,10 @@ __result__ = {"scaled": (arr * factor).tolist(), "arr": arr * factor}
         monkeypatch.setattr(builtins, "__import__", _block_rp)
 
         sandbox = PluginSandbox(strategy=SandboxStrategy.RESTRICTED_PYTHON)
-        with pytest.raises(SandboxViolation) as exc_info:
-            sandbox.execute_code("__result__ = 1 + 1")
-        assert exc_info.value.violation_type == "missing_dependency"
+        for run in (sandbox.execute_code, sandbox.execute_trusted_code):
+            with pytest.raises(SandboxViolation) as exc_info:
+                run("__result__ = 1 + 1")
+            assert exc_info.value.violation_type == "missing_dependency"
 
         with pytest.raises(SandboxViolation) as globals_exc:
             RestrictedGlobals.create(SandboxConfig())
@@ -295,9 +341,9 @@ class TestInProcessExecuteAndResourceLimits:
 
     def test_process_strategy_uses_restricted_worker(self) -> None:
         sandbox = PluginSandbox(strategy=SandboxStrategy.PROCESS)
-        ok = sandbox.execute_code("__result__ = sum([1, 2, 3])")
+        ok = sandbox.execute_trusted_code("__result__ = sum([1, 2, 3])")
         assert ok.success and ok.result == 6
-        blocked = sandbox.execute_code("__result__ = len(object.__subclasses__())")
+        blocked = sandbox.execute_trusted_code("__result__ = len(object.__subclasses__())")
         assert not blocked.success and isinstance(blocked.error, SandboxViolation)
 
     def test_restricted_unpickler_rejects_arbitrary_callable_gadget(self) -> None:

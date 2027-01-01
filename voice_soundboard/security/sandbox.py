@@ -1,15 +1,9 @@
 """
-Plugin Sandbox - Isolated execution environment for untrusted plugins.
+Resource limits and Python guards for trusted plugins.
 
-Provides isolated execution using RestrictedPython compilation and guards
-inside a spawned worker subprocess with OS resource limits.
-
-The sandbox prevents:
-    - Dunder / private attribute traversal
-    - Unauthorized imports
-    - Excessive wall-clock time (enforced via worker termination)
-    - Excessive CPU time and memory (via POSIX rlimits where supported)
-    - Unimplemented strategy fallback to raw exec()
+The worker inherits host privileges. No available strategy provides an OS
+security boundary for untrusted source. PluginSandbox.execute_code refuses
+that input before compilation, context serialization or worker creation.
 """
 
 from __future__ import annotations
@@ -68,7 +62,7 @@ class SandboxConfig:
         "requests", "shutil", "pathlib", "io", "builtins",
     ])
 
-    # Access restrictions
+    # Requested restrictions. No current backend enforces OS access policy.
     network_access: bool = False
     filesystem_access: bool = False
     environment_access: bool = False
@@ -268,7 +262,7 @@ def _make_sandbox_policy(base_transformer: type) -> type:
 
 
 def _compile_sandbox_code(code: str, filename: str) -> tuple[types.CodeType, list[str]]:
-    """Compile untrusted Python source using RestrictedPython."""
+    """Apply RestrictedPython checks to a trusted worker's source."""
     rp = _load_restricted_python()
     policy = _make_sandbox_policy(rp["RestrictingNodeTransformer"])
     try:
@@ -590,7 +584,7 @@ def _sandbox_worker(
     plugin_id: str,
     send_conn: Any,
 ) -> None:
-    """Top-level spawnable worker entry point for PluginSandbox.execute_code."""
+    """Spawnable worker for PluginSandbox.execute_trusted_code."""
     start_cpu = time.process_time()
     notices: list[str] = []
     try:
@@ -669,14 +663,10 @@ def _sandbox_worker(
 
 class PluginSandbox:
     """
-    Isolated execution environment for untrusted plugins.
+    Monitor trusted plugin objects or run reviewed source with resource limits.
 
-    Use ``execute_code()`` for untrusted code snippets: it compiles with
-    RestrictedPython and executes inside a spawned worker subprocess with
-    enforced wall-clock timeout and POSIX resource limits.
-
-    ``execute()`` wraps in-process Python plugin objects with wall-clock and
-    CPU budget checks; in-process objects cannot be memory- or syscall-isolated.
+    Both execution modes require the same trust as running the plugin directly
+    on the host. Import lists and resource limits cannot provide OS isolation.
     """
 
     def __init__(
@@ -695,7 +685,9 @@ class PluginSandbox:
             self.config = SandboxConfig(
                 max_memory_mb=max_memory_mb,
                 max_cpu_seconds=max_cpu_seconds,
-                allowed_imports=allowed_imports or SandboxConfig().allowed_imports,
+                allowed_imports=(
+                    SandboxConfig().allowed_imports if allowed_imports is None else allowed_imports
+                ),
                 network_access=network_access,
                 filesystem_access=filesystem_access,
                 strategy=strategy,
@@ -717,11 +709,7 @@ class PluginSandbox:
     @contextmanager
     def execute(self, plugin: SandboxedPlugin):
         """
-        Execute an in-process plugin with wall-clock and CPU budget enforcement.
-
-        Note: In-process Python objects cannot be memory- or syscall-isolated.
-        For untrusted code execution, use ``execute_code()`` which runs inside
-        a RestrictedPython-guarded spawned worker process.
+        Monitor a trusted in-process plugin's wall-clock and CPU usage on exit.
         """
         self._validate_strategy()
 
@@ -788,10 +776,32 @@ class PluginSandbox:
         plugin_id: str = "anonymous",
     ) -> SandboxExecutionResult:
         """
-        Execute untrusted Python code inside a RestrictedPython worker subprocess.
+        Refuse untrusted source until an OS-isolated backend is available.
 
-        Raises SandboxViolation immediately if the configured strategy is not
-        implemented or if RestrictedPython is not installed (fail-closed).
+        Preserve strategy and dependency errors for existing callers. Never
+        inspect the submitted source or context, even for an empty program.
+        """
+        self._validate_strategy()
+        return SandboxExecutionResult(
+            success=False,
+            error=SandboxViolation(
+                "isolation_unavailable",
+                "Untrusted plugin execution requires OS isolation, which is unavailable.",
+                plugin_id,
+            ),
+        )
+
+    def execute_trusted_code(
+        self,
+        code: str,
+        context: dict[str, Any] | None = None,
+        plugin_id: str = "anonymous",
+    ) -> SandboxExecutionResult:
+        """Run host-reviewed source and trusted context in a resource-limited worker.
+
+        Only call for code you would run directly as the host user. The worker
+        can access host files, environment and network. Never route untrusted
+        input here, including as a fallback from execute_code().
         """
         self._validate_strategy()
 
