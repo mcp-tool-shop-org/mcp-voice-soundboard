@@ -4,7 +4,7 @@ Voice Soundboard v2.4 - Security Module
 Production-grade security for enterprise deployments.
 
 Components:
-    PluginSandbox   - Isolated plugin execution environment
+    PluginSandbox   - Resource monitoring for trusted plugins
     InputValidator  - SSML and markup injection prevention
     AuditLogger     - Security event logging and monitoring
     RateLimiter     - Per-client rate limiting
@@ -13,12 +13,9 @@ Components:
 Usage:
     from voice_soundboard.security import PluginSandbox, InputValidator
 
-    # Sandboxed plugin execution
+    # In-process monitoring for a trusted plugin
     sandbox = PluginSandbox(
-        max_memory_mb=512,
         max_cpu_seconds=10,
-        allowed_imports=["numpy", "scipy"],
-        network_access=False,
     )
 
     with sandbox.execute(plugin):

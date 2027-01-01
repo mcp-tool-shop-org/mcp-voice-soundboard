@@ -9,6 +9,21 @@
 | `@mcptoolshop/voice-soundboard-mcp` (npm) | 1.4.x | Yes |
 | `< 2.5.12` / `< 1.3.0` (`core`) / `< 1.4.1` (`mcp`) | Legacy | Security fixes land on 2.5.x / 1.3.x / 1.4.x |
 
+## Python plugin trust boundary
+
+Do not submit untrusted source to any version of the Python plugin runner.
+In this source tree, `PluginSandbox.execute_code()` refuses execution. With a supported
+strategy and its dependencies installed, the result has `success=False` and a
+`SandboxViolation` with type `isolation_unavailable`. There is no automatic
+fallback. Keep third-party or user-submitted code outside the host process
+and its workers unless you have provisioned independent OS isolation.
+
+For code and context you have reviewed and trust to run as the host user,
+`execute_trusted_code()` retains the restricted worker and timeout. The
+worker inherits host privileges. Import filters, POSIX resource limits and
+the configuration's access flags cannot isolate files, environment or
+network. The `execute()` context manager runs trusted objects in process.
+
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability in this project, please report it responsibly via **[GitHub Private Vulnerability Reporting](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/security/advisories/new)** (do not use `*.noreply.github.com` commit addresses, which do not accept inbound mail).

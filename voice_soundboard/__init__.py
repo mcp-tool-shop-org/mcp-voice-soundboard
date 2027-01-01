@@ -80,10 +80,10 @@ Example:
     policy = MCPPolicy(allow_tools=["voice.speak"], max_text_length=5000)
     enforcer = PolicyEnforcer(policy)
     
-    # v2.4: Security - Plugin sandboxing
+    # Resource limits for reviewed, trusted source only
     from voice_soundboard.security import PluginSandbox
     sandbox = PluginSandbox()
-    sandbox.execute_safe(plugin_code)
+    sandbox.execute_trusted_code("__result__ = sum([1, 2, 3])")
     
     # v2.4: Intelligence - Emotion detection
     from voice_soundboard.intelligence import EmotionDetector
