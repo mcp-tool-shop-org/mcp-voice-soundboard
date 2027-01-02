@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.6.0] - 2027-01-02
+
+### Added
+- **Graduated VS Code Extension (`packages/vscode-voice-soundboard` v1.1.0, `#75`):** Graduated `vscode-voice-soundboard` into the monorepo with all 12 commands wired (`Switch Preset`, `Quick Menu`, `SecretStorage` cloud API key management, `Diagnostics`, `Reconnect`), linear Markdown/code speech sanitization, Workspace Trust restrictions, shell-free `execFile` subprocess transport, cryptographic CSP nonces, WCAG 2.2 AA `tablist` sidebar navigation, `@vscode/vsce@^4.1.1` clean packaging (`256x256` `92.3 KB` Marketplace icon), and 127 unit tests.
+
+### Security & Hardening
+- **Fail-Closed Untrusted Plugin Refusal, Webhook SSRF & Visualizer Escaping (`voice-soundboard` 2.6.0, `#65`, `#69`, `#70`, `#71`, `#72`):** Refused untrusted plugin source execution without OS-level isolation (`PluginSandbox.execute_code`), validated `SynthesisQueue` webhook URLs against SSRF, hardened Python SSML validation and Orca `espeak` `argv` boundaries, and escaped HTML injection vectors in graph diff and debug visualizer outputs.
+- **Streamable HTTP Session Caps, `HttpBackend` Validation & JSON-RPC 2.0 Contracts (`@mcptoolshop/voice-soundboard-mcp` 1.4.2, `#67`, `#69`, `#71`, `#73`, `#74`):** Bounded Streamable HTTP sessions with concurrent caps and TTL eviction, hardened CORS/JSON-RPC 2.0 error framing and `HttpBackend` format/path/URL checks, kept Python bridge `--help` stdout clean prior to setup, and enforced Python MCP JSON-RPC 2.0 protocol compliance.
+
+### Tooling & CI
+- **Mypy, Ruff, Test-Inclusive Typecheck, Python Coverage & Docker Gates (`#66`, `#68`, `#72`, `#74`):** Added `mypy` and expanded `ruff` checks across `voice_soundboard`, enforced workspace and test `tsc --noEmit` plus script syntax verification, added Python coverage thresholds, and wired Docker build + dependency audit gates in CI.
+
 ## [2.5.12] - 2026-12-29
 
 ### Security
