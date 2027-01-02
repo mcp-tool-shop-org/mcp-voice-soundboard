@@ -15,6 +15,7 @@ import re
 import html
 from dataclasses import dataclass, field
 from enum import Enum, auto
+from urllib.parse import urlparse
 
 
 class ValidationError(Exception):
@@ -134,6 +135,28 @@ class SSMLSanitizer:
         sanitized = self.TAG_PATTERN.sub(replace_tag, text)
         return sanitized, removed
     
+    @staticmethod
+    def _is_safe_audio_src(value: str) -> bool:
+        """Allow only safe https:// audio URLs or clean relative asset paths."""
+        candidate = value.strip()
+        if not candidate:
+            return False
+        if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in candidate):
+            return False
+        if "\\" in candidate or ".." in candidate.split("/"):
+            return False
+        if candidate.startswith("//") or candidate.startswith("/"):
+            return False
+        parsed = urlparse(candidate)
+        if parsed.scheme:
+            if parsed.scheme.lower() != "https":
+                return False
+            if not parsed.netloc or parsed.username or parsed.password:
+                return False
+            return True
+        # Relative path without scheme (e.g. "sounds/chime.wav")
+        return ":" not in candidate.split("/", 1)[0]
+
     def _sanitize_attributes(
         self,
         tag_name: str,
@@ -149,6 +172,9 @@ class SSMLSanitizer:
             attr_value = match.group(2) or match.group(3) or ""
             
             if attr_name in allowed_attrs:
+                if tag_name == "audio" and attr_name == "src" and not self._is_safe_audio_src(attr_value):
+                    removed.append("attr:audio@src")
+                    continue
                 # Escape attribute value
                 safe_value = html.escape(attr_value, quote=True)
                 sanitized_parts.append(f'{attr_name}="{safe_value}"')
@@ -205,7 +231,14 @@ class InputValidator:
         re.compile(r"\$\([^)]+\)"),  # $(command)
         re.compile(r"`[^`]+`"),  # `command`
         re.compile(r"\|\s*\w+"),  # | pipe
-        re.compile(r";\s*\w+"),  # ; chain
+        re.compile(
+            r";\s*(?:sh|bash|zsh|dash|ksh|cmd|powershell|pwsh|rm|mv|cp|cat|ls|dir|"
+            r"curl|wget|nc|netcat|ncat|python|python3|perl|ruby|node|php|chmod|"
+            r"chown|sudo|su|kill|pkill|exec|eval|env|export|echo|printf|id|whoami|"
+            r"uname|touch|mkdir|rmdir|dd|tar|awk|sed|grep|find|xargs|base64|"
+            r"certutil)\b|;\s*[/\\]",
+            re.I,
+        ),  # ; shell command chain (preserves normal prose semicolons)
         re.compile(r"&&\s*\w+"),  # && chain
     ]
     
@@ -235,7 +268,7 @@ class InputValidator:
                 sanitize_markup=sanitize_markup,
             )
         
-        self._ssml_sanitizer = SSMLSanitizer(self.config) if allow_ssml else None
+        self._ssml_sanitizer = SSMLSanitizer(self.config) if self.config.allow_ssml else None
     
     def validate(self, text: str, raise_on_error: bool = True) -> str:
         """

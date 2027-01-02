@@ -306,6 +306,63 @@ describe("Streamable HTTP routes, CORS/Origin guards, sessions & retention clean
     expect(clearIntervalSpy).toHaveBeenCalledTimes(2);
     expect(clearIntervalSpy).toHaveBeenLastCalledWith(timer2);
   });
+
+  it("enforces maxSessions cap (503) and evicts abandoned HTTP sessions after sessionIdleTtlMs", async () => {
+    running = await startHttpServer(
+      new MockBackend(),
+      { retentionMinutes: 0 },
+      0,
+      {
+        registerSignalHandlers: false,
+        maxSessions: 2,
+        sessionIdleTtlMs: 120,
+        sessionSweepIntervalMs: 50,
+      },
+    );
+
+    const openSession = async () => {
+      const res = await fetch(`${running!.baseUrl}/mcp`, {
+        method: "POST",
+        headers: MCP_HEADERS,
+        body: JSON.stringify(INIT_REQUEST),
+      });
+      const id = res.headers.get("mcp-session-id");
+      const text = await res.text();
+      return { status: res.status, id, text };
+    };
+
+    const s1 = await openSession();
+    const s2 = await openSession();
+    expect(s1.status).toBe(200);
+    expect(s2.status).toBe(200);
+    expect(running.activeSessionCount()).toBe(2);
+
+    // Third concurrent session is rejected with 503 while 2 sessions are active
+    const s3 = await openSession();
+    expect(s3.status).toBe(503);
+    expect(s3.text).toContain("Too many active MCP sessions");
+    expect(running.activeSessionCount()).toBe(2);
+
+    // After idle TTL elapses, sweep evicts abandoned sessions and frees capacity
+    await vi.waitFor(
+      () => {
+        expect(running!.activeSessionCount()).toBe(0);
+      },
+      { timeout: 1_500, interval: 25 },
+    );
+
+    // Evicted session returns 404, and new sessions succeed again
+    const staleRes = await fetch(`${running.baseUrl}/mcp`, {
+      method: "POST",
+      headers: { ...MCP_HEADERS, "mcp-session-id": s1.id! },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }),
+    });
+    expect(staleRes.status).toBe(404);
+
+    const s4 = await openSession();
+    expect(s4.status).toBe(200);
+    expect(running.activeSessionCount()).toBe(1);
+  });
 });
 
 describe("4f43139e: Idempotent stdio lifecycle teardown", () => {

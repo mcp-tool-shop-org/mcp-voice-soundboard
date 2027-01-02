@@ -43,6 +43,8 @@ const pkg = JSON.parse(readFileSync(resolve(__dirname, "..", "package.json"), "u
 
 const SERVER_NAME = "voice-soundboard-mcp";
 const DEFAULT_SHUTDOWN_TIMEOUT_MS = 4_000;
+export const DEFAULT_MAX_HTTP_SESSIONS = 64;
+export const DEFAULT_HTTP_SESSION_TTL_MS = 30 * 60_000;
 
 /** CLI usage / option validation error mapped to exit code 2. */
 export class CliUsageError extends Error {
@@ -229,6 +231,14 @@ export function parseCliArgs(argv: string[]): ParsedCliCommand {
   return { action: "run", flags };
 }
 
+function parsePositiveIntEnv(raw: string | undefined, fallback: number): number {
+  if (!raw) return fallback;
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return fallback;
+  const parsed = Number.parseInt(trimmed, 10);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
 /** Validate `PORT` environment variable as an integer in 1..65535 when set. */
 export function parsePortEnv(rawPort: string | undefined): number | undefined {
   if (rawPort === undefined || rawPort.trim() === "") {
@@ -398,6 +408,12 @@ export interface StartHttpServerOptions {
   readonly exit?: (code: number) => void;
   /** Bounded hard-exit timeout in ms for signal shutdown (default: 4000). */
   readonly hardExitTimeoutMs?: number;
+  /** Maximum concurrent Streamable HTTP sessions (default: 64 or VOICE_SOUNDBOARD_MAX_HTTP_SESSIONS). */
+  readonly maxSessions?: number;
+  /** Idle TTL in ms before abandoned Streamable HTTP sessions are evicted (default: 30m or VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS). */
+  readonly sessionIdleTtlMs?: number;
+  /** Optional sweep interval override in ms for tests (default: clamped to [100ms, 30_000ms]). */
+  readonly sessionSweepIntervalMs?: number;
 }
 
 export interface RunningHttpServer {
@@ -416,6 +432,7 @@ export interface RunningHttpServer {
 interface ActiveHttpSession {
   readonly transport: StreamableHTTPServerTransport;
   readonly server: ReturnType<typeof createServer>;
+  lastActivityMs: number;
 }
 
 export async function startHttpServer(
@@ -514,16 +531,70 @@ export async function startHttpServer(
     retentionHandle = startRetentionTimer(outputRoot, retentionMinutes);
   }
 
-  // Session management
+  // Session management with bounded capacity and idle TTL eviction
+  const envMaxSessions = parsePositiveIntEnv(
+    process.env.VOICE_SOUNDBOARD_MAX_HTTP_SESSIONS,
+    DEFAULT_MAX_HTTP_SESSIONS,
+  );
+  const envSessionTtlMs = parsePositiveIntEnv(
+    process.env.VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS,
+    DEFAULT_HTTP_SESSION_TTL_MS,
+  );
+  const maxSessions = Math.max(1, Math.floor(options.maxSessions ?? envMaxSessions));
+  const sessionIdleTtlMs = Math.max(1, Math.floor(options.sessionIdleTtlMs ?? envSessionTtlMs));
+  const sessionSweepIntervalMs = Math.min(
+    30_000,
+    Math.max(
+      50,
+      Math.floor(options.sessionSweepIntervalMs ?? Math.floor(sessionIdleTtlMs / 2)),
+    ),
+  );
+
   const sessions = new Map<string, ActiveHttpSession>();
+
+  const closeSessionEntry = async (id: string, entry: ActiveHttpSession, reason: string): Promise<void> => {
+    sessions.delete(id);
+    try {
+      await entry.transport.close();
+    } catch {
+      // Ignore transport close errors during eviction/shutdown
+    }
+    try {
+      await entry.server.close();
+    } catch {
+      // Ignore server close errors during eviction/shutdown
+    }
+    console.error(`[${SERVER_NAME}] Session evicted (${reason}): ${id}`);
+  };
+
+  const evictExpiredSessions = (now: number = Date.now()): void => {
+    for (const [id, entry] of sessions.entries()) {
+      if (now - entry.lastActivityMs >= sessionIdleTtlMs) {
+        void closeSessionEntry(id, entry, "idle-ttl");
+      }
+    }
+  };
+
+  let sessionSweepTimer: ReturnType<typeof setInterval> | undefined = setInterval(() => {
+    evictExpiredSessions();
+  }, sessionSweepIntervalMs);
+  sessionSweepTimer.unref();
 
   app.post("/mcp", async (req, res) => {
     const sessionId = req.headers["mcp-session-id"] as string | undefined;
     let transport: StreamableHTTPServerTransport;
 
     if (sessionId && sessions.has(sessionId)) {
-      transport = sessions.get(sessionId)!.transport;
+      const entry = sessions.get(sessionId)!;
+      entry.lastActivityMs = Date.now();
+      transport = entry.transport;
     } else if (!sessionId) {
+      evictExpiredSessions();
+      if (sessions.size >= maxSessions) {
+        res.status(503).json({ error: "Too many active MCP sessions" });
+        return;
+      }
+
       const server = createServer({
         ...buildServerOptions(backend, flags),
         outputRoot,
@@ -535,7 +606,7 @@ export async function startHttpServer(
       transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => randomUUID(),
         onsessioninitialized: (id) => {
-          sessions.set(id, { transport, server });
+          sessions.set(id, { transport, server, lastActivityMs: Date.now() });
           console.error(`[${SERVER_NAME}] Session created: ${id}`);
         },
       });
@@ -566,7 +637,9 @@ export async function startHttpServer(
       res.status(404).json({ error: "Session not found" });
       return;
     }
-    await sessions.get(sessionId)!.transport.handleRequest(req, res);
+    const entry = sessions.get(sessionId)!;
+    entry.lastActivityMs = Date.now();
+    await entry.transport.handleRequest(req, res);
   });
 
   app.delete("/mcp", async (req, res) => {
@@ -575,7 +648,9 @@ export async function startHttpServer(
       res.status(404).json({ error: "Session not found" });
       return;
     }
-    await sessions.get(sessionId)!.transport.handleRequest(req, res);
+    const entry = sessions.get(sessionId)!;
+    entry.lastActivityMs = Date.now();
+    await entry.transport.handleRequest(req, res);
   });
 
   const httpServer = await new Promise<HttpServer>((resolveListen, rejectListen) => {
@@ -583,6 +658,10 @@ export async function startHttpServer(
       resolveListen(srv);
     });
     srv.once("error", (err) => {
+      if (sessionSweepTimer) {
+        clearInterval(sessionSweepTimer);
+        sessionSweepTimer = undefined;
+      }
       if (retentionHandle) {
         retentionHandle.stop();
         retentionHandle = undefined;
@@ -619,6 +698,10 @@ export async function startHttpServer(
     detachSignals();
 
     closePromise = (async () => {
+      if (sessionSweepTimer) {
+        clearInterval(sessionSweepTimer);
+        sessionSweepTimer = undefined;
+      }
       if (retentionHandle) {
         retentionHandle.stop();
         retentionHandle = undefined;
