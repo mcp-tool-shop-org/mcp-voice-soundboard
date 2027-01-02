@@ -12,16 +12,14 @@ import base64
 import http.client
 import ipaddress
 import json
-import os
 import socket
 import ssl
-import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
 
@@ -130,6 +128,7 @@ def validate_callback_url(
     except ValueError:
         literal_ip = None
 
+    resolved_ips: tuple[str, ...]
     if literal_ip is not None:
         if _is_disallowed_ip(literal_ip):
             raise CallbackURLValidationError("Callback destination address is not permitted")
@@ -147,6 +146,10 @@ def validate_callback_url(
         for entry in addrinfo:
             sockaddr = entry[4]
             raw_ip = sockaddr[0]
+            if not isinstance(raw_ip, str):
+                raise CallbackURLValidationError(
+                    "Callback destination address is not permitted"
+                )
             try:
                 ip_obj = _parse_ip(raw_ip)
             except ValueError as exc:
@@ -201,10 +204,10 @@ class _PinnedHTTPConnection(http.client.HTTPConnection):
         self.sock = socket.create_connection(
             (self._pinned_ip, self.port),
             self.timeout,
-            self.source_address,
+            self.source_address,  # type: ignore[attr-defined]
         )
-        if self._tunnel_host:
-            self._tunnel()
+        if self._tunnel_host:  # type: ignore[attr-defined]
+            self._tunnel()  # type: ignore[attr-defined]
 
 
 class _PinnedHTTPSConnection(http.client.HTTPSConnection):
@@ -218,14 +221,14 @@ class _PinnedHTTPSConnection(http.client.HTTPSConnection):
         raw_sock = socket.create_connection(
             (self._pinned_ip, self.port),
             self.timeout,
-            self.source_address,
+            self.source_address,  # type: ignore[attr-defined]
         )
-        server_hostname = self._tunnel_host if self._tunnel_host else self.host
+        server_hostname = self._tunnel_host if self._tunnel_host else self.host  # type: ignore[attr-defined]
         try:
-            if self._tunnel_host:
+            if self._tunnel_host:  # type: ignore[attr-defined]
                 self.sock = raw_sock
-                self._tunnel()
-            self.sock = self._context.wrap_socket(
+                self._tunnel()  # type: ignore[attr-defined]
+            self.sock = self._context.wrap_socket(  # type: ignore[attr-defined]
                 raw_sock,
                 server_hostname=server_hostname,
             )
@@ -258,7 +261,7 @@ class _PinnedHTTPSHandler(urllib.request.HTTPSHandler):
 
     def https_open(self, req: urllib.request.Request):
         pinned_ip = self._pinned_ip
-        context = self._context
+        context = self._context  # type: ignore[attr-defined]
         return self.do_open(
             lambda host, **kwargs: _PinnedHTTPSConnection(
                 host,
@@ -499,8 +502,8 @@ class ServerlessHandler:
     """
 
     # Class-level engine for warm instances
-    _engine = None
-    _last_init_time = 0
+    _engine: Any = None
+    _last_init_time: float = 0.0
     _cold_start = True
 
     def __init__(self, config: ServerlessConfig | None = None):
@@ -518,7 +521,7 @@ class ServerlessHandler:
 
             ServerlessHandler._engine = VoiceEngine(Config(
                 backend=self.config.backend,
-                model_cache_dir=self.config.cache_dir,
+                model_dir=Path(self.config.cache_dir),
             ))
             ServerlessHandler._last_init_time = time.time()
             ServerlessHandler._cold_start = True

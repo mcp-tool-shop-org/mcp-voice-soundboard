@@ -10,7 +10,6 @@ Features:
 
 from __future__ import annotations
 
-import struct
 from dataclasses import dataclass
 from typing import Any
 
@@ -145,13 +144,13 @@ class AudioAssertions:
         
         # Clipping detection (samples at ±1.0)
         clipping_threshold = 0.99
-        clipped_samples = np.sum(np.abs(self.audio) >= clipping_threshold)
-        clipping_percentage = (clipped_samples / len(self.audio)) * 100
+        clipped_samples = int(np.sum(np.abs(self.audio) >= clipping_threshold))
+        clipping_percentage = float((clipped_samples / len(self.audio)) * 100)
         
         # Silence detection (samples near 0)
         silence_threshold = 0.001
-        silent_samples = np.sum(np.abs(self.audio) < silence_threshold)
-        silence_percentage = (silent_samples / len(self.audio)) * 100
+        silent_samples = int(np.sum(np.abs(self.audio) < silence_threshold))
+        silence_percentage = float((silent_samples / len(self.audio)) * 100)
         
         # DC offset
         dc_offset = float(np.mean(self.audio))
@@ -163,7 +162,7 @@ class AudioAssertions:
             peak_amplitude=peak,
             rms_amplitude=rms,
             dynamic_range_db=float(dynamic_range),
-            has_clipping=clipping_percentage > 0,
+            has_clipping=bool(clipping_percentage > 0),
             clipping_percentage=clipping_percentage,
             silence_percentage=silence_percentage,
             dc_offset=dc_offset,

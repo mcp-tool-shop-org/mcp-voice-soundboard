@@ -84,6 +84,8 @@ dev = [
     "pytest-cov>=5.0.0",
     "hypothesis>=6.100.0",
     "ruff>=0.15.0",
+    "mypy>=1.14.0",
+    "types-PyYAML>=6.0.12",
 ]
 all = [
     "kokoro-onnx>=0.4.0; python_version < '3.14'",
@@ -147,7 +149,35 @@ conflicts = [
 
 [tool.ruff]
 target-version = "py311"
+line-length = 120
 extend-exclude = [".venv", "node_modules"]
 
 [tool.ruff.lint]
-select = ["E9", "F63", "F7", "F82", "DTZ003"]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # Pyflakes
+    "B",      # flake8-bugbear
+    "DTZ003", # ban datetime.utcnow()
+]
+ignore = [
+    "E501",   # line length handled progressively
+    "W291",   # trailing whitespace (formatter concern)
+    "W293",   # blank line whitespace (formatter concern)
+    "B027",   # optional no-op hooks in abstract base classes
+    "B905",   # zip() without explicit strict=
+    "E741",   # short audio channel names (l/r)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401", "F403", "E402"]
+"tests/**" = ["B011", "B017", "E402"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["voice_soundboard"]
+warn_unused_configs = true
+warn_redundant_casts = true
+no_implicit_optional = true
+check_untyped_defs = true
+ignore_missing_imports = true

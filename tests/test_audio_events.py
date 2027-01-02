@@ -1,7 +1,6 @@
 """Tests for the audio event adapter."""
 
 import json
-import struct
 import tempfile
 import wave
 from pathlib import Path
@@ -395,7 +394,7 @@ class TestIntegration:
         adapter = AudioEventAdapter.from_manifest(manifest_path)
         
         # Test each variant's duration matches
-        for intensity, expected_id, expected_duration in [
+        for intensity, _expected_id, expected_duration in [
             (0.2, "soft", 0.18),
             (0.5, "medium", 0.25),
             (0.8, "hard", 0.35),

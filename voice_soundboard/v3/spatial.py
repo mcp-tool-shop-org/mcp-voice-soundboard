@@ -30,12 +30,10 @@ Coordinate System (Frozen):
 from __future__ import annotations
 
 import math
-from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Iterator, Protocol
+from typing import Any
 import hashlib
-import json
 
 
 # =============================================================================
@@ -83,7 +81,7 @@ class Position3D:
         # Spherical to Cartesian
         x = math.sin(az_rad) * math.cos(el_rad)
         y = math.sin(el_rad)
-        z_unit = math.cos(az_rad) * math.cos(el_rad)
+        math.cos(az_rad) * math.cos(el_rad)
         
         # Scale by distance (z is the actual distance, x/y are normalized)
         return cls(x=x, y=y, z=distance)
@@ -424,7 +422,7 @@ class HRTFParameters:
     
     def validate(self) -> list[str]:
         """Validate HRTF configuration. Returns list of errors."""
-        errors = []
+        errors: list[str] = []
         
         if self.filter_length not in {64, 128, 256, 512}:
             errors.append(f"Invalid filter_length: {self.filter_length}. Must be 64, 128, 256, or 512.")
@@ -508,10 +506,10 @@ class HRTFEngine:
         - Bounded buffer size
         """
         # Transform to listener-relative coordinates
-        rel_pos = listener.orientation.rotate_position(source.position)
+        listener.orientation.rotate_position(source.position)
         
         # Calculate spatial cues
-        itd = listener.calculate_itd(source.position)
+        listener.calculate_itd(source.position)
         left_gain, right_gain = listener.calculate_ild(source.position)
         
         # Calculate distance attenuation
@@ -632,7 +630,7 @@ class MovementPath:
         - Speed bounds respected
         - Keyframes properly ordered
         """
-        errors = []
+        errors: list[str] = []
         
         if len(self.keyframes) < 2:
             return errors  # No movement to validate

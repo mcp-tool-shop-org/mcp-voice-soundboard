@@ -325,7 +325,7 @@ class MCPSession:
         """
         with self._lock:
             count = 0
-            for stream_id, info in self._streams.items():
+            for _stream_id, info in self._streams.items():
                 if not info.interrupted and info.interruptible:
                     info.interrupted = True
                     info.interrupt_reason = reason

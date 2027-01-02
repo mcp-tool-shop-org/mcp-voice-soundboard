@@ -7,9 +7,8 @@ from __future__ import annotations
 import time
 import threading
 from dataclasses import dataclass, field
-from typing import Any, Callable, Iterator
+from typing import Any, Iterator
 from collections import deque
-import statistics
 
 
 @dataclass

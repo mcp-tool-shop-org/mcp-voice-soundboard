@@ -147,8 +147,8 @@ class AzureFunctionHandler(ServerlessHandler):
     def _handle_with_insights(self, request: ServerlessRequest) -> ServerlessResponse:
         """Handle with Application Insights telemetry."""
         try:
-            from opencensus.ext.azure import metrics_exporter
-            from opencensus.stats import aggregation, measure, stats, view
+            from opencensus.ext.azure import metrics_exporter  # noqa: F401
+            from opencensus.stats import aggregation, measure, stats, view  # noqa: F401
             
             # Track the request
             response = self.handle(request)

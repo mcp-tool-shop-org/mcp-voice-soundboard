@@ -21,7 +21,6 @@ If any test in this section fails → v2.8 must not ship.
 import gc
 import sys
 import time
-import threading
 from concurrent.futures import ThreadPoolExecutor
 
 
@@ -31,7 +30,6 @@ def _under_coverage() -> bool:
     mon = getattr(sys, "monitoring", None)
     return bool(mon is not None and mon.get_tool(mon.COVERAGE_ID) is not None)
 
-import pytest
 
 from voice_soundboard.runtime.registrar import (
     AudioRegistrar,

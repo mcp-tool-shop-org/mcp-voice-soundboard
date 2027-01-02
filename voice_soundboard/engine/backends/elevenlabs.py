@@ -121,11 +121,11 @@ class ElevenLabsBackend(BaseTTSBackend):
             try:
                 from elevenlabs.client import ElevenLabs
                 self._client = ElevenLabs(api_key=self._api_key)
-            except ImportError:
+            except ImportError as exc:
                 raise ImportError(
                     "elevenlabs package required. Install with: "
                     "pip install voice-soundboard[elevenlabs]"
-                )
+                ) from exc
         return self._client
     
     @property
@@ -217,8 +217,12 @@ class ElevenLabsBackend(BaseTTSBackend):
     
     def _resolve_voice(self, graph: ControlGraph) -> str:
         """Resolve voice ID from graph or default."""
-        # Check if voice_id is set in graph
-        voice_id = graph.voice_id
+        # Check if voice_id is set in graph speaker
+        voice_id = (
+            graph.speaker.value
+            if graph.speaker.type == "voice_id" and isinstance(graph.speaker.value, str)
+            else None
+        )
         
         if voice_id:
             # Check if it's a known voice name
@@ -335,7 +339,7 @@ class ElevenLabsBackend(BaseTTSBackend):
 
 # Check availability
 try:
-    from elevenlabs import ElevenLabs as _ElevenLabsCheck
+    from elevenlabs import ElevenLabs as _ElevenLabsCheck  # noqa: F401
     ELEVENLABS_AVAILABLE = True
 except ImportError:
     ELEVENLABS_AVAILABLE = False

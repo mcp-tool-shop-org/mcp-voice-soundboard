@@ -18,9 +18,6 @@ Supports:
 from __future__ import annotations
 
 import os
-import json
-import base64
-import hashlib
 import threading
 from dataclasses import dataclass, field
 from datetime import datetime, timezone, timedelta
@@ -409,4 +406,4 @@ class SecretManager:
 
 
 # Need to import time for cache TTL
-import time
+import time  # noqa: E402

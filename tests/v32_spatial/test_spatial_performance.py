@@ -24,7 +24,6 @@ def _under_coverage() -> bool:
 
 from voice_soundboard.v3.spatial import (
     Position3D,
-    Orientation3D,
     SpatialNode,
     ListenerNode,
     SpatialDownmixNode,
@@ -379,7 +378,7 @@ class TestBenchmarkSummary:
                 z=1 + (i % 4)
             )
             positions.append(pos)
-            source = graph.add_source(f"voice_{i}", pos)
+            graph.add_source(f"voice_{i}", pos)
             
             # Add movement via graph
             graph.add_movement(f"voice_{i}", MovementPath(keyframes=[
@@ -400,7 +399,7 @@ class TestBenchmarkSummary:
         
         total_start = time.perf_counter()
         
-        for chunk in range(10):
+        for _chunk in range(10):
             # Process each source
             sources = graph.sources
             source_data = []

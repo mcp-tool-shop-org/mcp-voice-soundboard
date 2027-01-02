@@ -117,11 +117,11 @@ class OpenAITTSBackend(BaseTTSBackend):
             try:
                 from openai import OpenAI
                 self._client = OpenAI(api_key=self._api_key)
-            except ImportError:
+            except ImportError as exc:
                 raise ImportError(
                     "openai package required. Install with: "
                     "pip install voice-soundboard[openai]"
-                )
+                ) from exc
         return self._client
     
     @property
@@ -169,9 +169,9 @@ class OpenAITTSBackend(BaseTTSBackend):
             if self._response_format == "pcm":
                 # PCM is 16-bit signed integers at 24kHz
                 audio_bytes = response.content
-                audio = np.frombuffer(audio_bytes, dtype=np.int16)
+                raw_audio = np.frombuffer(audio_bytes, dtype=np.int16)
                 # Convert to float32 in [-1, 1]
-                audio = audio.astype(np.float32) / 32768.0
+                audio = raw_audio.astype(np.float32) / 32768.0
             else:
                 # For other formats, we'd need to decode
                 # For now, only PCM is fully supported
@@ -224,14 +224,14 @@ class OpenAITTSBackend(BaseTTSBackend):
                         chunk_bytes = buffer[:bytes_per_chunk]
                         buffer = buffer[bytes_per_chunk:]
                         
-                        audio = np.frombuffer(chunk_bytes, dtype=np.int16)
-                        audio = audio.astype(np.float32) / 32768.0
+                        raw_audio = np.frombuffer(chunk_bytes, dtype=np.int16)
+                        audio = raw_audio.astype(np.float32) / 32768.0
                         yield audio
                 
                 # Yield remaining
                 if buffer:
-                    audio = np.frombuffer(buffer, dtype=np.int16)
-                    audio = audio.astype(np.float32) / 32768.0
+                    raw_audio = np.frombuffer(buffer, dtype=np.int16)
+                    audio = raw_audio.astype(np.float32) / 32768.0
                     yield audio
                     
         except Exception as e:
@@ -240,7 +240,7 @@ class OpenAITTSBackend(BaseTTSBackend):
     
     def _resolve_voice(self, graph: ControlGraph) -> str:
         """Resolve voice ID to OpenAI voice name."""
-        if graph.speaker.type == "voice_id":
+        if graph.speaker.type == "voice_id" and isinstance(graph.speaker.value, str):
             voice_id = graph.speaker.value
             if voice_id in OPENAI_VOICES:
                 return voice_id

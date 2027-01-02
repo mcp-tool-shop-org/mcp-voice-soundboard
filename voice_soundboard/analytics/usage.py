@@ -13,9 +13,8 @@ from __future__ import annotations
 import time
 import threading
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 from collections import defaultdict
-from datetime import datetime, timezone, timedelta
 
 
 @dataclass
@@ -119,14 +118,14 @@ class UsageTracker:
         self._lock = threading.Lock()
         
         # Prometheus metrics
-        self._prometheus_metrics = None
+        self._prometheus_metrics: dict[str, Any] | None = None
         if self.config.backend == "prometheus" and self.config.prometheus_port:
             self._setup_prometheus()
     
     def _setup_prometheus(self) -> None:
         """Set up Prometheus metrics."""
         try:
-            from prometheus_client import Counter, Histogram, start_http_server, REGISTRY
+            from prometheus_client import Counter, Histogram, start_http_server
             
             # Create metrics
             self._prometheus_metrics = {

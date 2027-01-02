@@ -9,8 +9,8 @@ from typing import Any, Iterator, Sequence
 
 import numpy as np
 
-from voice_soundboard.conversation.speaker import Speaker, SpeakerStyle
-from voice_soundboard.conversation.turn import Turn, TurnType, Timeline
+from voice_soundboard.conversation.speaker import Speaker
+from voice_soundboard.conversation.turn import Turn, Timeline
 
 
 @dataclass
@@ -221,9 +221,10 @@ class Conversation:
         for turn in self._turns:
             if turn.is_pause:
                 # Generate silence for pause
-                pause_samples = int(turn.duration_ms * 24000 / 1000)
+                pause_ms = turn.duration_ms or 0.0
+                pause_samples = int(pause_ms * 24000 / 1000)
                 audio_segments.append(np.zeros(pause_samples, dtype=np.float32))
-                durations_ms.append(turn.duration_ms)
+                durations_ms.append(pause_ms)
             
             elif turn.is_speech:
                 speaker = self._speakers[turn.speaker_id]
@@ -289,7 +290,8 @@ class Conversation:
         """
         for turn in self._turns:
             if turn.is_pause:
-                pause_samples = int(turn.duration_ms * 24000 / 1000)
+                pause_ms = turn.duration_ms or 0.0
+                pause_samples = int(pause_ms * 24000 / 1000)
                 yield turn, np.zeros(pause_samples, dtype=np.float32)
             
             elif turn.is_speech:

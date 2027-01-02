@@ -12,7 +12,6 @@ import pytest
 import time
 import gc
 import sys
-from typing import Optional
 
 try:
     import numpy as np
@@ -23,11 +22,9 @@ except ImportError:
 
 from voice_soundboard.v3.audio_graph import (
     AudioGraph,
-    AudioTrack,
     EffectNode,
     TrackType,
 )
-from voice_soundboard.v3.presets import PresetLibrary
 from voice_soundboard.v3.plugins import (
     PluginContext,
     LoudnessAnalyzer,
@@ -200,10 +197,10 @@ class TestOperationalSoak:
                 # Small delay to avoid CPU saturation
                 time.sleep(0.001)
                 
-            except Exception as e:
+            except Exception:
                 metrics.record_error()
         
-        report = metrics.report()
+        metrics.report()
         
         # Assertions
         assert metrics.error_count == 0, f"Errors occurred: {metrics.error_count}"
@@ -254,10 +251,10 @@ class TestOperationalSoak:
                 cycle += 1
                 time.sleep(0.01)  # Longer delay for 8-hour test
                 
-            except Exception as e:
+            except Exception:
                 metrics.record_error()
         
-        report = metrics.report()
+        metrics.report()
         
         assert metrics.error_count == 0
         assert metrics.memory_growth_percent < 10

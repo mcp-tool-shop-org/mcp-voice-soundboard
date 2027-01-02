@@ -11,11 +11,9 @@ import math
 
 from voice_soundboard.v3.spatial import (
     Position3D,
-    SpatialNode,
     InterpolationMode,
     MovementKeyframe,
     MovementPath,
-    SpatialGraph,
     create_spatial_scene,
 )
 
@@ -217,7 +215,7 @@ class TestGraphMovement:
     def test_add_movement_to_source(self):
         """Movement paths are added via graph."""
         graph = create_spatial_scene()
-        source = graph.add_source("moving")
+        graph.add_source("moving")
         
         path = MovementPath(keyframes=[
             MovementKeyframe(time_ms=0.0, position=Position3D(x=-1, y=0, z=1)),

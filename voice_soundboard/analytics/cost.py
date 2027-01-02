@@ -384,7 +384,7 @@ class CostTracker:
         cheapest = None
         cheapest_cost = float('inf')
         
-        for backend, cost_per_1k in self.config.pricing.items():
+        for backend, _cost_per_1k in self.config.pricing.items():
             if backend in exclude:
                 continue
             

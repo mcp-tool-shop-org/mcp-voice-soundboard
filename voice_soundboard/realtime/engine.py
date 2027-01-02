@@ -22,7 +22,6 @@ from voice_soundboard.realtime.config import (
     RealtimeConfig,
     SessionConfig,
     BackpressurePolicy,
-    DropPolicy,
 )
 from voice_soundboard.realtime.buffer import RealtimeBuffer, RollbackMarker
 
@@ -245,7 +244,7 @@ class RealtimeSession:
                     
                     self._state = SessionState.IDLE
             
-            except Exception as e:
+            except Exception:
                 # Rollback on error
                 if self._current_marker and not self._current_marker.committed:
                     self._engine._buffer.rollback(self._current_marker)
@@ -479,7 +478,13 @@ class RealtimeEngine:
         # Synthesize with streaming if backend supports it
         chunk_size = self._config.chunk_size_samples
         
-        for audio_chunk in self._backend.synthesize_stream(graph, chunk_size):
+        synthesize_stream = getattr(self._backend, "synthesize_stream", None)
+        chunks = (
+            synthesize_stream(graph, chunk_size)
+            if synthesize_stream is not None
+            else (self._backend.synthesize(graph),)
+        )
+        for audio_chunk in chunks:
             if interrupt_event.is_set():
                 return
             

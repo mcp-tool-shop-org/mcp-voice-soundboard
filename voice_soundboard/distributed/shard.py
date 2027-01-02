@@ -10,7 +10,6 @@ Features:
 
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass, field
 from typing import Any, Protocol, runtime_checkable
 from enum import Enum
@@ -203,7 +202,7 @@ class ModelShard:
         # Fallback for when model isn't loaded
         raise RuntimeError("Model not initialized")
     
-    def get_memory_usage(self) -> dict[str, float]:
+    def get_memory_usage(self) -> dict[str, dict[str, float]]:
         """Get memory usage per device in GB."""
         try:
             import torch

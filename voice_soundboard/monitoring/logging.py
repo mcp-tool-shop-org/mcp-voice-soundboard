@@ -247,7 +247,7 @@ class StructuredLogger:
         """Log synthesis start."""
         self.info(
             "synthesis_start",
-            f"Starting synthesis",
+            "Starting synthesis",
             text_length=len(text),
             voice=voice,
             backend=backend,

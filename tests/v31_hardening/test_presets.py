@@ -9,9 +9,7 @@ Tests for the preset system ensuring:
 """
 
 import pytest
-from pathlib import Path
 import json
-import tempfile
 
 from voice_soundboard.v3.presets import (
     Preset,
@@ -491,7 +489,7 @@ class TestBuiltinPresets:
         
         start = time.perf_counter()
         for _ in range(1000):
-            nodes = preset.to_effect_nodes()
+            preset.to_effect_nodes()
         elapsed = (time.perf_counter() - start) / 1000 * 1000  # ms per call
         
         assert elapsed < 1.0, f"Preset application took {elapsed:.2f}ms"

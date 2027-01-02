@@ -7,7 +7,6 @@ Section 4: Loudness & Safety Invariants
 These tests ensure spatialization does not break time or safety.
 """
 
-import pytest
 
 from voice_soundboard.v3.spatial import (
     Position3D,
@@ -66,7 +65,7 @@ class TestTemporalInvariants:
     def test_bounded_processing_window(self):
         """HRTF filter length bounds processing window."""
         params = HRTFParameters(filter_length=128)  # 128-tap filter
-        engine = HRTFEngine(params)
+        HRTFEngine(params)
         
         # Filter length is bounded
         assert params.filter_length <= 512  # Maximum allowed

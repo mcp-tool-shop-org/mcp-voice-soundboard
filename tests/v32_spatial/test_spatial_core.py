@@ -5,7 +5,6 @@ Tests the fundamental spatial positioning and rendering.
 Section 8: Required Test Classes.
 """
 
-import math
 import pytest
 
 from voice_soundboard.v3.spatial import (
@@ -376,8 +375,8 @@ class TestCreateSpatialScene:
         """Adding sources to created scene."""
         scene = create_spatial_scene()
         
-        voice = scene.add_source("voice", Position3D(x=-0.5, y=0, z=1.5))
-        music = scene.add_source("music", Position3D(x=0, y=0, z=3))
+        scene.add_source("voice", Position3D(x=-0.5, y=0, z=1.5))
+        scene.add_source("music", Position3D(x=0, y=0, z=3))
         
         assert scene.source_count == 2
 

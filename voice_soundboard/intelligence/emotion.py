@@ -235,10 +235,10 @@ class EmotionDetector:
     
     def __init__(self, config: EmotionConfig | None = None):
         self.config = config or EmotionConfig()
-        self._model = None
-        self._tokenizer = None
+        self._model: Any = None
+        self._tokenizer: Any = None
         self._cache: dict[str, EmotionResult] = {}
-        self._prosody_map = (
+        self._prosody_map: dict[Any, ProsodyParams] = (
             self.config.custom_mapping
             if self.config.custom_mapping
             else DEFAULT_PROSODY_MAP

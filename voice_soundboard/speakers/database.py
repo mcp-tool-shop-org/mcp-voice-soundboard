@@ -24,10 +24,10 @@ from __future__ import annotations
 import json
 import logging
 import shutil
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from datetime import datetime
 from pathlib import Path
-from typing import Iterator
+from typing import Iterator, List
 
 from voice_soundboard.graph import SpeakerRef
 from voice_soundboard.cloning import extract_embedding, save_embedding, load_embedding
@@ -43,7 +43,7 @@ class SpeakerEntry:
     source_audio: str = ""
     description: str = ""
     created_at: str = ""
-    tags: list[str] = None
+    tags: list[str] = field(default_factory=list)
     
     def __post_init__(self):
         if self.tags is None:
@@ -299,9 +299,9 @@ class SpeakerDB:
     def search(
         self,
         *,
-        tags: list[str] | None = None,
+        tags: List[str] | None = None,
         query: str | None = None,
-    ) -> list[SpeakerEntry]:
+    ) -> List[SpeakerEntry]:
         """Search for speakers.
         
         Args:

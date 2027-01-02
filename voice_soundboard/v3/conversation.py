@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable
+from typing import Any
 
 
 @dataclass
@@ -226,8 +226,7 @@ class Conversation:
         Returns:
             List of (turn_index, start_time, end_time) tuples
         """
-        timeline = []
-        current_time = 0.0
+        timeline: list[tuple[int, float, float]] = []
         
         for i, turn in enumerate(self._turns):
             # Get duration for this turn
@@ -251,7 +250,6 @@ class Conversation:
             
             end_time = start_time + duration
             timeline.append((i, start_time, end_time))
-            current_time = end_time
         
         return timeline
     

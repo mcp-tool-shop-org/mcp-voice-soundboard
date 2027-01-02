@@ -147,7 +147,7 @@ class MCPResponse:
     
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary."""
-        data = {"id": self.id}
+        data: Dict[str, Any] = {"id": self.id}
         if self.error:
             data["error"] = self.error
         else:
@@ -313,6 +313,7 @@ class MCPServer:
             effective_voice = self.engine.config.default_voice
 
         backend_arg = arguments.get("backend")
+        effective_backend: str | None
         if isinstance(backend_arg, str) and backend_arg:
             effective_backend = backend_arg
         else:

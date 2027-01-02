@@ -14,7 +14,6 @@ from __future__ import annotations
 import re
 import html
 from dataclasses import dataclass, field
-from typing import Any, Protocol
 from enum import Enum, auto
 
 
@@ -160,7 +159,7 @@ class SSMLSanitizer:
     
     def is_balanced(self, text: str) -> bool:
         """Check if SSML tags are properly balanced."""
-        stack = []
+        stack: list[str] = []
         
         for match in self.TAG_PATTERN.finditer(text):
             closing = match.group(1) == "/"

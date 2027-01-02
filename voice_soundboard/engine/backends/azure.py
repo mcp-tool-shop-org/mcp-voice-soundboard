@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import os
 import logging
-from typing import Iterator
+from typing import Any, Iterator
 
 import numpy as np
 
@@ -133,8 +133,8 @@ class AzureTTSBackend(BaseTTSBackend):
         self._sample_rate = 24000  # For Raw24Khz format
         
         # Lazy config and synthesizer
-        self._speech_config = None
-        self._synthesizer = None
+        self._speech_config: Any = None
+        self._synthesizer: Any = None
     
     def _get_speech_config(self):
         """Lazy-load speech config."""
@@ -153,11 +153,11 @@ class AzureTTSBackend(BaseTTSBackend):
                         speechsdk.SpeechSynthesisOutputFormat.Raw24Khz16BitMonoPcm,
                     )
                 )
-            except ImportError:
+            except ImportError as exc:
                 raise ImportError(
                     "azure-cognitiveservices-speech package required. Install with: "
                     "pip install voice-soundboard[azure]"
-                )
+                ) from exc
         return self._speech_config
     
     def _get_synthesizer(self):
@@ -248,7 +248,7 @@ class AzureTTSBackend(BaseTTSBackend):
         synthesizer.synthesizing.connect(audio_callback)
         
         try:
-            result = synthesizer.speak_ssml_async(ssml).get()
+            synthesizer.speak_ssml_async(ssml).get()
             
             # Yield remaining audio
             while len(audio_buffer) >= chunk_size * 2:
@@ -308,8 +308,8 @@ class AzureTTSBackend(BaseTTSBackend):
                 ssml_parts.append(self._escape_xml(token.text))
             
             # Add pauses
-            if token.pause_before > 0:
-                pause_ms = int(token.pause_before * 1000)
+            if token.pause_after > 0:
+                pause_ms = int(token.pause_after * 1000)
                 ssml_parts.append(f'<break time="{pause_ms}ms"/>')
         
         # Close tags
@@ -325,7 +325,11 @@ class AzureTTSBackend(BaseTTSBackend):
     
     def _resolve_voice(self, graph: ControlGraph) -> str:
         """Resolve voice from graph or default."""
-        voice_id = graph.voice_id
+        voice_id = (
+            graph.speaker.value
+            if graph.speaker.type == "voice_id" and isinstance(graph.speaker.value, str)
+            else None
+        )
         
         if voice_id:
             # Check if it's a short name
@@ -344,7 +348,7 @@ class AzureTTSBackend(BaseTTSBackend):
         if not graph.tokens:
             return "0%"
         
-        avg_speed = sum(t.speed_scale for t in graph.tokens) / len(graph.tokens)
+        avg_speed = graph.global_speed
         
         # Convert to percentage (1.0 = 0%, 1.5 = +50%, 0.5 = -50%)
         percentage = int((avg_speed - 1.0) * 100)
@@ -423,7 +427,7 @@ class AzureTTSBackend(BaseTTSBackend):
 
 # Check availability
 try:
-    import azure.cognitiveservices.speech as _azure_check
+    import azure.cognitiveservices.speech as _azure_check  # noqa: F401
     AZURE_AVAILABLE = True
 except ImportError:
     AZURE_AVAILABLE = False

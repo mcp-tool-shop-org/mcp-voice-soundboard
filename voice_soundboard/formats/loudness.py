@@ -5,7 +5,7 @@ Provides LUFS-based loudness measurement and normalization.
 """
 
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import Tuple
 import numpy as np
 
 
@@ -149,7 +149,7 @@ def _gated_loudness(
     """
     # Block sizes
     momentary_size = int(sample_rate * 0.4)   # 400ms
-    short_term_size = int(sample_rate * 3.0)  # 3s
+    int(sample_rate * 3.0)  # 3s
     hop_size = int(sample_rate * 0.1)         # 100ms overlap
     
     if len(audio) < momentary_size:
@@ -173,23 +173,23 @@ def _gated_loudness(
     if not momentary_loudness:
         return -70.0, -70.0, -70.0
     
-    momentary_loudness = np.array(momentary_loudness)
-    momentary_max = np.max(momentary_loudness)
+    momentary_arr = np.array(momentary_loudness)
+    momentary_max = np.max(momentary_arr)
     
     # Short-term loudness (3s moving average of momentary)
     short_term_blocks = max(1, int(3.0 / 0.1))
-    if len(momentary_loudness) >= short_term_blocks:
+    if len(momentary_arr) >= short_term_blocks:
         short_term_loudness = [
-            np.mean(momentary_loudness[i:i+short_term_blocks])
-            for i in range(len(momentary_loudness) - short_term_blocks + 1)
+            np.mean(momentary_arr[i:i+short_term_blocks])
+            for i in range(len(momentary_arr) - short_term_blocks + 1)
         ]
         short_term_max = max(short_term_loudness)
     else:
-        short_term_max = np.mean(momentary_loudness)
+        short_term_max = np.mean(momentary_arr)
     
     # Gating (ITU-R BS.1770-4)
     # First gate: absolute threshold of -70 LUFS
-    above_absolute = momentary_loudness[momentary_loudness > -70]
+    above_absolute = momentary_arr[momentary_arr > -70]
     
     if len(above_absolute) == 0:
         return -70.0, short_term_max, momentary_max
@@ -236,10 +236,10 @@ def _measure_loudness_range(audio: np.ndarray, sample_rate: int) -> float:
     if len(short_term) < 2:
         return 0.0
     
-    short_term = np.array(short_term)
+    short_term_arr = np.array(short_term)
     
     # Gate at -70 LUFS absolute and -20 LU relative
-    above_absolute = short_term[short_term > -70]
+    above_absolute = short_term_arr[short_term_arr > -70]
     if len(above_absolute) == 0:
         return 0.0
     

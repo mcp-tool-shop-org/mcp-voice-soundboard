@@ -10,8 +10,6 @@ Features:
 from __future__ import annotations
 
 import time
-import struct
-import math
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -190,7 +188,7 @@ class VoiceMock(BaseTTSBackend):
         text_length = sum(len(t.text) for t in graph.tokens)
         
         # Add pauses
-        total_pause = sum(t.pause_before for t in graph.tokens)
+        total_pause = sum(t.pause_after for t in graph.tokens)
         
         # Calculate duration
         duration = text_length * self._config.duration_per_char + total_pause
@@ -255,7 +253,7 @@ class VoiceMock(BaseTTSBackend):
                 return
         
         actual_texts = [call.text for call in self._calls]
-        assert False, f"Text '{text}' not found in calls. Actual: {actual_texts}"
+        raise AssertionError(f"Text '{text}' not found in calls. Actual: {actual_texts}")
     
     def get_all_texts(self) -> list[str]:
         """Get all synthesized texts."""

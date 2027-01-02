@@ -5,7 +5,7 @@ Defines metrics for measuring voice synthesis quality.
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 from enum import Enum
 
 
@@ -192,9 +192,9 @@ class QualityMetrics:
         """Get overall quality level."""
         return QualityLevel.from_score(self.overall)
     
-    def to_dict(self) -> Dict:
+    def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary for serialization."""
-        result = {
+        result: Dict[str, Any] = {
             "overall": self.overall,
             "level": self.level.value,
             "signal_quality": self.signal_quality,

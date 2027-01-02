@@ -132,7 +132,7 @@ class CloudFunctionHandler(ServerlessHandler):
     ) -> ServerlessResponse:
         """Handle with Cloud Trace."""
         try:
-            from google.cloud import trace_v1
+            from google.cloud import trace_v1  # noqa: F401
             
             # Cloud Trace integration would go here
             return self.handle(request)
@@ -144,8 +144,7 @@ class CloudFunctionHandler(ServerlessHandler):
         try:
             from google.cloud import monitoring_v3
             
-            client = monitoring_v3.MetricServiceClient()
-            project_name = f"projects/{self.gcp_config.project_id}"
+            monitoring_v3.MetricServiceClient()
             
             # Create time series for metrics
             # Simplified - full implementation would create proper time series

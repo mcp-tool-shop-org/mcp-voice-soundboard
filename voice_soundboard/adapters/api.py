@@ -13,7 +13,6 @@ import os
 import time
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath, PureWindowsPath
-from typing import Optional
 
 import numpy as np
 import soundfile as sf
@@ -270,7 +269,8 @@ class VoiceEngine:
     def get_voices(self) -> list[str]:
         """Get list of available voices."""
         backend = self._ensure_backend()
-        return backend.get_voices()
+        get_voices_fn = getattr(backend, "get_voices", None)
+        return get_voices_fn() if get_voices_fn is not None else []
 
 
 def quick_speak(

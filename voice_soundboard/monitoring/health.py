@@ -122,17 +122,18 @@ class HealthCheck:
         if not force and self._last_check and (now - self._last_check_time) < 1.0:
             return self._last_check
         
-        status = {
+        components_status: dict[str, Any] = {}
+        status: dict[str, Any] = {
             "status": "healthy",
             "timestamp": now,
-            "components": {},
+            "components": components_status,
         }
         
         components = self.check_components()
         worst_status = HealthStatus.HEALTHY
         
         for comp in components:
-            status["components"][comp.name] = {
+            components_status[comp.name] = {
                 "status": comp.status.value,
                 "message": comp.message,
                 "latency_ms": comp.latency_ms,

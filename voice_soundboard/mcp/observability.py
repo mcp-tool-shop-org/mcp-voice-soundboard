@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import logging
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Dict, List, Optional, TYPE_CHECKING
 
@@ -97,7 +97,7 @@ class SynthesisMetadata:
     
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary for JSON serialization."""
-        result = {}
+        result: Dict[str, Any] = {}
         
         if self.latency_ms > 0:
             result["latency_ms"] = round(self.latency_ms, 2)
@@ -155,7 +155,7 @@ class BackendPricing:
     backend: str
     cost_per_character: float = 0.0
     cost_per_request: float = 0.0
-    free_tier_characters: int = 0
+    free_tier_characters: int | float = 0
 
 
 # Default pricing for known backends

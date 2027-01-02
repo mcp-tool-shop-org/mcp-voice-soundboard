@@ -546,13 +546,15 @@ def _apply_posix_rlimits(config: SandboxConfig) -> list[str]:
     """Apply RLIMIT_CPU and RLIMIT_AS on POSIX platforms; return any non-fatal notices."""
     notices: list[str] = []
     try:
-        import resource
+        import resource as _resource
     except ImportError:
         notices.append(
             "POSIX resource limits (RLIMIT_CPU/RLIMIT_AS) unavailable on this platform; "
             "enforcing wall-clock timeout via worker termination"
         )
         return notices
+
+    resource: Any = _resource
 
     if config.max_cpu_seconds > 0 and hasattr(resource, "RLIMIT_CPU"):
         try:

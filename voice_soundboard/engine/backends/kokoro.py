@@ -71,12 +71,12 @@ class KokoroBackend(BaseTTSBackend):
             return
         
         try:
-            from kokoro_onnx import Kokoro
-        except ImportError:
+            from kokoro_onnx import Kokoro  # noqa: F401
+        except ImportError as exc:
             raise ImportError(
                 "Kokoro backend requires kokoro-onnx. "
                 "Install with: pip install voice-soundboard[kokoro]"
-            )
+            ) from exc
         
         model_path = self._model_dir / "kokoro-v1.0.onnx"
         voices_path = self._model_dir / "voices-v1.0.bin"
@@ -118,6 +118,7 @@ class KokoroBackend(BaseTTSBackend):
         speed = max(0.5, min(2.0, speed))
         
         # Synthesize
+        assert self._kokoro is not None
         samples, _sr = self._kokoro.create(text, voice=voice, speed=speed)
         
         return np.array(samples, dtype=np.float32)
@@ -138,9 +139,9 @@ class KokoroBackend(BaseTTSBackend):
         """Extract voice ID from speaker reference."""
         speaker = graph.speaker
         
-        if speaker.type == "voice_id":
+        if speaker.type == "voice_id" and isinstance(speaker.value, str):
             return speaker.value
-        elif speaker.type == "preset":
+        elif speaker.type == "preset" and isinstance(speaker.value, str):
             # Presets should have been resolved by compiler
             # but fall back to the preset name as voice ID
             return speaker.value
@@ -154,6 +155,7 @@ class KokoroBackend(BaseTTSBackend):
     def get_voices(self) -> list[str]:
         """Return available Kokoro voices."""
         self._ensure_loaded()
+        assert self._kokoro is not None
         return self._kokoro.get_voices()
     
     def supports_voice(self, voice_id: str) -> bool:
@@ -167,7 +169,7 @@ class KokoroBackend(BaseTTSBackend):
 def is_available() -> bool:
     """Check if Kokoro backend is available."""
     try:
-        from kokoro_onnx import Kokoro
+        from kokoro_onnx import Kokoro  # noqa: F401
         return True
     except ImportError:
         return False

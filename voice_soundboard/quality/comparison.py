@@ -5,11 +5,11 @@ Provides A/B comparison and regression detection for voice quality.
 """
 
 from dataclasses import dataclass, field
-from typing import Optional, List, Dict, Any
+from typing import Optional, List, Dict
 from enum import Enum
 import numpy as np
 
-from voice_soundboard.quality.metrics import QualityMetrics, QualityLevel
+from voice_soundboard.quality.metrics import QualityMetrics
 from voice_soundboard.quality.evaluation import evaluate_full
 
 
@@ -157,9 +157,9 @@ def _spectral_similarity(
     b = audio_b.astype(np.float32)
     
     if audio_a.dtype != np.float32:
-        a = a / np.iinfo(audio_a.dtype).max
+        a = (a / np.iinfo(audio_a.dtype).max).astype(np.float32)
     if audio_b.dtype != np.float32:
-        b = b / np.iinfo(audio_b.dtype).max
+        b = (b / np.iinfo(audio_b.dtype).max).astype(np.float32)
     
     # Compute short-time energy patterns
     window_size = int(sample_rate * 0.025)  # 25ms
@@ -223,7 +223,7 @@ def _temporal_similarity(
     def get_pause_pattern(audio: np.ndarray) -> np.ndarray:
         audio_f = audio.astype(np.float32)
         if audio.dtype != np.float32:
-            audio_f = audio_f / np.iinfo(audio.dtype).max
+            audio_f = (audio_f / np.iinfo(audio.dtype).max).astype(np.float32)
         
         window_size = int(sample_rate * 0.02)  # 20ms
         n_windows = max(1, len(audio_f) // window_size)

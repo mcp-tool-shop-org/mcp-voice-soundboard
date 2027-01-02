@@ -34,12 +34,12 @@ def ensure_deps():
     """Install kokoro-onnx if missing (unless VOICE_SOUNDBOARD_DISABLE_AUTO_PIP=1)."""
     try:
         import kokoro_onnx  # noqa: F401
-    except ImportError:
+    except ImportError as exc:
         if os.environ.get("VOICE_SOUNDBOARD_DISABLE_AUTO_PIP") == "1":
             raise RuntimeError(
                 "kokoro-onnx is not installed and VOICE_SOUNDBOARD_DISABLE_AUTO_PIP=1 is set. "
                 "Install manually with: pip install kokoro-onnx"
-            )
+            ) from exc
         import subprocess
         print("[bridge] Installing kokoro-onnx...", file=sys.stderr)
         subprocess.check_call(
