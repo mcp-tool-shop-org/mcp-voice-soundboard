@@ -554,16 +554,8 @@ export async function startHttpServer(
 
   const closeSessionEntry = async (id: string, entry: ActiveHttpSession, reason: string): Promise<void> => {
     sessions.delete(id);
-    try {
-      await entry.transport.close();
-    } catch {
-      // Ignore transport close errors during eviction/shutdown
-    }
-    try {
-      await entry.server.close();
-    } catch {
-      // Ignore server close errors during eviction/shutdown
-    }
+    await entry.transport.close().catch(() => {});
+    await entry.server.close().catch(() => {});
     console.error(`[${SERVER_NAME}] Session evicted (${reason}): ${id}`);
   };
 

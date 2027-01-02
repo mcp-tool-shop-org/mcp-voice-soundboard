@@ -363,6 +363,39 @@ describe("Streamable HTTP routes, CORS/Origin guards, sessions & retention clean
     expect(s4.status).toBe(200);
     expect(running.activeSessionCount()).toBe(1);
   });
+
+  it("parses VOICE_SOUNDBOARD_MAX_HTTP_SESSIONS and VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS env overrides with safe fallback", async () => {
+    const prevMax = process.env.VOICE_SOUNDBOARD_MAX_HTTP_SESSIONS;
+    const prevTtl = process.env.VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS;
+    try {
+      process.env.VOICE_SOUNDBOARD_MAX_HTTP_SESSIONS = "1";
+      process.env.VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS = "not-a-number";
+      running = await startHttpServer(new MockBackend(), { retentionMinutes: 0 }, 0, {
+        registerSignalHandlers: false,
+      });
+
+      const first = await fetch(`${running.baseUrl}/mcp`, {
+        method: "POST",
+        headers: MCP_HEADERS,
+        body: JSON.stringify(INIT_REQUEST),
+      });
+      expect(first.status).toBe(200);
+      await first.text();
+
+      const second = await fetch(`${running.baseUrl}/mcp`, {
+        method: "POST",
+        headers: MCP_HEADERS,
+        body: JSON.stringify(INIT_REQUEST),
+      });
+      expect(second.status).toBe(503);
+      await second.text();
+    } finally {
+      if (prevMax === undefined) delete process.env.VOICE_SOUNDBOARD_MAX_HTTP_SESSIONS;
+      else process.env.VOICE_SOUNDBOARD_MAX_HTTP_SESSIONS = prevMax;
+      if (prevTtl === undefined) delete process.env.VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS;
+      else process.env.VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS = prevTtl;
+    }
+  });
 });
 
 describe("4f43139e: Idempotent stdio lifecycle teardown", () => {
