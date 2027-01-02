@@ -19,6 +19,7 @@ Usage:
 
 from __future__ import annotations
 
+import html
 from dataclasses import dataclass, field
 from typing import Any, TYPE_CHECKING
 
@@ -293,7 +294,7 @@ def diff_graphs_html(left: "ControlGraph", right: "ControlGraph") -> str:
     diff = diff_graphs(left, right)
     
     # Simple HTML template
-    html = f'''<!DOCTYPE html>
+    html_doc = f'''<!DOCTYPE html>
 <html>
 <head>
     <title>Graph Diff</title>
@@ -310,9 +311,9 @@ def diff_graphs_html(left: "ControlGraph", right: "ControlGraph") -> str:
 <body>
     <h1>Graph Diff</h1>
     <div class="diff">
-        <pre>{diff.report()}</pre>
+        <pre>{html.escape(diff.report())}</pre>
     </div>
 </body>
 </html>'''
     
-    return html
+    return html_doc
