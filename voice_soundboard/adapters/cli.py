@@ -13,11 +13,14 @@ from pathlib import Path
 
 def main(args: list[str] | None = None) -> int:
     """CLI entry point."""
+    from voice_soundboard import __version__
+
     parser = argparse.ArgumentParser(
         prog="voice-soundboard",
         description="Text-to-speech for AI agents and developers",
     )
     
+    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", help="Commands")
     
     # speak command
@@ -135,7 +138,6 @@ def main(args: list[str] | None = None) -> int:
         return 0
     
     if parsed.command == "version":
-        from voice_soundboard import __version__
         print(f"voice-soundboard {__version__}")
         return 0
     
@@ -362,9 +364,9 @@ def _play_audio(path: Path) -> None:
         sd.play(data, sr)
         sd.wait()
     except ImportError:
-        print("(Install sounddevice to enable playback)")
+        print("(Install sounddevice to enable playback)", file=sys.stderr)
     except Exception as e:
-        print(f"(Playback failed: {e})")
+        print(f"(Playback failed: {e})", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -46,24 +46,24 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 0,
+      "added": 1,
       "assigned": 0,
-      "changed": 13,
+      "changed": 130,
       "moved": 0,
-      "parts": 5,
+      "parts": 6,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2026-12-29; 13 files changed content.",
+        "sentence": "Nothing structural changed since 2026-12-29; 1 file added and 130 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "d72d39cf3a0f0fa97ec0115e660dd899d96ee649",
-      "generatedAt": "2026-12-29T05:18:18.697Z"
+      "commit": "926118b4d04fecf6df567264bc0a7bd38aca09f0",
+      "generatedAt": "2026-12-29T05:27:49.938Z"
     },
     "unchanged": true
   },
@@ -72,9 +72,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "926118b4d04fecf6df567264bc0a7bd38aca09f0",
+  "commit": "1450727def4b4129f1862a37245199e55ab3bff4",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly Python (220 files), TypeScript (112), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
+  "derived": "14 parts, mostly Python (221 files), TypeScript (112), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
     {
       "builds": [
@@ -82,13 +82,13 @@
         "packages/mcp-server/src/"
       ],
       "checks": [
+        "voice_soundboard/",
         "fuzz/",
         "packages/mcp-server/backend-python/",
-        "tools/",
-        "voice_soundboard/"
+        "tools/"
       ],
       "checksCount": 4,
-      "checksMore": 152,
+      "checksMore": 1,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -118,7 +118,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 64
+          "files": 65
         },
         {
           "boundary": "tools",
@@ -154,7 +154,7 @@
         "tests/"
       ],
       "runsCount": 20,
-      "runsMore": 80,
+      "runsMore": 81,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -456,7 +456,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2026-12-29T05:27:49.938Z",
+  "generatedAt": "2027-01-02T04:00:49.773Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "16 imports could not be resolved: `tests/test_subpackage_imports.py` imports a path built at run time; `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 12 more.",
@@ -499,12 +499,12 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 103,
+  "testFiles": 104,
   "testedBy": {
     "core": 33,
     "mcp-server": 14,
     "tools": 0,
-    "voice_soundboard": 57
+    "voice_soundboard": 58
   },
   "testedCodeParts": 4,
   "unnamedWrites": 10,
