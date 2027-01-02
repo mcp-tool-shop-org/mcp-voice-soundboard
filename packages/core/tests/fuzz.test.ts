@@ -82,7 +82,7 @@ describe("fast-check property fuzzing", () => {
         fc.string({ maxLength: 600 }),
         fc.integer({ min: 20, max: 200 }),
         (text, maxChars) => {
-          const res = chunkText(text, { maxChars });
+          const res = chunkText(text, { maxChunkChars: maxChars });
           expect(Array.isArray(res.chunks)).toBe(true);
           for (const chunk of res.chunks) {
             expect(typeof chunk).toBe("string");

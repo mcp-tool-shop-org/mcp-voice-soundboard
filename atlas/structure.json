@@ -40,7 +40,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "e504cdda27fcc67a289aaba79c73cc867993e008ef0a32e2401b85a429aecc84",
+          "hash": "18fffe2884e8e9e2bd6e13cb3894981e495821c750c2e37954efe0b5b42d9134",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -128,7 +128,7 @@
           "path": "packages/core/README.md"
         },
         {
-          "hash": "8b585dfb80502c44bf6b53868e807e9ec4a609dd83d45a2b010dd9273e165a2b",
+          "hash": "0dfd270fe1e66e850f4fe05cdc135c43be9b47fdfc2f1ce15b7b3481ec2e16c3",
           "path": "packages/core/package.json"
         },
         {
@@ -1864,6 +1864,10 @@
           "path": "packages/core/tsconfig.json"
         },
         {
+          "hash": "8edee99f424314c67192030f3b0a41fecf114547f764ab9c0f5ac562072c1199",
+          "path": "packages/core/tsconfig.typecheck.json"
+        },
+        {
           "hash": "05fc620b246fe9d4a6e1dfba5f668b6e65cfdf178c415815ef18a6d6cb4865f9",
           "importNames": [
             {
@@ -1909,7 +1913,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 33,
+      "testedBy": 34,
       "unresolvedSites": 0
     },
     {
@@ -2061,7 +2065,7 @@
       "dynamicReads": 1,
       "dynamicSpawns": 1,
       "dynamicSpawnsInTests": 0,
-      "dynamicWrites": 3,
+      "dynamicWrites": 5,
       "entryPoints": [
         "packages/mcp-server/src/cli.ts",
         "packages/mcp-server/src/index.ts"
@@ -2091,55 +2095,56 @@
             "download_model",
             "ensure_deps",
             "main",
+            "pcm_to_raw",
             "pcm_to_wav"
           ],
           "failurePaths": [
             {
               "in": "ensure_deps",
               "kind": "except",
-              "line": 38
+              "line": 58
             },
             {
               "in": "ensure_deps",
               "kind": "raise",
-              "line": 40
+              "line": 60
             },
             {
               "in": "download_file",
               "kind": "except",
-              "line": 66
-            },
-            {
-              "in": "download_model",
-              "kind": "raise",
               "line": 86
             },
             {
               "in": "download_model",
               "kind": "raise",
-              "line": 91
+              "line": 106
+            },
+            {
+              "in": "download_model",
+              "kind": "raise",
+              "line": 111
+            },
+            {
+              "in": "run_synthesize",
+              "kind": "except",
+              "line": 359
+            },
+            {
+              "in": "run_synthesize",
+              "kind": "except",
+              "line": 365
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 158
-            },
-            {
-              "in": "main",
-              "kind": "except",
-              "line": 222
-            },
-            {
-              "in": "main",
-              "kind": "except",
-              "line": 236
+              "line": 385
             }
           ],
-          "hash": "3943d6579230ba63050128bf101e0ce26e75e6c1c5e0548088533b201e73e4e8",
+          "hash": "0d03a25e42aa7d17969ebda0480c60f7a3a8c8e319b80cb38ef357498d78a0b0",
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "620d64e622af64ed8e42030a6957a095e99c9cb2c7a54d5735b7e6868c35e1ec",
+          "hash": "2bea30b6e23d865dde61b018317ab70e758845bc9e3886762a4d6b8bf0b29dfb",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -2154,35 +2159,35 @@
             {
               "in": "readBackendConfig",
               "kind": "throw",
-              "line": 86
+              "line": 88
             },
             {
               "in": "readBackendConfig",
               "kind": "throw",
-              "line": 94
+              "line": 96
             },
             {
               "in": "readBackendConfig",
               "kind": "throw",
-              "line": 100
+              "line": 102
             },
             {
               "in": "readBackendConfig",
               "kind": "throw",
-              "line": 116
+              "line": 118
             },
             {
               "in": "selectBackend",
               "kind": "throw",
-              "line": 189
+              "line": 191
             },
             {
               "in": "synthesize",
               "kind": "throw",
-              "line": 235
+              "line": 240
             }
           ],
-          "hash": "9dff5679c4b8a65d721635f7593a7d2041718ce6640690db8d51bfe1fca50e74",
+          "hash": "29eb43c531dd8be98e51822b1a6de472b79195719530c8f5d5747aaeeb18cd5d",
           "importNames": [
             {
               "form": "import",
@@ -2214,7 +2219,7 @@
             {
               "calls": [
                 {
-                  "line": 182,
+                  "line": 184,
                   "name": "health",
                   "receiver": "PythonBackend",
                   "target": {
@@ -2222,7 +2227,7 @@
                   }
                 },
                 {
-                  "line": 218,
+                  "line": 223,
                   "name": "close",
                   "receiver": "PythonBackend",
                   "target": {
@@ -2242,12 +2247,7 @@
             {
               "in": "health",
               "kind": "catch",
-              "line": 93
-            },
-            {
-              "in": "synthesize",
-              "kind": "throw",
-              "line": 103
+              "line": 98
             },
             {
               "in": "synthesize",
@@ -2256,13 +2256,13 @@
             },
             {
               "in": "synthesize",
-              "kind": "catch",
-              "line": 141
+              "kind": "throw",
+              "line": 113
             },
             {
               "in": "synthesize",
-              "kind": "throw",
-              "line": 144
+              "kind": "catch",
+              "line": 146
             },
             {
               "in": "synthesize",
@@ -2271,71 +2271,194 @@
             },
             {
               "in": "synthesize",
+              "kind": "throw",
+              "line": 154
+            },
+            {
+              "in": "synthesize",
               "kind": "catch",
-              "line": 157
+              "line": 162
             },
             {
               "in": "synthesize",
               "kind": "throw",
-              "line": 158
+              "line": 163
             },
             {
               "in": "synthesize",
               "kind": "throw",
-              "line": 168
+              "line": 173
             },
             {
               "in": "readResponseBody",
               "kind": "throw",
-              "line": 192
+              "line": 197
             },
             {
               "in": "readResponseBody",
               "kind": "catch",
-              "line": 199
+              "line": 204
             },
             {
               "in": "readResponseBody",
               "kind": "throw",
-              "line": 200
+              "line": 205
             },
             {
               "in": "readResponseBody",
               "kind": "throw",
-              "line": 211
+              "line": 216
             },
             {
               "in": "readResponseBody",
               "kind": "throw",
-              "line": 221
+              "line": 226
             },
             {
               "in": "parseResponse",
               "kind": "throw",
-              "line": 265
+              "line": 268
             },
             {
               "in": "parseResponse",
               "kind": "throw",
-              "line": 282
+              "line": 290
             },
             {
               "in": "parseResponse",
               "kind": "throw",
-              "line": 306
+              "line": 304
+            },
+            {
+              "in": "parseResponse",
+              "kind": "throw",
+              "line": 311
+            },
+            {
+              "in": "parseResponse",
+              "kind": "catch",
+              "line": 318
+            },
+            {
+              "in": "parseResponse",
+              "kind": "throw",
+              "line": 320
+            },
+            {
+              "in": "parseResponse",
+              "kind": "throw",
+              "line": 324
+            },
+            {
+              "in": "parseResponse",
+              "kind": "throw",
+              "line": 329
+            },
+            {
+              "in": "parseResponse",
+              "kind": "throw",
+              "line": 354
+            },
+            {
+              "in": "validateAudioFormat",
+              "kind": "throw",
+              "line": 365
+            },
+            {
+              "in": "validateAudioFormat",
+              "kind": "throw",
+              "line": 372
+            },
+            {
+              "in": "resolveSafeGeneratedPath",
+              "kind": "throw",
+              "line": 399
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 414
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 420
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 429
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "catch",
+              "line": 438
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 439
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 446
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 452
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 458
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "catch",
+              "line": 471
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 472
+            },
+            {
+              "in": "validateReturnedAudioPath",
+              "kind": "throw",
+              "line": 479
+            },
+            {
+              "in": "readBodyWithLimit",
+              "kind": "throw",
+              "line": 494
+            },
+            {
+              "in": "readBodyWithLimit",
+              "kind": "throw",
+              "line": 504
+            },
+            {
+              "in": "readBodyWithLimit",
+              "kind": "throw",
+              "line": 523
             },
             {
               "in": "validateWavHeader",
               "kind": "throw",
-              "line": 322
+              "line": 543
             }
           ],
-          "hash": "6935a4d070ce2a61f039b0d6c723042be6e91c3471b5b94ef9fafe050f762bc9",
+          "hash": "68e185d766130b6015f967e48938b84284ef17195ff4be63f7171fbef5937c06",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 7,
               "names": [
+                {
+                  "name": "defaultOutputRoot"
+                },
                 {
                   "name": "redactSensitive"
                 },
@@ -2375,30 +2498,30 @@
             {
               "in": "health",
               "kind": "catch",
-              "line": 90
+              "line": 105
             },
             {
               "in": "synthesize",
               "kind": "throw",
-              "line": 116
+              "line": 131
             },
             {
               "in": "interrupt",
               "kind": "catch",
-              "line": 135
+              "line": 155
             },
             {
               "in": "drainBuffer",
               "kind": "catch",
-              "line": 298
+              "line": 318
             },
             {
               "in": "kill",
               "kind": "catch",
-              "line": 336
+              "line": 356
             }
           ],
-          "hash": "5252d3dbc188a102ce244fa2ec7b6ec9cee24f136cd186494f766b4742c5986a",
+          "hash": "bdd4a465ce7601e8e58dbb16fd33316fe82d0fc0cc89f6305f9368de4ebf29a2",
           "importNames": [
             {
               "form": "import",
@@ -2449,100 +2572,100 @@
             {
               "in": "parseStrictInt",
               "kind": "throw",
-              "line": 114
+              "line": 116
             },
             {
               "in": "parseStrictInt",
               "kind": "throw",
-              "line": 118
+              "line": 120
             },
             {
               "in": "parseCliArgs",
               "kind": "catch",
-              "line": 151
-            },
-            {
-              "in": "parseCliArgs",
-              "kind": "throw",
               "line": 153
             },
             {
               "in": "parseCliArgs",
               "kind": "throw",
-              "line": 158
+              "line": 155
             },
             {
               "in": "parseCliArgs",
               "kind": "throw",
-              "line": 176
+              "line": 160
             },
             {
               "in": "parseCliArgs",
               "kind": "throw",
-              "line": 186
+              "line": 178
             },
             {
               "in": "parseCliArgs",
               "kind": "throw",
-              "line": 196
+              "line": 188
             },
             {
               "in": "parseCliArgs",
               "kind": "throw",
-              "line": 220
+              "line": 198
+            },
+            {
+              "in": "parseCliArgs",
+              "kind": "throw",
+              "line": 222
             },
             {
               "in": "parsePortEnv",
               "kind": "throw",
-              "line": 239
+              "line": 249
             },
             {
               "in": "parsePortEnv",
               "kind": "throw",
-              "line": 245
+              "line": 255
             },
             {
               "in": "startHttpServer",
               "kind": "throw",
-              "line": 455
+              "line": 489
             },
             {
               "in": "isDirectExecution",
               "kind": "catch",
-              "line": 715
+              "line": 847
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 750
+              "line": 882
             },
             {
               "in": "main",
               "kind": "throw",
-              "line": 756
+              "line": 888
             },
             {
               "in": "onTeardown",
               "kind": "catch",
-              "line": 790
+              "line": 922
             },
             {
               "in": "onTeardown",
               "kind": "catch",
-              "line": 795
+              "line": 927
             },
             {
               "in": "onTeardown",
               "kind": "catch",
-              "line": 800
+              "line": 932
             },
             {
               "in": "onTeardown",
               "kind": "throw",
-              "line": 804
+              "line": 936
             }
           ],
-          "hash": "56aa9483b16a01b58feb82f261f0f1933bd7dd03a2d33b9ab1b2c2b4f69a3fea",
+          "hash": "63775212011372f73fd6e5fc25136310f938579eab0f3429905ccfbd5140fea5",
           "importNames": [
             {
               "form": "import",
@@ -2586,7 +2709,7 @@
             },
             {
               "form": "dynamic",
-              "line": 458,
+              "line": 492,
               "names": [
                 {
                   "name": "default"
@@ -2595,6 +2718,45 @@
               "purl": "pkg:npm/express",
               "specifier": "express",
               "typeOnly": false
+            },
+            {
+              "form": "type-import",
+              "line": 544,
+              "names": [
+                {
+                  "name": "Request",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/express",
+              "specifier": "express",
+              "typeOnly": true
+            },
+            {
+              "form": "type-import",
+              "line": 544,
+              "names": [
+                {
+                  "name": "Response",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/express",
+              "specifier": "express",
+              "typeOnly": true
+            },
+            {
+              "form": "type-import",
+              "line": 544,
+              "names": [
+                {
+                  "name": "NextFunction",
+                  "type": true
+                }
+              ],
+              "purl": "pkg:npm/express",
+              "specifier": "express",
+              "typeOnly": true
             }
           ],
           "importsFiles": [
@@ -2624,7 +2786,7 @@
             {
               "calls": [
                 {
-                  "line": 175,
+                  "line": 177,
                   "name": "isBackendType",
                   "target": {
                     "file": "packages/mcp-server/src/backend.ts"
@@ -2632,7 +2794,7 @@
                 },
                 {
                   "branch": "!isBackendType(raw)",
-                  "line": 177,
+                  "line": 179,
                   "name": "join",
                   "target": {
                     "file": "packages/mcp-server/src/backend.ts"
@@ -2647,7 +2809,7 @@
             {
               "calls": [
                 {
-                  "line": 256,
+                  "line": 266,
                   "name": "defaultOutputRoot",
                   "target": {
                     "file": "packages/core/src/index.ts"
@@ -2662,7 +2824,7 @@
             {
               "calls": [
                 {
-                  "line": 353,
+                  "line": 363,
                   "name": "onTeardown",
                   "target": null,
                   "via": "teardown"
@@ -2676,28 +2838,28 @@
             {
               "calls": [
                 {
-                  "line": 453,
+                  "line": 487,
                   "name": "validateHttpBindConfig",
                   "target": {
                     "file": "packages/mcp-server/src/httpSecurity.ts"
                   }
                 },
                 {
-                  "line": 510,
+                  "line": 564,
                   "name": "defaultOutputRoot",
                   "target": {
                     "file": "packages/core/src/index.ts"
                   }
                 },
                 {
-                  "line": 514,
+                  "line": 568,
                   "name": "startRetentionTimer",
                   "target": {
                     "file": "packages/mcp-server/src/retention.ts"
                   }
                 },
                 {
-                  "line": 514,
+                  "line": 568,
                   "name": "DEFAULT_RETENTION_MINUTES",
                   "passed": true,
                   "target": {
@@ -2705,7 +2867,7 @@
                   }
                 },
                 {
-                  "line": 256,
+                  "line": 266,
                   "name": "defaultOutputRoot",
                   "target": {
                     "file": "packages/core/src/index.ts"
@@ -2713,14 +2875,14 @@
                   "via": "buildServerOptions"
                 },
                 {
-                  "line": 527,
+                  "line": 633,
                   "name": "createServer",
                   "target": {
                     "file": "packages/mcp-server/src/server.ts"
                   }
                 },
                 {
-                  "line": 687,
+                  "line": 819,
                   "name": "on",
                   "target": null
                 }
@@ -2733,14 +2895,14 @@
             {
               "calls": [
                 {
-                  "line": 722,
+                  "line": 854,
                   "name": "runCompassCliArgs",
                   "target": {
                     "file": "packages/mcp-server/src/compass.ts"
                   }
                 },
                 {
-                  "line": 175,
+                  "line": 177,
                   "name": "isBackendType",
                   "target": {
                     "file": "packages/mcp-server/src/backend.ts"
@@ -2749,7 +2911,7 @@
                 },
                 {
                   "branch": "!isBackendType(raw)",
-                  "line": 177,
+                  "line": 179,
                   "name": "join",
                   "target": {
                     "file": "packages/mcp-server/src/backend.ts"
@@ -2757,7 +2919,7 @@
                   "via": "parseCliArgs"
                 },
                 {
-                  "line": 749,
+                  "line": 881,
                   "name": "readBackendConfig",
                   "target": {
                     "file": "packages/mcp-server/src/backend.ts"
@@ -2766,7 +2928,7 @@
                 {
                   "inner": [
                     {
-                      "line": 182,
+                      "line": 184,
                       "name": "health",
                       "receiver": "PythonBackend",
                       "target": {
@@ -2774,7 +2936,7 @@
                       }
                     },
                     {
-                      "line": 218,
+                      "line": 223,
                       "name": "close",
                       "receiver": "PythonBackend",
                       "target": {
@@ -2782,14 +2944,14 @@
                       }
                     }
                   ],
-                  "line": 759,
+                  "line": 891,
                   "name": "selectBackend",
                   "target": {
                     "file": "packages/mcp-server/src/backend.ts"
                   }
                 },
                 {
-                  "line": 453,
+                  "line": 487,
                   "name": "validateHttpBindConfig",
                   "target": {
                     "file": "packages/mcp-server/src/httpSecurity.ts"
@@ -2797,7 +2959,7 @@
                   "via": "startHttpServer"
                 },
                 {
-                  "line": 510,
+                  "line": 564,
                   "name": "defaultOutputRoot",
                   "target": {
                     "file": "packages/core/src/index.ts"
@@ -2816,7 +2978,7 @@
                       "via": "cleanupOutputRoot"
                     }
                   ],
-                  "line": 514,
+                  "line": 568,
                   "name": "startRetentionTimer",
                   "target": {
                     "file": "packages/mcp-server/src/retention.ts"
@@ -2824,7 +2986,7 @@
                   "via": "startHttpServer"
                 },
                 {
-                  "line": 514,
+                  "line": 568,
                   "name": "DEFAULT_RETENTION_MINUTES",
                   "passed": true,
                   "target": {
@@ -2833,7 +2995,7 @@
                   "via": "startHttpServer"
                 },
                 {
-                  "line": 256,
+                  "line": 266,
                   "name": "defaultOutputRoot",
                   "target": {
                     "file": "packages/core/src/index.ts"
@@ -2874,7 +3036,7 @@
                       }
                     }
                   ],
-                  "line": 527,
+                  "line": 633,
                   "name": "createServer",
                   "target": {
                     "file": "packages/mcp-server/src/server.ts"
@@ -2882,7 +3044,7 @@
                   "via": "startHttpServer"
                 },
                 {
-                  "line": 687,
+                  "line": 819,
                   "name": "on",
                   "target": null,
                   "via": "startHttpServer"
@@ -2921,14 +3083,14 @@
                       }
                     }
                   ],
-                  "line": 768,
+                  "line": 900,
                   "name": "createServer",
                   "target": {
                     "file": "packages/mcp-server/src/server.ts"
                   }
                 },
                 {
-                  "line": 353,
+                  "line": 363,
                   "name": "onTeardown",
                   "target": null,
                   "via": "teardown"
@@ -3102,9 +3264,12 @@
           "path": "packages/mcp-server/src/concurrency.ts"
         },
         {
+          "entry": "validateAudioDownloadUrl",
+          "entryRule": 4,
           "exports": [
             "isLoopbackAddress",
             "isLoopbackUrl",
+            "validateAudioDownloadUrl",
             "validateHttpBindConfig",
             "validateInboundMcpRequest",
             "validateOutboundTtsEndpoint"
@@ -3119,10 +3284,35 @@
               "in": "validateOutboundTtsEndpoint",
               "kind": "catch",
               "line": 49
+            },
+            {
+              "in": "validateAudioDownloadUrl",
+              "kind": "catch",
+              "line": 150
+            },
+            {
+              "in": "validateAudioDownloadUrl",
+              "kind": "catch",
+              "line": 155
             }
           ],
-          "hash": "2c5a0f5fe85964e530cebca6ad33ad9ddad05c2786ecf6cba49970475425ede1",
-          "path": "packages/mcp-server/src/httpSecurity.ts"
+          "hash": "2d7f1c062de40f056ac34a1312b79e8454e9aa33ddd89098a9f09abb46f0b8c8",
+          "path": "packages/mcp-server/src/httpSecurity.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 128,
+                  "name": "charCodeAt",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "validateAudioDownloadUrl"
+            }
+          ]
         },
         {
           "entry": "createSandboxServer",
@@ -3725,7 +3915,7 @@
           "exports": [
             "handleInterrupt"
           ],
-          "hash": "2137a577ec9d4c23ee0fa87bb196cc639bca891531759a7a9e697d406338649e",
+          "hash": "81dcc97f65511d8781446a1ab1c7f990d490e146be05b599c06c78939eff1c89",
           "importNames": [
             {
               "form": "import",
@@ -3784,7 +3974,7 @@
               "line": 574
             }
           ],
-          "hash": "0c19f07f1bd9bdd1de58fc0814f35ebd12da81d56153486b1916c61bb4bbd276",
+          "hash": "cceda676d34db65fdcf7be693e374e497ebfea3e8b5bd94a47a431acc131e6ed",
           "importNames": [
             {
               "form": "import",
@@ -4242,7 +4432,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "844234d71bac77817c41f013e944d0c7df6c26b5323806a672bcf059310cb5b1",
+          "hash": "02789d535e617bae5db72c1d863638eb1f87178f4509e3282652f29cf2385130",
           "importNames": [
             {
               "form": "import",
@@ -4494,7 +4684,7 @@
           ]
         },
         {
-          "hash": "8be9cab46e2b72c2f5540a0932b3426c6287aa6ec6c3696f795f1e622cccbf1b",
+          "hash": "c86588a88f52700f30cb87bb8e09c8b05a3861b43353beedcd426da3836a94ac",
           "importNames": [
             {
               "form": "import",
@@ -4543,6 +4733,68 @@
           "spawns": [
             "packages/mcp-server/src/cli.ts"
           ],
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "3e24564d51f2fca0c574f47d54469cc3d6841943e3a6c42f5a009c44c9914c22",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 10,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "afterEach"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 14,
+              "names": [
+                {
+                  "name": "buildWavFile"
+                },
+                {
+                  "name": "buildSynthesisRequest"
+                }
+              ],
+              "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core",
+              "specifier": "@mcptoolshop/voice-soundboard-core",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/core/src/index.ts",
+            "packages/mcp-server/src/backends/httpBackend.ts",
+            "packages/mcp-server/src/httpSecurity.ts",
+            "packages/mcp-server/src/tools/voiceSpeak.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/mcp-server/package.json",
+              "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core"
+            },
+            {
+              "manifest": "packages/mcp-server/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/mcp-server/tests/http-backend-security.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -4709,7 +4961,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "91d93cc0e4bf3e71e89db8e9f75f720db84d6f946b5f6147d021b9df534f22b2",
+          "hash": "82e94e10ecd61ea3f6f6f01b6175efc635cab9cd9f84d3ee26dd24158c442af1",
           "importNames": [
             {
               "form": "import",
@@ -4941,6 +5193,10 @@
           "path": "packages/mcp-server/tsconfig.json"
         },
         {
+          "hash": "8edee99f424314c67192030f3b0a41fecf114547f764ab9c0f5ac562072c1199",
+          "path": "packages/mcp-server/tsconfig.typecheck.json"
+        },
+        {
           "hash": "90c237d24af32180d743be49573332e0932ff4ed4fc752c60819a5c41d19cadb",
           "importNames": [
             {
@@ -4976,28 +5232,28 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 7,
+          "reads": 6,
           "where": [
             "caller"
           ],
-          "writes": 6
+          "writes": 7
         },
         {
           "reads": 0,
           "where": [
             "temp"
           ],
-          "writes": 3
+          "writes": 1
         }
       ],
-      "outsideReads": 7,
-      "outsideWrites": 9,
+      "outsideReads": 6,
+      "outsideWrites": 8,
       "role": "code",
       "testRunners": [
         "pytest",
         "vitest"
       ],
-      "testedBy": 14,
+      "testedBy": 15,
       "unresolvedSites": 0
     },
     {
@@ -5041,7 +5297,7 @@
           "path": "Dockerfile"
         },
         {
-          "hash": "a10fbcb482b0ad8a333ac273f8cb6831e21185f04f2271ccda433e935fc20959",
+          "hash": "f6b586561f599dd4de7664859da0678cd2b37c1106736c726f2112cb7918c8dd",
           "path": "Dockerfile.mcp"
         },
         {
@@ -5109,7 +5365,7 @@
           "path": "THREAT_MODEL.md"
         },
         {
-          "hash": "1c5e0ee0981b431c94b5371ec851c7818b93aa15dea6f2bb5211b1a47f1a57a4",
+          "hash": "d54c0aa87507282c1446a3d3f20f02d97a2a2b8dd9cd1d8809ffaa1b8c52c460",
           "path": "fly.toml"
         },
         {
@@ -5121,7 +5377,7 @@
           "path": "logo.png"
         },
         {
-          "hash": "afa5411cd1a807f0d3c442ba16da08cc28cc98ce4a985b54aaef53112a7a5258",
+          "hash": "1216de3228c7ee7f45907bf451653a2fc3e784cb42d44273f2858e68fb916bfb",
           "path": "package.json"
         },
         {
@@ -5137,7 +5393,7 @@
           "path": "pyproject.toml"
         },
         {
-          "hash": "e6c6e9fc9826cf6f939f5a10f2dea75a328098c34f95a0d73377feb557cbe7d4",
+          "hash": "7af6f0a33960be5d3cac6244f5c3273016e2ca79dce7643668bb3b87d2c7b280",
           "path": "tsconfig.base.json"
         },
         {
@@ -5834,14 +6090,15 @@
           "exports": [
             "sample_graph"
           ],
-          "hash": "6fb86f1b7ba2b0b85e3c2fed87ade6902a9d4e626c923461ed6191e528ccb4c7",
+          "hash": "18a466e63f38b5783476f8782983aa2f11c8ed535c3bdc81d9b92e71d9ef7635",
           "importsFiles": [
             "voice_soundboard/debug/__init__.py",
             "voice_soundboard/debug/diff.py",
             "voice_soundboard/debug/info.py",
             "voice_soundboard/debug/profiler.py",
             "voice_soundboard/debug/visualizer.py",
-            "voice_soundboard/graph/__init__.py"
+            "voice_soundboard/graph/__init__.py",
+            "voice_soundboard/graph/types.py"
           ],
           "path": "tests/test_debug.py",
           "pytestStyle": true,
@@ -5975,7 +6232,7 @@
           "pytestStyle": true
         },
         {
-          "hash": "9067cb71737cae12c97f26f7afa70ddd9e003a6a2a075895980bafbc5abcdaa8",
+          "hash": "a20b8efc7ff2d9c348fd4a4fe5a043de40b44210f16b542cec6b63f7fda87aba",
           "importsFiles": [
             "voice_soundboard/adapters/api.py",
             "voice_soundboard/mcp/__init__.py",
@@ -5985,6 +6242,9 @@
             "voice_soundboard/mcp/server.py",
             "voice_soundboard/mcp/sessions.py",
             "voice_soundboard/mcp/tools.py"
+          ],
+          "names": [
+            "scripts/check-doc-drift.mjs"
           ],
           "path": "tests/test_mcp_security_and_contracts.py",
           "pytestStyle": true,
@@ -5996,6 +6256,15 @@
             "voice_soundboard/monitoring/__init__.py"
           ],
           "path": "tests/test_monitoring.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "hash": "a6b81bc9bb0e55f09d7d0c3a6f92ef3ab53355cc65ce588c35598e73dfaa3cb1",
+          "importsFiles": [
+            "voice_soundboard/accessibility/screen_readers/orca.py"
+          ],
+          "path": "tests/test_orca_espeak_security.py",
           "pytestStyle": true,
           "testFramework": "pytest"
         },
@@ -6039,6 +6308,22 @@
           "testFramework": "pytest"
         },
         {
+          "hash": "73a430c4e7f0d725f15a1639151f92800a32351541227cfb43e638928acd197c",
+          "importOrder": [
+            "voice_soundboard/distributed/queue.py",
+            "voice_soundboard/serverless/handler.py",
+            "voice_soundboard/serverless/__init__.py"
+          ],
+          "importsFiles": [
+            "voice_soundboard/distributed/queue.py",
+            "voice_soundboard/serverless/__init__.py",
+            "voice_soundboard/serverless/handler.py"
+          ],
+          "path": "tests/test_queue_webhook_security.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "64e35e6dbdd421140fa3da00c067c1c5895197226829161433623f73490393fd",
           "importsFiles": [
             "voice_soundboard/realtime/__init__.py",
@@ -6078,6 +6363,15 @@
           "testFramework": "pytest"
         },
         {
+          "hash": "0cc7d87432a03aca53a19fd65b4deb04f7e47d2eb29677f059f7e85099106871",
+          "importsFiles": [
+            "voice_soundboard/security/validation.py"
+          ],
+          "path": "tests/test_security_validation.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
           "hash": "a94959262f0adccde4f8e734aeaf0c837a6fcbf55a46321671c3b93a1ecacdeb",
           "importsFiles": [
             "voice_soundboard/serverless/azure.py",
@@ -6090,6 +6384,9 @@
         },
         {
           "exports": [
+            "test_bridge_formats_raw_and_rejects_unsupported",
+            "test_bridge_interrupt_cancels_active_synthesis",
+            "test_bridge_mood_archetype_and_prosody_controls",
             "test_bridge_ndjson_protocol_contract",
             "test_cli_exits_before_bridge_setup",
             "test_download_model_respects_disable_auto_download",
@@ -6098,7 +6395,7 @@
             "test_orphaned_bridge_copy_is_removed",
             "test_pcm_to_wav_produces_valid_clamped_wav"
           ],
-          "hash": "8e608f0eec9e96d93a3c55013c393f9cfb2ce14db5a083b67e7bb5f7697a4255",
+          "hash": "a041ead83231e4bf8750f37d9d5b1e64ac6f4907f1cf57cabec6b259e5dfa6bf",
           "importsFiles": [
             "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
           ],
@@ -6734,7 +7031,7 @@
               "line": 151
             }
           ],
-          "hash": "2504ecfa84f19400c627d27822e6151f081ae970ac927f2be975ced132b284d4",
+          "hash": "eef19256e53a003850258cab205658131fafc40889f5869743030f1dbf1f35c9",
           "importsFiles": [
             "voice_soundboard/accessibility/screen_readers/base.py"
           ],
@@ -7644,7 +7941,7 @@
             "diff_graphs",
             "diff_graphs_html"
           ],
-          "hash": "8551ade3598925ed30ace2ee459a7b3be004447102be409d24f7749df42fb6e9",
+          "hash": "b9daf58e49deaa22a363fed997eff1c32c7ac40836a68d8e628026a01ab871a1",
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
@@ -7670,7 +7967,7 @@
           "exports": [
             "visualize_graph"
           ],
-          "hash": "9a94aeee0e42d1c45db07c614a914dbb2267fcb4557520aec80fcf499a5d3c27",
+          "hash": "1ea9665d4231e6ae8773f6b4818f64baaf22ef9737fbd63fb32eb09e203d21ef",
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
@@ -7721,27 +8018,37 @@
             {
               "in": "get_position",
               "kind": "except",
-              "line": 188
+              "line": 198
             },
             {
               "in": "_process_job",
               "kind": "except",
-              "line": 523
+              "line": 533
             },
             {
               "in": "_process_job",
               "kind": "except",
-              "line": 546
+              "line": 556
             },
             {
               "in": "_send_webhook",
               "kind": "except",
-              "line": 569
+              "line": 573
+            },
+            {
+              "in": "_send_webhook",
+              "kind": "except",
+              "line": 575
             }
           ],
-          "hash": "115560a27b215bfcbf3ba52ad1a6ab650594ce296c409aa69188d3527692cdaf",
-          "importsFiles": [
+          "hash": "e2c331c8fcf5f8902b1d2d69e7cb4a5faf56cc66afd8a9d4a005c6b8541e5b51",
+          "importOrder": [
+            "voice_soundboard/serverless/handler.py",
             "voice_soundboard/__init__.py"
+          ],
+          "importsFiles": [
+            "voice_soundboard/__init__.py",
+            "voice_soundboard/serverless/handler.py"
           ],
           "path": "voice_soundboard/distributed/queue.py"
         },
@@ -8453,7 +8760,7 @@
           "path": "voice_soundboard/intelligence/silence.py"
         },
         {
-          "hash": "08b1373ffdb4f4670f02c82314480b92c4b442da49bffea6bdfc321d6fd3513d",
+          "hash": "7215f26fc8f5c77cb490d4d4c3693e3f0dd57ccd8bddb87e2e3e28bbe4773a35",
           "importOrder": [
             "voice_soundboard/mcp/server.py",
             "voice_soundboard/mcp/tools.py",
@@ -8511,45 +8818,48 @@
             {
               "in": "check_tool_access",
               "kind": "raise",
-              "line": 336
+              "line": 340
             },
             {
               "in": "check_voice_access",
               "kind": "raise",
-              "line": 362
+              "line": 366
             },
             {
               "in": "check_backend_access",
               "kind": "raise",
-              "line": 387
+              "line": 391
             },
             {
               "in": "check_text_length",
               "kind": "raise",
-              "line": 412
+              "line": 416
             },
             {
               "in": "check_capability",
               "kind": "raise",
-              "line": 443
+              "line": 447
             },
             {
               "in": "check_rate_limit",
               "kind": "raise",
-              "line": 489
+              "line": 493
             },
             {
               "in": "check_rate_limit",
               "kind": "raise",
-              "line": 502
+              "line": 506
             },
             {
               "in": "check_concurrent_streams",
               "kind": "raise",
-              "line": 527
+              "line": 531
             }
           ],
-          "hash": "0cfe74ad3f2fae1225033aa5d9c4d0775d8e4937e8fa2abb14d30792c49357b5",
+          "hash": "e4da2f6b81c1dd7f91ae42ee6b7b8bb77623d3e5c4be198882e68db6122219a9",
+          "importsFiles": [
+            "voice_soundboard/mcp/tools.py"
+          ],
           "path": "voice_soundboard/mcp/policy.py"
         },
         {
@@ -8560,104 +8870,104 @@
             {
               "in": "_handle_call_tool",
               "kind": "raise",
-              "line": 298
+              "line": 315
             },
             {
               "in": "_handle_call_tool",
               "kind": "raise",
-              "line": 300
+              "line": 317
             },
             {
               "in": "_handle_call_tool",
               "kind": "raise",
-              "line": 344
+              "line": 363
             },
             {
               "in": "_handle_call_tool",
               "kind": "raise",
-              "line": 348
+              "line": 367
             },
             {
               "in": "_handle_call_tool",
               "kind": "raise",
-              "line": 361
+              "line": 380
             },
             {
               "in": "_handle_shutdown",
               "kind": "raise",
-              "line": 418
+              "line": 442
             },
             {
               "in": "_handle_shutdown",
               "kind": "raise",
-              "line": 426
+              "line": 450
             },
             {
               "in": "_emit_event",
               "kind": "except",
-              "line": 469
+              "line": 493
             },
             {
               "in": "_execute_request",
               "kind": "except",
-              "line": 539
+              "line": 563
             },
             {
               "in": "_execute_request",
               "kind": "except",
-              "line": 547
+              "line": 571
             },
             {
               "in": "_execute_request",
               "kind": "except",
-              "line": 558
+              "line": 582
             },
             {
               "in": "_is_origin_allowed",
               "kind": "except",
-              "line": 579
+              "line": 603
             },
             {
               "in": "_set_ws_principal",
               "kind": "except",
-              "line": 623
+              "line": 647
             },
             {
               "in": "_get_ws_principal",
               "kind": "except",
-              "line": 631
+              "line": 655
             },
             {
               "in": "_pop_ws_principal",
               "kind": "except",
-              "line": 641
+              "line": 665
             },
             {
               "in": "start",
               "kind": "raise",
-              "line": 681
+              "line": 705
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 729
+              "line": 753
             },
             {
               "in": "_handle_websocket",
               "kind": "except",
-              "line": 789
+              "line": 849
             },
             {
               "in": "_handle_websocket",
               "kind": "except",
-              "line": 793
+              "line": 855
             }
           ],
-          "hash": "cd7de5d3e19324e5500beb098055951e4fa47db5e929312dee88e2d564b75bd1",
+          "hash": "10a5539c6b4e08dc92fba4b90aaa62307b3fb2dc4f126b53c47d4800f0490df8",
           "importOrder": [
             "voice_soundboard/mcp/policy.py",
-            "voice_soundboard/adapters/__init__.py",
             "voice_soundboard/mcp/tools.py",
+            "voice_soundboard/adapters/__init__.py",
             "voice_soundboard/mcp/sessions.py"
           ],
           "importsFiles": [
@@ -8727,26 +9037,27 @@
         },
         {
           "exports": [
-            "create_default_tools"
+            "create_default_tools",
+            "normalize_tool_name"
           ],
           "failurePaths": [
             {
               "in": "validate_arguments",
               "kind": "raise",
-              "line": 129
+              "line": 143
             },
             {
               "in": "validate_arguments",
               "kind": "raise",
-              "line": 150
+              "line": 164
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 629
+              "line": 656
             }
           ],
-          "hash": "114f09f2e7c3e5db59deeda8e38ad88b1542a77ab33ea48d0eed9406deeba726",
+          "hash": "894f1d281b5b80f4c8be3c983f8a4d9ef4bcc55a87272277fd4466a9349e45d2",
           "importOrder": [
             "voice_soundboard/compiler/compile.py",
             "voice_soundboard/adapters/__init__.py",
@@ -9718,10 +10029,10 @@
             {
               "in": "validate",
               "kind": "raise",
-              "line": 256
+              "line": 289
             }
           ],
-          "hash": "f104044ca7edda9d2789bc0f47e670be0690c6ed0f87844c3703a7b471cf4278",
+          "hash": "dc41438d3e843e154edfda7fa537326fa4f307aa25b7e5c15a8ad63a72ac9b61",
           "path": "voice_soundboard/security/validation.py"
         },
         {
@@ -10481,20 +10792,20 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 75,
+          "reads": 77,
           "where": [
             "caller"
           ],
           "writes": 9
         }
       ],
-      "outsideReads": 75,
+      "outsideReads": 77,
       "outsideWrites": 9,
       "role": "code",
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 58,
+      "testedBy": 61,
       "unresolvedNamed": [
         {
           "path": "voice_soundboard/accessibility/screen_readers/detection.py",
@@ -10517,7 +10828,7 @@
   ],
   "doors": [
     {
-      "checksCount": 4,
+      "checksCount": 5,
       "commands": [
         {
           "dir": "",
@@ -10605,6 +10916,14 @@
           "programs": [
             "node"
           ],
+          "step": "Syntax-check CI scripts"
+        },
+        {
+          "dir": "",
+          "job": "node-smoke",
+          "programs": [
+            "node"
+          ],
           "step": "Doc-drift check"
         },
         {
@@ -10613,7 +10932,7 @@
           "programs": [
             "pnpm"
           ],
-          "step": "Type-check MCP server"
+          "step": "Type-check all packages"
         },
         {
           "dir": "",
@@ -10680,6 +10999,31 @@
             "uv"
           ],
           "step": "Run Python soak suite"
+        },
+        {
+          "dir": "",
+          "job": "docker-build",
+          "programs": [
+            "docker"
+          ],
+          "step": "Build ${{ matrix.dockerfile }}"
+        },
+        {
+          "dir": "",
+          "job": "dependency-audit",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Audit Node dependencies"
+        },
+        {
+          "dir": "",
+          "job": "dependency-audit",
+          "programs": [
+            "uv",
+            "uvx"
+          ],
+          "step": "Audit Python dependencies"
         }
       ],
       "elsewhere": [],
@@ -10782,10 +11126,64 @@
               }
             }
           ]
+        },
+        {
+          "basis": "declared",
+          "name": "docker-build",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        },
+        {
+          "basis": "declared",
+          "name": "dependency-audit",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "Set up Node.js 22",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
         }
       ],
       "landings": [],
-      "mentions": [],
+      "mentions": [
+        {
+          "job": "node-smoke",
+          "path": "packages/core/tsconfig.typecheck.json"
+        },
+        {
+          "job": "node-smoke",
+          "path": "packages/mcp-server/tsconfig.typecheck.json"
+        }
+      ],
       "name": "CI",
       "permissions": [
         "contents:read"
@@ -10805,7 +11203,7 @@
         {
           "boundary": "mcp-server",
           "depth": 0,
-          "files": 40
+          "files": 41
         },
         {
           "boundary": "scripts",
@@ -10815,7 +11213,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 65
+          "files": 68
         },
         {
           "boundary": "tools",
@@ -10858,6 +11256,14 @@
         },
         {
           "directory": true,
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/core/tests/",
+          "runKind": "checks",
+          "via": "tsc packages/core/tsconfig.typecheck.json"
+        },
+        {
+          "directory": true,
           "job": "node-test",
           "matched": true,
           "path": "packages/core/tests/",
@@ -10889,6 +11295,14 @@
           "path": "packages/mcp-server/src/",
           "runKind": "executes",
           "via": "tsc packages/mcp-server/tsconfig.json"
+        },
+        {
+          "directory": true,
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/mcp-server/tests/",
+          "runKind": "checks",
+          "via": "tsc packages/mcp-server/tsconfig.typecheck.json"
         },
         {
           "job": "node-test",
@@ -10957,6 +11371,13 @@
           "job": "node-test",
           "matched": true,
           "path": "packages/mcp-server/tests/http-and-lifecycle.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/mcp-server/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/mcp-server/tests/http-backend-security.test.ts",
           "runKind": "executes",
           "via": "vitest packages/mcp-server/vitest.config.ts"
         },
@@ -11051,7 +11472,7 @@
           "runKind": "checks"
         }
       ],
-      "runsCount": 26,
+      "runsCount": 28,
       "secrets": [
         "CODECOV_TOKEN"
       ],
@@ -11081,7 +11502,7 @@
         {
           "config": "packages/mcp-server/vitest.config.ts",
           "dir": "packages/mcp-server",
-          "files": 17,
+          "files": 18,
           "job": "node-test",
           "runner": "vitest",
           "step": "Test MCP server",
@@ -11105,7 +11526,7 @@
           "config": "packages/mcp-server/vitest.config.ts",
           "coverage": true,
           "dir": "packages/mcp-server",
-          "files": 17,
+          "files": 18,
           "job": "node-test",
           "runner": "vitest",
           "step": "Coverage (mcp-server)",
@@ -11116,14 +11537,14 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 65,
+          "files": 68,
           "job": "python-test",
           "runner": "pytest",
           "step": "Run offline Python test & fuzz suite"
         },
         {
           "config": "pyproject.toml",
-          "files": 65,
+          "files": 68,
           "job": "python-soak",
           "runner": "pytest",
           "step": "Run Python soak suite"
@@ -11142,16 +11563,25 @@
           ],
           "event": "push",
           "paths": [
+            ".dockerignore",
             ".github/workflows/**",
+            "Dockerfile",
+            "Dockerfile.mcp",
             "atlas/**",
+            "fly.toml",
             "fuzz/**",
+            "package.json",
             "packages/**",
             "pnpm-lock.yaml",
+            "pnpm-workspace.yaml",
             "pyproject.toml",
+            "scripts/**",
             "site/astro.config.mjs",
             "site/package-lock.json",
             "site/package.json",
             "tests/**",
+            "tools/**",
+            "tsconfig.base.json",
             "uv.lock",
             "voice_soundboard/**"
           ]
@@ -12038,10 +12468,22 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "1450727def4b4129f1862a37245199e55ab3bff4",
-    "tracked": 431
+    "commit": "50517b1be05f1a7f241fede1677dc0b1d3f628c1",
+    "tracked": 437
   },
   "landings": [
+    {
+      "readers": [
+        {
+          "by": "tests/test_mcp_security_and_contracts.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": ".dockerignore",
+      "writers": []
+    },
     {
       "readers": [
         {
@@ -12057,9 +12499,27 @@
     {
       "readers": [
         {
+          "by": "tests/test_mcp_security_and_contracts.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "Dockerfile",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "fly.toml",
           "call": "configuration",
           "confidence": "config"
+        },
+        {
+          "by": "tests/test_mcp_security_and_contracts.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
         }
       ],
       "target": "Dockerfile.mcp",
@@ -12215,12 +12675,46 @@
     {
       "readers": [
         {
+          "by": "tests/test_mcp_security_and_contracts.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "fly.toml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_mcp_security_and_contracts.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "scripts/check-doc-drift.mjs",
           "call": "literal",
           "confidence": "ast"
         }
       ],
       "target": "packages/core/README.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "packages/core/tsconfig.typecheck.json",
       "writers": []
     },
     {
@@ -12271,6 +12765,40 @@
         }
       ],
       "target": "packages/mcp-server/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "packages/mcp-server/tsconfig.typecheck.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_mcp_security_and_contracts.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "pnpm-workspace.yaml",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_mcp_security_and_contracts.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "pyproject.toml",
       "writers": []
     },
     {
@@ -12338,6 +12866,18 @@
         }
       ],
       "target": "tests/registrum/test_accessibility.py",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "tests/test_mcp_security_and_contracts.py",
+          "call": "literal",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "tsconfig.base.json",
       "writers": []
     }
   ],
@@ -12591,7 +13131,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 104,
+  "testFiles": 108,
   "unassigned": [],
   "unseen": [
     {

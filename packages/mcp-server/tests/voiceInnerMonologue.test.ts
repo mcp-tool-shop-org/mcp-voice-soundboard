@@ -14,8 +14,10 @@ describe("handleInnerMonologue", () => {
     expect(spy).toHaveBeenCalledTimes(1);
     expect(spy).toHaveBeenCalledWith("Checking build logs.", "general");
     expect(result.accepted).toBe(true);
-    expect(result.entry?.category).toBe("general");
-    expect(result.entry?.text).toBe("Checking build logs.");
+    if (result.accepted) {
+      expect(result.entry.category).toBe("general");
+      expect(result.entry.text).toBe("Checking build logs.");
+    }
   });
 
   it("forwards explicit categories ('thinking', 'observation', 'debug') to AmbientEmitter", () => {
@@ -26,7 +28,9 @@ describe("handleInnerMonologue", () => {
     for (const category of categories) {
       const result = handleInnerMonologue({ text: `Note for ${category}`, category }, emitter);
       expect(result.accepted).toBe(true);
-      expect(result.entry?.category).toBe(category);
+      if (result.accepted) {
+        expect(result.entry.category).toBe(category);
+      }
     }
 
     expect(spy).toHaveBeenCalledTimes(3);
@@ -40,7 +44,9 @@ describe("handleInnerMonologue", () => {
     const result = handleInnerMonologue({ text: "Should be ignored" }, emitter);
 
     expect(result.accepted).toBe(false);
-    expect(result.reason).toBeDefined();
+    if (!result.accepted) {
+      expect(result.reason).toBeDefined();
+    }
   });
 
   it("redacts sensitive values via AmbientEmitter", () => {
@@ -52,8 +58,10 @@ describe("handleInnerMonologue", () => {
     );
 
     expect(result.accepted).toBe(true);
-    expect(result.entry?.redacted).toBe(true);
-    expect(result.entry?.text).not.toContain(secret);
-    expect(result.entry?.text).toContain("[REDACTED]");
+    if (result.accepted) {
+      expect(result.entry.redacted).toBe(true);
+      expect(result.entry.text).not.toContain(secret);
+      expect(result.entry.text).toContain("[REDACTED]");
+    }
   });
 });
