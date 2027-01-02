@@ -1,33 +1,40 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2027-01-02 from commit 8031b59 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 3a6f008 by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly Python (224 files), TypeScript (113), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
+15 parts, mostly Python (224 files), TypeScript (140), JavaScript (4), CSS (3) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2027-01-02 (6a2aca7)
+## What changed since 2027-01-02 (8031b59)
 
-- mcp-server no longer imports core.
-- scripts no longer imports core.
-- 2 files added, 2 removed and 2 changed content, across 2 parts.
+- mcp-server now imports core.
+- scripts now imports core.
+- CI now also runs packages/vscode-voice-soundboard/esbuild.mjs, packages/vscode-voice-soundboard/src/test/audio/, packages/vscode-voice-soundboard/src/test/commands.test.ts and 10 more.
+- CI now also checks packages/vscode-voice-soundboard/src/audio/, packages/vscode-voice-soundboard/src/commands.ts, packages/vscode-voice-soundboard/src/config.ts and 7 more.
+- packages/vscode-voice-soundboard/.vscodeignore is now read by packages/vscode-voice-soundboard/src/test/extension.test.ts.
+- packages/vscode-voice-soundboard/CHANGELOG.md is now read by packages/vscode-voice-soundboard/src/test/version.test.ts and packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts.
+- packages/vscode-voice-soundboard/media/webview/main.js is now read by packages/vscode-voice-soundboard/src/test/extension.test.ts and packages/vscode-voice-soundboard/src/test/views/SidebarProvider.test.ts.
+- And 2 more new writers and readers of places.
+- vscode-voice-soundboard is a new part, drawn from `packages/vscode-voice-soundboard/**`.
+- 39 files added and 3 changed content, across 4 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 21 paths; or by hand. Runs scripts/check-doc-drift.mjs, packages/core/tests/, packages/mcp-server/tests/abuse.test.ts and 85 more; builds packages/core/src/ and packages/mcp-server/src/; checks voice_soundboard/, fuzz/, packages/mcp-server/backend-python/ and 21 more.
+1. **CI.** On a pull request to main; on a push to main touching 21 paths; or by hand. Runs packages/vscode-voice-soundboard/esbuild.mjs, scripts/check-doc-drift.mjs, packages/core/tests/ and 99 more; builds packages/core/src/ and packages/mcp-server/src/; checks voice_soundboard/, fuzz/, packages/mcp-server/backend-python/ and 33 more.
 2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 153 more into an image.
 3. **Publish to npm.** When a release is published; or by hand. Builds packages/core/src/ and packages/mcp-server/src/.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
 5. **Release to PyPI.** When a release is published; or by hand. Checks voice_soundboard/.
 6. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`37 7 * * 0`), Sunday at 07:37 UTC; or by hand. Runs no file this map can see.
-7. **@mcptoolshop/voice-soundboard-core** (the package people import). Loads packages/core/src/index.ts.
-8. **@mcptoolshop/voice-soundboard-mcp** (the package people import). Loads packages/mcp-server/src/index.ts.
-9. **voice-soundboard** (a command people run). Runs voice_soundboard/adapters/cli.py.
-10. **voice-soundboard-mcp** (a command people run). Runs packages/mcp-server/src/cli.ts.
+7. **@mcptoolshop/voice-soundboard-mcp** (the package people import). Loads packages/mcp-server/src/index.ts.
+8. **voice-soundboard-mcp** (a command people run). Runs packages/mcp-server/src/cli.ts.
+9. **@mcptoolshop/voice-soundboard-core** (the package people import). Loads packages/core/src/index.ts.
+10. **voice-soundboard** (a command people run). Runs voice_soundboard/adapters/cli.py.
 
 ## What happens through CI
 
-1. The workflow runs packages/core/tests/ in core, 18 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and tests/ in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks fuzz/ in fuzz, packages/mcp-server/backend-python/ and packages/mcp-server/tests/ in mcp-server, tools/ in tools, and voice_soundboard/ in voice_soundboard.
+1. The workflow runs packages/core/tests/ in core, 18 files in mcp-server, scripts/check-doc-drift.mjs in scripts, tests/ in tests, and 14 files in vscode-voice-soundboard; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks fuzz/ in fuzz, packages/mcp-server/backend-python/ and packages/mcp-server/tests/ in mcp-server, tools/ in tools, voice_soundboard/ in voice_soundboard, and 12 files in vscode-voice-soundboard.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -46,19 +53,19 @@ CI writes nothing this map can see.
 
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
-**@mcptoolshop/voice-soundboard-core** (the package people import) loads packages/core/src/index.ts.
+**@mcptoolshop/voice-soundboard-mcp** (the package people import) loads packages/mcp-server/src/index.ts and reaches core.
 
-**@mcptoolshop/voice-soundboard-mcp** (the package people import) loads packages/mcp-server/src/index.ts.
+**voice-soundboard-mcp** (a command people run) runs packages/mcp-server/src/cli.ts and reaches core.
+
+**@mcptoolshop/voice-soundboard-core** (the package people import) loads packages/core/src/index.ts.
 
 **voice-soundboard** (a command people run) runs voice_soundboard/adapters/cli.py.
 
-**voice-soundboard-mcp** (a command people run) runs packages/mcp-server/src/cli.ts.
-
 ## What breaks what
 
+- **core** is imported by 2 parts (mcp-server, scripts) and sits on the path of 5 doors.
 - **voice_soundboard** is imported by 1 part (fuzz), and by 1 more only from tests; it sits on the path of 4 doors.
 - **mcp-server** is imported only from tests, by 1 part (tests), and sits on the path of 4 doors.
-- **core** is imported by no other part and sits on the path of 3 doors.
 
 ## What tends to change together
 
@@ -84,7 +91,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root, scripts/, site/ and skills/. The data in .claude-plugin/ and assets/ is written by no code this map names; 12 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root, scripts/, site/ and skills/. The data in .claude-plugin/ and assets/ is written by no code this map names; 13 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -95,11 +102,11 @@ Read those in order to follow one pull request end to end.
 ## What this map cannot see
 
 - 5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.
-- 40 imports could not be resolved: `packages/mcp-server/src/backend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; `packages/mcp-server/src/backends/httpBackend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; `packages/mcp-server/src/backends/pythonBackend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; and 37 more.
-- 12 writes and 8 reads use paths built at run time and are not named here.
+- 16 imports could not be resolved: `tests/test_subpackage_imports.py` imports a path built at run time; `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 12 more.
+- 13 writes and 8 reads use paths built at run time and are not named here.
 - 21 writes and 93 reads go to a path their caller passes, not to this repository.
 - 1 write goes to a temporary directory, not to this repository.
-- 1 command is built at run time and not followed.
+- 5 commands are built at run time and not followed.
 - There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

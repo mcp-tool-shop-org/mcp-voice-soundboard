@@ -88,6 +88,9 @@ jobs:
         if: matrix.node-version != '22'
         run: pnpm --filter @mcptoolshop/voice-soundboard-mcp test
 
+      - name: Test VS Code extension
+        run: pnpm --filter vscode-voice-soundboard test
+
       - name: Coverage (core)
         if: matrix.node-version == '22'
         run: pnpm --filter @mcptoolshop/voice-soundboard-core test --coverage

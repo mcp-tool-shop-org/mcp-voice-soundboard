@@ -11,6 +11,17 @@
   ],
   "breaks": [
     {
+      "doors": 5,
+      "importedBy": [
+        "mcp-server",
+        "scripts"
+      ],
+      "importedByTests": [],
+      "kind": "part",
+      "name": "core",
+      "partLabel": "core"
+    },
+    {
       "doors": 4,
       "importedBy": [
         "fuzz"
@@ -31,52 +42,119 @@
       "kind": "part",
       "name": "mcp-server",
       "partLabel": "mcp-server"
-    },
-    {
-      "doors": 3,
-      "importedBy": [],
-      "importedByTests": [],
-      "kind": "part",
-      "name": "core",
-      "partLabel": "core"
     }
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 39,
       "assigned": 0,
-      "changed": 2,
+      "changed": 3,
       "moved": 0,
-      "parts": 2,
-      "removed": 2,
+      "parts": 4,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-removed",
-        "sentence": "mcp-server no longer imports core.",
+        "kind": "import-added",
+        "sentence": "mcp-server now imports core.",
         "subjects": [
           "mcp-server",
           "core"
         ]
       },
       {
-        "kind": "import-removed",
-        "sentence": "scripts no longer imports core.",
+        "kind": "import-added",
+        "sentence": "scripts now imports core.",
         "subjects": [
           "scripts",
           "core"
         ]
       },
       {
+        "kind": "door",
+        "sentence": "CI now also runs packages/vscode-voice-soundboard/esbuild.mjs, packages/vscode-voice-soundboard/src/test/audio/, packages/vscode-voice-soundboard/src/test/commands.test.ts and 10 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/vscode-voice-soundboard/esbuild.mjs",
+          "packages/vscode-voice-soundboard/src/test/audio/",
+          "packages/vscode-voice-soundboard/src/test/commands.test.ts",
+          "packages/vscode-voice-soundboard/src/test/config.test.ts",
+          "packages/vscode-voice-soundboard/src/test/dialogue.test.ts",
+          "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+          "packages/vscode-voice-soundboard/src/test/mcp/",
+          "packages/vscode-voice-soundboard/src/test/secrets.test.ts",
+          "packages/vscode-voice-soundboard/src/test/setup.test.ts",
+          "packages/vscode-voice-soundboard/src/test/textSanitizer.test.ts",
+          "packages/vscode-voice-soundboard/src/test/version.test.ts",
+          "packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts",
+          "packages/vscode-voice-soundboard/src/test/views/"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also checks packages/vscode-voice-soundboard/src/audio/, packages/vscode-voice-soundboard/src/commands.ts, packages/vscode-voice-soundboard/src/config.ts and 7 more.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "packages/vscode-voice-soundboard/src/audio/",
+          "packages/vscode-voice-soundboard/src/commands.ts",
+          "packages/vscode-voice-soundboard/src/config.ts",
+          "packages/vscode-voice-soundboard/src/dialogue.ts",
+          "packages/vscode-voice-soundboard/src/extension.ts",
+          "packages/vscode-voice-soundboard/src/mcp/",
+          "packages/vscode-voice-soundboard/src/secrets.ts",
+          "packages/vscode-voice-soundboard/src/setup.ts",
+          "packages/vscode-voice-soundboard/src/textSanitizer.ts",
+          "packages/vscode-voice-soundboard/src/views/"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/vscode-voice-soundboard/.vscodeignore is now read by packages/vscode-voice-soundboard/src/test/extension.test.ts.",
+        "subjects": [
+          "packages/vscode-voice-soundboard/.vscodeignore",
+          "packages/vscode-voice-soundboard/src/test/extension.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/vscode-voice-soundboard/CHANGELOG.md is now read by packages/vscode-voice-soundboard/src/test/version.test.ts and packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts.",
+        "subjects": [
+          "packages/vscode-voice-soundboard/CHANGELOG.md",
+          "packages/vscode-voice-soundboard/src/test/version.test.ts",
+          "packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "packages/vscode-voice-soundboard/media/webview/main.js is now read by packages/vscode-voice-soundboard/src/test/extension.test.ts and packages/vscode-voice-soundboard/src/test/views/SidebarProvider.test.ts.",
+        "subjects": [
+          "packages/vscode-voice-soundboard/media/webview/main.js",
+          "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+          "packages/vscode-voice-soundboard/src/test/views/SidebarProvider.test.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "And 2 more new writers and readers of places.",
+        "subjects": []
+      },
+      {
+        "kind": "part",
+        "sentence": "vscode-voice-soundboard is a new part, drawn from `packages/vscode-voice-soundboard/**`.",
+        "subjects": [
+          "vscode-voice-soundboard"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "2 files added, 2 removed and 2 changed content, across 2 parts.",
+        "sentence": "39 files added and 3 changed content, across 4 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "6a2aca7ec81d29cb6a9ccea056add3e4d9200443",
-      "generatedAt": "2027-01-02T14:36:47.623Z"
+      "commit": "8031b5926e450669f5e2a14945a35170eba0c0d6",
+      "generatedAt": "2027-01-02T14:45:09.943Z"
     },
     "unchanged": false
   },
@@ -85,9 +163,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "8031b5926e450669f5e2a14945a35170eba0c0d6",
+  "commit": "3a6f0089790b7810ecfb8595abe9844f2ba68811",
   "defaultBranch": "main",
-  "derived": "14 parts, mostly Python (224 files), TypeScript (113), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
+  "derived": "15 parts, mostly Python (224 files), TypeScript (140), JavaScript (4), CSS (3) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
     {
       "builds": [
@@ -99,10 +177,20 @@
         "fuzz/",
         "packages/mcp-server/backend-python/",
         "packages/mcp-server/tests/",
+        "packages/vscode-voice-soundboard/src/audio/",
+        "packages/vscode-voice-soundboard/src/commands.ts",
+        "packages/vscode-voice-soundboard/src/config.ts",
+        "packages/vscode-voice-soundboard/src/dialogue.ts",
+        "packages/vscode-voice-soundboard/src/extension.ts",
+        "packages/vscode-voice-soundboard/src/mcp/",
+        "packages/vscode-voice-soundboard/src/secrets.ts",
+        "packages/vscode-voice-soundboard/src/setup.ts",
+        "packages/vscode-voice-soundboard/src/textSanitizer.ts",
+        "packages/vscode-voice-soundboard/src/views/",
         "tools/"
       ],
-      "checksCount": 5,
-      "checksMore": 21,
+      "checksCount": 15,
+      "checksMore": 33,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
       "landings": [],
@@ -143,9 +231,15 @@
           "boundary": "voice_soundboard",
           "depth": 0,
           "files": 152
+        },
+        {
+          "boundary": "vscode-voice-soundboard",
+          "depth": 0,
+          "files": 26
         }
       ],
       "runs": [
+        "packages/vscode-voice-soundboard/esbuild.mjs",
         "scripts/check-doc-drift.mjs",
         "packages/core/tests/",
         "packages/mcp-server/tests/abuse.test.ts",
@@ -166,10 +260,22 @@
         "packages/mcp-server/tests/retention.test.ts",
         "packages/mcp-server/tests/validation.test.ts",
         "packages/mcp-server/tests/voiceInnerMonologue.test.ts",
+        "packages/vscode-voice-soundboard/src/test/audio/",
+        "packages/vscode-voice-soundboard/src/test/commands.test.ts",
+        "packages/vscode-voice-soundboard/src/test/config.test.ts",
+        "packages/vscode-voice-soundboard/src/test/dialogue.test.ts",
+        "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+        "packages/vscode-voice-soundboard/src/test/mcp/",
+        "packages/vscode-voice-soundboard/src/test/secrets.test.ts",
+        "packages/vscode-voice-soundboard/src/test/setup.test.ts",
+        "packages/vscode-voice-soundboard/src/test/textSanitizer.test.ts",
+        "packages/vscode-voice-soundboard/src/test/version.test.ts",
+        "packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts",
+        "packages/vscode-voice-soundboard/src/test/views/",
         "tests/"
       ],
-      "runsCount": 21,
-      "runsMore": 85,
+      "runsCount": 34,
+      "runsMore": 99,
       "sends": [
         "uploads coverage to Codecov"
       ],
@@ -348,6 +454,68 @@
       "checks": [],
       "checksCount": 0,
       "checksMore": 0,
+      "file": "packages/mcp-server/package.json",
+      "id": "packages/mcp-server/package.json#@mcptoolshop/voice-soundboard-mcp",
+      "kind": "package",
+      "landings": [],
+      "name": "@mcptoolshop/voice-soundboard-mcp",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mcp-server",
+          "depth": 0,
+          "files": 18
+        },
+        {
+          "boundary": "core",
+          "depth": 2,
+          "files": 50
+        }
+      ],
+      "runs": [
+        "packages/mcp-server/src/index.ts"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "packages/mcp-server/package.json",
+      "id": "packages/mcp-server/package.json#voice-soundboard-mcp",
+      "kind": "command",
+      "landings": [],
+      "name": "voice-soundboard-mcp",
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "mcp-server",
+          "depth": 0,
+          "files": 18
+        },
+        {
+          "boundary": "core",
+          "depth": 1,
+          "files": 50
+        }
+      ],
+      "runs": [
+        "packages/mcp-server/src/cli.ts"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": []
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
       "file": "packages/core/package.json",
       "id": "packages/core/package.json#@mcptoolshop/voice-soundboard-core",
       "kind": "package",
@@ -363,32 +531,6 @@
       ],
       "runs": [
         "packages/core/src/index.ts"
-      ],
-      "runsCount": 1,
-      "runsMore": 0,
-      "sends": [],
-      "stages": [],
-      "triggers": []
-    },
-    {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
-      "file": "packages/mcp-server/package.json",
-      "id": "packages/mcp-server/package.json#@mcptoolshop/voice-soundboard-mcp",
-      "kind": "package",
-      "landings": [],
-      "name": "@mcptoolshop/voice-soundboard-mcp",
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "mcp-server",
-          "depth": 0,
-          "files": 18
-        }
-      ],
-      "runs": [
-        "packages/mcp-server/src/index.ts"
       ],
       "runsCount": 1,
       "runsMore": 0,
@@ -421,48 +563,28 @@
       "sends": [],
       "stages": [],
       "triggers": []
-    },
-    {
-      "checks": [],
-      "checksCount": 0,
-      "checksMore": 0,
-      "file": "packages/mcp-server/package.json",
-      "id": "packages/mcp-server/package.json#voice-soundboard-mcp",
-      "kind": "command",
-      "landings": [],
-      "name": "voice-soundboard-mcp",
-      "pushes": false,
-      "reach": [
-        {
-          "boundary": "mcp-server",
-          "depth": 0,
-          "files": 18
-        }
-      ],
-      "runs": [
-        "packages/mcp-server/src/cli.ts"
-      ],
-      "runsCount": 1,
-      "runsMore": 0,
-      "sends": [],
-      "stages": [],
-      "triggers": []
     }
   ],
   "duplicates": [],
   "duplicatesLead": null,
   "duplicatesNote": [],
-  "edges": [],
+  "edges": [
+    {
+      "from": "mcp-server",
+      "fromTests": false,
+      "to": "core"
+    }
+  ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T14:45:09.943Z",
+  "generatedAt": "2027-01-02T18:21:53.963Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
-    "40 imports could not be resolved: `packages/mcp-server/src/backend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; `packages/mcp-server/src/backends/httpBackend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; `packages/mcp-server/src/backends/pythonBackend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; and 37 more.",
-    "12 writes and 8 reads use paths built at run time and are not named here.",
+    "16 imports could not be resolved: `tests/test_subpackage_imports.py` imports a path built at run time; `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 12 more.",
+    "13 writes and 8 reads use paths built at run time and are not named here.",
     "21 writes and 93 reads go to a path their caller passes, not to this repository.",
     "1 write goes to a temporary directory, not to this repository.",
-    "1 command is built at run time and not followed.",
+    "5 commands are built at run time and not followed.",
     "There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
@@ -481,9 +603,10 @@
     "skills": "skills",
     "tests": "tests",
     "tools": "tools",
-    "voice_soundboard": "voice_soundboard"
+    "voice_soundboard": "voice_soundboard",
+    "vscode-voice-soundboard": "vscode-voice-soundboard"
   },
-  "parts": 14,
+  "parts": 15,
   "readers": [],
   "repo": "mcp-tool-shop-org/mcp-voice-soundboard",
   "sequences": [],
@@ -498,15 +621,16 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 110,
+  "testFiles": 124,
   "testedBy": {
-    "core": 21,
+    "core": 34,
     "mcp-server": 15,
     "tools": 0,
-    "voice_soundboard": 61
+    "voice_soundboard": 61,
+    "vscode-voice-soundboard": 12
   },
-  "testedCodeParts": 4,
-  "unnamedWrites": 12,
+  "testedCodeParts": 5,
+  "unnamedWrites": 13,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],

@@ -58,7 +58,10 @@
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
-        "importsOnly": []
+        "importsOnly": [
+          "mcp-server",
+          "scripts"
+        ]
       },
       "cohesion": null,
       "cohesionDropped": false,
@@ -232,6 +235,22 @@
       "name": "voice_soundboard",
       "qualifyingSourceCommits": 13,
       "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "vscode-voice-soundboard",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
     }
   ],
   "churn": {
@@ -363,8 +382,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 17,
-        "lines": 491,
+        "commits": 16,
+        "lines": 493,
         "path": "atlas/README.md"
       },
       {
@@ -373,18 +392,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 17,
-        "lines": 2093,
+        "commits": 16,
+        "lines": 2074,
         "path": "atlas/page.json"
       },
       {
-        "commits": 17,
-        "lines": 3852,
+        "commits": 16,
+        "lines": 3775,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 17,
-        "lines": 26833,
+        "commits": 16,
+        "lines": 27091,
         "path": "atlas/structure.json"
       },
       {
@@ -614,6 +633,11 @@
       },
       {
         "commits": 1,
+        "lines": 8,
+        "path": "packages/core/tests/tsconfig.json"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "packages/core/tests/validate.test.ts"
       },
@@ -621,11 +645,6 @@
         "commits": 1,
         "lines": 6,
         "path": "packages/core/tests/voices.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": "packages/core/tsconfig.typecheck.json"
       },
       {
         "commits": 1,
@@ -778,14 +797,14 @@
         "path": "packages/mcp-server/tests/redact.test.ts"
       },
       {
+        "commits": 1,
+        "lines": 8,
+        "path": "packages/mcp-server/tests/tsconfig.json"
+      },
+      {
         "commits": 2,
         "lines": 81,
         "path": "packages/mcp-server/tests/voiceInnerMonologue.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": "packages/mcp-server/tsconfig.typecheck.json"
       },
       {
         "commits": 1,
@@ -1683,9 +1702,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T14:45:09.943Z",
+  "generatedAt": "2027-01-02T18:21:53.963Z",
   "generatedFrom": {
-    "commit": "8031b5926e450669f5e2a14945a35170eba0c0d6"
+    "commit": "3a6f0089790b7810ecfb8595abe9844f2ba68811"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1720,43 +1739,43 @@
     {
       "a": "atlas/README.md",
       "b": "atlas/page.json",
-      "either": 15,
-      "shared": 15,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/statistics.json",
-      "either": 15,
-      "shared": 15,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/README.md",
       "b": "atlas/structure.json",
-      "either": 15,
-      "shared": 15,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/statistics.json",
-      "either": 15,
-      "shared": 15,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/page.json",
       "b": "atlas/structure.json",
-      "either": 15,
-      "shared": 15,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
       "a": "atlas/statistics.json",
       "b": "atlas/structure.json",
-      "either": 15,
-      "shared": 15,
+      "either": 14,
+      "shared": 14,
       "strength": 1
     },
     {
@@ -1784,16 +1803,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T09:37:00-05:00",
-    "inScopeFiles": 442,
+    "headDate": "2027-01-02T09:50:50-05:00",
+    "inScopeFiles": 481,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 45,
+    "qualifyingCommits": 44,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T14:37:00.000Z",
+    "since": "2026-07-06T14:50:50.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
