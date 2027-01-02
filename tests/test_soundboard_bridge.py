@@ -30,6 +30,27 @@ BRIDGE_MAIN = (
 )
 
 
+@pytest.mark.parametrize("flag", ["-h", "--help", "--unknown"])
+def test_cli_exits_before_bridge_setup(flag, monkeypatch, capsys):
+    bridge = _load_bridge_module()
+    monkeypatch.setattr(sys, "argv", ["soundboard_bridge", flag])
+    monkeypatch.setattr(bridge, "ensure_deps", lambda: pytest.fail("unexpected dependency setup"))
+    monkeypatch.setattr(bridge, "download_model", lambda: pytest.fail("unexpected model setup"))
+    with pytest.raises(SystemExit) as exit_info:
+        bridge.main()
+
+    captured = capsys.readouterr()
+    if flag == "--unknown":
+        assert exit_info.value.code == 2
+        assert captured.out == ""
+        assert "--unknown" in captured.err
+    else:
+        assert exit_info.value.code == 0
+        assert "soundboard_bridge" in captured.out
+        assert "stdin" in captured.out and "stdout" in captured.out
+        assert captured.err == ""
+
+
 def _load_bridge_module():
     spec = importlib.util.spec_from_file_location("soundboard_bridge_main", BRIDGE_MAIN)
     assert spec is not None and spec.loader is not None
@@ -152,6 +173,7 @@ def _run_bridge_session(monkeypatch, tmp_path: Path, lines: list[str]):
     monkeypatch.setattr(sys, "stdin", fake_stdin)
     monkeypatch.setattr(sys, "stdout", fake_stdout)
     monkeypatch.setattr(sys, "stderr", fake_stderr)
+    monkeypatch.setattr(sys, "argv", ["soundboard_bridge"])
 
     bridge.main()
 

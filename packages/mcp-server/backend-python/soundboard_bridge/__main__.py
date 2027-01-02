@@ -17,6 +17,7 @@ Protocol:
   OUT: {"id": "...", "ok": true}
 """
 
+import argparse
 import json
 import sys
 import io
@@ -130,6 +131,13 @@ def pcm_to_wav(samples, sample_rate: int) -> bytes:
 
 
 def main():
+    parser = argparse.ArgumentParser(
+        prog="soundboard_bridge",
+        description="Read newline-delimited JSON requests from stdin and write responses to stdout.",
+        epilog="Running without arguments starts the bridge and may install dependencies and download model files.",
+        allow_abbrev=False,
+    )
+    parser.parse_args()
     ensure_deps()
 
     from kokoro_onnx import Kokoro

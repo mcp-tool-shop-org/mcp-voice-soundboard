@@ -1,18 +1,18 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2026-12-29 from commit 926118b by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 1450727 by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly Python (220 files), TypeScript (112), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
+14 parts, mostly Python (221 files), TypeScript (112), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2026-12-29 (d72d39c)
+## What changed since 2026-12-29 (926118b)
 
-Nothing structural changed since 2026-12-29; 13 files changed content.
+Nothing structural changed since 2026-12-29; 1 file added and 130 changed content.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, packages/core/tests/, packages/mcp-server/tests/abuse.test.ts and 80 more; builds packages/core/src/ and packages/mcp-server/src/; checks fuzz/, packages/mcp-server/backend-python/, tools/ and 152 more.
+1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs scripts/check-doc-drift.mjs, packages/core/tests/, packages/mcp-server/tests/abuse.test.ts and 81 more; builds packages/core/src/ and packages/mcp-server/src/; checks voice_soundboard/, fuzz/, packages/mcp-server/backend-python/ and 1 more.
 2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 153 more into an image.
 3. **Publish to npm.** When a release is published; or by hand. Builds packages/core/src/ and packages/mcp-server/src/.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.

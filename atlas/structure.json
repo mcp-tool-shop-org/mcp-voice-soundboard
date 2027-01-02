@@ -40,7 +40,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "53dace0798c9701d1cfc296a523b357c387b9ace5a739f7bd3dc768f9a100f22",
+          "hash": "e504cdda27fcc67a289aaba79c73cc867993e008ef0a32e2401b85a429aecc84",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -2097,45 +2097,45 @@
             {
               "in": "ensure_deps",
               "kind": "except",
-              "line": 37
+              "line": 38
             },
             {
               "in": "ensure_deps",
               "kind": "raise",
-              "line": 39
+              "line": 40
             },
             {
               "in": "download_file",
               "kind": "except",
-              "line": 65
+              "line": 66
             },
             {
               "in": "download_model",
               "kind": "raise",
-              "line": 85
+              "line": 86
             },
             {
               "in": "download_model",
               "kind": "raise",
-              "line": 90
+              "line": 91
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 150
+              "line": 158
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 214
+              "line": 222
             },
             {
               "in": "main",
               "kind": "except",
-              "line": 228
+              "line": 236
             }
           ],
-          "hash": "9c7b58b289203684262cae62cb3f6e6dd1f7948753cc7e5124ba96483e888870",
+          "hash": "3943d6579230ba63050128bf101e0ce26e75e6c1c5e0548088533b201e73e4e8",
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
@@ -5097,7 +5097,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "ac0adec992a33c39f2ebf4cb343c4285678950a7a3435e3fb1e30ecf0d771667",
+          "hash": "6f12a0393c79b43d4084b6b7b307b27787572a010f0479ffdd45d8048f3376f4",
           "path": "SECURITY.md"
         },
         {
@@ -5133,7 +5133,7 @@
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "8ce2db9f94f3b0adf56bde2cfe0cb132cd91ce7c12fb59c226dc37988f96e9b9",
+          "hash": "56dc05fe69a9b6752007ce71ab435b3f53c1e9279228cd62f78d9a2cb2b646ab",
           "path": "pyproject.toml"
         },
         {
@@ -5141,7 +5141,7 @@
           "path": "tsconfig.base.json"
         },
         {
-          "hash": "bd3429c48becae67557bfef81f0612b2fe38225705c51d004943688d58f4c1df",
+          "hash": "779a0ce527070316a2cfca0a9acf901dba5616274ec0e08f0a816209fa98f2bd",
           "path": "uv.lock"
         }
       ],
@@ -5570,7 +5570,7 @@
             "stream",
             "user"
           ],
-          "hash": "687129840626f7676f4a1a8bb15e91b0e306cafce0bbb0de8195c0d602a7d992",
+          "hash": "edc18c2b582c92926dad15cb7351f9f75ff1929a231ba256da340abeaeb78668",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "voice_soundboard/runtime/registrar/transitions.py",
@@ -5587,25 +5587,20 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "96742625ab0d5f3ae0133a56a279c813eb336fbdd716a20f03977b0055249ecc",
+          "hash": "ffb621c06c46e258b852c5eb17c790c3ba6f66c4b773c2d45ce2c694ff5c1e82",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
-            "voice_soundboard/runtime/registrar/errors.py",
-            "voice_soundboard/runtime/registrar/states.py",
             "tests/registrum/conftest.py"
           ],
           "importsFiles": [
             "tests/registrum/conftest.py",
-            "voice_soundboard/runtime/registrar/__init__.py",
-            "voice_soundboard/runtime/registrar/errors.py",
-            "voice_soundboard/runtime/registrar/states.py"
+            "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_accessibility.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "43fcee7a9322d1a3a60a2bc629dc9ff2fae57e54cb1f0e92e5fd286abd559478",
+          "hash": "14396f22fe034fbdd47221130b5ce6e55f79b9c3063feaa7a6a6901f0c29fadc",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5615,11 +5610,10 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_attestation.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "52aad7eec02ac136f514c8f63fd33841f2cdeefbc5c173028436610c6bc0e909",
+          "hash": "52d06f73ce4ee14c144228aff6896b6b423c3071ec34a439252e365384bba468",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5629,11 +5623,10 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_latency.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "c156cd6b78a5c40394797ba1378321b62b7428cdd690f2ab23628789836482e2",
+          "hash": "2cd2fe4741736dbbabf3b70c0455aab7f4abcc4ea021bf6dabff88b3c5728256",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5643,11 +5636,10 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_lifecycle.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "65b44cc367629ce46cf32e0478e06c31897a802bc4fec65b7059169851ee5d8b",
+          "hash": "5d7181ad56c43ca3ad49f189ffbd4bc1909b15477ba9f013521d2de03a96c749",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5661,23 +5653,21 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "b1702066d46660a3fbc396b3caaac5ee5d0293abf17ce31459e02e5d74c92b2e",
+          "hash": "294f3e46986a8d3662eaff328513591289f368ccd86d4f8e9b70dc2a83bd6ce3",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
-            "voice_soundboard/runtime/registrar/errors.py",
             "tests/registrum/conftest.py"
           ],
           "importsFiles": [
             "tests/registrum/conftest.py",
-            "voice_soundboard/runtime/registrar/__init__.py",
-            "voice_soundboard/runtime/registrar/errors.py"
+            "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_mediation.py",
           "pytestStyle": true,
           "testFramework": "pytest"
         },
         {
-          "hash": "020216a24514d23f2ca7894cfdc8941d3598d99cd39f3f8d112dd7408aac3e63",
+          "hash": "95f606dc363e4e52fa08191c5c47a2894c747c4ee02b148e38a6119ddb373fc3",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5687,11 +5677,10 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_ownership.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "fa31c40e54285376588c8e7fc47e606fad82ac25ef2bde70618ffc4a96c23e8f",
+          "hash": "81425b2cf7ed37099a769ccec12e4a4ec9b48909adb445a9a9ee9123cfbb966f",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5705,7 +5694,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "cd684eafcd7d5cd3c70d8067bc22f81d479c01f933b1e8cf18f4e12c475cc7fc",
+          "hash": "67fb62c9057016bee5f1c2e40eee3a8d6fb81e72833af07dbfefb676bc3c53aa",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5719,7 +5708,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "21bbe4fba63ceea4cae1dce94ceedada436d93bcd5d1455e521066c1a9621fda",
+          "hash": "e43b7495e973d65c1bbac54b858a8800cb7c015cd60fe586d48c2290ae141307",
           "importsFiles": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "voice_soundboard/runtime/registrar/invariants.py"
@@ -5729,7 +5718,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "06dc01a5fc8acf2a2c42e5693c2225fa520dd38a70f2df9bf4502e5688e348b2",
+          "hash": "64747bb624088811ecccbcde77e41b00983984c2f30f7ac00b55351cd27016dd",
           "importOrder": [
             "voice_soundboard/runtime/registrar/__init__.py",
             "tests/registrum/conftest.py"
@@ -5739,15 +5728,14 @@
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
           "path": "tests/registrum/test_replay.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
           "exports": [
             "create_test_wav",
             "temp_assets"
           ],
-          "hash": "ee159f7d0c332f27495475e7a58faa9624298c4756a4c2c3f0dbfc20fe8a5801",
+          "hash": "31484788e0364ec5fa9370c69d9b93a8f2aeb34b9b82b8198aef143563dd9fba",
           "importsFiles": [
             "voice_soundboard/adapters/audio_events.py",
             "voice_soundboard/graph/__init__.py"
@@ -5774,6 +5762,21 @@
             "voice_soundboard/runtime/cache.py"
           ],
           "path": "tests/test_cache.py",
+          "pytestStyle": true,
+          "testFramework": "pytest"
+        },
+        {
+          "exports": [
+            "test_playback_diagnostics_use_stderr",
+            "test_version_flags_match_subcommand"
+          ],
+          "hash": "a958f275dd5baa16f679034ce75aae745a2d68a8dabc72212e1658b4348387a3",
+          "importsFiles": [
+            "voice_soundboard/__init__.py",
+            "voice_soundboard/adapters/__init__.py",
+            "voice_soundboard/adapters/cli.py"
+          ],
+          "path": "tests/test_cli.py",
           "pytestStyle": true,
           "testFramework": "pytest"
         },
@@ -5809,14 +5812,13 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "9b6440789bdf12cc591e9e119eb6b3ea1d91da6c4573d54605269abe71de1d1c",
+          "hash": "53fcb2050ba6975dac6a3afb774000215d1673266ff98b4b716aaaf2bdf7faca",
           "importsFiles": [
             "voice_soundboard/compiler/__init__.py",
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_compiler.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
           "hash": "25476256e55878b8090c8821af6f583bf29e2a84e7590017418eda93823c6f72",
@@ -5892,7 +5894,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "30f5cf72011fc31cf950a5a2cbf2e81e9ddf2610c7804b015b7bbf89d3b0abfe",
+          "hash": "08227859c23c9be00fc077b1a5894d79c043c3ac23bb32d2829005262d767db6",
           "importsFiles": [
             "voice_soundboard/formats/__init__.py",
             "voice_soundboard/formats/negotiation.py"
@@ -5927,35 +5929,32 @@
           "pytestStyle": true
         },
         {
-          "hash": "bd89542ae9f6d22be0096d799bdc7e747fb6db0a0560e2a13dbfa832b2651f19",
+          "hash": "9be142eb19ae791e79d038373138b273f8bb64c23b70c8b2f2dc233642ea7985",
           "importsFiles": [
             "voice_soundboard/runtime/timeline.py"
           ],
           "path": "tests/test_golden_timeline.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "d0c9779143744fdff7bff1f0e9f4306d54520503f6a512dcefe5bc0208b0e8ec",
+          "hash": "4198af9d9e1e1b90929508b573fb076bfcf960e57372314948b98d5498975f0c",
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_graph.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "cf8e8a2f425e4861ee2bf95cd3babee15a1223fde35c03339cdc20b5d920bde4",
+          "hash": "7a1d251571c9b45efd7af14394d249beba2695e6dd0fb59baa6a5810e60cde21",
           "importsFiles": [
             "voice_soundboard/compiler/__init__.py",
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_incremental.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "a21c680ca792645a7728fd246dedd3fef62d05ae159fba79e9a7601b296f8893",
+          "hash": "47d3f14ad833a933e50515f55146a699d14a41b054070a6fd36b60f7021c502f",
           "importOrder": [
             "voice_soundboard/__init__.py",
             "voice_soundboard/compiler/__init__.py",
@@ -5973,8 +5972,7 @@
             "voice_soundboard/graph/__init__.py"
           ],
           "path": "tests/test_integration.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
           "hash": "9067cb71737cae12c97f26f7afa70ddd9e003a6a2a075895980bafbc5abcdaa8",
@@ -6025,7 +6023,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "c83a22c2d94e003acb9d02ca9a8470c93a0f4808a0788b4d4f608664101a66dd",
+          "hash": "1af4ba6c8c3013548caac6d7bac814ef10fb3a63f8b0374b880c8bdca487d6c1",
           "importOrder": [
             "voice_soundboard/quality/__init__.py",
             "voice_soundboard/quality/metrics.py",
@@ -6070,7 +6068,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "43e3ec726cb735318388823f6ca08af278434eed667ee9561175ff0d5afa22b2",
+          "hash": "8826f1d3b7b80af59c1e6dc6d76eaf7007ad90990b20d7366c603962f0e2c68a",
           "importsFiles": [
             "voice_soundboard/security/__init__.py",
             "voice_soundboard/security/sandbox.py"
@@ -6093,13 +6091,14 @@
         {
           "exports": [
             "test_bridge_ndjson_protocol_contract",
+            "test_cli_exits_before_bridge_setup",
             "test_download_model_respects_disable_auto_download",
             "test_download_model_uses_existing_cache_files",
             "test_ensure_deps_respects_disable_auto_pip",
             "test_orphaned_bridge_copy_is_removed",
             "test_pcm_to_wav_produces_valid_clamped_wav"
           ],
-          "hash": "8511d1f148a1b0e64d08aab886edb857e51d61d47f00c20782d087df3ee3337b",
+          "hash": "8e608f0eec9e96d93a3c55013c393f9cfb2ce14db5a083b67e7bb5f7697a4255",
           "importsFiles": [
             "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
           ],
@@ -6150,13 +6149,12 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "e7eeaa79f0c9b6ea4b5cc9e9ca9163b6e3e654a1be6c146f199a6c08b9bcfdc8",
+          "hash": "994447bd1ead4fa5780703a65bcceaab9fc1cfa10a239d3490992456a3de4f01",
           "importsFiles": [
             "voice_soundboard/runtime/timeline.py"
           ],
           "path": "tests/test_timeline_properties.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
           "hash": "d43e730a5192224cf4b83b8dd2b7aa96640359cf98ba8d766874bd638d69a7b6",
@@ -6177,16 +6175,15 @@
           "exports": [
             "pytest_configure"
           ],
-          "hash": "8f766995ee39369944e940846a679f912f60641fe3b745ff65e174247567e5a9",
-          "path": "tests/v29_soak/conftest.py",
-          "testFramework": "pytest"
+          "hash": "754a5fb61bff00b336263ff8ee0b3a8c1249a6e007979bb7fd599535bae03215",
+          "path": "tests/v29_soak/conftest.py"
         },
         {
           "exports": [
             "fresh_registrar",
             "get_memory_usage"
           ],
-          "hash": "7e4e56af2640671f114c766aa7cdf281cc7dfeb29fddd218186e3a1b321bb5b3",
+          "hash": "aff343d8096a6a92eadf6e3c8d684c3f8bc7ab2ffda0d1b34280b715e62d2fba",
           "importsFiles": [
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
@@ -6209,7 +6206,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "5f3d87ced149764d5b9bd031db2945e14579f7b17584a54642d65ea39ad3e6c7",
+          "hash": "6ecdf460412cac5439a7ad917de6da700c0d8ab80c28744946d2b7b5565a306d",
           "importOrder": [
             "voice_soundboard/v3/audio_graph.py",
             "voice_soundboard/v3/validation.py",
@@ -6225,7 +6222,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "3249b73bb341241f1dbde33c4ac370051a910ae0ada1bf8b427f499f61f7f8ee",
+          "hash": "47cdff7b9c7beb210664ac146099f99c0c2e0589ada106c6f18fddc3bd9b1665",
           "importsFiles": [
             "voice_soundboard/v3/plugins.py"
           ],
@@ -6234,7 +6231,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "38055a5de276e4efb685e6d549835ff7ea66589759e0086d6b6a662bab8b73db",
+          "hash": "b45b0dbb1e5d877f90164724be7aa2a61e9a7b88d6c9372cbd927d4c62fab385",
           "importsFiles": [
             "voice_soundboard/v3/presets.py"
           ],
@@ -6248,16 +6245,10 @@
             "pytest_addoption",
             "pytest_configure"
           ],
-          "hash": "d3f18c92b58349fb2d5682304fff9553ced1cf8a4cd636f0c6a973dc565cd149",
-          "importOrder": [
-            "voice_soundboard/v3/audio_graph.py",
-            "voice_soundboard/v3/presets.py",
-            "voice_soundboard/v3/plugins.py"
-          ],
+          "hash": "122bc4ff559b8a5b15d42dba136249f9bcb726f3ee7476be83d7a6349f00cc49",
           "importsFiles": [
             "voice_soundboard/v3/audio_graph.py",
-            "voice_soundboard/v3/plugins.py",
-            "voice_soundboard/v3/presets.py"
+            "voice_soundboard/v3/plugins.py"
           ],
           "path": "tests/v31_hardening/test_soak.py",
           "pytestStyle": true,
@@ -6282,7 +6273,7 @@
           "path": "tests/v32_spatial/__init__.py"
         },
         {
-          "hash": "6e3d9b631f7f96bc3157a6ba4286f62f6b17abac4c0c930de506552becd2e356",
+          "hash": "bba5d8eb692bedad0cdf018860becb8c1c3e6722c1f4449f9c0bdf0b8cc2d168",
           "importsFiles": [
             "voice_soundboard/v3/spatial.py"
           ],
@@ -6291,16 +6282,15 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "3de5f5e8adef7a50db1b5ee64eef92421af4941f08dfd7e28f19f1f125e1a237",
+          "hash": "48ceb709e9c1e506c71f73f9ce39567974b2d71376c5387acff854bbf528deed",
           "importsFiles": [
             "voice_soundboard/v3/spatial.py"
           ],
           "path": "tests/v32_spatial/test_spatial_invariants.py",
-          "pytestStyle": true,
-          "testFramework": "pytest"
+          "pytestStyle": true
         },
         {
-          "hash": "b7116d6ae5a6df419fcc8d66e6bb7aa61f5b00895048e89172507c142a9b8c41",
+          "hash": "af0359e68d61858e4cbbe5063f1ef750fac34ec3eecfd20819bfec149d9058e3",
           "importsFiles": [
             "voice_soundboard/v3/spatial.py"
           ],
@@ -6312,7 +6302,7 @@
           "exports": [
             "benchmark"
           ],
-          "hash": "5b06c162f4f22a28e0de33630ad2ca1a4f48d169d1e5d2695701ba5af20de863",
+          "hash": "b79c5cac2fe9301f3dcbb5359732ca5da9d54c46b4bf9d8019a748e5455dbc77",
           "importsFiles": [
             "voice_soundboard/v3/spatial.py"
           ],
@@ -6321,7 +6311,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "0cccef1080e0a3ce82beee1e4a6e71b27652a9be317497f02f621eef83741f80",
+          "hash": "6215b70528da399b4c8d75c8a8d09f5a08d5b7017ba244f5386309136e4afae2",
           "importsFiles": [
             "voice_soundboard/v3/spatial.py"
           ],
@@ -6338,7 +6328,7 @@
           "exports": [
             "registrar"
           ],
-          "hash": "7d602771ba46eb634a94b8618ec4439544e5c5bfbe828c4836f27cdf3e34061d",
+          "hash": "c0139cc746b31bf14322b6d704405e49bb62260b48fbc23527d312f1457a83a5",
           "importsFiles": [
             "voice_soundboard/runtime/registrar/__init__.py"
           ],
@@ -6394,7 +6384,7 @@
               "line": 163
             }
           ],
-          "hash": "5b138017bb7b95c5a9a29aadb02e7f5b30e1f2c51427d714229378504fabf3e4",
+          "hash": "0015e84e23e3210b6b2055497d4ebdd6ec2c2b78e3251f17b2a92743b0dc63e2",
           "path": "tools/validate_audio_events.py"
         }
       ],
@@ -6433,7 +6423,7 @@
       "externals": 5,
       "files": [
         {
-          "hash": "9cfe154f710f80e5537ed9d331412b8994af9211948746993167fbe4908fae36",
+          "hash": "f3460968aa27d16dafade6944372dffb8b06b24ed33bd7909ebaaf38a2641855",
           "importOrder": [
             "voice_soundboard/adapters/api.py",
             "voice_soundboard/compiler/voices.py",
@@ -6469,39 +6459,39 @@
             {
               "in": "announce",
               "kind": "except",
-              "line": 187
+              "line": 186
             },
             {
               "in": "on_synthesis_start",
               "kind": "except",
-              "line": 226
+              "line": 225
             },
             {
               "in": "on_synthesis_end",
               "kind": "except",
-              "line": 239
+              "line": 238
             }
           ],
-          "hash": "5910fe804c3165eba837b70ce6039c667cd4147227651e79433ed12811f92bbc",
+          "hash": "80a2c2b1dbc338af2b30b5359405b8a9dbcd44c0a8a088b6557305f332ea453f",
           "importsFiles": [
             "voice_soundboard/accessibility/screen_readers/__init__.py"
           ],
           "path": "voice_soundboard/accessibility/bridge.py"
         },
         {
-          "hash": "29622313274405263121e6ed400a8748cd8c7a889e1f380022ca4e8942cecc6f",
+          "hash": "9f925ced68c7301bc0ba8bb7670e65d26e80760a8f52024f243557366ac886a5",
           "path": "voice_soundboard/accessibility/captions.py"
         },
         {
-          "hash": "a7b1daa1d6ad4b8d68997041f17acea604475482c315c6ad229bdb80e2909c80",
+          "hash": "12439d55d701ba8cc17778e7aea9c4565f39a7c14dd7f8f9a8f3a22cd6805af8",
           "path": "voice_soundboard/accessibility/cognitive.py"
         },
         {
-          "hash": "02e08c254e1a700d3ca2d263ef4435b2160c0a47d9ee7d9ae6a80b7415fa208e",
+          "hash": "50bf7131ea795d7bb10f0155195ce818889358607746185fedc0f2acb9be93b6",
           "path": "voice_soundboard/accessibility/descriptions.py"
         },
         {
-          "hash": "3670a2c74099cddbfa996465eea4f435ffae254c3a2ecaa5cb996335badddde1",
+          "hash": "2ea4a7035bcd2d8c6e3f60214b1f2dedf8593658cccd8e61af500687e612304d",
           "path": "voice_soundboard/accessibility/motor.py"
         },
         {
@@ -6512,7 +6502,7 @@
               "line": 467
             }
           ],
-          "hash": "f3421c9b12d7e14de4769ec352b1b133725b3d3ef9fe85890844dbbdde1ff230",
+          "hash": "42ee92c1f28882952bfd25a43d7c6107c2a6331248d569c3f0aae8689d9da93c",
           "path": "voice_soundboard/accessibility/navigation.py"
         },
         {
@@ -6524,7 +6514,7 @@
           "path": "voice_soundboard/accessibility/screen_readers/__init__.py"
         },
         {
-          "hash": "ea1bd259b56d1c23fc646b23850c24a706a731a0fa50e206e6cce159fbc83ee9",
+          "hash": "13103462bbd4c2b00b9b3aa8784c787ecaf095b3b2723aac1ed8b6088eefa97a",
           "path": "voice_soundboard/accessibility/screen_readers/base.py"
         },
         {
@@ -6643,30 +6633,30 @@
             {
               "in": "_check_narrator_via_api",
               "kind": "except",
-              "line": 57
+              "line": 60
             },
             {
               "in": "_ensure_sapi",
               "kind": "except",
-              "line": 85
+              "line": 88
             },
             {
               "in": "speak",
               "kind": "except",
-              "line": 105
+              "line": 108
             },
             {
               "in": "stop",
               "kind": "except",
-              "line": 114
+              "line": 117
             },
             {
               "in": "set_rate",
               "kind": "except",
-              "line": 131
+              "line": 134
             }
           ],
-          "hash": "a8f0a3ff19c46d0662fe65e5d8dcac0ec1c83016ef856618cfadb1c5da593adf",
+          "hash": "094abe4cccdaa8b4e62bc4629554de94e268f2f394e33e265b5d5a7805dbefcf",
           "importsFiles": [
             "voice_soundboard/accessibility/screen_readers/base.py"
           ],
@@ -6676,31 +6666,36 @@
           "failurePaths": [
             {
               "in": "_load_controller",
+              "kind": "raise",
+              "line": 45
+            },
+            {
+              "in": "_load_controller",
               "kind": "except",
-              "line": 47
+              "line": 50
             },
             {
               "in": "is_active",
               "kind": "except",
-              "line": 65
+              "line": 68
             },
             {
               "in": "speak",
               "kind": "except",
-              "line": 100
+              "line": 103
             },
             {
               "in": "stop",
               "kind": "except",
-              "line": 108
+              "line": 111
             },
             {
               "in": "send_braille",
               "kind": "except",
-              "line": 122
+              "line": 125
             }
           ],
-          "hash": "5cd6bfd4bbbfcb679ab82a82ffd2c565a97b4f358c7b251d94bdc7ad437d5a11",
+          "hash": "618e5526990a58a5d12ad65bc62bc929f81f250ac07b243603ceba9cd014b0f9",
           "importsFiles": [
             "voice_soundboard/accessibility/screen_readers/base.py"
           ],
@@ -6770,17 +6765,17 @@
             {
               "in": "set_rate",
               "kind": "except",
-              "line": 157
+              "line": 152
             }
           ],
-          "hash": "e5e3d7dad5d571fc321c9f73e55b35502819e3effccf6e351e31ae5ac6823ce7",
+          "hash": "47b6c6305dc1cf2de0e7b6e5db4bad340cfc7644826f7eb317d02c56e6f401f3",
           "importsFiles": [
             "voice_soundboard/accessibility/screen_readers/base.py"
           ],
           "path": "voice_soundboard/accessibility/screen_readers/voiceover.py"
         },
         {
-          "hash": "c7f5d6203b395bec99b56f2228ec39e40b67838b9e285ef092f750db31d88f86",
+          "hash": "c6b82423daf0674c1a39830e632e0f30926eb5392fbe18e19a0d9e44cf97f28c",
           "path": "voice_soundboard/accessibility/testing.py"
         },
         {
@@ -6803,65 +6798,65 @@
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 38
+              "line": 37
             },
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 40
+              "line": 39
             },
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 42
+              "line": 41
             },
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 44
+              "line": 43
             },
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 46
+              "line": 45
             },
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 52
+              "line": 51
             },
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 54
+              "line": 53
             },
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 56
+              "line": 55
             },
             {
               "in": "_validate_output_filename",
               "kind": "raise",
-              "line": 58
+              "line": 57
             },
             {
               "in": "_save_audio",
               "kind": "raise",
-              "line": 238
+              "line": 237
             },
             {
               "in": "_save_audio",
               "kind": "raise",
-              "line": 244
+              "line": 243
             },
             {
               "in": "_save_audio",
               "kind": "raise",
-              "line": 248
+              "line": 247
             }
           ],
-          "hash": "488dba0e648777bd62e28fb1ee37633bcfef3688d2432ea17068904f2874fffd",
+          "hash": "d3e4c9ffd0b1ad3bf4e37005ddeb069967054fed8da32645f20b2a1399a1d0b0",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/compiler/__init__.py",
@@ -6941,7 +6936,7 @@
               "line": 222
             }
           ],
-          "hash": "3744d1368ae6eaf650a2a384460254718cdb19cf759204e767c864b3b678f826",
+          "hash": "4092bd5174c8dd7d9cb97795f9cb53082d5bf1363ed14d88f10b6fd92c3b259f",
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
@@ -6957,25 +6952,25 @@
             {
               "in": "_cmd_speak",
               "kind": "except",
-              "line": 189
+              "line": 191
             },
             {
               "in": "_cmd_compass",
               "kind": "except",
-              "line": 350
-            },
-            {
-              "in": "_play_audio",
-              "kind": "except",
-              "line": 364
+              "line": 352
             },
             {
               "in": "_play_audio",
               "kind": "except",
               "line": 366
+            },
+            {
+              "in": "_play_audio",
+              "kind": "except",
+              "line": 368
             }
           ],
-          "hash": "21b4960570afd6fdda2bbefd2808463e63e7bff1ca1fa96310bcc95b11d0d058",
+          "hash": "18973bff2a8095069e0f4a3aa62abb3d3365b4d98fcee937d06e8c9f5e460032",
           "importsFiles": [
             "voice_soundboard/__init__.py",
             "voice_soundboard/adapters/asset_validator.py",
@@ -6988,7 +6983,7 @@
               "calls": [
                 {
                   "branch": "parsed.command == \"voices\"",
-                  "line": 203,
+                  "line": 205,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -6997,7 +6992,7 @@
                 },
                 {
                   "branch": "parsed.command == \"presets\"",
-                  "line": 224,
+                  "line": 226,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -7006,7 +7001,7 @@
                 },
                 {
                   "branch": "parsed.command == \"emotions\"",
-                  "line": 238,
+                  "line": 240,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -7015,7 +7010,7 @@
                 },
                 {
                   "branch": "parsed.command == \"speak\"",
-                  "line": 167,
+                  "line": 169,
                   "name": "VoiceEngine",
                   "target": {
                     "file": "voice_soundboard/adapters/api.py"
@@ -7024,7 +7019,7 @@
                 },
                 {
                   "branch": "parsed.command == \"speak\"",
-                  "line": 170,
+                  "line": 172,
                   "name": "speak",
                   "receiver": "VoiceEngine",
                   "target": {
@@ -7041,7 +7036,7 @@
                       "target": null
                     }
                   ],
-                  "line": 262,
+                  "line": 264,
                   "name": "validate_assets_directory",
                   "target": {
                     "file": "voice_soundboard/adapters/asset_validator.py"
@@ -7050,7 +7045,7 @@
                 },
                 {
                   "branch": "parsed.command == \"compass\"",
-                  "line": 314,
+                  "line": 316,
                   "name": "build_compass_config",
                   "target": {
                     "file": "voice_soundboard/compass.py"
@@ -7059,7 +7054,7 @@
                 },
                 {
                   "branch": "parsed.command == \"compass\"",
-                  "line": 329,
+                  "line": 331,
                   "name": "write_compass_config_file",
                   "target": {
                     "file": "voice_soundboard/compass.py"
@@ -7068,7 +7063,7 @@
                 },
                 {
                   "branch": "parsed.command == \"compass\"",
-                  "line": 334,
+                  "line": 336,
                   "name": "build_compass_client_config",
                   "target": {
                     "file": "voice_soundboard/compass.py"
@@ -7084,14 +7079,14 @@
             {
               "calls": [
                 {
-                  "line": 167,
+                  "line": 169,
                   "name": "VoiceEngine",
                   "target": {
                     "file": "voice_soundboard/adapters/api.py"
                   }
                 },
                 {
-                  "line": 170,
+                  "line": 172,
                   "name": "speak",
                   "receiver": "VoiceEngine",
                   "target": {
@@ -7107,7 +7102,7 @@
             {
               "calls": [
                 {
-                  "line": 203,
+                  "line": 205,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -7122,7 +7117,7 @@
             {
               "calls": [
                 {
-                  "line": 224,
+                  "line": 226,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -7137,7 +7132,7 @@
             {
               "calls": [
                 {
-                  "line": 238,
+                  "line": 240,
                   "name": "items",
                   "target": {
                     "file": "voice_soundboard/compiler/__init__.py"
@@ -7152,7 +7147,7 @@
             {
               "calls": [
                 {
-                  "line": 262,
+                  "line": 264,
                   "name": "validate_assets_directory",
                   "target": {
                     "file": "voice_soundboard/adapters/asset_validator.py"
@@ -7167,14 +7162,14 @@
             {
               "calls": [
                 {
-                  "line": 314,
+                  "line": 316,
                   "name": "build_compass_config",
                   "target": {
                     "file": "voice_soundboard/compass.py"
                   }
                 },
                 {
-                  "line": 329,
+                  "line": 331,
                   "name": "write_compass_config_file",
                   "target": {
                     "file": "voice_soundboard/compass.py"
@@ -7182,7 +7177,7 @@
                 },
                 {
                   "branch": "args.client",
-                  "line": 334,
+                  "line": 336,
                   "name": "build_compass_client_config",
                   "target": {
                     "file": "voice_soundboard/compass.py"
@@ -7252,7 +7247,7 @@
               "line": 235
             }
           ],
-          "hash": "2baf9c4d9ac32513c5bc247ee57277f3c15ed75881394080d6e46e86583ae2d8",
+          "hash": "2119c94f9e0d4c311777286d49eec9744a4a5defea2770049342e5b60a84ee13",
           "path": "voice_soundboard/analytics/cost.py"
         },
         {
@@ -7283,7 +7278,7 @@
               "line": 315
             }
           ],
-          "hash": "d2d6cf3fd751c42391c743adcdc008d33b25fff55e0f6cd06ee24c9792891b9e",
+          "hash": "931f4d61609e0f3fe8364da0ed158e14d4f46c8d48cb9920356e1e2c05ba6351",
           "path": "voice_soundboard/analytics/quality.py"
         },
         {
@@ -7291,10 +7286,10 @@
             {
               "in": "_setup_prometheus",
               "kind": "except",
-              "line": 165
+              "line": 164
             }
           ],
-          "hash": "375a3908402eeaa0158f928cef911cda441343983ab41f74eabf0ecba6f858f4",
+          "hash": "7c4fc186955934028549fc45ca88d5b24ee67d85ab0883cc1ed3677c8f39750e",
           "path": "voice_soundboard/analytics/usage.py"
         },
         {
@@ -7336,7 +7331,7 @@
               "line": 214
             }
           ],
-          "hash": "a5dcb87b1d0735ae74a12146b1483b5f5f76e6b5685850356547939a51820cf7",
+          "hash": "7e5b81330038d6e06dfc69fd8241b6916f54c67417591e1187a8f3780e9ff020",
           "path": "voice_soundboard/cloning/extractor.py"
         },
         {
@@ -7368,7 +7363,7 @@
               "line": 242
             }
           ],
-          "hash": "81739be33edc44b3d0eab72933838a1428dcc7a2a6d315e0008f7c2cf5eb0dfe",
+          "hash": "0a5daf340147fccc9a52dd8cf7d3ae7d1c4252baabdac52af3e8155fe3227bc8",
           "importOrder": [
             "voice_soundboard/cloning/extractor.py",
             "voice_soundboard/__init__.py"
@@ -7478,7 +7473,7 @@
               "line": 45
             }
           ],
-          "hash": "439710feb5a843ce95a67a2b7ec1bb94b80346d0e410d1a6a7f8933cff5049bf",
+          "hash": "a59530ceb4ba753d5b337f57590fd6e801e7c60361f21591c708e4873c036715",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/compiler/text.py",
@@ -7595,7 +7590,7 @@
               "line": 164
             }
           ],
-          "hash": "3eb36053f16b86cde4b9cb95aa236949bf83bba814498d0ffb4638d9b588077a",
+          "hash": "1f5dbdadd4f57e8aa19f82d3dab8a5c05fa58d902d07008e95a2548a0d131806",
           "importsFiles": [
             "voice_soundboard/conversation/speaker.py",
             "voice_soundboard/conversation/turn.py"
@@ -7621,7 +7616,7 @@
               "line": 81
             }
           ],
-          "hash": "622fc353bba3bc84545c8551423dd5d4ab8867ebcb072cac7f949a59468f4524",
+          "hash": "28e484c036bd133784d1fcd5b78fe9ee401523af63f45d70b1541ab974f09a9e",
           "path": "voice_soundboard/conversation/speaker.py"
         },
         {
@@ -7659,7 +7654,7 @@
           "exports": [
             "debug_context"
           ],
-          "hash": "58ef6aa8e8bb75c6e483c5e31c20ede1a8785a944eb854756d430dfa0b1f507b",
+          "hash": "c1241ad22bb632cf0be9b291b2378a3400a3fb33910e01c7ef1ab7eaee2f2a5c",
           "path": "voice_soundboard/debug/info.py"
         },
         {
@@ -7668,7 +7663,7 @@
             "profile_synthesis",
             "timed"
           ],
-          "hash": "4be513801ab8a2585285b2e1d1897fc8d74d73b706c9ded58a8eecff0de533d8",
+          "hash": "4c0a54cafb58d8f901292e75de0df28694fa6833f9961cc9a784ad3cfc8c72ad",
           "path": "voice_soundboard/debug/profiler.py"
         },
         {
@@ -7718,7 +7713,7 @@
               "line": 414
             }
           ],
-          "hash": "10ed0f2f486821c8697f15d0c141d85a93a026ab37a82f6e1d1e70f4c8bb626a",
+          "hash": "70e8762d1f3ecc75c26a655b111ee5335fa821238582277d9f988a6351c4e870",
           "path": "voice_soundboard/distributed/cluster.py"
         },
         {
@@ -7731,20 +7726,20 @@
             {
               "in": "_process_job",
               "kind": "except",
-              "line": 522
+              "line": 523
             },
             {
               "in": "_process_job",
               "kind": "except",
-              "line": 545
+              "line": 546
             },
             {
               "in": "_send_webhook",
               "kind": "except",
-              "line": 566
+              "line": 569
             }
           ],
-          "hash": "3212fcd5e7937e31161afa8fe79c11690afc57b1d0339a66b74a96d5de965405",
+          "hash": "115560a27b215bfcbf3ba52ad1a6ab650594ce296c409aa69188d3527692cdaf",
           "importsFiles": [
             "voice_soundboard/__init__.py"
           ],
@@ -7755,25 +7750,25 @@
             {
               "in": "_validate_devices",
               "kind": "raise",
-              "line": 122
+              "line": 121
             },
             {
               "in": "_validate_devices",
               "kind": "except",
-              "line": 126
+              "line": 125
             },
             {
               "in": "_forward_simple",
               "kind": "raise",
-              "line": 204
+              "line": 203
             },
             {
               "in": "get_memory_usage",
               "kind": "except",
-              "line": 222
+              "line": 221
             }
           ],
-          "hash": "77a8518bd60f4e4743cc9ae45add8ab655d13e46b9c558d1412ac4c7f2a2af9c",
+          "hash": "effa60c0f4839949263ced38710c7c4f1820e25380484c45060d1f1abe80788c",
           "path": "voice_soundboard/distributed/shard.py"
         },
         {
@@ -7813,7 +7808,7 @@
               "line": 43
             }
           ],
-          "hash": "f2c9016e1f11d25770b8d374a1047947819179258259ea5d84faff56ad9a41c9",
+          "hash": "429bcbe0da5499acdc91d27486a83de87ac7b501faabf917b64052d396ece583",
           "importOrder": [
             "voice_soundboard/engine/backends/mock.py",
             "voice_soundboard/engine/backends/kokoro.py",
@@ -7882,14 +7877,14 @@
             {
               "in": "list_voices",
               "kind": "except",
-              "line": 409
+              "line": 413
             },
             {
               "kind": "except",
-              "line": 428
+              "line": 432
             }
           ],
-          "hash": "20c19858abdf4e2f675b318e688d296dce5a480cc17779a1555a20f18bbe0360",
+          "hash": "7487fc82f715c778bd0e7abc36e60ece75a2306aeee1be9e5f87b2ebcf50f3e5",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/engine/base.py"
@@ -7908,35 +7903,35 @@
             {
               "in": "_get_tts",
               "kind": "except",
-              "line": 131
+              "line": 132
             },
             {
               "in": "_get_tts",
               "kind": "raise",
-              "line": 132
+              "line": 133
             },
             {
               "in": "synthesize",
               "kind": "except",
-              "line": 186
+              "line": 187
             },
             {
               "in": "synthesize",
               "kind": "raise",
-              "line": 188
+              "line": 189
             },
             {
               "in": "synthesize_with_reference",
               "kind": "except",
-              "line": 222
+              "line": 223
             },
             {
               "in": "synthesize_with_reference",
               "kind": "raise",
-              "line": 224
+              "line": 225
             }
           ],
-          "hash": "c92e8236ca463a070c6951f496e7e09ec4320bd02873d3dc28929cddc73dd072",
+          "hash": "28c6554cbc628a546d04c4ef676e0216c9f7683ccefeea80a36f95ba6918267b",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/engine/base.py"
@@ -7987,29 +7982,29 @@
             {
               "in": "_decode_to_pcm",
               "kind": "except",
-              "line": 272
+              "line": 276
             },
             {
               "in": "list_voices",
               "kind": "except",
-              "line": 293
+              "line": 297
             },
             {
               "in": "clone_voice",
               "kind": "except",
-              "line": 331
+              "line": 335
             },
             {
               "in": "clone_voice",
               "kind": "raise",
-              "line": 333
+              "line": 337
             },
             {
               "kind": "except",
-              "line": 340
+              "line": 344
             }
           ],
-          "hash": "4a68414b633636fd22342109d1d04d3a81b8fbe34036903ec8199697eeb19ce1",
+          "hash": "238a86c998d3fe261158b24fce5eb258889121a081e854372437fb90dbc08764",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/engine/base.py"
@@ -8048,15 +8043,15 @@
             {
               "in": "supports_voice",
               "kind": "except",
-              "line": 163
+              "line": 165
             },
             {
               "in": "is_available",
               "kind": "except",
-              "line": 172
+              "line": 174
             }
           ],
-          "hash": "af623985cc9ce5c895ce4ad48692c445218634c7e3ba5295c0c2352182d0001d",
+          "hash": "f39ed8fc459e0b695d98eade125a584c4593f6ebcf5b217ce70a2a3be3cce945",
           "importsFiles": [
             "voice_soundboard/engine/base.py",
             "voice_soundboard/graph/__init__.py"
@@ -8117,7 +8112,7 @@
               "line": 239
             }
           ],
-          "hash": "1d0261726f880259479c590042ed276a81944b138817735516ee370eeab9e3e0",
+          "hash": "ce670dfb117d71fd643879e57dbc8c5d615dd077c82fce0d45e9729a598c40b0",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/engine/base.py"
@@ -8169,7 +8164,7 @@
               "line": 390
             }
           ],
-          "hash": "a250bdb92c27515831982056b7a6939b6179e387721ee923b02da9321ff5d3fe",
+          "hash": "a37ea250bf12416d09c825979a2e1ff02b8b54ac03b53f4a205bb9af91583206",
           "importsFiles": [
             "voice_soundboard/engine/base.py",
             "voice_soundboard/graph/__init__.py"
@@ -8374,7 +8369,7 @@
               "line": 357
             }
           ],
-          "hash": "fb44d00906313f9f2cb52dc54441572c2e9b5f8c7bbeb689d6575408bb454d99",
+          "hash": "d8a2e03d3b827ec9b6ce96cb1769bb4f167ce2c6f4f806144c26e48e46181fe6",
           "path": "voice_soundboard/formats/converter.py"
         },
         {
@@ -8390,7 +8385,7 @@
               "line": 392
             }
           ],
-          "hash": "3e773333cb2a54ee756e2adb6757303ffb7434f73e67aaa902e272ff3ddcd042",
+          "hash": "4f96de46383eda36fd61f86cee7225fb169743a30c623da3d50017fb13f43a7f",
           "path": "voice_soundboard/formats/loudness.py"
         },
         {
@@ -8412,10 +8407,10 @@
             {
               "in": "get_common_rate",
               "kind": "raise",
-              "line": 269
+              "line": 268
             }
           ],
-          "hash": "33b7eba4e7a5ecb4a0c35ffa7a61c85e90a14f4ebf85d2756308e611f9d2f99a",
+          "hash": "9642ef2f0c71b7a46faddb027ccd2f377127b2a35411cb9940571484cd4893a3",
           "path": "voice_soundboard/formats/sample_rate.py"
         },
         {
@@ -8446,15 +8441,15 @@
               "line": 262
             }
           ],
-          "hash": "3da67bbd6c72deccf91c6d1bd034d7591cbdeb2b538f8e5e64dfa89ebfe32eae",
+          "hash": "1713f77d994e5071ce7822297fffcb278dee2044a4dd1dec9da6faa94313b2a7",
           "path": "voice_soundboard/intelligence/emotion.py"
         },
         {
-          "hash": "4dfe39d26c8d12ade393041259e7bea4338b124222d50d0ab5f8b9f142045b2a",
+          "hash": "c9c31c15a643450ce80a77b5a5e11ff8b0243497fdcdfdf761aada15f3338bb1",
           "path": "voice_soundboard/intelligence/pacing.py"
         },
         {
-          "hash": "b0ec16c057fb95364d32bd4e73bace09377de804183d2ab31899d23898b64b58",
+          "hash": "6aa4b1c1ae5b9e4be937367e5d1a8b40a11c15543ccb750eae92d5a26d99253f",
           "path": "voice_soundboard/intelligence/silence.py"
         },
         {
@@ -8501,7 +8496,7 @@
           "exports": [
             "collect_synthesis_metadata"
           ],
-          "hash": "ccda4d7ed15e352c840a0e42672790ef6c4b053e0303b63d3a4d36493ba24686",
+          "hash": "b9fa90d523c82cc60f076d7f2c2415fa8d9dde1f01ef7eab809b61fde4b253a0",
           "importsFiles": [
             "voice_soundboard/adapters/__init__.py"
           ],
@@ -8575,90 +8570,90 @@
             {
               "in": "_handle_call_tool",
               "kind": "raise",
-              "line": 343
+              "line": 344
             },
             {
               "in": "_handle_call_tool",
               "kind": "raise",
-              "line": 347
+              "line": 348
             },
             {
               "in": "_handle_call_tool",
               "kind": "raise",
-              "line": 360
+              "line": 361
             },
             {
               "in": "_handle_shutdown",
               "kind": "raise",
-              "line": 417
+              "line": 418
             },
             {
               "in": "_handle_shutdown",
               "kind": "raise",
-              "line": 425
+              "line": 426
             },
             {
               "in": "_emit_event",
               "kind": "except",
-              "line": 468
+              "line": 469
             },
             {
               "in": "_execute_request",
               "kind": "except",
-              "line": 538
+              "line": 539
             },
             {
               "in": "_execute_request",
               "kind": "except",
-              "line": 546
+              "line": 547
             },
             {
               "in": "_execute_request",
               "kind": "except",
-              "line": 557
+              "line": 558
             },
             {
               "in": "_is_origin_allowed",
               "kind": "except",
-              "line": 578
+              "line": 579
             },
             {
               "in": "_set_ws_principal",
               "kind": "except",
-              "line": 622
+              "line": 623
             },
             {
               "in": "_get_ws_principal",
               "kind": "except",
-              "line": 630
+              "line": 631
             },
             {
               "in": "_pop_ws_principal",
               "kind": "except",
-              "line": 640
+              "line": 641
             },
             {
               "in": "start",
               "kind": "raise",
-              "line": 680
+              "line": 681
             },
             {
               "in": "run",
               "kind": "except",
-              "line": 728
+              "line": 729
             },
             {
               "in": "_handle_websocket",
               "kind": "except",
-              "line": 788
+              "line": 789
             },
             {
               "in": "_handle_websocket",
               "kind": "except",
-              "line": 792
+              "line": 793
             }
           ],
-          "hash": "6eadf6f1b73c11be1cc2a1773693558d855741f581b942be34b51dc70c74be37",
+          "hash": "cd7de5d3e19324e5500beb098055951e4fa47db5e929312dee88e2d564b75bd1",
           "importOrder": [
             "voice_soundboard/mcp/policy.py",
             "voice_soundboard/adapters/__init__.py",
@@ -8691,7 +8686,7 @@
               "line": 379
             }
           ],
-          "hash": "c5cdb1723f49c7858a84814e56513048e9db9f1a646e2a72cb9bfa9fd88a9797",
+          "hash": "aa5f6e986533661e5a93cb17979419aaae3e017915d6d1d85d6bbc81c2e2f289",
           "path": "voice_soundboard/mcp/sessions.py"
         },
         {
@@ -8699,38 +8694,35 @@
             {
               "in": "call",
               "kind": "raise",
-              "line": 194
+              "line": 193
             },
             {
               "in": "assert_called",
               "kind": "raise",
-              "line": 265
+              "line": 264
             },
             {
               "in": "assert_not_called",
               "kind": "raise",
-              "line": 282
+              "line": 281
             },
             {
               "in": "assert_called_with",
               "kind": "raise",
-              "line": 303
+              "line": 302
             },
             {
               "in": "assert_called_with",
               "kind": "raise",
-              "line": 309
+              "line": 308
             },
             {
               "in": "assert_call_count",
               "kind": "raise",
-              "line": 327
+              "line": 326
             }
           ],
-          "hash": "27cd70b3318679bd1d71d3e8df72a423cf00a06e4d5f7fb1fe3b6eaaced8998e",
-          "importsFiles": [
-            "voice_soundboard/mcp/server.py"
-          ],
+          "hash": "4f9503400986d809e304154b4184ddc11171acc2fe5bf69ec93a97475213147a",
           "path": "voice_soundboard/mcp/testing.py"
         },
         {
@@ -8741,20 +8733,20 @@
             {
               "in": "validate_arguments",
               "kind": "raise",
-              "line": 130
+              "line": 129
             },
             {
               "in": "validate_arguments",
               "kind": "raise",
-              "line": 151
+              "line": 150
             },
             {
               "in": "execute",
               "kind": "except",
-              "line": 630
+              "line": 629
             }
           ],
-          "hash": "060aef41515bc821afd54e4d846a5aef57ea9ad7e4d282479d2f9907e8bb8d9d",
+          "hash": "114f09f2e7c3e5db59deeda8e38ad88b1542a77ab33ea48d0eed9406deeba726",
           "importOrder": [
             "voice_soundboard/compiler/compile.py",
             "voice_soundboard/adapters/__init__.py",
@@ -8786,45 +8778,45 @@
             {
               "in": "check_components",
               "kind": "except",
-              "line": 178
+              "line": 179
             },
             {
               "in": "is_ready",
               "kind": "except",
-              "line": 208
+              "line": 209
             },
             {
               "in": "_background_loop",
               "kind": "except",
-              "line": 235
+              "line": 236
             },
             {
               "in": "_check_engine",
               "kind": "except",
-              "line": 249
+              "line": 250
             },
             {
               "in": "_check_engine",
               "kind": "except",
-              "line": 259
+              "line": 260
             },
             {
               "in": "_check_memory",
               "kind": "except",
-              "line": 282
+              "line": 283
             },
             {
               "in": "_check_memory",
               "kind": "except",
-              "line": 288
+              "line": 289
             },
             {
               "in": "_check_backend",
               "kind": "except",
-              "line": 321
+              "line": 322
             }
           ],
-          "hash": "e7ec4a079d5d8af2dd24d98088fde314b611c458096d6890ee94aaac6a846691",
+          "hash": "8882ef89d2c26029318e9f0e6ba18c0958e50110265bcb3ae5ae2e3c0d7eeeb3",
           "path": "voice_soundboard/monitoring/health.py"
         },
         {
@@ -8832,7 +8824,7 @@
             "configure_logging",
             "get_logger"
           ],
-          "hash": "46e0ccf8d846f7f98ff12905faf9c44e334233840f3da993c5668e26d2194a62",
+          "hash": "8e893e50422069654837faa4e4ce37153ef0b5f40057df41939a1cf146a6922c",
           "path": "voice_soundboard/monitoring/logging.py"
         },
         {
@@ -8840,10 +8832,10 @@
             {
               "in": "update_memory",
               "kind": "except",
-              "line": 350
+              "line": 349
             }
           ],
-          "hash": "1b42a52ec9c2231431b4bc8f11bde29a58424478bd2dc17ac9152853baa59552",
+          "hash": "e60173be54affa074662da9b91fccf4130e564252b1252cdfe752b4060845577",
           "path": "voice_soundboard/monitoring/metrics.py"
         },
         {
@@ -8874,7 +8866,7 @@
           "path": "voice_soundboard/plugins/audio.py"
         },
         {
-          "hash": "faee625373348df755684f7102af22340cd19603005ad085d367b756e61defb0",
+          "hash": "caaaecebfc6a8c7500d7ce20839cbdc2b3f25662bf7546f2477bdc68d5bd3563",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/engine/base.py",
@@ -8903,7 +8895,7 @@
               "line": 184
             }
           ],
-          "hash": "9203c1b4b7435534db7699aef81c2d532cf6466a60a937025886230296facd0a",
+          "hash": "4229c6f4fe91cb1a87799213aa66c0e77825c902f9e651b31931255a01fb669f",
           "importsFiles": [
             "voice_soundboard/plugins/registry.py"
           ],
@@ -8927,25 +8919,25 @@
             {
               "in": "register",
               "kind": "raise",
-              "line": 149
+              "line": 148
             },
             {
               "in": "trigger",
               "kind": "except",
-              "line": 221
+              "line": 220
             },
             {
               "in": "fire",
               "kind": "except",
-              "line": 277
+              "line": 276
             },
             {
               "in": "fire_transform",
               "kind": "except",
-              "line": 309
+              "line": 308
             }
           ],
-          "hash": "762a7ddeaec7b6da43b1be54258cc46cabda350ca8420e1938ab6449db00f70d",
+          "hash": "eb3104054279d6193210bdadbe41a70cc65b545796a5010a1b972fea2755977d",
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
@@ -8988,7 +8980,7 @@
               "line": 268
             }
           ],
-          "hash": "e8be748d21e17279fb4d7ccc48545028e88f4d0be87f1be9ef0def9648c143a4",
+          "hash": "0da6ddccec5f87bee211bcf7f87a205b15f82c756bfa255cf3c23976b5a12b26",
           "importsFiles": [
             "voice_soundboard/plugins/base.py"
           ],
@@ -9014,7 +9006,7 @@
             "compare_voices",
             "detect_regression"
           ],
-          "hash": "cfd370fdf195bed2b947fd82753a2d9c966ed37b84dc2fd8ffebcb497afa00c7",
+          "hash": "0c63318673a613ff4604d6008655182c28531f29e630335436870f6853d618b6",
           "importOrder": [
             "voice_soundboard/quality/metrics.py",
             "voice_soundboard/quality/evaluation.py"
@@ -9032,14 +9024,14 @@
             "evaluate_pronunciation",
             "evaluate_timing"
           ],
-          "hash": "dd96e1637ee39dde42efea73badd16a1bf97f5edf3135951e5e96cf9cf163cdf",
+          "hash": "6f67f002c35c41c4fa6f8e42fad9d24bc6d6bdcdfbed645ee6552d942dcee595",
           "importsFiles": [
             "voice_soundboard/quality/metrics.py"
           ],
           "path": "voice_soundboard/quality/evaluation.py"
         },
         {
-          "hash": "b4691fc59d7f21e3d62d1bcdaebadb6a922600ebffa4c8434de77305499f1bc0",
+          "hash": "678227a6953a01da5bb23503144873045777505e08b15c3382e63ebbd479d703",
           "path": "voice_soundboard/quality/metrics.py"
         },
         {
@@ -9064,7 +9056,7 @@
               "line": 330
             }
           ],
-          "hash": "ef625f6fcbf97ab276234db06676e30c28629ad3f806543400dfca45856f869e",
+          "hash": "30c0023d7ea0e24172c3e96f96fa256fc6532494dae52fafb67d6b59737477c2",
           "path": "voice_soundboard/realtime/buffer.py"
         },
         {
@@ -9093,30 +9085,30 @@
             {
               "in": "speak",
               "kind": "raise",
-              "line": 131
+              "line": 130
             },
             {
               "in": "clear_queue",
               "kind": "except",
-              "line": 174
+              "line": 173
             },
             {
               "in": "_worker_loop",
               "kind": "except",
-              "line": 216
+              "line": 215
             },
             {
               "in": "_worker_loop",
               "kind": "except",
-              "line": 248
+              "line": 247
             },
             {
               "in": "_worker_loop",
               "kind": "raise",
-              "line": 252
+              "line": 251
             }
           ],
-          "hash": "23725f7678b3a0aab134b68e1436ea33802371e866a91ff42d31d0550f75b13a",
+          "hash": "6e987601a7101db8301837c1e4030f127e8f7a8c2de344e039e18a3b66407942",
           "importOrder": [
             "voice_soundboard/engine/base.py",
             "voice_soundboard/graph/__init__.py",
@@ -9163,7 +9155,7 @@
               "line": 238
             }
           ],
-          "hash": "75a60e2b5503083587468f63db7196f6cb1f905f64da882f9205b96717eaa634",
+          "hash": "f17137ac4d8a569cf3154262290ae68c1423b94548604b10590bbca04a0a70a2",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/compiler/__init__.py",
@@ -9180,7 +9172,7 @@
           "exports": [
             "cached_compile"
           ],
-          "hash": "31791ab7798af80ac2f1c419b75ed15c59cb8addf1dcc537990d40fc86787127",
+          "hash": "51aa555aea35b9a0d7b77db51d789bbead14af1f74b6d41ac57a92535de70160",
           "importsFiles": [
             "voice_soundboard/graph/__init__.py"
           ],
@@ -9237,75 +9229,75 @@
             {
               "in": "_find_registrum_path",
               "kind": "except",
-              "line": 320
+              "line": 317
             },
             {
               "in": "_run_registrum",
               "kind": "raise",
-              "line": 331
+              "line": 328
             },
             {
               "in": "_run_registrum",
               "kind": "raise",
+              "line": 340
+            },
+            {
+              "in": "_run_registrum",
+              "kind": "except",
               "line": 343
             },
             {
               "in": "_run_registrum",
-              "kind": "except",
-              "line": 346
-            },
-            {
-              "in": "_run_registrum",
               "kind": "raise",
-              "line": 348
+              "line": 345
             },
             {
               "in": "register",
               "kind": "except",
-              "line": 365
+              "line": 362
             },
             {
               "in": "register",
               "kind": "raise",
-              "line": 376
+              "line": 373
             },
             {
               "in": "replay",
               "kind": "raise",
-              "line": 406
+              "line": 403
             },
             {
               "in": "_initialize_bridge",
               "kind": "except",
-              "line": 441
+              "line": 439
             },
             {
               "in": "register",
               "kind": "raise",
-              "line": 451
+              "line": 449
             },
             {
               "in": "validate",
               "kind": "raise",
-              "line": 457
+              "line": 455
             },
             {
               "in": "snapshot",
               "kind": "raise",
-              "line": 463
+              "line": 461
             },
             {
               "in": "replay",
               "kind": "raise",
-              "line": 469
+              "line": 467
             },
             {
               "in": "list_invariants",
               "kind": "raise",
-              "line": 475
+              "line": 473
             }
           ],
-          "hash": "1dc0294c0fb6419fbe539f99ea7bdb867782e797d62149b092020fa82affe236",
+          "hash": "a9825a6de42a14761c8e2cbdfd52acef8326756ea63994409e65d52b1f2f7161",
           "importsFiles": [
             "voice_soundboard/runtime/registrar/states.py",
             "voice_soundboard/runtime/registrar/transitions.py"
@@ -9313,7 +9305,7 @@
           "path": "voice_soundboard/runtime/registrar/bridge.py"
         },
         {
-          "hash": "e5a72d41ea8c6a40857acebcfe7d7ef2a23ba155edcf0752092a78e2185ca29c",
+          "hash": "4e4b10b971e8ad64566193e2564c1cac4aec83ed1a478b7f90916af0d7d00d40",
           "path": "voice_soundboard/runtime/registrar/errors.py"
         },
         {
@@ -9333,10 +9325,10 @@
             {
               "in": "_check_domain_invariants",
               "kind": "raise",
-              "line": 363
+              "line": 359
             }
           ],
-          "hash": "296d3a35313253b8d597b256c8beee107366197c42accc1fa9de6f6ede9d2d07",
+          "hash": "dfd8a2cdad75e7664fa6c28d90d24d461620b99ea6331ff6f3bef4330e2198b7",
           "importsFiles": [
             "voice_soundboard/runtime/registrar/bridge.py",
             "voice_soundboard/runtime/registrar/errors.py",
@@ -9385,7 +9377,7 @@
             "total_duration_ms",
             "validate_no_overlap"
           ],
-          "hash": "1614f9e5749d93975c8ae610591f9f0fcc2ed8402dfbf96a9087059f614a0569",
+          "hash": "3ac73578b9d5930286358dbb7eb0388683005084282c121bea764ecae12438c7",
           "path": "voice_soundboard/runtime/timeline.py"
         },
         {
@@ -9407,14 +9399,14 @@
             "create_audiobook_scene",
             "create_podcast_scene"
           ],
-          "hash": "0fa217a52b2eefbe1e63fec61aab1ac2f352bddd390ada0b04f48b8a4ba5eaea",
+          "hash": "f520ff63fa6d6ec4b717be329a764eef24b54b72045ef30d4cd16f253e4a6183",
           "importsFiles": [
             "voice_soundboard/scenes/scene.py"
           ],
           "path": "voice_soundboard/scenes/builder.py"
         },
         {
-          "hash": "b6205de73b0f65f3121240a09f3b29ea3ca1e39bb0a616ab59b4214569483ab5",
+          "hash": "4c18f1b3d2ae81e35007c84ea7ac72b7c57a9ae74c56afd046a8dee744c01f77",
           "importsFiles": [
             "voice_soundboard/scenes/scene.py"
           ],
@@ -9425,7 +9417,7 @@
           "path": "voice_soundboard/scenes/scene.py"
         },
         {
-          "hash": "1f5c934bb8facdc38b12a7fd40c6d0c762a05eb83ea0a2e5a93c860520edc96c",
+          "hash": "09f6fb825b78ec296cf651019287b5e07920be6879289367501968e6edd2a5aa",
           "importOrder": [
             "voice_soundboard/security/sandbox.py",
             "voice_soundboard/security/validation.py",
@@ -9447,15 +9439,15 @@
             {
               "in": "log",
               "kind": "except",
-              "line": 370
+              "line": 369
             },
             {
               "in": "_write_event",
               "kind": "except",
-              "line": 392
+              "line": 391
             }
           ],
-          "hash": "e9ff4c7c85da4dd20e62b4a558dbdd1c4fd7c856ca4a7c4a11fb35d37b3a5e90",
+          "hash": "2d092b3e4aa77488f61bd333c8ac77d98f8697376983313821f1517f5e8a5474",
           "path": "voice_soundboard/security/audit.py"
         },
         {
@@ -9463,10 +9455,10 @@
             {
               "in": "check",
               "kind": "raise",
-              "line": 289
+              "line": 288
             }
           ],
-          "hash": "df7b49308f8af17eef709e9eb20f3a3fcba5c72a83c9ab5eb26939f1ba315c7b",
+          "hash": "4e386d250cb0bbcc60fa986d79b9b3e29ca7d446535837f82760f48794846a98",
           "path": "voice_soundboard/security/rate_limit.py"
         },
         {
@@ -9474,17 +9466,22 @@
             {
               "in": "_load_restricted_python",
               "kind": "except",
-              "line": 230
+              "line": 224
             },
             {
               "in": "_load_restricted_python",
               "kind": "raise",
-              "line": 231
+              "line": 225
             },
             {
               "in": "_compile_sandbox_code",
               "kind": "except",
-              "line": 284
+              "line": 278
+            },
+            {
+              "in": "_compile_sandbox_code",
+              "kind": "raise",
+              "line": 279
             },
             {
               "in": "_compile_sandbox_code",
@@ -9492,64 +9489,64 @@
               "line": 285
             },
             {
-              "in": "_compile_sandbox_code",
-              "kind": "raise",
-              "line": 291
-            },
-            {
               "in": "_guarded_write",
               "kind": "raise",
-              "line": 302
+              "line": 296
             },
             {
               "in": "_guarded_inplacevar",
               "kind": "raise",
-              "line": 312
+              "line": 306
             },
             {
               "in": "_guarded_getattr",
               "kind": "raise",
-              "line": 321
+              "line": 315
             },
             {
               "in": "_guarded_getattr",
               "kind": "raise",
-              "line": 326
+              "line": 320
             },
             {
               "in": "_guarded_getattr",
               "kind": "except",
-              "line": 334
+              "line": 328
             },
             {
               "in": "_guarded_getattr",
               "kind": "raise",
-              "line": 338
+              "line": 332
             },
             {
               "in": "_guarded_getattr",
               "kind": "raise",
-              "line": 339
+              "line": 333
             },
             {
               "in": "find_class",
               "kind": "raise",
-              "line": 373
+              "line": 367
             },
             {
               "in": "_serialize_result",
               "kind": "raise",
-              "line": 386
+              "line": 380
             },
             {
               "in": "_serialize_result",
               "kind": "except",
-              "line": 394
+              "line": 388
             },
             {
               "in": "_serialize_result",
               "kind": "raise",
-              "line": 395
+              "line": 389
+            },
+            {
+              "in": "restricted_import",
+              "kind": "raise",
+              "line": 456
             },
             {
               "in": "restricted_import",
@@ -9559,17 +9556,17 @@
             {
               "in": "restricted_import",
               "kind": "raise",
-              "line": 468
+              "line": 466
             },
             {
               "in": "restricted_import",
               "kind": "raise",
-              "line": 472
+              "line": 474
             },
             {
               "in": "restricted_import",
               "kind": "raise",
-              "line": 480
+              "line": 482
             },
             {
               "in": "restricted_import",
@@ -9577,132 +9574,127 @@
               "line": 488
             },
             {
-              "in": "restricted_import",
+              "in": "check_limits",
               "kind": "raise",
-              "line": 494
+              "line": 530
             },
             {
               "in": "check_limits",
               "kind": "raise",
-              "line": 536
-            },
-            {
-              "in": "check_limits",
-              "kind": "raise",
-              "line": 544
+              "line": 538
             },
             {
               "in": "_apply_posix_rlimits",
               "kind": "except",
-              "line": 556
+              "line": 550
             },
             {
               "in": "_apply_posix_rlimits",
               "kind": "except",
-              "line": 570
+              "line": 566
             },
             {
               "in": "_apply_posix_rlimits",
               "kind": "except",
-              "line": 580
+              "line": 576
             },
             {
               "in": "_sandbox_worker",
               "kind": "except",
-              "line": 636
+              "line": 632
             },
             {
               "in": "_sandbox_worker",
               "kind": "except",
-              "line": 645
+              "line": 641
             },
             {
               "in": "_sandbox_worker",
               "kind": "except",
-              "line": 654
+              "line": 650
             },
             {
               "in": "_sandbox_worker",
               "kind": "except",
-              "line": 666
+              "line": 662
             },
             {
               "in": "_validate_strategy",
               "kind": "raise",
-              "line": 710
+              "line": 704
             },
             {
               "in": "execute",
               "kind": "raise",
-              "line": 749
+              "line": 739
             },
             {
               "in": "execute",
               "kind": "raise",
+              "line": 748
+            },
+            {
+              "in": "execute",
+              "kind": "except",
+              "line": 752
+            },
+            {
+              "in": "execute",
+              "kind": "raise",
+              "line": 756
+            },
+            {
+              "in": "execute",
+              "kind": "except",
               "line": 758
             },
             {
               "in": "execute",
-              "kind": "except",
-              "line": 762
-            },
-            {
-              "in": "execute",
               "kind": "raise",
-              "line": 766
+              "line": 760
             },
             {
-              "in": "execute",
+              "in": "execute_trusted_code",
               "kind": "except",
-              "line": 768
+              "line": 827
             },
             {
-              "in": "execute",
-              "kind": "raise",
-              "line": 770
-            },
-            {
-              "in": "execute_code",
+              "in": "execute_trusted_code",
               "kind": "except",
-              "line": 815
+              "line": 836
             },
             {
-              "in": "execute_code",
+              "in": "execute_trusted_code",
               "kind": "except",
-              "line": 824
+              "line": 883
             },
             {
-              "in": "execute_code",
+              "in": "execute_trusted_code",
               "kind": "except",
-              "line": 871
+              "line": 891
             },
             {
-              "in": "execute_code",
+              "in": "execute_trusted_code",
               "kind": "except",
-              "line": 879
+              "line": 908
             },
             {
-              "in": "execute_code",
+              "in": "execute_trusted_code",
               "kind": "except",
-              "line": 896
+              "line": 912
             },
             {
-              "in": "execute_code",
+              "in": "execute_trusted_code",
               "kind": "except",
-              "line": 900
+              "line": 916
             },
             {
-              "in": "execute_code",
+              "in": "execute_trusted_code",
               "kind": "except",
-              "line": 904
-            },
-            {
-              "in": "execute_code",
-              "kind": "except",
-              "line": 948
+              "line": 960
             }
           ],
-          "hash": "20a826f2f07977572e98ae453feea9f96b4c06c81c2bf8877643c7d5678ecc1a",
+          "hash": "e08fce7fdde1e27d2372825013f73d65e2d985e8cf84bce31f9b10256efdafbc",
           "path": "voice_soundboard/security/sandbox.py"
         },
         {
@@ -9710,15 +9702,15 @@
             {
               "in": "get",
               "kind": "raise",
-              "line": 286
+              "line": 283
             },
             {
               "in": "list_available",
               "kind": "except",
-              "line": 368
+              "line": 365
             }
           ],
-          "hash": "d1798394ce0f29b729e93c2abe857e54b14c7bf17f64f724ebcdece8f3a58f8b",
+          "hash": "4f839c2127b6daf567783921787f8b619db42fce09416fd623b466a3f009f8b5",
           "path": "voice_soundboard/security/secrets.py"
         },
         {
@@ -9726,10 +9718,10 @@
             {
               "in": "validate",
               "kind": "raise",
-              "line": 257
+              "line": 256
             }
           ],
-          "hash": "9b90f7c304b1b70190d3c2d33fdf0a6c102328f72e4726177552bebcc48e542b",
+          "hash": "f104044ca7edda9d2789bc0f47e670be0690c6ed0f87844c3703a7b471cf4278",
           "path": "voice_soundboard/security/validation.py"
         },
         {
@@ -9811,7 +9803,7 @@
               "line": 215
             }
           ],
-          "hash": "77803415d6e17d13a0100f331396a1a6ce7da0dc3b266569c295a096aa931ad2",
+          "hash": "f252990441edcc4cd35c635ea38bb7691ba9338b016e949dee16b7b85ae0d48f",
           "importsFiles": [
             "voice_soundboard/serverless/handler.py"
           ],
@@ -9830,35 +9822,35 @@
             {
               "in": "_emit_metrics",
               "kind": "except",
-              "line": 153
+              "line": 152
             },
             {
               "in": "_send_callback",
               "kind": "except",
-              "line": 166
+              "line": 165
             },
             {
               "in": "_send_callback",
               "kind": "except",
-              "line": 168
+              "line": 167
             },
             {
               "in": "_store_to_gcs",
               "kind": "except",
-              "line": 205
+              "line": 204
             },
             {
               "in": "_store_to_gcs",
               "kind": "except",
-              "line": 220
+              "line": 219
             },
             {
               "in": "upload_to_gcs",
               "kind": "raise",
-              "line": 226
+              "line": 225
             }
           ],
-          "hash": "8049c426413c5bad0e9358a4074c57f951c56c0becd17a81dba283595e5223ef",
+          "hash": "315a15b18d00fac3107087fd7c7e65d23144f9ce0b593456350ea74944f27c27",
           "importsFiles": [
             "voice_soundboard/serverless/handler.py"
           ],
@@ -9876,112 +9868,112 @@
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 91
+              "line": 89
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 94
+              "line": 92
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 100
+              "line": 98
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 103
+              "line": 101
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 107
+              "line": 105
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 111
+              "line": 109
             },
             {
               "in": "validate_callback_url",
               "kind": "except",
-              "line": 115
+              "line": 113
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 116
+              "line": 114
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 125
+              "line": 123
             },
             {
               "in": "validate_callback_url",
               "kind": "except",
-              "line": 130
+              "line": 128
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 135
+              "line": 134
             },
             {
               "in": "validate_callback_url",
               "kind": "except",
+              "line": 139
+            },
+            {
+              "in": "validate_callback_url",
+              "kind": "raise",
               "line": 140
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 141
+              "line": 143
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 144
+              "line": 150
             },
             {
               "in": "validate_callback_url",
               "kind": "except",
-              "line": 152
+              "line": 155
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 153
+              "line": 156
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 158
+              "line": 161
             },
             {
               "in": "validate_callback_url",
               "kind": "raise",
-              "line": 167
+              "line": 170
             },
             {
               "in": "redirect_request",
               "kind": "raise",
-              "line": 184
+              "line": 187
             },
             {
               "in": "connect",
               "kind": "except",
-              "line": 232
+              "line": 235
             },
             {
               "in": "connect",
               "kind": "raise",
-              "line": 234
-            },
-            {
-              "in": "normalize_storage_object_path",
-              "kind": "raise",
-              "line": 323
+              "line": 237
             },
             {
               "in": "normalize_storage_object_path",
@@ -10006,12 +9998,12 @@
             {
               "in": "normalize_storage_object_path",
               "kind": "raise",
-              "line": 339
+              "line": 338
             },
             {
               "in": "normalize_storage_object_path",
               "kind": "raise",
-              "line": 348
+              "line": 342
             },
             {
               "in": "normalize_storage_object_path",
@@ -10019,22 +10011,27 @@
               "line": 351
             },
             {
-              "in": "handle",
-              "kind": "except",
-              "line": 595
+              "in": "normalize_storage_object_path",
+              "kind": "raise",
+              "line": 354
             },
             {
               "in": "handle",
               "kind": "except",
-              "line": 600
+              "line": 598
+            },
+            {
+              "in": "handle",
+              "kind": "except",
+              "line": 603
             },
             {
               "in": "warmup",
               "kind": "except",
-              "line": 641
+              "line": 644
             }
           ],
-          "hash": "7d72941bcc2b9d9bbf6c20deeace5c7a455b93ee6850cadf275b3792c073558b",
+          "hash": "e05f928cb776b1f28d3a4958b2a0885a054c1c171abb1f5195618978462f4a97",
           "importsFiles": [
             "voice_soundboard/__init__.py",
             "voice_soundboard/intelligence/__init__.py"
@@ -10056,14 +10053,14 @@
           "path": "voice_soundboard/spatial/__init__.py"
         },
         {
-          "hash": "18c52b6b71bb040dec9b073e67a2494b6e20719568aa2cdf1eb7b80f7bd23933",
+          "hash": "6d99c3405ec7359f5f80f5fd8c9b6193ad55d562edd1efbbaf081981a983b475",
           "importsFiles": [
             "voice_soundboard/spatial/position.py"
           ],
           "path": "voice_soundboard/spatial/mixer.py"
         },
         {
-          "hash": "8df51532dffec193c3a6dcf4aeca66df453806a2051c7a3d1ce3d9076df644c3",
+          "hash": "b47e0b92ba40ad0c5ffdf288dc1d7e38f6f1021fddab610ebc929f0532a9427e",
           "path": "voice_soundboard/spatial/position.py"
         },
         {
@@ -10071,7 +10068,7 @@
             "create_conversation_scene",
             "create_surround_scene"
           ],
-          "hash": "8f027e443e7e9c0f98934f48250b5157b597dfbcc66c60c6c75c797f91c284a0",
+          "hash": "1909a54c3eb3471b5e191aa7e7c90267356b555a25f54375acf34bba09c1672c",
           "importOrder": [
             "voice_soundboard/spatial/position.py",
             "voice_soundboard/spatial/mixer.py"
@@ -10127,7 +10124,7 @@
               "line": 386
             }
           ],
-          "hash": "bdf324f41c18d94da9c6f8f81146d5d355ae0f9262f492fa13ddd92b19bc3047",
+          "hash": "8aee926a58d42929625bfbe80d21f7f6df4bcb6c7d8fa20fa712f00be2059b2e",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/cloning/__init__.py"
@@ -10153,7 +10150,7 @@
               "line": 510
             }
           ],
-          "hash": "84b6a8e711f2663cf1f820548e88e9b16e7845002acf0b69c008a8d22d946967",
+          "hash": "705911891107ba113d67f9e0205087c91fbfca1d325bb5f5b229e6be8d569b4e",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/compiler/__init__.py",
@@ -10185,50 +10182,50 @@
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 101
+              "line": 100
             },
             {
               "in": "assert_duration",
               "kind": "raise",
-              "line": 191
+              "line": 190
             },
             {
               "in": "assert_min_duration",
               "kind": "raise",
-              "line": 203
+              "line": 202
             },
             {
               "in": "assert_max_duration",
               "kind": "raise",
-              "line": 215
+              "line": 214
             },
             {
               "in": "assert_no_clipping",
               "kind": "raise",
-              "line": 234
+              "line": 233
             },
             {
               "in": "assert_not_silent",
               "kind": "raise",
-              "line": 253
+              "line": 252
             },
             {
               "in": "assert_peak_below",
               "kind": "raise",
-              "line": 267
+              "line": 266
             },
             {
               "in": "assert_rms_range",
               "kind": "raise",
-              "line": 282
+              "line": 281
             },
             {
               "in": "assert_no_dc_offset",
               "kind": "raise",
-              "line": 296
+              "line": 295
             }
           ],
-          "hash": "017539527a232a990c17964269e59fd39b3d24246d9d2c1193192be2e0782c79",
+          "hash": "c3ef2e45dc69ad02f78af247b68c24d650a8ccf55926e14305903ed508778ce0",
           "path": "voice_soundboard/testing/assertions.py"
         },
         {
@@ -10241,7 +10238,7 @@
             "silence",
             "tone"
           ],
-          "hash": "dfdf1ac4665ef08a92f9bbc80d7b866a84f5984c83ea063b182e8fe5df1af4aa",
+          "hash": "7e91c7a251d1ce454acd5491ada9df8567892a686afaeb74c2f32e2225049d96",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/adapters/__init__.py"
@@ -10257,20 +10254,25 @@
             {
               "in": "synthesize",
               "kind": "raise",
-              "line": 171
+              "line": 169
             },
             {
               "in": "synthesize",
               "kind": "except",
-              "line": 182
+              "line": 180
             },
             {
               "in": "synthesize",
               "kind": "raise",
-              "line": 185
+              "line": 183
+            },
+            {
+              "in": "assert_called_with_text",
+              "kind": "raise",
+              "line": 256
             }
           ],
-          "hash": "aebdf57642625a9687aef042dbbb5ed6a95dcde18d5396b83a0f5f08facf7cfe",
+          "hash": "b836334cf2b7813a435d5b76fa20da74ec1a4e88e7c64cbeee2ac608c2792f34",
           "importOrder": [
             "voice_soundboard/graph/__init__.py",
             "voice_soundboard/engine/base.py"
@@ -10322,7 +10324,7 @@
               "line": 570
             }
           ],
-          "hash": "2e53e41a8150618742138955f012d82fc8b99f58517c343cbd9898ce41146450",
+          "hash": "ce1ff54bcf332ce949305b45692525abf6995abc45aa12258683be382b50d639",
           "importsFiles": [
             "voice_soundboard/graph/types.py",
             "voice_soundboard/v3/validation.py"
@@ -10341,7 +10343,7 @@
               "line": 188
             }
           ],
-          "hash": "5f3b277ff0c99b677a46fe19ba37280da640e9372640467ca47f439f77acd861",
+          "hash": "99050a2b9225d007a2adad14e1d910ec308d2fac5e389ab2a7aeeef75e827691",
           "importsFiles": [
             "voice_soundboard/v3/audio_graph.py"
           ],
@@ -10359,7 +10361,7 @@
               "line": 345
             }
           ],
-          "hash": "2cd03a356797d99b25da979f162d44c0370669d142b63e9e7c5621543fdf6a42",
+          "hash": "06fb3549691c4dfa34f0465313db97599204f10c8d4297c2c211533689a1de3c",
           "path": "voice_soundboard/v3/observability.py"
         },
         {
@@ -10379,7 +10381,7 @@
               "line": 422
             }
           ],
-          "hash": "3f7b2fdaede37f7b33ea2c933f4a7ff543f32ab21de970fc13e21d3e20a78a7e",
+          "hash": "15f08734c7152b7ec0593a9ec7aa4b37688c12c298aaaddef813f4586e6df6f5",
           "path": "voice_soundboard/v3/plugins.py"
         },
         {
@@ -10403,7 +10405,7 @@
               "line": 326
             }
           ],
-          "hash": "39fb32dc74b84a07de5a79d721499aa769630f3a63eb180396f33dc21e323a2d",
+          "hash": "5a35adad9252d569c5e21828baac035b672fe6fe9896159f6c3a523df0d3822b",
           "importsFiles": [
             "voice_soundboard/v3/audio_graph.py"
           ],
@@ -10418,45 +10420,45 @@
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 64
+              "line": 62
             },
             {
               "in": "from_spherical",
               "kind": "raise",
-              "line": 77
+              "line": 75
             },
             {
               "in": "__init__",
               "kind": "raise",
-              "line": 464
+              "line": 462
             },
             {
               "in": "__post_init__",
               "kind": "raise",
-              "line": 595
+              "line": 593
             },
             {
               "in": "add_source",
               "kind": "raise",
-              "line": 787
+              "line": 785
             },
             {
               "in": "add_source",
               "kind": "raise",
-              "line": 790
+              "line": 788
             },
             {
               "in": "add_movement",
               "kind": "raise",
-              "line": 844
+              "line": 842
             },
             {
               "in": "configure_hrtf",
               "kind": "raise",
-              "line": 863
+              "line": 861
             }
           ],
-          "hash": "240e8128079415f068ce2163272e016ccaae062a4f2aec9f06e27d39547a6289",
+          "hash": "64bc8d9e89daded8e7b3ccea5d171a4136204e7d7fae5d9237feface4105e022",
           "path": "voice_soundboard/v3/spatial.py"
         },
         {
@@ -10492,7 +10494,7 @@
       "testRunners": [
         "pytest"
       ],
-      "testedBy": 57,
+      "testedBy": 58,
       "unresolvedNamed": [
         {
           "path": "voice_soundboard/accessibility/screen_readers/detection.py",
@@ -10653,6 +10655,14 @@
           "programs": [
             "uv"
           ],
+          "step": "Mypy type check"
+        },
+        {
+          "dir": "",
+          "job": "python-test",
+          "programs": [
+            "uv"
+          ],
           "step": "Run offline Python test & fuzz suite"
         },
         {
@@ -10805,7 +10815,7 @@
         {
           "boundary": "tests",
           "depth": 0,
-          "files": 64
+          "files": 65
         },
         {
           "boundary": "tools",
@@ -11037,10 +11047,8 @@
         {
           "directory": true,
           "job": "python-test",
-          "matched": true,
           "path": "voice_soundboard/",
-          "runKind": "checks",
-          "via": "ruff"
+          "runKind": "checks"
         }
       ],
       "runsCount": 26,
@@ -11108,14 +11116,14 @@
         {
           "config": "pyproject.toml",
           "coverage": true,
-          "files": 64,
+          "files": 65,
           "job": "python-test",
           "runner": "pytest",
           "step": "Run offline Python test & fuzz suite"
         },
         {
           "config": "pyproject.toml",
-          "files": 64,
+          "files": 65,
           "job": "python-soak",
           "runner": "pytest",
           "step": "Run Python soak suite"
@@ -12030,8 +12038,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "926118b4d04fecf6df567264bc0a7bd38aca09f0",
-    "tracked": 430
+    "commit": "1450727def4b4129f1862a37245199e55ab3bff4",
+    "tracked": 431
   },
   "landings": [
     {
@@ -12583,7 +12591,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 103,
+  "testFiles": 104,
   "unassigned": [],
   "unseen": [
     {
