@@ -36,12 +36,12 @@ function jsonResponse(payload: Record<string, unknown>): Response {
   });
 }
 
-function makeRequest(outputDir: string, mode: "path" | "base64" = "path") {
+function makeRequest(outputDir?: string, mode: "path" | "base64" = "path") {
   return buildSynthesisRequest({
     text: "Offline security test.",
     voice: "bm_george",
     artifactMode: mode,
-    outputDir,
+    ...(outputDir !== undefined ? { outputDir } : {}),
   });
 }
 
@@ -148,6 +148,67 @@ describe("79f6ea69: HttpBackend audio format allowlist & path traversal protecti
       expect(result.audioPath!.endsWith(`.${fmt.toLowerCase()}`)).toBe(true);
     },
   );
+
+  it("falls back to request format when body.format is undefined or null", async () => {
+    tempRoot = await mkdtemp(join(tmpdir(), "vsb-fmt-fallback-"));
+    const wav = makeTinyWav();
+    const backend = new HttpBackend({ url: BACKEND_URL });
+
+    // Omitted (undefined) body.format
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse({
+          audio_bytes_base64: wav.toString("base64"),
+          duration_ms: 100,
+          sample_rate: 24000,
+        }),
+      ),
+    );
+    const undefRes = await backend.synthesize(makeRequest(tempRoot, "base64"));
+    expect(undefRes.format).toBe("wav");
+
+    // Explicit null body.format
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse({
+          audio_bytes_base64: wav.toString("base64"),
+          duration_ms: 100,
+          sample_rate: 24000,
+          format: null,
+        }),
+      ),
+    );
+    const nullRes = await backend.synthesize(makeRequest(tempRoot, "base64"));
+    expect(nullRes.format).toBe("wav");
+  });
+
+  it("writes audio_bytes_base64 into defaultOutputRoot when outputDir is omitted", async () => {
+    const wav = makeTinyWav();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse({
+          audio_bytes_base64: wav.toString("base64"),
+          duration_ms: 100,
+          sample_rate: 24000,
+          format: "wav",
+        }),
+      ),
+    );
+
+    const backend = new HttpBackend({ url: BACKEND_URL });
+    const result = await backend.synthesize(makeRequest(undefined, "path"));
+    try {
+      expect(result.audioPath).toBeDefined();
+      expect((await readFile(result.audioPath!)).equals(wav)).toBe(true);
+    } finally {
+      if (result.audioPath) {
+        await rm(result.audioPath, { force: true });
+      }
+    }
+  });
 });
 
 describe("c25c3d73: HttpBackend audio_path output directory containment", () => {
@@ -216,8 +277,10 @@ describe("c25c3d73: HttpBackend audio_path output directory containment", () => 
     await writeFile(bigFile, Buffer.alloc(2048));
 
     const cases = [
+      "",
       "../../outside.wav",
       "relative.wav",
+      outDir,
       siblingFile,
       `${join(outDir, "file.wav")}\x00.txt`,
       subDir,
@@ -296,6 +359,89 @@ describe("c25c3d73: HttpBackend audio_path output directory containment", () => 
     const result = await backend.synthesize(makeRequest(outDir, "path"));
     expect(result.audioPath).toBe(await realpath(validFile));
   });
+
+  it("rejects audio_path when client requests base64 mode", async () => {
+    tempRoot = await mkdtemp(join(tmpdir(), "vsb-path-b64-"));
+    const validFile = join(tempRoot, "clip.wav");
+    await writeFile(validFile, makeTinyWav());
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse({
+          audio_path: validFile,
+          duration_ms: 100,
+          sample_rate: 24000,
+          format: "wav",
+        }),
+      ),
+    );
+
+    const backend = new HttpBackend({ url: BACKEND_URL });
+    await expect(backend.synthesize(makeRequest(tempRoot, "base64"))).rejects.toMatchObject({
+      code: "BACKEND_BAD_RESPONSE",
+    });
+  });
+
+  it("validates audio_path against defaultOutputRoot when outputDir is omitted", async () => {
+    tempRoot = await mkdtemp(join(tmpdir(), "vsb-path-defroot-"));
+    const outsideFile = join(tempRoot, "outside.wav");
+    await writeFile(outsideFile, makeTinyWav());
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse({
+          audio_path: outsideFile,
+          duration_ms: 100,
+          sample_rate: 24000,
+          format: "wav",
+        }),
+      ),
+    );
+
+    const backend = new HttpBackend({ url: BACKEND_URL });
+    await expect(backend.synthesize(makeRequest(undefined, "path"))).rejects.toThrow(
+      /outside allowed output directory/i,
+    );
+  });
+
+  it("rejects a direct file symlink returned as audio_path", async () => {
+    tempRoot = await mkdtemp(join(tmpdir(), "vsb-path-filelink-"));
+    const outDir = join(tempRoot, "out");
+    await mkdir(outDir, { recursive: true });
+    const targetFile = join(outDir, "real.wav");
+    const linkFile = join(outDir, "link.wav");
+    await writeFile(targetFile, makeTinyWav());
+
+    let symlinkCreated = false;
+    try {
+      await symlink(targetFile, linkFile, "file");
+      symlinkCreated = true;
+    } catch (err) {
+      // Unprivileged Windows hosts may deny file symlinks (EPERM)
+      if ((err as NodeJS.ErrnoException).code !== "EPERM") {
+        throw err;
+      }
+    }
+
+    if (!symlinkCreated) return;
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        jsonResponse({
+          audio_path: linkFile,
+          duration_ms: 100,
+          sample_rate: 24000,
+          format: "wav",
+        }),
+      ),
+    );
+
+    const backend = new HttpBackend({ url: BACKEND_URL });
+    await expect(backend.synthesize(makeRequest(outDir, "path"))).rejects.toThrow(/symlink/i);
+  });
 });
 
 describe("cfad4a67: HttpBackend audio_url SSRF, redirect, timeout, and size limits", () => {
@@ -320,26 +466,67 @@ describe("cfad4a67: HttpBackend audio_url SSRF, redirect, timeout, and size limi
         "https://tts.example.com/v1/speak",
       ).ok,
     ).toBe(true);
+    // Allowed: trailing dot FQDN, query/fragment/bare authority, safe IPv6 & IPv4-mapped IPv6
+    expect(
+      validateAudioDownloadUrl(
+        "https://tts.example.com./files/clip.wav",
+        "https://tts.example.com./v1/speak",
+      ).ok,
+    ).toBe(true);
+    expect(validateAudioDownloadUrl("http://127.0.0.1:41999?clip=1", BACKEND_URL).ok).toBe(true);
+    expect(validateAudioDownloadUrl("http://127.0.0.1:41999#part", BACKEND_URL).ok).toBe(true);
+    expect(validateAudioDownloadUrl("http://127.0.0.1:41999", BACKEND_URL).ok).toBe(true);
+    expect(
+      validateAudioDownloadUrl("http://[::1]:41999/audio.wav", "http://[::1]:41999/v1/speak").ok,
+    ).toBe(true);
+    expect(
+      validateAudioDownloadUrl(
+        "http://[2001:db8::1]/audio.wav",
+        "http://[2001:db8::1]/v1/speak",
+      ).ok,
+    ).toBe(true);
+    expect(
+      validateAudioDownloadUrl("http://[fec0::1]/audio.wav", "http://[fec0::1]/v1/speak").ok,
+    ).toBe(true);
+    expect(
+      validateAudioDownloadUrl(
+        "http://[::ffff:127.0.0.1]/audio.wav",
+        "http://[::ffff:127.0.0.1]/v1/speak",
+      ).ok,
+    ).toBe(true);
+    expect(
+      validateAudioDownloadUrl(
+        "http://[::ffff:169.253.0.1]/audio.wav",
+        "http://[::ffff:169.253.0.1]/v1/speak",
+      ).ok,
+    ).toBe(true);
 
     const blockedCases: Array<[string, string]> = [
+      [null as unknown as string, BACKEND_URL],
       ["", BACKEND_URL],
       ["   ", BACKEND_URL],
       ["/relative/audio.wav", BACKEND_URL],
+      ["http://[invalid/audio.wav", BACKEND_URL],
+      ["http://127.0.0.1:41999/audio.wav", "not-a-valid-backend-url"],
       ["file:///etc/passwd", BACKEND_URL],
       ["ftp://127.0.0.1:41999/audio.wav", BACKEND_URL],
       ["http://127.0.0.1:49999/canary", BACKEND_URL], // different port
       ["http://localhost:41999/canary", BACKEND_URL], // different host alias
+      ["http://./audio.wav", "http://./tts"], // empty after trailing-dot strip
       ["http://169.254.169.254/latest/meta-data/", BACKEND_URL],
       ["http://169.254.169.254/latest/meta-data/", "http://169.254.169.254/tts"],
       ["http://0.0.0.0:8080/a.wav", "http://0.0.0.0:8080/tts"],
       ["http://[::]:8080/a.wav", "http://[::]:8080/tts"],
       ["http://[fe80::1]/a.wav", "http://[fe80::1]/tts"],
+      ["http://[::ffff:0.0.0.1]/a.wav", "http://[::ffff:0.0.0.1]/tts"],
       ["http://[::ffff:169.254.169.254]/latest/meta-data/", "http://[::ffff:169.254.169.254]/tts"],
       ["http://tts.example.com/audio.wav", "https://tts.example.com/v1/speak"], // downgrade
       ["https://other.example.com/audio.wav", "https://tts.example.com/v1/speak"],
       ["http://user:pass@127.0.0.1:41999/audio.wav", BACKEND_URL],
+      ["http://:secret@127.0.0.1:41999/audio.wav", BACKEND_URL],
       ["http://@127.0.0.1:41999/audio.wav", BACKEND_URL],
       ["http://127.0.0.1:41999/audio.wav\r\nX-Injected: 1", BACKEND_URL],
+      ["http://127.0.0.1:41999/audio\x7f.wav", BACKEND_URL],
     ];
 
     for (const [audioUrl, backendUrl] of blockedCases) {
@@ -509,5 +696,156 @@ describe("cfad4a67: HttpBackend audio_url SSRF, redirect, timeout, and size limi
     expect(pathRes.audioPath).toBeDefined();
     expect(pathRes.audioPath!.startsWith(tempRoot)).toBe(true);
     expect((await readFile(pathRes.audioPath!)).equals(wav)).toBe(true);
+  });
+
+  it("rejects non-OK HTTP status and network errors when downloading audio_url", async () => {
+    tempRoot = await mkdtemp(join(tmpdir(), "vsb-url-err-"));
+    const backend = new HttpBackend({ url: BACKEND_URL });
+
+    // 1. Non-OK 404 response
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+        if (init?.method === "POST") {
+          return jsonResponse({
+            audio_url: "http://127.0.0.1:41999/audio/missing.wav",
+            duration_ms: 100,
+            sample_rate: 24000,
+            format: "wav",
+          });
+        }
+        return new Response("Not Found", { status: 404 });
+      }),
+    );
+    await expect(backend.synthesize(makeRequest(tempRoot, "base64"))).rejects.toMatchObject({
+      code: "BACKEND_BAD_RESPONSE",
+      statusCode: 404,
+    });
+
+    // 2. Non-AbortError network failure during GET
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+        if (init?.method === "POST") {
+          return jsonResponse({
+            audio_url: "http://127.0.0.1:41999/audio/reset.wav",
+            duration_ms: 100,
+            sample_rate: 24000,
+            format: "wav",
+          });
+        }
+        throw new Error("ECONNRESET");
+      }),
+    );
+    await expect(backend.synthesize(makeRequest(tempRoot, "base64"))).rejects.toThrow(
+      /Failed to download audio: ECONNRESET/,
+    );
+  });
+
+  it("handles bodyless Response fallback (arrayBuffer) and size limit in readBodyWithLimit", async () => {
+    tempRoot = await mkdtemp(join(tmpdir(), "vsb-url-nobody-"));
+    const wav = makeTinyWav();
+    const wavArrayBuf = wav.buffer.slice(wav.byteOffset, wav.byteOffset + wav.byteLength);
+
+    // 1. body: null within maxResponseSize
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+        if (init?.method === "POST") {
+          return jsonResponse({
+            audio_url: "http://127.0.0.1:41999/audio/nobody-ok.wav",
+            duration_ms: 100,
+            sample_rate: 24000,
+            format: "wav",
+          });
+        }
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({
+            "Content-Type": "audio/wav",
+            "Content-Length": String(wav.byteLength),
+          }),
+          body: null,
+          arrayBuffer: async () => wavArrayBuf,
+        } as unknown as Response;
+      }),
+    );
+
+    const backend = new HttpBackend({ url: BACKEND_URL, maxResponseSize: wav.byteLength + 128 });
+    const okRes = await backend.synthesize(makeRequest(tempRoot, "base64"));
+    expect(okRes.audioBytesBase64).toBe(wav.toString("base64"));
+
+    // 2. body: null exceeding maxResponseSize
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+        if (init?.method === "POST") {
+          return jsonResponse({
+            audio_url: "http://127.0.0.1:41999/audio/nobody-big.wav",
+            duration_ms: 100,
+            sample_rate: 24000,
+            format: "wav",
+          });
+        }
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers(),
+          body: null,
+          arrayBuffer: async () => new Uint8Array(wav.byteLength + 512).buffer,
+        } as unknown as Response;
+      }),
+    );
+
+    await expect(backend.synthesize(makeRequest(tempRoot, "base64"))).rejects.toThrow(/too large/i);
+  });
+
+  it("handles non-numeric Content-Length, empty stream chunks, and defaultOutputRoot on audio_url", async () => {
+    const wav = makeTinyWav();
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+        if (init?.method === "POST") {
+          return jsonResponse({
+            audio_url: "http://127.0.0.1:41999/audio/chunked-ok.wav",
+            duration_ms: 100,
+            sample_rate: 24000,
+            format: "wav",
+          });
+        }
+        let step = 0;
+        return {
+          ok: true,
+          status: 200,
+          headers: new Headers({ "Content-Length": "not-a-number" }),
+          body: {
+            getReader() {
+              return {
+                async read() {
+                  step += 1;
+                  if (step === 1) return { done: false, value: undefined };
+                  if (step === 2) return { done: false, value: new Uint8Array(wav) };
+                  return { done: true, value: undefined };
+                },
+                async cancel() {},
+              };
+            },
+          },
+        } as unknown as Response;
+      }),
+    );
+
+    const backend = new HttpBackend({ url: BACKEND_URL });
+    const result = await backend.synthesize(makeRequest(undefined, "path"));
+    try {
+      expect(result.audioPath).toBeDefined();
+      expect((await readFile(result.audioPath!)).equals(wav)).toBe(true);
+    } finally {
+      if (result.audioPath) {
+        await rm(result.audioPath, { force: true });
+      }
+    }
   });
 });
