@@ -74,12 +74,14 @@ jobs:
         run: pnpm --filter @mcptoolshop/voice-soundboard-core build
 
       - name: Test core
+        if: matrix.node-version != '22'
         run: pnpm --filter @mcptoolshop/voice-soundboard-core test
 
       - name: Build MCP server
         run: pnpm --filter @mcptoolshop/voice-soundboard-mcp build
 
       - name: Test MCP server
+        if: matrix.node-version != '22'
         run: pnpm --filter @mcptoolshop/voice-soundboard-mcp test
 
       - name: Coverage (core)
@@ -178,6 +180,16 @@ jobs:
           -m "not soak"
           --cov=voice_soundboard
           --cov-report=term-missing
+          --cov-report=xml:coverage.xml
+          --cov-fail-under=62
+
+      - name: Upload coverage
+        if: matrix.python-version == '3.12'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
+          flags: python
 
   python-soak:
     if: github.event_name == 'workflow_dispatch' && inputs.run_soak

@@ -4,8 +4,11 @@ Tests for v2.1 debug features.
 Tests DebugInfo, GraphVisualizer, SynthesisProfiler, and diff_graphs.
 """
 
+import json
 from pathlib import Path
+import re
 import time
+import types
 
 import pytest
 
@@ -15,11 +18,12 @@ from voice_soundboard.debug import (
     profile_synthesis,
     visualize_graph,
 )
-from voice_soundboard.debug.diff import FieldDiff, GraphDiff
+from voice_soundboard.debug.diff import FieldDiff, GraphDiff, diff_graphs_html
 from voice_soundboard.debug.info import DebugContext, TimingInfo
 from voice_soundboard.debug.profiler import ProfileReport, SynthesisProfiler
 from voice_soundboard.debug.visualizer import GraphVisualizer
 from voice_soundboard.graph import ControlGraph, SpeakerRef, TokenEvent
+from voice_soundboard.graph.types import Paralinguistic, ParalinguisticEvent
 
 
 @pytest.fixture
@@ -131,6 +135,72 @@ class TestGraphVisualizer:
         content = out_path.read_text(encoding="utf-8")
         assert "Hello" in content
 
+    def test_visualizer_does_not_expand_template_placeholders_in_user_data(self):
+        """Literal placeholders like {graph_json} in text/speaker/source are not re-expanded."""
+        payload_token = "{graph_json}<img src=x onerror=alert(1)></script><script>alert(2)</script>"
+        graph = ControlGraph(
+            tokens=[TokenEvent(text=payload_token)],
+            speaker=SpeakerRef.from_voice("{graph_json}<svg onload=alert(3)>"),
+            source_text="{graph_json}{tokens_html}{speaker}<script>alert(4)</script>",
+            events=[
+                ParalinguisticEvent(
+                    type=Paralinguistic.LAUGH,
+                    start_time=0.5,
+                    duration=0.25,
+                    intensity=0.8,
+                )
+            ],
+        )
+
+        rendered = GraphVisualizer().render(graph)
+        body, _, script_tail = rendered.partition("<script>")
+
+        # Raw HTML/JS payloads must never appear unescaped in body or script.
+        assert "<img src=x" not in rendered
+        assert "<svg onload=" not in rendered
+        assert "<script>alert(" not in rendered
+        assert "</script><script>" not in rendered
+
+        # Placeholders inside user data must remain literal rather than expanding into JSON/HTML.
+        assert (
+            '<div class="token-text">{graph_json}&lt;img src=x onerror=alert(1)&gt;'
+            "&lt;/script&gt;&lt;script&gt;alert(2)&lt;/script&gt;</div>"
+        ) in body
+        assert '<div class="info-value">{graph_json}&lt;svg onload=alert(3)&gt;</div>' in body
+        assert (
+            '<div class="source-text">{graph_json}{tokens_html}{speaker}'
+            "&lt;script&gt;alert(4)&lt;/script&gt;</div>"
+        ) in body
+        assert '<div class="event-type">laugh</div>' in body
+
+        # Embedded script JSON remains valid and decodes back to the exact original values.
+        match = re.search(r"const graphData = (\{.*?\});", script_tail, re.DOTALL)
+        assert match is not None
+        parsed = json.loads(match.group(1))
+        assert parsed["tokens"][0]["text"] == payload_token
+        assert parsed["speaker"] == "{graph_json}<svg onload=alert(3)>"
+        assert parsed["events"][0]["type"] == "laugh"
+
+    def test_visualizer_escapes_event_type_in_html(self):
+        """Untrusted event type strings are HTML-escaped in title and body."""
+        graph = ControlGraph(
+            tokens=[TokenEvent(text="Hi")],
+            speaker=SpeakerRef.from_voice("af_bella"),
+            source_text="Hi",
+        )
+        graph.events = [  # type: ignore[assignment]
+            types.SimpleNamespace(
+                type=types.SimpleNamespace(value='"><img src=x onerror=alert(1)>'),
+                start_time=0.1,
+                duration=0.2,
+                intensity=0.9,
+            )
+        ]
+
+        rendered = GraphVisualizer().render(graph)
+        assert "<img src=x" not in rendered
+        assert "&quot;&gt;&lt;img src=x onerror=alert(1)&gt;" in rendered
+
 
 class TestSynthesisProfiler:
     """Tests for SynthesisProfiler."""
@@ -226,3 +296,29 @@ class TestDiffGraphs:
         assert len(summary) > 0
         assert "Differences:" in report
         assert diff.to_dict()["has_differences"] is True
+
+    def test_diff_graphs_html_escapes_untrusted_text_and_speaker(self, sample_graph):
+        """diff_graphs_html escapes report text to prevent HTML/script injection."""
+        malicious = ControlGraph(
+            tokens=[
+                TokenEvent(text="</pre><script>alert(1)</script><pre>"),
+                TokenEvent(text="<img src=x onerror=alert(2)>"),
+            ],
+            speaker=SpeakerRef.from_voice("<svg onload=alert(3)>"),
+        )
+
+        rendered = diff_graphs_html(sample_graph, malicious)
+
+        assert "<!DOCTYPE html>" in rendered
+        assert rendered.count("</pre>") == 1
+        assert "<script>alert(1)</script>" not in rendered
+        assert "<img src=x" not in rendered
+        assert "<svg onload=" not in rendered
+        assert "&lt;/pre&gt;&lt;script&gt;alert(1)&lt;/script&gt;&lt;pre&gt;" in rendered
+        assert "&lt;img src=x onerror=alert(2)&gt;" in rendered
+        assert "&lt;svg onload=alert(3)&gt;" in rendered
+
+    def test_diff_graphs_html_identical_graphs(self, sample_graph):
+        """diff_graphs_html renders identical-graph message safely."""
+        rendered = diff_graphs_html(sample_graph, sample_graph)
+        assert "<pre>Graphs are identical</pre>" in rendered

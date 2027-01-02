@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import tempfile
 import webbrowser
 from dataclasses import dataclass
@@ -275,9 +276,10 @@ class GraphVisualizer:
         # Add events
         events = getattr(graph, 'events', []) or []
         for event in events:
+            event_type = html.escape(str(event.type.value))
             tokens_html.append(f'''
-            <div class="event" title="{event.type.value}">
-                <div class="event-type">{event.type.value}</div>
+            <div class="event" title="{event_type}">
+                <div class="event-type">{event_type}</div>
                 <div class="event-meta">{event.duration:.2f}s @ {event.intensity:.1f}</div>
             </div>
             ''')
@@ -308,11 +310,19 @@ class GraphVisualizer:
             "global_pitch": graph.global_pitch,
         }
         
-        # Format HTML using literal placeholder replacement so CSS/JS braces never
-        # collide with str.format, and escape </script> sequences in embedded JSON.
+        # Format HTML using single-pass placeholder replacement so CSS/JS braces
+        # never collide with str.format and user-controlled values containing
+        # placeholder tokens (e.g. "{graph_json}") are never re-expanded.
         speaker_val = graph.speaker.value if isinstance(graph.speaker.value, str) else "custom embedding"
         source = getattr(graph, 'source_text', '') or "[no source text]"
-        safe_json = json.dumps(graph_data, indent=2).replace("</", "<\\/")
+        safe_json = (
+            json.dumps(graph_data, indent=2)
+            .replace("&", "\\u0026")
+            .replace("<", "\\u003c")
+            .replace(">", "\\u003e")
+            .replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029")
+        )
 
         replacements = {
             "{tokens_html}": "\n".join(tokens_html),
@@ -325,10 +335,8 @@ class GraphVisualizer:
             "{source_text}": html.escape(source),
             "{graph_json}": safe_json,
         }
-        rendered = HTML_TEMPLATE
-        for key, value in replacements.items():
-            rendered = rendered.replace(key, value)
-        return rendered
+        placeholder_re = re.compile("|".join(re.escape(key) for key in replacements))
+        return placeholder_re.sub(lambda match: replacements[match.group(0)], HTML_TEMPLATE)
 
 
 def visualize_graph(
