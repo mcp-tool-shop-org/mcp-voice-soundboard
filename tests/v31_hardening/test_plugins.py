@@ -9,7 +9,6 @@ Tests for the plugin system ensuring:
 """
 
 import pytest
-from unittest.mock import MagicMock, patch
 import time
 
 try:
@@ -23,7 +22,6 @@ from voice_soundboard.v3.plugins import (
     AudioPlugin,
     DSPPlugin,
     AnalysisPlugin,
-    GraphTransformPlugin,
     PluginContext,
     PluginMetrics,
     PluginCategory,

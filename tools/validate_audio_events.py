@@ -138,7 +138,7 @@ def validate_wav(
         # Check peak level (should be ≤ -1 dBFS to avoid clipping)
         if samples:
             peak = max(abs(s) for s in samples)
-            peak_dbfs = 20 * (peak / 32767.0 + 1e-10).__log10__() if peak > 0 else -100
+            20 * (peak / 32767.0 + 1e-10).__log10__() if peak > 0 else -100
             # Note: This is approximate; exact dBFS calculation varies
             if peak >= 32767:  # Clipping
                 issues.append(ValidationError(
@@ -218,7 +218,7 @@ def validate_all(assets_dir: Path) -> list[ValidationError]:
     sample_rate = manifest["sample_rate"]
     
     # Validate each WAV file
-    for event_type, event_data in manifest.get("events", {}).items():
+    for _event_type, event_data in manifest.get("events", {}).items():
         for variant in event_data.get("variants", []):
             wav_path = assets_dir / variant["file"]
             expected_duration = variant["duration"]

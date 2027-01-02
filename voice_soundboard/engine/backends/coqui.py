@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Iterator
+from typing import Any, Iterator
 
 import numpy as np
 
@@ -96,10 +96,11 @@ class CoquiTTSBackend(BaseTTSBackend):
         self._gpu = gpu
         
         # Get model config
+        self._model_config: dict[str, Any] | None
         if model in COQUI_MODELS:
             self._model_config = COQUI_MODELS[model]
-            self._model_name = self._model_config["name"]
-            self._sample_rate = self._model_config["sample_rate"]
+            self._model_name = str(self._model_config["name"])
+            self._sample_rate = int(str(self._model_config["sample_rate"]))
         else:
             # Assume it's a full model name
             self._model_name = model
@@ -107,7 +108,7 @@ class CoquiTTSBackend(BaseTTSBackend):
             self._model_config = None
         
         # Lazy-load the TTS model
-        self._tts = None
+        self._tts: Any = None
     
     def _get_tts(self):
         """Lazy-load TTS model."""
@@ -128,11 +129,11 @@ class CoquiTTSBackend(BaseTTSBackend):
                 
                 logger.info(f"Coqui TTS loaded, sample_rate={self._sample_rate}")
                 
-            except ImportError:
+            except ImportError as exc:
                 raise ImportError(
                     "TTS package required. Install with: "
                     "pip install voice-soundboard[coqui]"
-                )
+                ) from exc
         
         return self._tts
     

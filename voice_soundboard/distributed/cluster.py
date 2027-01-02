@@ -13,8 +13,8 @@ from __future__ import annotations
 import time
 import random
 import threading
-from dataclasses import dataclass, field
-from typing import Any, Callable
+from dataclasses import dataclass
+from typing import Any
 from enum import Enum
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -263,7 +263,7 @@ class SynthesisCluster:
                 # Weighted random selection
                 total_weight = sum(n.weight for n in healthy_nodes)
                 r = random.uniform(0, total_weight)
-                cumulative = 0
+                cumulative = 0.0
                 for node in healthy_nodes:
                     cumulative += node.weight
                     if r <= cumulative:

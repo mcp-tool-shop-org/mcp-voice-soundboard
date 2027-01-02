@@ -160,12 +160,12 @@ class PiperBackend(BaseTTSBackend):
             return self._voices[voice_name]
         
         try:
-            from piper import PiperVoice
-        except ImportError:
+            from piper import PiperVoice  # noqa: F401
+        except ImportError as exc:
             raise ImportError(
                 "Piper backend requires piper-tts. "
                 "Install with: pip install voice-soundboard[piper]"
-            )
+            ) from exc
         
         # Resolve voice info
         voice_info = PIPER_VOICES.get(voice_name)
@@ -291,7 +291,7 @@ class PiperBackend(BaseTTSBackend):
         """Map speaker reference to Piper voice name."""
         speaker = graph.speaker
         
-        if speaker.type == "voice_id":
+        if speaker.type == "voice_id" and isinstance(speaker.value, str):
             voice_id = speaker.value
             normalized_id = voice_id.replace("-", "_")
 
@@ -385,7 +385,7 @@ class PiperBackend(BaseTTSBackend):
 def is_available() -> bool:
     """Check if Piper backend is available."""
     try:
-        from piper import PiperVoice
+        from piper import PiperVoice  # noqa: F401
         return True
     except ImportError:
         return False

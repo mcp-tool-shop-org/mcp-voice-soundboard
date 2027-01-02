@@ -13,7 +13,6 @@ Provides comprehensive audit logging for:
 from __future__ import annotations
 
 import json
-import time
 import uuid
 import threading
 from dataclasses import dataclass, field, asdict
@@ -178,7 +177,7 @@ class FileAuditBackend:
     def __init__(self, path: Path, config: AuditConfig):
         self.path = path
         self.config = config
-        self._file = None
+        self._file: Any = None
         self._lock = threading.Lock()
         self._current_size = 0
         self._ensure_file()
@@ -374,7 +373,7 @@ class AuditLogger:
     
     def _redact_sensitive(self, data: dict[str, Any]) -> dict[str, Any]:
         """Redact sensitive fields from metadata."""
-        redacted = {}
+        redacted: dict[str, Any] = {}
         for key, value in data.items():
             if key.lower() in self.SENSITIVE_FIELDS:
                 redacted[key] = "[REDACTED]"
@@ -432,7 +431,7 @@ class AuditLogger:
         message: str,
         severity: AuditSeverity = AuditSeverity.ERROR,
         **kwargs: Any,
-    ) -> AuditEvent:
+    ) -> AuditEvent | None:
         """Log a security violation."""
         return self.log(
             AuditEventType.SECURITY_VIOLATION,
@@ -447,7 +446,7 @@ class AuditLogger:
         outcome: str,
         execution_time: float | None = None,
         **kwargs: Any,
-    ) -> AuditEvent:
+    ) -> AuditEvent | None:
         """Log plugin execution."""
         return self.log(
             AuditEventType.PLUGIN_EXECUTED,
@@ -462,7 +461,7 @@ class AuditLogger:
         reason: str,
         input_preview: str | None = None,
         **kwargs: Any,
-    ) -> AuditEvent:
+    ) -> AuditEvent | None:
         """Log rejected input."""
         return self.log(
             AuditEventType.INPUT_REJECTED,
@@ -478,7 +477,7 @@ class AuditLogger:
         limit: int,
         window_seconds: int,
         **kwargs: Any,
-    ) -> AuditEvent:
+    ) -> AuditEvent | None:
         """Log rate limit exceeded."""
         return self.log(
             AuditEventType.RATE_LIMIT_EXCEEDED,

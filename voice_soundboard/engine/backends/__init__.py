@@ -12,7 +12,7 @@ try:
     KOKORO_AVAILABLE = kokoro_available()
 except ImportError:
     KOKORO_AVAILABLE = False
-    KokoroBackend = None
+    KokoroBackend = None  # type: ignore[misc,assignment]
 
 # Optional backends - Piper
 try:
@@ -20,7 +20,7 @@ try:
     PIPER_AVAILABLE = piper_available()
 except ImportError:
     PIPER_AVAILABLE = False
-    PiperBackend = None
+    PiperBackend = None  # type: ignore[misc,assignment]
 
 # Optional backends - OpenAI
 try:
@@ -28,21 +28,21 @@ try:
     OPENAI_AVAILABLE = True
 except ImportError:
     OPENAI_AVAILABLE = False
-    OpenAITTSBackend = None
+    OpenAITTSBackend = None  # type: ignore[misc,assignment]
 
 # Optional backends - ElevenLabs (v2.4)
 try:
     from voice_soundboard.engine.backends.elevenlabs import ElevenLabsBackend, ELEVENLABS_AVAILABLE
 except ImportError:
     ELEVENLABS_AVAILABLE = False
-    ElevenLabsBackend = None
+    ElevenLabsBackend = None  # type: ignore[misc,assignment]
 
 # Optional backends - Azure (v2.4)
 try:
     from voice_soundboard.engine.backends.azure import AzureTTSBackend, AZURE_AVAILABLE
 except ImportError:
     AZURE_AVAILABLE = False
-    AzureTTSBackend = None
+    AzureTTSBackend = None  # type: ignore[misc,assignment]
 
 __all__ = [
     "MockBackend",

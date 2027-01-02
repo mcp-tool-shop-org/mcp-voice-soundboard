@@ -10,7 +10,7 @@ Features:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Tuple
 
 
@@ -202,11 +202,11 @@ class ListenerPosition:
     """
     
     # Position
-    position: Coordinates = None
+    position: Coordinates = field(default_factory=lambda: Coordinates(0, 0, 0))
     
     # Orientation
-    forward: Coordinates = None  # Direction facing
-    up: Coordinates = None       # Up vector
+    forward: Coordinates = field(default_factory=lambda: Coordinates(0, 0, 1))  # Direction facing
+    up: Coordinates = field(default_factory=lambda: Coordinates(0, 1, 0))       # Up vector
     
     def __post_init__(self):
         if self.position is None:

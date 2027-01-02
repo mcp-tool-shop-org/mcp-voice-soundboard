@@ -338,6 +338,7 @@ class SynthesisQueue:
             )
         
         # Initialize backend
+        self._backend: RedisBackend | InMemoryBackend
         if backend.startswith("redis://"):
             self._backend = RedisBackend(self.config)
         else:
@@ -348,7 +349,7 @@ class SynthesisQueue:
         self._stop_event = threading.Event()
         self._active_jobs = 0
         self._lock = threading.Lock()
-        self._engine = None
+        self._engine: Any = None
         
         # Callbacks
         self._completion_callbacks: list[Callable[[QueueJob], None]] = []
@@ -547,6 +548,8 @@ class SynthesisQueue:
     
     def _send_webhook(self, job: QueueJob) -> None:
         """Send completion webhook."""
+        if not job.callback_url:
+            return
         import urllib.request
         
         try:

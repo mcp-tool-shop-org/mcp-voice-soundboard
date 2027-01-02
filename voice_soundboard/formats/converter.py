@@ -6,7 +6,7 @@ Provides format detection and conversion between audio formats.
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Optional, Dict, Any, BinaryIO, Union
+from typing import Optional, Dict, Any, Union
 from pathlib import Path
 import struct
 import io
@@ -327,9 +327,9 @@ class FormatConverter:
         if channels > 1:
             if len(audio) % channels != 0:
                 raise ValueError("Invalid WAV: sample count not divisible by channel count")
-            audio = audio.reshape(-1, channels)
+            multi_channel = audio.reshape(-1, channels)
             # Convert to mono
-            audio = np.mean(audio, axis=1).astype(np.int16)
+            audio = np.mean(multi_channel, axis=1).astype(np.int16)
         
         metadata = AudioMetadata(
             sample_rate=sample_rate,

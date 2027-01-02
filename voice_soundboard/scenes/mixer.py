@@ -11,7 +11,7 @@ Features:
 from __future__ import annotations
 
 import struct
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Iterator
 
 from voice_soundboard.scenes.scene import Scene, AudioLayer, LayerType
@@ -265,7 +265,7 @@ class SceneMixer:
         # Assume 16-bit PCM
         samples_per_channel = len(audio) // (2 * channels)
         
-        result = [[] for _ in range(channels)]
+        result: list[list[float]] = [[] for _ in range(channels)]
         
         for i in range(samples_per_channel):
             for ch in range(channels):

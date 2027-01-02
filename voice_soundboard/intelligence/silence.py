@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Any
 from enum import Enum, auto
 
 
@@ -347,7 +346,7 @@ class SmartSilence:
         markers.sort(key=lambda m: m.position)
         
         # Merge close pauses
-        merged = []
+        merged: list[PauseMarker] = []
         for marker in markers:
             if not merged:
                 merged.append(marker)

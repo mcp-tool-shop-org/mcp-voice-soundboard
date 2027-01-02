@@ -17,12 +17,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Callable, Iterator
+from typing import Any, Iterator
 import copy
 import hashlib
 import json
 
-from voice_soundboard.graph.types import ControlGraph, SpeakerRef, TokenEvent
+from voice_soundboard.graph.types import ControlGraph
 from voice_soundboard.v3.validation import (
     ValidationResult,
     ValidationError,

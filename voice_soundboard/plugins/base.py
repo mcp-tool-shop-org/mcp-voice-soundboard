@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Any, Callable, TypeVar, Type, TYPE_CHECKING
+from typing import Any, TypeVar, Type, TYPE_CHECKING
 from enum import Enum
 import time
 
@@ -168,7 +168,7 @@ def plugin(cls: Type[P]) -> Type[P]:
         raise ValueError(f"Plugin {cls.__name__} must define 'name' attribute")
     
     # Mark as plugin
-    cls._is_voice_soundboard_plugin = True
+    setattr(cls, "_is_voice_soundboard_plugin", True)  # noqa: B010
     
     # Add convenience class method
     original_init = cls.__init__
@@ -184,6 +184,6 @@ def plugin(cls: Type[P]) -> Type[P]:
         except ImportError:
             pass
     
-    cls.__init__ = new_init
+    cls.__init__ = new_init  # type: ignore[method-assign]
     
     return cls

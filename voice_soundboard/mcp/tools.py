@@ -7,7 +7,6 @@ can discover and invoke through the Model Context Protocol.
 
 from __future__ import annotations
 
-import asyncio
 import time
 import uuid
 from abc import ABC, abstractmethod
@@ -136,7 +135,7 @@ class MCPTool(ABC):
                 expected_type = prop_schema.get("type")
                 
                 # Basic type checking
-                type_map = {
+                type_map: dict[str, type | tuple[type, ...]] = {
                     "string": str,
                     "number": (int, float),
                     "integer": int,
@@ -351,7 +350,7 @@ class StreamTool(MCPTool):
             chunks_sent = 0
             total_duration_ms = 0
             
-            async for chunk in engine.stream(text, voice=voice):
+            async for _chunk in engine.stream(text, voice=voice):
                 chunks_sent += 1
                 total_duration_ms += chunk_size_ms
                 

@@ -13,9 +13,9 @@ Components:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum, auto
-from typing import Any, Iterator, Optional
+from typing import Any, Optional
 
 
 class CaptionFormat(Enum):
@@ -136,7 +136,7 @@ class CaptionGenerator:
         speaker: Optional[str],
     ) -> list[Caption]:
         """Split text into properly timed captions."""
-        captions = []
+        captions: list[Caption] = []
         words = text.split()
         
         if not words:

@@ -8,7 +8,7 @@ This adapter uses UI Automation and Windows APIs.
 from __future__ import annotations
 
 import ctypes
-from typing import Optional
+from typing import Any, Optional
 
 from voice_soundboard.accessibility.screen_readers.base import (
     ScreenReaderAdapter,
@@ -28,7 +28,7 @@ class NarratorAdapter(ScreenReaderAdapter):
     """
     
     def __init__(self) -> None:
-        self._sapi_voice: Optional[object] = None
+        self._sapi_voice: Optional[Any] = None
     
     @property
     def name(self) -> str:
@@ -51,7 +51,10 @@ class NarratorAdapter(ScreenReaderAdapter):
         """Check Narrator status via Windows API."""
         try:
             # Check if Narrator process exists
-            user32 = ctypes.windll.user32
+            windll = getattr(ctypes, "windll", None)
+            if windll is None:
+                return False
+            user32 = windll.user32
             hwnd = user32.FindWindowW("NarratorHelperWindow", None)
             return hwnd != 0
         except Exception:
@@ -92,7 +95,7 @@ class NarratorAdapter(ScreenReaderAdapter):
             text: Text to speak
             interrupt: If True, cancel current speech first
         """
-        if not self._ensure_sapi():
+        if not self._ensure_sapi() or self._sapi_voice is None:
             return
         
         try:
@@ -120,7 +123,7 @@ class NarratorAdapter(ScreenReaderAdapter):
         Args:
             rate: Rate multiplier (1.0 = normal)
         """
-        if not self._ensure_sapi():
+        if not self._ensure_sapi() or self._sapi_voice is None:
             return
         
         try:

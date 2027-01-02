@@ -17,14 +17,11 @@ Default: Attempt MCP connection, fallback to subprocess, fallback to in-memory.
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
-from datetime import datetime
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
-from uuid import uuid4
 
 from .states import AudioState, StateID
 from .transitions import AudioTransition, TransitionResult, InvariantViolation, DecisionKind
@@ -412,7 +409,8 @@ class SubprocessRegistrumBridge(RegistrumBridgeBase):
         const registrar = new StructuralRegistrar({ mode: 'legacy' });
         console.log(JSON.stringify(registrar.listInvariants()));
         """
-        return self._run_registrum(script)
+        result: Any = self._run_registrum(script)
+        return result
 
 
 class RegistrumBridge:

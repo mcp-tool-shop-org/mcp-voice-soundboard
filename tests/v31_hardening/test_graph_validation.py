@@ -6,15 +6,13 @@ Ensures early failure with actionable error messages.
 """
 
 import pytest
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 from voice_soundboard.v3.audio_graph import (
     AudioGraph,
-    AudioTrack,
     EffectNode,
     TrackType,
     SpatialPosition,
-    GraphDiff,
 )
 from voice_soundboard.v3.validation import (
     ValidationResult,
@@ -22,7 +20,7 @@ from voice_soundboard.v3.validation import (
     ValidationSeverity,
     GraphValidationException,
 )
-from voice_soundboard.graph.types import ControlGraph, SpeakerRef, TokenEvent
+from voice_soundboard.graph.types import ControlGraph, SpeakerRef
 
 
 class TestGraphValidation:

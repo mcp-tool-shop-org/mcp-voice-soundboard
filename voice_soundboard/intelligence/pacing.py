@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from typing import Any
 from enum import Enum, auto
 
 
@@ -187,7 +186,7 @@ class AdaptivePacer:
         # Tokenize and analyze
         tokens = self._tokenize(text)
         
-        for i, (token, content_type) in enumerate(tokens):
+        for _i, (token, content_type) in enumerate(tokens):
             speed_factor = self._get_speed_factor(content_type, token)
             pause_before = 0
             pause_after = 0
@@ -245,7 +244,7 @@ class AdaptivePacer:
             # Try to match special patterns first
             match, content_type, consumed = self._match_special(remaining)
             
-            if match:
+            if match and content_type is not None:
                 tokens.append((match, content_type))
                 remaining = remaining[consumed:]
             else:

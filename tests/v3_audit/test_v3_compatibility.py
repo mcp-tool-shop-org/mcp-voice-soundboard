@@ -18,14 +18,12 @@ If the answer is "maybe" → v2.9 is not done.
 
 import pytest
 from dataclasses import dataclass
-from typing import Any, Dict, List
+from typing import Any, List
 from uuid import uuid4
 
 from voice_soundboard.runtime.registrar import (
     AudioRegistrar,
-    AudioState,
     StreamState,
-    StreamOwnership,
     TransitionAction,
 )
 
@@ -285,7 +283,7 @@ class TestSceneMultiSpeakerReadiness:
         
         # Create and advance multiple streams to PLAYING
         stream_ids = []
-        for i in range(3):
+        for _i in range(3):
             start = registrar.request(
                 action=TransitionAction.START,
                 actor=agent,

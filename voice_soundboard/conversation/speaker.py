@@ -141,7 +141,7 @@ class Speaker:
         Returns:
             Dictionary for compile_request().
         """
-        params = {
+        params: dict[str, Any] = {
             "voice": self.voice,
             "emotion": self.emotion,
         }

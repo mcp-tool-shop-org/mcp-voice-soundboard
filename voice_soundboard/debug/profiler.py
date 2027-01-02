@@ -212,9 +212,11 @@ def timed(name: str | None = None) -> Callable[[Callable[..., T]], Callable[...,
             finally:
                 elapsed_ms = (time.perf_counter() - start) * 1000
                 # Store timing info for later retrieval
-                if not hasattr(wrapper, '_timing_info'):
-                    wrapper._timing_info = []
-                wrapper._timing_info.append((phase_name, elapsed_ms))
+                timing_info: list[tuple[str, float]] | None = getattr(wrapper, "_timing_info", None)
+                if timing_info is None:
+                    timing_info = []
+                    setattr(wrapper, "_timing_info", timing_info)  # noqa: B010
+                timing_info.append((phase_name, elapsed_ms))
         
         return wrapper
     return decorator
@@ -248,7 +250,7 @@ def benchmark_synthesis(
     times = []
     for _ in range(iterations):
         start = time.perf_counter()
-        result = engine.speak(text)
+        engine.speak(text)
         elapsed = (time.perf_counter() - start) * 1000
         times.append(elapsed)
     

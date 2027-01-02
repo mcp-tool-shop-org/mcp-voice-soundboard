@@ -216,7 +216,7 @@ class PluginRegistry:
             List of discovered plugin names.
         """
         path = Path(path)
-        discovered = []
+        discovered: list[str] = []
         
         if not path.exists():
             return discovered

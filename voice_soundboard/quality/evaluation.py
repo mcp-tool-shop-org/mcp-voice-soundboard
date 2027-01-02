@@ -4,7 +4,7 @@ Quality evaluation functions.
 Provides functions to evaluate different aspects of voice quality.
 """
 
-from typing import Optional, List, Dict
+from typing import Optional, List
 import numpy as np
 
 from voice_soundboard.quality.metrics import (
@@ -291,13 +291,13 @@ def _analyze_prosody(audio: np.ndarray, sample_rate: int) -> float:
         zcr = np.sum(np.abs(np.diff(np.signbit(window)))) / len(window)
         zcrs.append(zcr)
     
-    zcrs = np.array(zcrs)
+    zcrs_arr = np.array(zcrs)
     
-    if len(zcrs) < 2:
+    if len(zcrs_arr) < 2:
         return 0.5
     
     # Good prosody = sufficient variation but not chaotic
-    cv = np.std(zcrs) / np.mean(zcrs) if np.mean(zcrs) > 0 else 0
+    cv = np.std(zcrs_arr) / np.mean(zcrs_arr) if np.mean(zcrs_arr) > 0 else 0
     
     # Ideal CV range for natural speech: 0.2-0.5
     if 0.2 <= cv <= 0.5:
@@ -322,7 +322,7 @@ def _analyze_fluency(audio: np.ndarray, sample_rate: int) -> float:
     threshold = np.std(diff) * 4
     artifacts = np.sum(diff > threshold)
     
-    artifact_ratio = artifacts / len(diff)
+    artifact_ratio = float(artifacts) / len(diff)
     
     # Few artifacts = high fluency
     return max(0.0, 1.0 - artifact_ratio * 100)
@@ -346,13 +346,13 @@ def _detect_robotic_artifacts(audio: np.ndarray, sample_rate: int) -> float:
         window = audio[i*window_size:(i+1)*window_size]
         energies.append(np.sqrt(np.mean(window ** 2)))
     
-    energies = np.array(energies)
+    energies_arr = np.array(energies)
     
-    if len(energies) < 3:
+    if len(energies_arr) < 3:
         return 0.0
     
     # Check for mechanical regularity
-    energy_diff = np.diff(energies)
+    energy_diff = np.diff(energies_arr)
     regularity = 1.0 - np.std(energy_diff) / (np.mean(np.abs(energy_diff)) + 1e-6)
     
     # Very high regularity suggests robotic quality

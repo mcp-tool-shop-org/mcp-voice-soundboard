@@ -158,6 +158,9 @@ jobs:
       - name: Ruff lint
         run: uv run --no-sync ruff check .
 
+      - name: Mypy type check
+        run: uv run --no-sync mypy voice_soundboard
+
       - name: Run offline Python test & fuzz suite
         run: >
           uv run --no-sync pytest -W error -q

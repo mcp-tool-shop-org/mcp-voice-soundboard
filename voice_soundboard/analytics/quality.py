@@ -380,7 +380,7 @@ class QualityMonitor:
         Returns:
             List of regression info dicts
         """
-        regressions = []
+        regressions: list[dict[str, Any]] = []
         
         # Compare recent vs historical
         hours = self.config.compare_window_hours

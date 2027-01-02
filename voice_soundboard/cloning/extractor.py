@@ -22,7 +22,7 @@ import logging
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
-from typing import Optional
+from typing import Any
 
 import numpy as np
 
@@ -88,7 +88,7 @@ class EmbeddingExtractor:
         """
         self._backend = backend
         self._model_path = model_path
-        self._model = None
+        self._model: Any = None
     
     def extract(
         self,
@@ -203,8 +203,8 @@ class EmbeddingExtractor:
     def _extract_coqui(self, audio: np.ndarray, sr: int) -> np.ndarray:
         """Extract embedding using Coqui speaker encoder."""
         try:
-            from TTS.utils.audio import AudioProcessor
-            from TTS.encoder.utils.generic_utils import setup_encoder_model
+            from TTS.utils.audio import AudioProcessor  # noqa: F401
+            from TTS.encoder.utils.generic_utils import setup_encoder_model  # noqa: F401
             
             # This would require a trained encoder model
             # For now, fall back to mel

@@ -12,7 +12,6 @@ from __future__ import annotations
 import struct
 import math
 from dataclasses import dataclass, field
-from typing import Any
 
 from voice_soundboard.spatial.position import (
     SpatialPosition,
@@ -55,7 +54,7 @@ class SpatialSource:
     name: str = ""
     
     # Dynamic properties
-    velocity: Coordinates = None
+    velocity: Coordinates = field(default_factory=lambda: Coordinates(0, 0, 0))
     gain: float = 1.0
     
     def __post_init__(self):
@@ -120,13 +119,12 @@ class SpatialMixer:
         Returns:
             Stereo PCM audio bytes
         """
-        source_rate = source_sample_rate or self.config.sample_rate
         
         # Decode mono PCM
         samples = self._decode_pcm(audio)
         
         # Get listener-relative position
-        relative_pos = self.listener.relative_position(position.coordinates)
+        self.listener.relative_position(position.coordinates)
         
         # Calculate spatial parameters
         azimuth, distance, elevation = position.to_polar()
@@ -172,7 +170,7 @@ class SpatialMixer:
             max_samples = max(max_samples, len(samples))
             
             # Get spatial parameters
-            relative_pos = self.listener.relative_position(source.position.coordinates)
+            self.listener.relative_position(source.position.coordinates)
             azimuth, distance, elevation = source.position.to_polar()
             
             # Apply distance attenuation

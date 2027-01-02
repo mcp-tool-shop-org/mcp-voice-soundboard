@@ -40,7 +40,10 @@ class NVDAAdapter(ScreenReaderAdapter):
         try:
             # Try to load nvdaControllerClient.dll
             # This is included with NVDA installations
-            self._controller = ctypes.windll.LoadLibrary(
+            windll = getattr(ctypes, "windll", None)
+            if windll is None:
+                raise AttributeError("ctypes.windll unavailable on this platform")
+            self._controller = windll.LoadLibrary(
                 "nvdaControllerClient.dll"
             )
             self._connected = True

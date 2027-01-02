@@ -13,12 +13,10 @@ import math
 
 from voice_soundboard.v3.spatial import (
     Position3D,
-    Orientation3D,
     SpatialNode,
     ListenerNode,
     SpatialDownmixNode,
     HRTFEngine,
-    HRTFParameters,
     MovementKeyframe,
     MovementPath,
     SpatialGraph,
@@ -241,7 +239,7 @@ class TestMemoryStability:
         """Repeated processing doesn't accumulate memory."""
         engine = HRTFEngine()
         listener = ListenerNode()
-        downmix = SpatialDownmixNode()
+        SpatialDownmixNode()
         
         for _ in range(100):
             source = SpatialNode(name="test", position=Position3D(x=0, y=0, z=1))
@@ -255,7 +253,7 @@ class TestMemoryStability:
     def test_path_updates_stable(self):
         """Repeated path updates don't leak."""
         graph = create_spatial_scene()
-        source = graph.add_source("mover")
+        graph.add_source("mover")
         
         for _ in range(100):
             path = MovementPath(keyframes=[
@@ -276,16 +274,16 @@ class TestConcurrentOperations:
         graph = create_spatial_scene()
         
         # Add some sources
-        s1 = graph.add_source("s1")
-        s2 = graph.add_source("s2")
-        s3 = graph.add_source("s3")
+        graph.add_source("s1")
+        graph.add_source("s2")
+        graph.add_source("s3")
         
         # Remove middle one
         graph.remove_source("s2")
         
         # Add more
-        s4 = graph.add_source("s4")
-        s5 = graph.add_source("s5")
+        graph.add_source("s4")
+        graph.add_source("s5")
         
         # Verify state
         sources = graph.sources

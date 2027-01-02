@@ -10,7 +10,6 @@ Features:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 from enum import Enum
 
 from voice_soundboard.scenes.scene import Scene, SceneConfig, AudioLayer, LayerType

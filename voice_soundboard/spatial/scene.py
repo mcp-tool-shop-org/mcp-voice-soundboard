@@ -429,7 +429,6 @@ def create_conversation_scene(
     
     if positions is None:
         # Arrange in an arc
-        import math
         positions = []
         for i in range(len(voices)):
             angle = -0.5 + i / (len(voices) - 1) if len(voices) > 1 else 0
