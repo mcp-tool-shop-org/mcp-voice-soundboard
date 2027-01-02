@@ -304,6 +304,39 @@ describe("17bedbeb: voice_interrupt -> backend.interrupt() wiring", () => {
       reason: "timeout",
     });
   });
+
+  it("propagates explicit boolean result from backend.interrupt() (false when idle, true when active)", async () => {
+    const idleBackend: Backend = {
+      type: "python",
+      ready: true,
+      async health() {
+        return { ready: true };
+      },
+      async synthesize() {
+        throw new Error("unused");
+      },
+      async interrupt() {
+        return false;
+      },
+    };
+    expect(await handleInterrupt({ streamId: "s-idle" }, idleBackend)).toEqual({
+      interrupted: false,
+      streamId: "s-idle",
+      reason: "manual",
+    });
+
+    const activeBackend: Backend = {
+      ...idleBackend,
+      async interrupt() {
+        return true;
+      },
+    };
+    expect(await handleInterrupt({ streamId: "s-active", reason: "user_spoke" }, activeBackend)).toEqual({
+      interrupted: true,
+      streamId: "s-active",
+      reason: "user_spoke",
+    });
+  });
 });
 
 describe("17bedbeb: VOICE_SOUNDBOARD_BACKEND env var & CLI precedence", () => {

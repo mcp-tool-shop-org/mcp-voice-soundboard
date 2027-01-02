@@ -14,7 +14,11 @@ import { mkdtemp, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildSynthesisRequest } from "@mcptoolshop/voice-soundboard-core";
-import { PythonBackend, PythonBackendError } from "../src/backends/pythonBackend.js";
+import {
+  DEFAULT_PYTHON_STARTUP_TIMEOUT,
+  PythonBackend,
+  PythonBackendError,
+} from "../src/backends/pythonBackend.js";
 
 const FAKE_BRIDGE_SCRIPT = `
 import { createInterface } from "node:readline";
@@ -63,7 +67,10 @@ rl.on("line", (line) => {
 
   if (op === "interrupt") {
     process.stderr.write("interrupt received\\n");
-    send({ id, ok: true });
+    if (mode === "interrupt-error") {
+      process.exit(1);
+    }
+    send({ id, ok: true, interrupted: mode === "interrupt-active" });
     return;
   }
 
@@ -144,6 +151,7 @@ rl.on("line", (line) => {
       duration_ms: 180,
       sample_rate: 24000,
       format: msg.format ?? "wav",
+      ...(msg.voice === "af_bella" ? { voice_used: "af_heart", voice_substituted: true } : { voice_used: msg.voice }),
     });
   }
 });
@@ -315,15 +323,60 @@ describe("PythonBackend (offline NDJSON subprocess)", () => {
     expect(Buffer.from(res.audioBytesBase64!, "base64").toString("utf-8")).toBe("RIFFfakeWAVE");
   });
 
-  it("supports interrupt() when running and as a no-op before process start", async () => {
+  it("propagates voiceUsed and voiceSubstituted from bridge responses", async () => {
     const backend = createFakeBackend();
-    // Before startup: should resolve cleanly without spawning
-    await expect(backend.interrupt()).resolves.toBeUndefined();
-    expect(backend.ready).toBe(false);
+    const req = buildSynthesisRequest({
+      text: "Check substitution",
+      voice: "af_bella",
+      artifactMode: "base64",
+    });
+    const res = await backend.synthesize(req);
+    expect(res.voiceUsed).toBe("af_heart");
+    expect(res.voiceSubstituted).toBe(true);
+  });
 
-    // After startup: sends { op: "interrupt" }
-    await backend.health();
-    await expect(backend.interrupt()).resolves.toBeUndefined();
+  it("uses 120s default startup timeout and respects env timeout overrides with safe fallback", async () => {
+    expect(DEFAULT_PYTHON_STARTUP_TIMEOUT).toBe(120_000);
+
+    const prevStartup = process.env.VOICE_SOUNDBOARD_PYTHON_STARTUP_TIMEOUT;
+    const prevTimeout = process.env.VOICE_SOUNDBOARD_PYTHON_TIMEOUT;
+    try {
+      process.env.VOICE_SOUNDBOARD_PYTHON_STARTUP_TIMEOUT = "100";
+      process.env.VOICE_SOUNDBOARD_PYTHON_TIMEOUT = "not-a-number";
+      const hangStartup = new PythonBackend({
+        command: process.execPath,
+        args: [fakeBridgePath, "hang-startup"],
+      });
+      activeBackends.push(hangStartup);
+      await expect(hangStartup.synthesize(buildSynthesisRequest({ text: "hi", artifactMode: "base64" })))
+        .rejects.toMatchObject({ code: "BACKEND_TIMEOUT" });
+    } finally {
+      if (prevStartup === undefined) delete process.env.VOICE_SOUNDBOARD_PYTHON_STARTUP_TIMEOUT;
+      else process.env.VOICE_SOUNDBOARD_PYTHON_STARTUP_TIMEOUT = prevStartup;
+      if (prevTimeout === undefined) delete process.env.VOICE_SOUNDBOARD_PYTHON_TIMEOUT;
+      else process.env.VOICE_SOUNDBOARD_PYTHON_TIMEOUT = prevTimeout;
+    }
+  });
+
+  it("supports interrupt() returning accurate boolean before start, when idle, when active, and on error", async () => {
+    const idleBackend = createFakeBackend();
+    // Before startup: returns false without spawning
+    await expect(idleBackend.interrupt()).resolves.toBe(false);
+    expect(idleBackend.ready).toBe(false);
+
+    // After startup when idle: bridge reports interrupted=false
+    await idleBackend.health();
+    await expect(idleBackend.interrupt()).resolves.toBe(false);
+
+    // When active synthesis is interrupted: bridge reports interrupted=true
+    const activeBackend = createFakeBackend({ mode: "interrupt-active" });
+    await activeBackend.health();
+    await expect(activeBackend.interrupt()).resolves.toBe(true);
+
+    // When bridge fails during interrupt: returns false cleanly
+    const errBackend = createFakeBackend({ mode: "interrupt-error" });
+    await errBackend.health();
+    await expect(errBackend.interrupt()).resolves.toBe(false);
   });
 
   it("rejects timed-out requests and startup hangs with BACKEND_TIMEOUT", async () => {

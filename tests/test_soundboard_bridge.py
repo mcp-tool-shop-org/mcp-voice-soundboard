@@ -11,7 +11,9 @@ import base64
 import importlib.util
 import io
 import json
+import queue
 import sys
+import threading
 import types
 import wave
 from pathlib import Path
@@ -194,6 +196,7 @@ def test_bridge_ndjson_protocol_contract(monkeypatch, tmp_path: Path):
         "",
         "{not valid json",
         json.dumps({"id": "h1", "op": "health"}),
+        json.dumps({"id": "i1", "op": "interrupt"}),
         json.dumps(
             {
                 "id": "s_b64",
@@ -252,7 +255,6 @@ def test_bridge_ndjson_protocol_contract(monkeypatch, tmp_path: Path):
                 "artifact_mode": "base64",
             }
         ),
-        json.dumps({"id": "i1", "op": "interrupt"}),
     ]
 
     responses, fake_kokoro = _run_bridge_session(monkeypatch, tmp_path, requests)
@@ -275,9 +277,12 @@ def test_bridge_ndjson_protocol_contract(monkeypatch, tmp_path: Path):
     wav_data = base64.b64decode(r_b64["audio_bytes_base64"])
     assert wav_data[:4] == b"RIFF"
 
-    # path synthesis + jf_nezuko -> jf_nezumi alias remapping
+    # path synthesis + jf_nezuko -> jf_nezumi alias remapping reported transparently
     r_path = by_id["s_path"]
     assert r_path["ok"] is True
+    assert r_path["voice_used"] == "jf_nezumi"
+    assert r_path["voice_substituted"] is True
+    assert r_path["requested_voice"] == "jf_nezuko"
     saved = Path(r_path["audio_path"])
     assert saved.exists()
     assert saved.parent == out_dir
@@ -291,9 +296,14 @@ def test_bridge_ndjson_protocol_contract(monkeypatch, tmp_path: Path):
     assert r_pitch_zh["ok"] is True
     assert r_pitch_en["duration_ms"] < 100  # resampled upward in pitch -> shorter duration
     assert r_pitch_zh["duration_ms"] == 100  # tonal voice untouched
+    assert "prosody.pitchShiftSemitones" in r_pitch_zh["ignored_controls"]
 
-    # unknown voice fallback -> first available voice
-    assert by_id["s_fallback"]["ok"] is True
+    # unknown voice fallback -> first available voice, reported transparently
+    r_fallback = by_id["s_fallback"]
+    assert r_fallback["ok"] is True
+    assert r_fallback["voice_used"] == "af_bella"
+    assert r_fallback["voice_substituted"] is True
+    assert r_fallback["requested_voice"] == "nonexistent_voice"
     assert ("Unknown voice falls back", "af_bella", 1.0) in fake_kokoro.calls
 
     # synthesis failure returns structured SYNTHESIS_FAILED error
@@ -302,5 +312,245 @@ def test_bridge_ndjson_protocol_contract(monkeypatch, tmp_path: Path):
     assert r_err["error"]["code"] == "SYNTHESIS_FAILED"
     assert "mock synthesis failure" in r_err["error"]["message"]
 
-    # interrupt
-    assert by_id["i1"] == {"id": "i1", "ok": True}
+    # idle interrupt honestly reports interrupted=False
+    assert by_id["i1"] == {"id": "i1", "ok": True, "interrupted": False}
+
+
+def test_bridge_formats_raw_and_rejects_unsupported(monkeypatch, tmp_path: Path):
+    """Bridge honors raw PCM format and fails closed on unsupported non-WAV formats (mp3/ogg)."""
+    out_dir = tmp_path / "raw_out"
+    requests = [
+        json.dumps(
+            {
+                "id": "raw_b64",
+                "op": "synthesize",
+                "text": "Raw inline",
+                "voice": "af_bella",
+                "format": "raw",
+                "artifact_mode": "base64",
+            }
+        ),
+        json.dumps(
+            {
+                "id": "raw_path",
+                "op": "synthesize",
+                "text": "Raw disk",
+                "voice": "af_bella",
+                "format": "raw",
+                "artifact_mode": "path",
+                "output_dir": str(out_dir),
+            }
+        ),
+        json.dumps(
+            {
+                "id": "mp3_err",
+                "op": "synthesize",
+                "text": "MP3 requested",
+                "voice": "af_bella",
+                "format": "mp3",
+                "artifact_mode": "base64",
+            }
+        ),
+        json.dumps(
+            {
+                "id": "ogg_err",
+                "op": "synthesize",
+                "text": "OGG requested",
+                "voice": "af_bella",
+                "format": "ogg",
+                "artifact_mode": "base64",
+            }
+        ),
+    ]
+
+    responses, _ = _run_bridge_session(monkeypatch, tmp_path, requests)
+    by_id = {resp["id"]: resp for resp in responses}
+
+    r_raw_b64 = by_id["raw_b64"]
+    assert r_raw_b64["ok"] is True
+    assert r_raw_b64["format"] == "raw"
+    raw_bytes = base64.b64decode(r_raw_b64["audio_bytes_base64"])
+    assert raw_bytes[:4] != b"RIFF"
+    assert len(raw_bytes) == 2400 * 2  # 2400 16-bit PCM samples
+
+    r_raw_path = by_id["raw_path"]
+    assert r_raw_path["ok"] is True
+    assert r_raw_path["format"] == "raw"
+    saved = Path(r_raw_path["audio_path"])
+    assert saved.suffix == ".raw"
+    assert saved.read_bytes() == raw_bytes
+
+    for err_id, fmt in (("mp3_err", "mp3"), ("ogg_err", "ogg")):
+        r_err = by_id[err_id]
+        assert r_err["ok"] is False
+        assert r_err["error"]["code"] == "SYNTHESIS_FAILED"
+        assert fmt in r_err["error"]["message"]
+
+
+def test_bridge_mood_archetype_and_prosody_controls(monkeypatch, tmp_path: Path):
+    """Bridge honors mood, archetype, kokoro engineHints, rateMultiplier, energy slider, and reports ignored controls."""
+    requests = [
+        json.dumps(
+            {
+                "id": "mood_dry",
+                "op": "synthesize",
+                "text": "Dry delivery",
+                "voice": "af_bella",
+                "mood": "dry",
+                "artifact_mode": "base64",
+            }
+        ),
+        json.dumps(
+            {
+                "id": "arch_crooner",
+                "op": "synthesize",
+                "text": "Smooth crooner",
+                "voice": "bm_george",
+                "archetype": "crooner",
+                "artifact_mode": "base64",
+            }
+        ),
+        json.dumps(
+            {
+                "id": "hints_and_energy",
+                "op": "synthesize",
+                "text": "Hinted voice and speed",
+                "artifact_mode": "base64",
+                "prosody": {
+                    "engineHints": {"kokoro": {"voice": "af_bella", "speed": 1.25}},
+                    "sliders": {"energy": 1.5, "sarcasm": 1.4, "chaos": 1.3},
+                    "contourVariance": 0.8,
+                    "punchlineRateMultiplier": 0.85,
+                    "prePunchBeatMs": 300,
+                },
+            }
+        ),
+        json.dumps(
+            {
+                "id": "rate_and_unknown",
+                "op": "synthesize",
+                "text": "Unknown mood and archetype",
+                "voice": "af_bella",
+                "mood": "alien",
+                "archetype": "operatic",
+                "artifact_mode": "base64",
+                "prosody": {"rateMultiplier": 1.3},
+            }
+        ),
+    ]
+
+    responses, fake_kokoro = _run_bridge_session(monkeypatch, tmp_path, requests)
+    by_id = {resp["id"]: resp for resp in responses}
+
+    assert by_id["mood_dry"]["ok"] is True
+    assert ("Dry delivery", "af_bella", 0.94) in fake_kokoro.calls
+    assert by_id["mood_dry"]["duration_ms"] > 100  # negative pitch shift lengthens resampled buffer
+
+    assert by_id["arch_crooner"]["ok"] is True
+    assert ("Smooth crooner", "bm_george", 0.88) in fake_kokoro.calls
+
+    r_hints = by_id["hints_and_energy"]
+    assert r_hints["ok"] is True
+    assert r_hints["voice_used"] == "af_bella"
+    assert ("Hinted voice and speed", "af_bella", 1.25) in fake_kokoro.calls
+    assert set(r_hints["ignored_controls"]) >= {
+        "prosody.sliders.sarcasm",
+        "prosody.sliders.chaos",
+        "prosody.contourVariance",
+        "prosody.punchlineRateMultiplier",
+        "prosody.prePunchBeatMs",
+    }
+
+    r_unknown = by_id["rate_and_unknown"]
+    assert r_unknown["ok"] is True
+    assert ("Unknown mood and archetype", "af_bella", 1.3) in fake_kokoro.calls
+    assert "mood:alien" in r_unknown["ignored_controls"]
+    assert "archetype:operatic" in r_unknown["ignored_controls"]
+
+
+def test_bridge_interrupt_cancels_active_synthesis(monkeypatch, tmp_path: Path):
+    """Main stdin loop stays responsive during synthesis and interrupt cancels active + queued work."""
+    bridge = _load_bridge_module()
+
+    cache_dir = tmp_path / "cache"
+    cache_dir.mkdir()
+    (cache_dir / bridge.MODEL_FILE).write_bytes(b"model")
+    (cache_dir / bridge.VOICES_FILE).write_bytes(b"voices")
+
+    started = threading.Event()
+    release = threading.Event()
+
+    class _BlockingKokoro(_FakeKokoro):
+        def create(self, text: str, voice: str = "af_bella", speed: float = 1.0):
+            if text == "__BLOCK__":
+                started.set()
+                release.wait(timeout=5.0)
+            return super().create(text, voice=voice, speed=speed)
+
+    fake_mod = types.ModuleType("kokoro_onnx")
+    fake_mod.Kokoro = _BlockingKokoro  # type: ignore[attr-defined]
+
+    monkeypatch.setenv("VOICE_SOUNDBOARD_CACHE_DIR", str(cache_dir))
+    monkeypatch.setenv("VOICE_SOUNDBOARD_DISABLE_AUTO_PIP", "1")
+    monkeypatch.setenv("VOICE_SOUNDBOARD_DISABLE_AUTO_DOWNLOAD", "1")
+    monkeypatch.setitem(sys.modules, "kokoro_onnx", fake_mod)
+
+    in_q: queue.Queue[str | None] = queue.Queue()
+    out_q: queue.Queue[dict] = queue.Queue()
+
+    class _QueueStdin:
+        def __iter__(self):
+            return self
+
+        def __next__(self):
+            item = in_q.get()
+            if item is None:
+                raise StopIteration
+            return item
+
+    class _QueueStdout:
+        def write(self, data: str):
+            for line in data.splitlines():
+                if line.strip():
+                    out_q.put(json.loads(line))
+            return len(data)
+
+        def flush(self):
+            pass
+
+    monkeypatch.setattr(sys, "stdin", _QueueStdin())
+    monkeypatch.setattr(sys, "stdout", _QueueStdout())
+    monkeypatch.setattr(sys, "stderr", io.StringIO())
+    monkeypatch.setattr(sys, "argv", ["soundboard_bridge"])
+
+    runner = threading.Thread(target=bridge.main, daemon=True)
+    runner.start()
+
+    # 1. Start blocking synthesis + queue a second synthesis behind it
+    in_q.put(json.dumps({"id": "s_block", "op": "synthesize", "text": "__BLOCK__", "voice": "af_bella"}) + "\n")
+    assert started.wait(timeout=3.0), "blocking synthesis did not start"
+    in_q.put(json.dumps({"id": "s_queued", "op": "synthesize", "text": "queued", "voice": "af_bella"}) + "\n")
+
+    # 2. Send interrupt while s_block is STILL blocked inside kokoro.create
+    in_q.put(json.dumps({"id": "i_active", "op": "interrupt"}) + "\n")
+    interrupt_resp = out_q.get(timeout=3.0)
+    assert interrupt_resp == {"id": "i_active", "ok": True, "interrupted": True}
+
+    # 3. Release blocking create and close stdin -> both s_block and s_queued fail as interrupted
+    release.set()
+    in_q.put(None)
+    runner.join(timeout=5.0)
+    assert not runner.is_alive()
+
+    remaining = {}
+    while not out_q.empty():
+        msg = out_q.get_nowait()
+        remaining[msg["id"]] = msg
+
+    assert remaining["s_block"]["ok"] is False
+    assert remaining["s_block"]["error"]["code"] == "SYNTHESIS_FAILED"
+    assert "interrupted" in remaining["s_block"]["error"]["message"].lower()
+
+    assert remaining["s_queued"]["ok"] is False
+    assert remaining["s_queued"]["error"]["code"] == "SYNTHESIS_FAILED"
+    assert "interrupted" in remaining["s_queued"]["error"]["message"].lower()

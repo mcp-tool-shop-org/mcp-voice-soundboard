@@ -354,7 +354,7 @@ async function synthesizeSegment(
     : rawResult;
 
   return {
-    voiceUsed: baseRequest.resolved.voice.id,
+    voiceUsed: normResult.voiceUsed ?? baseRequest.resolved.voice.id,
     result: normResult,
   };
 }
