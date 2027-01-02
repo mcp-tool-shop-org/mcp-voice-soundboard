@@ -55,6 +55,7 @@ from voice_soundboard.mcp.server import (
     create_mcp_server,
 )
 from voice_soundboard.mcp.tools import (
+    LEGACY_TOOL_NAME_ALIASES,
     MCPTool,
     SpeakTool,
     StreamTool,
@@ -62,6 +63,7 @@ from voice_soundboard.mcp.tools import (
     ListVoicesTool,
     StatusTool,
     ToolRegistry,
+    normalize_tool_name,
 )
 from voice_soundboard.mcp.sessions import (
     MCPSession,
@@ -98,6 +100,7 @@ __all__ = [
     "MCPConfig",
     "create_mcp_server",
     # Tools
+    "LEGACY_TOOL_NAME_ALIASES",
     "MCPTool",
     "SpeakTool",
     "StreamTool",
@@ -105,6 +108,7 @@ __all__ = [
     "ListVoicesTool",
     "StatusTool",
     "ToolRegistry",
+    "normalize_tool_name",
     # Sessions
     "MCPSession",
     "SessionManager",

@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 from enum import Flag, auto
 from typing import Any, Dict, List, Optional, Set
 
+from voice_soundboard.mcp.tools import normalize_tool_name
+
 logger = logging.getLogger(__name__)
 
 ANONYMOUS_AGENT_ID = "__anonymous__"
@@ -72,13 +74,13 @@ class CapabilityFlags(Flag):
     """All capabilities."""
 
 
-# Map tool names to required capabilities
+# Map canonical tool names to required capabilities
 TOOL_CAPABILITIES: Dict[str, CapabilityFlags] = {
-    "voice.speak": CapabilityFlags.SPEAK,
-    "voice.stream": CapabilityFlags.STREAM,
-    "voice.interrupt": CapabilityFlags.INTERRUPT,
-    "voice.list_voices": CapabilityFlags.LIST_VOICES,
-    "voice.status": CapabilityFlags.STATUS,
+    "voice_speak": CapabilityFlags.SPEAK,
+    "voice_stream": CapabilityFlags.STREAM,
+    "voice_interrupt": CapabilityFlags.INTERRUPT,
+    "voice_list_voices": CapabilityFlags.LIST_VOICES,
+    "voice_status": CapabilityFlags.STATUS,
 }
 
 
@@ -171,16 +173,18 @@ class MCPPolicy:
         Returns:
             True if tool is allowed
         """
+        canonical = normalize_tool_name(tool_name)
+
         # Check explicit deny
-        if tool_name in self.deny_tools:
+        if canonical in {normalize_tool_name(t) for t in self.deny_tools}:
             return False
         
         # Check explicit allow (if specified)
         if self.allow_tools is not None:
-            return tool_name in self.allow_tools
+            return canonical in {normalize_tool_name(t) for t in self.allow_tools}
         
         # Check capability flags
-        required = TOOL_CAPABILITIES.get(tool_name)
+        required = TOOL_CAPABILITIES.get(canonical)
         if required:
             return bool(self.capabilities & required)
         
@@ -655,7 +659,7 @@ def create_restricted_policy(
         Restricted MCPPolicy
     """
     return MCPPolicy(
-        allow_tools=set(allowed_tools) if allowed_tools else {"voice.speak", "voice.list_voices"},
+        allow_tools=set(allowed_tools) if allowed_tools else {"voice_speak", "voice_list_voices"},
         capabilities=CapabilityFlags.BASIC,
         rate_limit=RateLimitConfig(
             requests_per_minute=max_requests,

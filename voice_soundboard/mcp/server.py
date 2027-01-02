@@ -26,6 +26,7 @@ from voice_soundboard.mcp.policy import (
     CapabilityFlags,
     PolicyViolation,
 )
+from voice_soundboard.mcp.tools import normalize_tool_name
 
 if TYPE_CHECKING:
     from voice_soundboard.adapters import VoiceEngine
@@ -34,6 +35,10 @@ if TYPE_CHECKING:
     from voice_soundboard.mcp.policy import PolicyEnforcer
 
 logger = logging.getLogger(__name__)
+
+JSONRPC_VERSION = "2.0"
+DEFAULT_PROTOCOL_VERSION = "2025-03-26"
+SUPPORTED_PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 
 _LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
 _LOOPBACK_ORIGIN_RE = re.compile(
@@ -116,7 +121,7 @@ class MCPRequest:
         timestamp: Request timestamp
     """
     
-    id: str
+    id: str | int
     method: str
     params: Dict[str, Any]
     agent_id: Optional[str] = None
@@ -126,7 +131,7 @@ class MCPRequest:
 
 @dataclass
 class MCPResponse:
-    """Represents an MCP response.
+    """Represents a JSON-RPC 2.0 MCP response.
     
     Attributes:
         id: Request ID this responds to
@@ -135,7 +140,7 @@ class MCPResponse:
         metadata: Response metadata
     """
     
-    id: str
+    id: str | int | None
     result: Optional[Any] = None
     error: Optional[Dict[str, Any]] = None
     metadata: Dict[str, Any] = field(default_factory=dict)
@@ -146,8 +151,11 @@ class MCPResponse:
         return self.error is None
     
     def to_dict(self) -> Dict[str, Any]:
-        """Convert to dictionary."""
-        data: Dict[str, Any] = {"id": self.id}
+        """Convert to JSON-RPC 2.0 response dictionary."""
+        data: Dict[str, Any] = {
+            "jsonrpc": JSONRPC_VERSION,
+            "id": self.id,
+        }
         if self.error:
             data["error"] = self.error
         else:
@@ -206,7 +214,7 @@ class MCPServer:
         self._state = ServerState.INITIALIZING
         self._server = None
         self._ws_server: Any = None
-        self._active_requests: Dict[str, MCPRequest] = {}
+        self._active_requests: Dict[str | int, MCPRequest] = {}
         self._request_semaphore: Optional[asyncio.Semaphore] = None
         self._handlers: Dict[str, Callable] = {}
         self._event_listeners: List[Callable] = []
@@ -255,17 +263,26 @@ class MCPServer:
         self,
         request: MCPRequest,
     ) -> Dict[str, Any]:
-        """Handle initialization request."""
+        """Handle MCP initialize handshake with protocol version negotiation."""
+        requested_version = request.params.get("protocolVersion")
+        protocol_version = (
+            requested_version
+            if isinstance(requested_version, str)
+            and requested_version in SUPPORTED_PROTOCOL_VERSIONS
+            else DEFAULT_PROTOCOL_VERSION
+        )
         return {
-            "protocolVersion": "1.0",
+            "protocolVersion": protocol_version,
             "serverInfo": {
                 "name": self.config.name,
                 "version": self.config.version,
             },
             "capabilities": {
-                "tools": True,
-                "streaming": self.config.enable_streaming,
-                "sessions": self.config.enable_sessions,
+                "tools": {"listChanged": False},
+                "experimental": {
+                    "streaming": self.config.enable_streaming,
+                    "sessions": self.config.enable_sessions,
+                },
             },
         }
     
@@ -299,6 +316,8 @@ class MCPServer:
         if not isinstance(arguments, dict):
             raise ValueError("Tool arguments must be a dictionary")
 
+        canonical_tool_name = normalize_tool_name(tool_name)
+
         text_arg = arguments.get("text")
         policy_text = text_arg if isinstance(text_arg, str) else None
 
@@ -306,7 +325,7 @@ class MCPServer:
         effective_voice = voice_arg if isinstance(voice_arg, str) and voice_arg else None
         if (
             effective_voice is None
-            and tool_name in ("voice.speak", "voice.stream")
+            and canonical_tool_name in ("voice_speak", "voice_stream")
             and hasattr(self.engine, "config")
             and getattr(self.engine.config, "default_voice", None)
         ):
@@ -332,7 +351,7 @@ class MCPServer:
         # Enforce full policy checks before dispatching tool execution
         if self.config.enable_policy and self._policy_enforcer:
             self._policy_enforcer.check_all(
-                tool_name,
+                canonical_tool_name,
                 request.agent_id,
                 text=policy_text,
                 voice=effective_voice,
@@ -343,7 +362,7 @@ class MCPServer:
         if not self._tool_registry:
             raise ValueError("No tool registry configured")
         
-        tool = self._tool_registry.get_tool(tool_name)
+        tool = self._tool_registry.get_tool(canonical_tool_name)
         if not tool:
             raise ValueError(f"Unknown tool: {tool_name}")
 
@@ -360,7 +379,7 @@ class MCPServer:
                 if existing is not None and existing.agent_id != session_owner:
                     raise PolicyViolation(
                         "Access denied to session owned by another agent",
-                        tool=tool_name,
+                        tool=canonical_tool_name,
                         agent_id=request.agent_id,
                         violation_type="session_access",
                     )
@@ -393,14 +412,19 @@ class MCPServer:
                 self._policy_enforcer.record_stream_end(request.agent_id)
         latency_ms = (time.time() - start_time) * 1000
         
-        # Add metadata
-        result["_metadata"] = {
+        # Build standard MCP CallToolResult while preserving top-level fields
+        payload = dict(result)
+        payload["_metadata"] = {
             "latency_ms": round(latency_ms, 2),
-            "tool": tool_name,
+            "tool": canonical_tool_name,
             "session_id": session.session_id if session else None,
         }
-        
-        return result
+        return {
+            **payload,
+            "content": [{"type": "text", "text": json.dumps(payload)}],
+            "isError": False,
+            "structuredContent": payload,
+        }
     
     async def _handle_ping(
         self,
@@ -771,13 +795,49 @@ class MCPServer:
                     data = json.loads(message)
                     if not isinstance(data, dict):
                         await websocket.send(json.dumps({
-                            "error": {"code": -32600, "message": "Invalid Request: expected JSON object"}
+                            "jsonrpc": JSONRPC_VERSION,
+                            "id": None,
+                            "error": {"code": -32600, "message": "Invalid Request: expected JSON object"},
                         }))
                         continue
+
+                    if "jsonrpc" in data and data["jsonrpc"] != JSONRPC_VERSION:
+                        await websocket.send(json.dumps({
+                            "jsonrpc": JSONRPC_VERSION,
+                            "id": data.get("id"),
+                            "error": {"code": -32600, "message": "Invalid Request: jsonrpc must be '2.0'"},
+                        }))
+                        continue
+
+                    method = data.get("method")
+                    if not isinstance(method, str) or not method.strip():
+                        await websocket.send(json.dumps({
+                            "jsonrpc": JSONRPC_VERSION,
+                            "id": data.get("id"),
+                            "error": {"code": -32600, "message": "Invalid Request: method must be a non-empty string"},
+                        }))
+                        continue
+
+                    # JSON-RPC 2.0 notifications omit "id" and MUST NOT receive a response
+                    if "id" not in data:
+                        logger.debug("Received MCP notification: %s", method)
+                        continue
+
+                    params = data.get("params")
+                    if params is None:
+                        params = {}
+                    elif not isinstance(params, dict):
+                        await websocket.send(json.dumps({
+                            "jsonrpc": JSONRPC_VERSION,
+                            "id": data["id"],
+                            "error": {"code": -32602, "message": "Invalid params: expected JSON object"},
+                        }))
+                        continue
+
                     request = MCPRequest(
-                        id=data.get("id", str(uuid.uuid4())),
-                        method=data.get("method", ""),
-                        params=data.get("params", {}),
+                        id=data["id"],
+                        method=method,
+                        params=params,
                         # Always bind agent_id strictly from authenticated connection principal
                         agent_id=authenticated_agent_id,
                         session_id=data.get("session_id"),
@@ -788,7 +848,9 @@ class MCPServer:
                     
                 except json.JSONDecodeError as e:
                     await websocket.send(json.dumps({
-                        "error": {"code": -32700, "message": f"Parse error: {e}"}
+                        "jsonrpc": JSONRPC_VERSION,
+                        "id": None,
+                        "error": {"code": -32700, "message": f"Parse error: {e}"},
                     }))
         except Exception as e:
             logger.error(f"WebSocket error: {e}")

@@ -66,14 +66,23 @@ from voice_soundboard.mcp.policy import (
     create_restricted_policy,
     create_trusted_policy,
 )
-from voice_soundboard.mcp.server import MCPRequest, MCPResponse, ServerState
+from voice_soundboard.mcp.server import (
+    DEFAULT_PROTOCOL_VERSION,
+    JSONRPC_VERSION,
+    MCPRequest,
+    MCPResponse,
+    SUPPORTED_PROTOCOL_VERSIONS,
+    ServerState,
+)
 from voice_soundboard.mcp.sessions import SessionPriority
 from voice_soundboard.mcp.tools import (
+    LEGACY_TOOL_NAME_ALIASES,
     InterruptTool,
     MCPTool,
     ToolCategory,
     ToolSchema,
     create_default_tools,
+    normalize_tool_name,
 )
 
 
@@ -870,22 +879,104 @@ class TestMCPServerLifecycleAndProtocol:
 
         info = server.get_info()
         assert info["state"] == ServerState.RUNNING.value
-        assert "voice.speak" in info["tools"]
+        assert "voice_speak" in info["tools"]
+        assert set(info["tools"]) == {
+            "voice_speak",
+            "voice_stream",
+            "voice_interrupt",
+            "voice_list_voices",
+            "voice_status",
+        }
 
-        # initialize
+        # initialize (default protocolVersion + valid MCP capabilities object)
         init_resp = await server._process_request(
             MCPRequest(id="1", method="initialize", params={})
         )
         assert init_resp.success
+        assert init_resp.result["protocolVersion"] == DEFAULT_PROTOCOL_VERSION
         assert init_resp.result["serverInfo"]["name"] == "voice-soundboard"
-        assert init_resp.to_dict()["id"] == "1"
+        assert isinstance(init_resp.result["capabilities"]["tools"], dict)
+        assert init_resp.result["capabilities"]["tools"] == {"listChanged": False}
+        assert init_resp.result["capabilities"]["experimental"] == {
+            "streaming": True,
+            "sessions": True,
+        }
+        init_wire = init_resp.to_dict()
+        assert init_wire["jsonrpc"] == JSONRPC_VERSION
+        assert init_wire["id"] == "1"
 
-        # tools/list
+        # initialize negotiates supported client protocolVersion and falls back on unknown
+        for supported in SUPPORTED_PROTOCOL_VERSIONS:
+            neg_resp = await server._process_request(
+                MCPRequest(
+                    id=10,
+                    method="initialize",
+                    params={"protocolVersion": supported},
+                )
+            )
+            assert neg_resp.success
+            assert neg_resp.result["protocolVersion"] == supported
+            assert neg_resp.to_dict()["id"] == 10
+
+        fallback_init = await server._process_request(
+            MCPRequest(
+                id="11",
+                method="initialize",
+                params={"protocolVersion": "1999-01-01"},
+            )
+        )
+        assert fallback_init.result["protocolVersion"] == DEFAULT_PROTOCOL_VERSION
+
+        # tools/list exposes canonical underscore names matching TypeScript server
         list_resp = await server._process_request(
             MCPRequest(id="2", method="tools/list", params={})
         )
         assert list_resp.success
-        assert len(list_resp.result["tools"]) == 5
+        listed_names = [t["name"] for t in list_resp.result["tools"]]
+        assert listed_names == [
+            "voice_speak",
+            "voice_stream",
+            "voice_interrupt",
+            "voice_list_voices",
+            "voice_status",
+        ]
+        assert all("." not in name for name in listed_names)
+
+        # tools/call returns standard MCP CallToolResult (content + isError + structuredContent)
+        call_resp = await server.call(
+            "voice_speak",
+            {"text": "Protocol check", "voice": "af_bella", "format": "mp3"},
+        )
+        assert call_resp.success
+        assert call_resp.result["isError"] is False
+        assert isinstance(call_resp.result["content"], list)
+        assert call_resp.result["content"][0]["type"] == "text"
+        parsed_content = json.loads(call_resp.result["content"][0]["text"])
+        assert parsed_content["voice"] == "af_bella"
+        assert parsed_content["format"] == "mp3"
+        assert parsed_content["_metadata"]["tool"] == "voice_speak"
+        assert call_resp.result["structuredContent"] == parsed_content
+
+        # TypeScript camelCase streamId alias on voice_interrupt
+        int_resp = await server.call(
+            "voice_interrupt",
+            {"streamId": "stream-ts-1", "reason": "manual"},
+        )
+        assert int_resp.success
+        assert int_resp.result["stream_id"] == "stream-ts-1"
+        assert int_resp.result["isError"] is False
+
+        # Legacy dot-separated alias normalization across registry, policy, and server
+        assert normalize_tool_name("voice.speak") == "voice_speak"
+        assert normalize_tool_name("custom_tool") == "custom_tool"
+        for legacy_name, canonical_name in LEGACY_TOOL_NAME_ALIASES.items():
+            assert normalize_tool_name(legacy_name) == canonical_name
+            policy_allow_legacy = MCPPolicy(allow_tools={legacy_name})
+            assert policy_allow_legacy.allows_tool(canonical_name) is True
+            policy_deny_legacy = MCPPolicy(
+                allow_tools={canonical_name}, deny_tools={legacy_name}
+            )
+            assert policy_deny_legacy.allows_tool(canonical_name) is False
 
         # ping
         ping_resp = await server._process_request(
@@ -900,7 +991,9 @@ class TestMCPServerLifecycleAndProtocol:
         )
         assert not unknown_resp.success
         assert unknown_resp.error["code"] == -32601
-        assert "error" in unknown_resp.to_dict()
+        unknown_wire = unknown_resp.to_dict()
+        assert unknown_wire["jsonrpc"] == JSONRPC_VERSION
+        assert "error" in unknown_wire
 
         # request timeout
         class SlowTool(MCPTool):
@@ -939,9 +1032,116 @@ class TestMCPServerLifecycleAndProtocol:
         assert "sync:server_started" in events
         assert "async:server_stopped" in events
 
-        # MCPResponse metadata serialization
+        # MCPResponse metadata serialization includes JSON-RPC 2.0 framing
         meta_resp = MCPResponse(id="m1", result={"ok": True}, metadata={"trace": "t1"})
+        assert meta_resp.to_dict()["jsonrpc"] == JSONRPC_VERSION
         assert meta_resp.to_dict()["metadata"] == {"trace": "t1"}
+
+    async def test_websocket_jsonrpc_framing_validation_and_notifications(
+        self, tmp_path: Path
+    ) -> None:
+        engine = _make_engine(tmp_path)
+        server = create_mcp_server(
+            engine,
+            config=MCPConfig(allow_unauthenticated=True),
+        )
+        await server.start()
+
+        class FakeWS:
+            def __init__(self, messages: List[str]):
+                self._messages = list(messages)
+                self.request = SimpleNamespace(headers={})
+                self.sent: List[Dict[str, Any]] = []
+
+            def __aiter__(self):
+                return self
+
+            async def __anext__(self) -> str:
+                if not self._messages:
+                    raise StopAsyncIteration
+                return self._messages.pop(0)
+
+            async def send(self, payload: str) -> None:
+                self.sent.append(json.loads(payload))
+
+        try:
+            ws = FakeWS(
+                messages=[
+                    # Valid JSON-RPC 2.0 initialize with integer id
+                    json.dumps({
+                        "jsonrpc": "2.0",
+                        "id": 1,
+                        "method": "initialize",
+                        "params": {"protocolVersion": "2024-11-05"},
+                    }),
+                    # JSON-RPC 2.0 notification (no id) must produce NO response
+                    json.dumps({
+                        "jsonrpc": "2.0",
+                        "method": "notifications/initialized",
+                    }),
+                    # params=None defaults to {}
+                    json.dumps({
+                        "jsonrpc": "2.0",
+                        "id": 2,
+                        "method": "tools/list",
+                        "params": None,
+                    }),
+                    # Unsupported jsonrpc version -> -32600
+                    json.dumps({
+                        "jsonrpc": "1.0",
+                        "id": 3,
+                        "method": "ping",
+                    }),
+                    # Missing/empty method -> -32600
+                    json.dumps({
+                        "jsonrpc": "2.0",
+                        "id": 4,
+                        "method": "   ",
+                    }),
+                    # Non-object params -> -32602
+                    json.dumps({
+                        "jsonrpc": "2.0",
+                        "id": 5,
+                        "method": "tools/list",
+                        "params": ["not-a-dict"],
+                    }),
+                    # Non-object JSON payload -> -32600 with jsonrpc + id=None
+                    json.dumps([1, 2, 3]),
+                    # Invalid JSON -> -32700 with jsonrpc + id=None
+                    "{broken",
+                ]
+            )
+            await server._handle_websocket(ws)
+
+            # 8 messages sent, 1 notification skipped => 7 responses
+            assert len(ws.sent) == 7
+            for frame in ws.sent:
+                assert frame["jsonrpc"] == "2.0"
+                assert "id" in frame
+
+            assert ws.sent[0]["id"] == 1
+            assert ws.sent[0]["result"]["protocolVersion"] == "2024-11-05"
+            assert ws.sent[0]["result"]["capabilities"]["tools"] == {"listChanged": False}
+
+            assert ws.sent[1]["id"] == 2
+            assert len(ws.sent[1]["result"]["tools"]) == 5
+
+            assert ws.sent[2]["id"] == 3
+            assert ws.sent[2]["error"]["code"] == -32600
+
+            assert ws.sent[3]["id"] == 4
+            assert ws.sent[3]["error"]["code"] == -32600
+
+            assert ws.sent[4]["id"] == 5
+            assert ws.sent[4]["error"]["code"] == -32602
+
+            assert ws.sent[5]["id"] is None
+            assert ws.sent[5]["error"]["code"] == -32600
+
+            assert ws.sent[6]["id"] is None
+            assert ws.sent[6]["error"]["code"] == -32700
+        finally:
+            await server.stop()
 
 
 # ---------------------------------------------------------------------------
@@ -1255,11 +1455,21 @@ class TestCIGateContracts:
             "voice_soundboard/**",
             "tests/**",
             "pyproject.toml",
+            "Dockerfile",
+            "Dockerfile.mcp",
+            ".dockerignore",
+            "fly.toml",
         ):
             assert required_path in push_paths
 
         jobs = workflow["jobs"]
-        for job_name in ("node-test", "node-smoke", "python-test"):
+        for job_name in (
+            "node-test",
+            "node-smoke",
+            "python-test",
+            "docker-build",
+            "dependency-audit",
+        ):
             assert job_name in jobs
             assert jobs[job_name].get("timeout-minutes") == 15
             assert jobs[job_name].get("permissions") == {"contents": "read"}
@@ -1273,6 +1483,26 @@ class TestCIGateContracts:
         assert any("ruff check ." in cmd for cmd in py_runs)
         assert any("mypy voice_soundboard" in cmd for cmd in py_runs)
         assert any("pytest" in cmd for cmd in py_runs)
+
+        docker_matrix = jobs["docker-build"]["strategy"]["matrix"]["dockerfile"]
+        assert set(docker_matrix) == {"Dockerfile", "Dockerfile.mcp"}
+        docker_runs = [step.get("run", "") for step in jobs["docker-build"]["steps"]]
+        assert any("docker build" in cmd for cmd in docker_runs)
+
+        audit_runs = [step.get("run", "") for step in jobs["dependency-audit"]["steps"]]
+        assert any("pnpm audit" in cmd for cmd in audit_runs)
+        assert any("pip-audit" in cmd for cmd in audit_runs)
+        assert not any("--ignore-vuln" in cmd for cmd in audit_runs)
+
+    def test_docker_mcp_and_fly_bind_non_loopback_without_auth_bypass(self) -> None:
+        root = self._repo_root()
+        dockerfile_mcp = (root / "Dockerfile.mcp").read_text(encoding="utf-8")
+        fly_toml = (root / "fly.toml").read_text(encoding="utf-8")
+
+        assert "ENV VOICE_SOUNDBOARD_HOST=0.0.0.0" in dockerfile_mcp
+        assert "VOICE_SOUNDBOARD_ALLOW_UNAUTHENTICATED_REMOTE" not in dockerfile_mcp
+        assert 'VOICE_SOUNDBOARD_HOST = "0.0.0.0"' in fly_toml
+        assert "VOICE_SOUNDBOARD_ALLOW_UNAUTHENTICATED_REMOTE" not in fly_toml
 
     def test_pages_workflow_builds_site_on_pr_without_deploying(self) -> None:
         import yaml
@@ -1290,10 +1520,16 @@ class TestCIGateContracts:
         core_pkg = json.loads((root / "packages" / "core" / "package.json").read_text(encoding="utf-8"))
         mcp_pkg = json.loads((root / "packages" / "mcp-server" / "package.json").read_text(encoding="utf-8"))
         tsconfig = json.loads((root / "tsconfig.base.json").read_text(encoding="utf-8"))
+        core_tc = json.loads((root / "packages" / "core" / "tests" / "tsconfig.json").read_text(encoding="utf-8"))
+        mcp_tc = json.loads((root / "packages" / "mcp-server" / "tests" / "tsconfig.json").read_text(encoding="utf-8"))
 
         assert root_pkg["scripts"]["typecheck"] == "pnpm -r typecheck"
         assert "pnpm typecheck" in root_pkg["scripts"]["verify"]
-        assert core_pkg["scripts"]["typecheck"] == "tsc --noEmit"
-        assert mcp_pkg["scripts"]["typecheck"] == "tsc --noEmit"
+        assert core_pkg["scripts"]["typecheck"] == "tsc -p tests/tsconfig.json --noEmit"
+        assert mcp_pkg["scripts"]["typecheck"] == "tsc -p tests/tsconfig.json --noEmit"
+        assert core_tc["include"] == ["../src", "."]
+        assert core_tc["compilerOptions"]["noEmit"] is True
+        assert mcp_tc["include"] == ["../src", "."]
+        assert mcp_tc["compilerOptions"]["noEmit"] is True
         assert tsconfig["compilerOptions"]["strict"] is True
         assert tsconfig["compilerOptions"]["noFallthroughCasesInSwitch"] is True

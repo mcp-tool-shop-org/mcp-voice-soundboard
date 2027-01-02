@@ -19,7 +19,7 @@ describe("assertApprovedVoice", () => {
     } catch (e) {
       const err = e as VoiceValidationError;
       expect(err.code).toBe("VOICE_NOT_APPROVED");
-      expect(err.context?.approved.length).toBeGreaterThan(0);
+      expect((err.context?.approved as readonly string[] | undefined)?.length).toBeGreaterThan(0);
     }
   });
 });

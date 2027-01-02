@@ -7,6 +7,8 @@ primary_region = "iad"
 
 [env]
   PORT = "8080"
+  # Non-loopback bind for Fly.io proxy; set VOICE_SOUNDBOARD_MCP_AUTH_TOKEN via `fly secrets set`.
+  VOICE_SOUNDBOARD_HOST = "0.0.0.0"
   VOICE_SOUNDBOARD_BACKEND = "mock"
   NODE_ENV = "production"
 

@@ -170,7 +170,7 @@ describe("Wave 2: prosody, mood, SFX, and LUFS stem mastering in handleSpeak", (
     );
     expect("error" in withSfx).toBe(false);
     if (!("error" in withSfx) && !("error" in speechOnly)) {
-      expect(withSfx.durationMs).toBeGreaterThan(speechOnly.durationMs);
+      expect(withSfx.durationMs).toBeGreaterThan(speechOnly.durationMs ?? 0);
     }
   });
 

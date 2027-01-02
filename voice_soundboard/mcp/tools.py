@@ -30,6 +30,20 @@ class ToolCategory(Enum):
     ADMIN = "admin"
 
 
+LEGACY_TOOL_NAME_ALIASES: Dict[str, str] = {
+    "voice.speak": "voice_speak",
+    "voice.stream": "voice_stream",
+    "voice.interrupt": "voice_interrupt",
+    "voice.list_voices": "voice_list_voices",
+    "voice.status": "voice_status",
+}
+
+
+def normalize_tool_name(name: str) -> str:
+    """Normalize legacy dot-separated tool names to canonical underscore MCP names."""
+    return LEGACY_TOOL_NAME_ALIASES.get(name, name)
+
+
 @dataclass
 class ToolSchema:
     """JSON Schema for tool input/output."""
@@ -169,7 +183,7 @@ class SpeakTool(MCPTool):
     
     @property
     def name(self) -> str:
-        return "voice.speak"
+        return "voice_speak"
     
     @property
     def description(self) -> str:
@@ -210,9 +224,15 @@ class SpeakTool(MCPTool):
                     "description": "Whether synthesis can be interrupted",
                     "default": True,
                 },
-                "output_format": {
+                "format": {
                     "type": "string",
                     "description": "Output audio format",
+                    "enum": ["wav", "mp3", "ogg", "raw"],
+                    "default": "wav",
+                },
+                "output_format": {
+                    "type": "string",
+                    "description": "Legacy alias for format",
                     "enum": ["wav", "mp3", "ogg", "raw"],
                     "default": "wav",
                 },
@@ -234,6 +254,7 @@ class SpeakTool(MCPTool):
         emotion = arguments.get("emotion")
         speed = arguments.get("speed", 1.0)
         pitch = arguments.get("pitch", 1.0)
+        output_format = arguments.get("format") or arguments.get("output_format", "wav")
         
         if voice is not None:
             validate_voice_id(voice)
@@ -265,6 +286,7 @@ class SpeakTool(MCPTool):
             "text": text,
             "voice": voice or (engine.config.default_voice if hasattr(engine, "config") else None),
             "emotion": emotion,
+            "format": output_format,
             "latency_ms": round(latency_ms, 2),
             "backend": getattr(engine, "_backend_name", "unknown"),
             "cost_estimate": 0.0,  # Local synthesis is free
@@ -282,7 +304,7 @@ class StreamTool(MCPTool):
     
     @property
     def name(self) -> str:
-        return "voice.stream"
+        return "voice_stream"
     
     @property
     def description(self) -> str:
@@ -396,7 +418,7 @@ class InterruptTool(MCPTool):
     
     @property
     def name(self) -> str:
-        return "voice.interrupt"
+        return "voice_interrupt"
     
     @property
     def description(self) -> str:
@@ -407,9 +429,13 @@ class InterruptTool(MCPTool):
         return {
             "type": "object",
             "properties": {
-                "stream_id": {
+                "streamId": {
                     "type": "string",
                     "description": "Stream ID to interrupt (optional, interrupts all if not specified)",
+                },
+                "stream_id": {
+                    "type": "string",
+                    "description": "Legacy alias for streamId",
                 },
                 "reason": {
                     "type": "string",
@@ -441,7 +467,8 @@ class InterruptTool(MCPTool):
         session: Optional["MCPSession"] = None,
     ) -> Dict[str, Any]:
         """Execute interruption."""
-        stream_id = arguments.get("stream_id")
+        self.validate_arguments(arguments)
+        stream_id = arguments.get("streamId") or arguments.get("stream_id")
         reason = arguments.get("reason", "manual")
         fade_out_ms = arguments.get("fade_out_ms", 50)
         
@@ -483,7 +510,7 @@ class ListVoicesTool(MCPTool):
     
     @property
     def name(self) -> str:
-        return "voice.list_voices"
+        return "voice_list_voices"
     
     @property
     def description(self) -> str:
@@ -576,7 +603,7 @@ class StatusTool(MCPTool):
     
     @property
     def name(self) -> str:
-        return "voice.status"
+        return "voice_status"
     
     @property
     def description(self) -> str:
@@ -667,14 +694,15 @@ class ToolRegistry:
         Returns:
             True if tool was removed
         """
-        if name in self._tools:
-            del self._tools[name]
+        key = name if name in self._tools else normalize_tool_name(name)
+        if key in self._tools:
+            del self._tools[key]
             return True
         return False
     
     def get_tool(self, name: str) -> Optional[MCPTool]:
         """
-        Get a tool by name.
+        Get a tool by name (accepts canonical underscore names and legacy dot aliases).
         
         Args:
             name: Tool name
@@ -682,7 +710,10 @@ class ToolRegistry:
         Returns:
             Tool instance or None
         """
-        return self._tools.get(name)
+        tool = self._tools.get(name)
+        if tool is None:
+            tool = self._tools.get(normalize_tool_name(name))
+        return tool
     
     def list_tools(self) -> Dict[str, MCPTool]:
         """

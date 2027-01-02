@@ -48,8 +48,9 @@ RUN mkdir -p /workspace && chown node:node /workspace
 # Run as non-root
 USER node
 
-# Default env vars for deployed mode
+# Default env vars for deployed mode (set VOICE_SOUNDBOARD_MCP_AUTH_TOKEN at runtime)
 ENV PORT=8080
+ENV VOICE_SOUNDBOARD_HOST=0.0.0.0
 ENV VOICE_SOUNDBOARD_BACKEND=mock
 ENV NODE_ENV=production
 
