@@ -1,21 +1,14 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2027-01-02 from commit 50517b1 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 6a2aca7 by Atlas 1.28.0.
 
 ## What this is
 
 14 parts, mostly Python (224 files), TypeScript (113), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2027-01-02 (1450727)
+## What changed since 2027-01-02 (50517b1)
 
-- CI's push trigger now also names `.dockerignore`, `Dockerfile`, `Dockerfile.mcp`, `fly.toml`, `package.json`, `pnpm-workspace.yaml`, `scripts/**`, `tools/**` and `tsconfig.base.json`.
-- CI now also runs packages/mcp-server/tests/http-backend-security.test.ts.
-- CI now also checks packages/mcp-server/tests/.
-- .dockerignore is now read by tests/test_mcp_security_and_contracts.py.
-- Dockerfile is now read by tests/test_mcp_security_and_contracts.py.
-- Dockerfile.mcp is now also read by tests/test_mcp_security_and_contracts.py.
-- And 7 more new writers and readers of places.
-- 6 files added and 30 changed content, across 6 parts.
+Nothing structural changed since 2027-01-02; 4 files changed content.
 
 ## What comes in
 

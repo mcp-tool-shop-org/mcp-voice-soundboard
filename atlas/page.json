@@ -46,85 +46,33 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 6,
+      "added": 0,
       "assigned": 0,
-      "changed": 30,
+      "changed": 4,
       "moved": 0,
-      "parts": 6,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `.dockerignore`, `Dockerfile`, `Dockerfile.mcp`, `fly.toml`, `package.json`, `pnpm-workspace.yaml`, `scripts/**`, `tools/**` and `tsconfig.base.json`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs packages/mcp-server/tests/http-backend-security.test.ts.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/mcp-server/tests/http-backend-security.test.ts"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also checks packages/mcp-server/tests/.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "packages/mcp-server/tests/"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": ".dockerignore is now read by tests/test_mcp_security_and_contracts.py.",
-        "subjects": [
-          ".dockerignore",
-          "tests/test_mcp_security_and_contracts.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "Dockerfile is now read by tests/test_mcp_security_and_contracts.py.",
-        "subjects": [
-          "Dockerfile",
-          "tests/test_mcp_security_and_contracts.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "Dockerfile.mcp is now also read by tests/test_mcp_security_and_contracts.py.",
-        "subjects": [
-          "Dockerfile.mcp",
-          "tests/test_mcp_security_and_contracts.py"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "And 7 more new writers and readers of places.",
-        "subjects": []
-      },
-      {
         "kind": "counts",
-        "sentence": "6 files added and 30 changed content, across 6 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 4 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "1450727def4b4129f1862a37245199e55ab3bff4",
-      "generatedAt": "2027-01-02T04:00:49.773Z"
+      "commit": "50517b1be05f1a7f241fede1677dc0b1d3f628c1",
+      "generatedAt": "2027-01-02T14:29:15.558Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "50517b1be05f1a7f241fede1677dc0b1d3f628c1",
+  "commit": "6a2aca7ec81d29cb6a9ccea056add3e4d9200443",
   "defaultBranch": "main",
   "derived": "14 parts, mostly Python (224 files), TypeScript (113), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
@@ -510,7 +458,7 @@
   ],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T14:29:15.558Z",
+  "generatedAt": "2027-01-02T14:36:47.623Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "16 imports could not be resolved: `tests/test_subpackage_imports.py` imports a path built at run time; `voice_soundboard/accessibility/screen_readers/detection.py` imports a path built at run time; `voice_soundboard/engine/backends/azure.py` imports `azure.cognitiveservices.speech`, which is no module on its import path and no declared dependency, twice; and 12 more.",
