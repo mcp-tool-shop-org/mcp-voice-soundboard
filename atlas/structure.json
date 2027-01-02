@@ -40,7 +40,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "86097c6810692b13ce9223d11139f87f6e61dbb42427a0b624a4043ba1c2ed8c",
+          "hash": "94fddb2a7a49be3f9c40abc196579a476cb4f4d315d513e219d7b3f39a6865a9",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -2073,7 +2073,7 @@
       "externals": 0,
       "files": [
         {
-          "hash": "4c7e75ea00e56a10f9529963917e256cb76b64f11ef274e45098687a12edc2dd",
+          "hash": "f82c9c6fb424f08009f2c811144f9b16954634d0c414ab3b88a158539d601368",
           "path": "packages/mcp-server/CHANGELOG.md"
         },
         {
@@ -2144,7 +2144,7 @@
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "8d888caec209d7885e8c066169c7e90f27fc1f88a16463958bcd29ffa54743d7",
+          "hash": "bdd0c7519f4bd01d9a25d349f4cff8c1e7e3367cc5977a9fff16dceb51427ff0",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -5058,7 +5058,7 @@
           "path": ".mcp.json"
         },
         {
-          "hash": "2606dc6620603c86319d2ec31d60d1bef7843cc5d9c156e7ef1abdcd94a3a339",
+          "hash": "00c607ff11daaa8feef918a237d6cd0c4f3fd08c377328c5684b6209a8a4ea36",
           "path": "CHANGELOG.md"
         },
         {
@@ -5134,7 +5134,7 @@
           "path": "SCORECARD.md"
         },
         {
-          "hash": "6f12a0393c79b43d4084b6b7b307b27787572a010f0479ffdd45d8048f3376f4",
+          "hash": "d076c6d32ce2d60506b9712d6c343cbf327b42cb8242d0a47e3b2215486ca5d6",
           "path": "SECURITY.md"
         },
         {
@@ -5170,7 +5170,7 @@
           "path": "pnpm-workspace.yaml"
         },
         {
-          "hash": "56dc05fe69a9b6752007ce71ab435b3f53c1e9279228cd62f78d9a2cb2b646ab",
+          "hash": "5e6f32e02e0bf826ab8bdb6d8b68a45146e34f5b3a00e40eaa2a29ce0bd908fa",
           "path": "pyproject.toml"
         },
         {
@@ -5178,7 +5178,7 @@
           "path": "tsconfig.base.json"
         },
         {
-          "hash": "779a0ce527070316a2cfca0a9acf901dba5616274ec0e08f0a816209fa98f2bd",
+          "hash": "c3c6953e2a4eb7203a0a7a63f6124042b087ca4807db831eb6486e4dce74a020",
           "path": "uv.lock"
         }
       ],
@@ -6093,7 +6093,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "73a430c4e7f0d725f15a1639151f92800a32351541227cfb43e638928acd197c",
+          "hash": "87f63fd3bc59384ad38b26f3e1f523c25a7fabe87722d4a5400bb10b0519ca0a",
           "importOrder": [
             "voice_soundboard/distributed/queue.py",
             "voice_soundboard/serverless/handler.py",
@@ -6157,7 +6157,7 @@
           "testFramework": "pytest"
         },
         {
-          "hash": "a94959262f0adccde4f8e734aeaf0c837a6fcbf55a46321671c3b93a1ecacdeb",
+          "hash": "c3267d4ab7d039f87e853d817f39cec5942414e34d14200a28aa4e20678b5c07",
           "importsFiles": [
             "voice_soundboard/serverless/azure.py",
             "voice_soundboard/serverless/gcp.py",
@@ -10665,7 +10665,7 @@
           "path": "packages/vscode-voice-soundboard/esbuild.mjs"
         },
         {
-          "hash": "3b6dcc341924aa8eb1cde36647c9f55d51684f5806c75222ac8d08bd571009dd",
+          "hash": "a7fae3582cd2a78404f9d08429a51a19e77137a90072167423c0dd9c029191a6",
           "path": "packages/vscode-voice-soundboard/media/icon.png"
         },
         {
@@ -13775,7 +13775,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "d06f5ff057a03e1e68a5ec6631937d96c9858a72",
+    "commit": "26e9a19f0cd11ff76b1ccbfeb5b611fb7fce9590",
     "tracked": 476
   },
   "landings": [
@@ -14277,7 +14277,7 @@
       "path": "packages/mcp-server/package.json",
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
-      "version": "1.4.1"
+      "version": "1.4.2"
     },
     {
       "name": "vscode-voice-soundboard",
@@ -14590,7 +14590,7 @@
       "name": "@mcptoolshop/voice-soundboard-mcp",
       "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-mcp",
       "repository": "https://github.com/mcp-tool-shop-org/mcp-voice-soundboard",
-      "version": "1.4.1"
+      "version": "1.4.2"
     }
   ],
   "submodules": [],

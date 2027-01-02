@@ -6138,7 +6138,7 @@ wheels = [
 
 [[package]]
 name = "voice-soundboard"
-version = "2.5.12"
+version = "2.6.0"
 source = { editable = "." }
 dependencies = [
     { name = "numpy", version = "1.26.4", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.12' or python_full_version >= '3.14' or extra == 'extra-16-voice-soundboard-all') and extra == 'extra-16-voice-soundboard-coqui' or extra == 'extra-16-voice-soundboard-coqui' and extra == 'extra-16-voice-soundboard-kokoro'" },

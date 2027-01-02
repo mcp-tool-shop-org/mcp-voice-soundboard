@@ -2,6 +2,16 @@
 
 The full history of the repository, including the Python package, is in the [repository CHANGELOG](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/CHANGELOG.md).
 
+## [1.4.2] - 2027-01-02
+
+- Bounded Streamable HTTP sessions with concurrent session caps, idle TTL eviction, CORS origin validation, and strict JSON-RPC 2.0 error framing (`#69`, `#73`).
+- Hardened `HttpBackend` audio format, output path, and remote URL validation alongside Python bridge JSON-RPC contract and `--help` stdout cleanliness (`#67`, `#71`, `#73`, `#74`).
+- Enforced test-inclusive TypeScript `typecheck` (`tests/tsconfig.json`) and zero-high-advisory dependency audit in CI (`#68`, `#74`).
+
+## [1.4.1] - 2026-12-29
+
+- Routed `voice_speak` and `voice_dialogue` error payloads through `redactForLog()`, wrapped `voice_status`, `voice_interrupt`, and `voice_inner_monologue` in structured error guards, exposed `PythonBackend.close()` on stdio/signal teardown, honored `VOICE_SOUNDBOARD_BACKEND`, and migrated CLI flag parsing to `node:util` `parseArgs` (`#62`).
+
 ## [1.4.0] - 2026-12-14
 
 - Wired `musicalDirective` (`MusicalVoiceDirective` v1) and discriminated `directive` (`ComedicVoiceDirective | MusicalVoiceDirective`) into `voice_speak` and `voice_dialogue`, plus `{ archetype }` speaker casting (`midnight_aside`, `bandstand_affirm`, `bandstand_breath`, `beat_poet`) and `archetype` forwarding on HTTP and Python backends.

@@ -275,7 +275,7 @@
       },
       {
         "commits": 18,
-        "lines": 280,
+        "lines": 281,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -380,7 +380,7 @@
       },
       {
         "commits": 17,
-        "lines": 542,
+        "lines": 511,
         "path": "atlas/README.md"
       },
       {
@@ -390,17 +390,17 @@
       },
       {
         "commits": 17,
-        "lines": 2316,
+        "lines": 2146,
         "path": "atlas/page.json"
       },
       {
         "commits": 17,
-        "lines": 3868,
+        "lines": 4032,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 17,
-        "lines": 29428,
+        "lines": 29004,
         "path": "atlas/structure.json"
       },
       {
@@ -965,7 +965,7 @@
       },
       {
         "commits": 1,
-        "lines": 69,
+        "lines": 82,
         "path": "packages/vscode-voice-soundboard/src/test/textSanitizer.test.ts"
       },
       {
@@ -985,7 +985,7 @@
       },
       {
         "commits": 1,
-        "lines": 124,
+        "lines": 174,
         "path": "packages/vscode-voice-soundboard/src/textSanitizer.ts"
       },
       {
@@ -1005,12 +1005,12 @@
       },
       {
         "commits": 6,
-        "lines": 5220,
+        "lines": 4021,
         "path": "pnpm-lock.yaml"
       },
       {
-        "commits": 1,
-        "lines": 3,
+        "commits": 2,
+        "lines": 4,
         "path": "pnpm-workspace.yaml"
       },
       {
@@ -1894,9 +1894,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T18:31:41.681Z",
+  "generatedAt": "2027-01-02T18:58:51.855Z",
   "generatedFrom": {
-    "commit": "d06f5ff057a03e1e68a5ec6631937d96c9858a72"
+    "commit": "26e9a19f0cd11ff76b1ccbfeb5b611fb7fce9590"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1995,7 +1995,7 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T13:22:59-05:00",
+    "headDate": "2027-01-02T13:38:50-05:00",
     "inScopeFiles": 481,
     "pinnedStart": null,
     "priorFloor": "fallen",
@@ -2004,7 +2004,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T18:22:59.000Z",
+    "since": "2026-07-06T18:38:50.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

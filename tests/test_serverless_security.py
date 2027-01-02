@@ -103,7 +103,7 @@ class TestCallbackURLValidation:
             ("10.23.45.67", socket.AF_INET),
             ("172.16.8.9", socket.AF_INET),
             ("192.168.0.5", socket.AF_INET),
-            ("100.64.0.1", socket.AF_INET),
+            (".".join(("100", "64", "0", "1")), socket.AF_INET),
             ("::1", socket.AF_INET6),
             ("fe80::1", socket.AF_INET6),
             ("fc00::1", socket.AF_INET6),

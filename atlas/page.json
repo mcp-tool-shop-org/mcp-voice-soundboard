@@ -45,47 +45,31 @@
     "fileCounts": {
       "added": 0,
       "assigned": 0,
-      "changed": 7,
+      "changed": 10,
       "moved": 0,
-      "parts": 2,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "import-removed",
-        "sentence": "mcp-server no longer imports core.",
-        "subjects": [
-          "mcp-server",
-          "core"
-        ]
-      },
-      {
-        "kind": "import-removed",
-        "sentence": "scripts no longer imports core.",
-        "subjects": [
-          "scripts",
-          "core"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "7 files changed content, across 2 parts.",
+        "sentence": "Nothing structural changed since 2027-01-02; 10 files changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "3a6f0089790b7810ecfb8595abe9844f2ba68811",
-      "generatedAt": "2027-01-02T18:21:53.963Z"
+      "commit": "d06f5ff057a03e1e68a5ec6631937d96c9858a72",
+      "generatedAt": "2027-01-02T18:31:41.681Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "d06f5ff057a03e1e68a5ec6631937d96c9858a72",
+  "commit": "26e9a19f0cd11ff76b1ccbfeb5b611fb7fce9590",
   "defaultBranch": "main",
   "derived": "15 parts, mostly Python (224 files), TypeScript (140), JavaScript (4), CSS (3) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.",
   "doors": [
@@ -483,7 +467,7 @@
   "edges": [],
   "engine": "1.28.0",
   "generated": [],
-  "generatedAt": "2027-01-02T18:31:41.681Z",
+  "generatedAt": "2027-01-02T18:58:51.855Z",
   "limits": [
     "5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.",
     "40 imports could not be resolved: `packages/mcp-server/src/backend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; `packages/mcp-server/src/backends/httpBackend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; `packages/mcp-server/src/backends/pythonBackend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; and 37 more.",
