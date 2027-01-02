@@ -1228,3 +1228,72 @@ class TestMCPTestingUtilities:
 
         with harness.replay(loaded) as rep2:
             assert rep2.next_event() is not None
+
+
+class TestCIGateContracts:
+    """Contract assertions for non-release CI, typecheck, lint, and PR site-build gates."""
+
+    @staticmethod
+    def _repo_root() -> Path:
+        return Path(__file__).resolve().parent.parent
+
+    def test_ci_workflow_gates_and_timeouts(self) -> None:
+        import yaml
+
+        ci_path = self._repo_root() / ".github" / "workflows" / "ci.yml"
+        workflow = yaml.safe_load(ci_path.read_text(encoding="utf-8"))
+
+        triggers = workflow.get(True) or workflow.get("on")
+        push_paths = set(triggers["push"]["paths"])
+        for required_path in (
+            "packages/**",
+            "package.json",
+            "pnpm-workspace.yaml",
+            "tsconfig.base.json",
+            "scripts/**",
+            "tools/**",
+            "voice_soundboard/**",
+            "tests/**",
+            "pyproject.toml",
+        ):
+            assert required_path in push_paths
+
+        jobs = workflow["jobs"]
+        for job_name in ("node-test", "node-smoke", "python-test"):
+            assert job_name in jobs
+            assert jobs[job_name].get("timeout-minutes") == 15
+            assert jobs[job_name].get("permissions") == {"contents": "read"}
+
+        smoke_runs = [step.get("run", "") for step in jobs["node-smoke"]["steps"]]
+        assert any("node --check scripts/check-doc-drift.mjs" in cmd for cmd in smoke_runs)
+        assert any("node scripts/check-doc-drift.mjs" in cmd for cmd in smoke_runs)
+        assert any("pnpm typecheck" in cmd for cmd in smoke_runs)
+
+        py_runs = [step.get("run", "") for step in jobs["python-test"]["steps"]]
+        assert any("ruff check ." in cmd for cmd in py_runs)
+        assert any("mypy voice_soundboard" in cmd for cmd in py_runs)
+        assert any("pytest" in cmd for cmd in py_runs)
+
+    def test_pages_workflow_builds_site_on_pr_without_deploying(self) -> None:
+        import yaml
+
+        pages_path = self._repo_root() / ".github" / "workflows" / "pages.yml"
+        workflow = yaml.safe_load(pages_path.read_text(encoding="utf-8"))
+        triggers = workflow.get(True) or workflow.get("on")
+        assert "pull_request" in triggers
+        assert "site/**" in triggers["pull_request"]["paths"]
+        assert workflow["jobs"]["deploy"]["if"] == "github.event_name != 'pull_request'"
+
+    def test_workspace_typecheck_and_tsconfig_gates(self) -> None:
+        root = self._repo_root()
+        root_pkg = json.loads((root / "package.json").read_text(encoding="utf-8"))
+        core_pkg = json.loads((root / "packages" / "core" / "package.json").read_text(encoding="utf-8"))
+        mcp_pkg = json.loads((root / "packages" / "mcp-server" / "package.json").read_text(encoding="utf-8"))
+        tsconfig = json.loads((root / "tsconfig.base.json").read_text(encoding="utf-8"))
+
+        assert root_pkg["scripts"]["typecheck"] == "pnpm -r typecheck"
+        assert "pnpm typecheck" in root_pkg["scripts"]["verify"]
+        assert core_pkg["scripts"]["typecheck"] == "tsc --noEmit"
+        assert mcp_pkg["scripts"]["typecheck"] == "tsc --noEmit"
+        assert tsconfig["compilerOptions"]["strict"] is True
+        assert tsconfig["compilerOptions"]["noFallthroughCasesInSwitch"] is True

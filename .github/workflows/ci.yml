@@ -5,7 +5,11 @@ on:
     branches: [main]
     paths:
       - 'packages/**'
+      - 'package.json'
+      - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
+      - 'tsconfig.base.json'
+      - 'scripts/**'
       - '.github/workflows/**'
       - 'site/package.json'
       - 'site/package-lock.json'
@@ -13,6 +17,7 @@ on:
       - 'atlas/**'
       - 'voice_soundboard/**'
       - 'tests/**'
+      - 'tools/**'
       - 'fuzz/**'
       - 'pyproject.toml'
       - 'uv.lock'
@@ -39,6 +44,7 @@ concurrency:
 jobs:
   node-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     env:
@@ -93,6 +99,7 @@ jobs:
 
   node-smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: node-test
     permissions:
       contents: read
@@ -119,11 +126,14 @@ jobs:
       - name: Build all packages
         run: pnpm build
 
+      - name: Syntax-check CI scripts
+        run: node --check scripts/check-doc-drift.mjs
+
       - name: Doc-drift check
         run: node scripts/check-doc-drift.mjs
 
-      - name: Type-check MCP server
-        run: pnpm --filter @mcptoolshop/voice-soundboard-mcp exec tsc --noEmit
+      - name: Type-check all packages
+        run: pnpm typecheck
 
       - name: npm pack dry-run (core)
         run: cd packages/core && npm pack --dry-run
@@ -133,6 +143,7 @@ jobs:
 
   python-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     env:
