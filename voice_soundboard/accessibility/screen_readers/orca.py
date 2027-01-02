@@ -117,7 +117,7 @@ class OrcaAdapter(ScreenReaderAdapter):
         try:
             import subprocess
             subprocess.run(
-                ["espeak", text],
+                ["espeak", "--", text],
                 capture_output=True,
                 timeout=30.0,
             )

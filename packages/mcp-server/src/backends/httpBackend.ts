@@ -1,12 +1,16 @@
 /** HTTP TTS backend — POST to any TTS endpoint with timeouts + schema checks. */
 
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { writeFile } from "node:fs/promises";
+import { isAbsolute, relative, resolve, sep } from "node:path";
+import { lstat, mkdir, realpath, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import type { Backend, BackendHealth, SynthesisResult } from "../backend.js";
-import { redactSensitive, SoundboardError, type SynthesisRequest } from "@mcptoolshop/voice-soundboard-core";
-import { validateOutboundTtsEndpoint } from "../httpSecurity.js";
+import {
+  defaultOutputRoot,
+  redactSensitive,
+  SoundboardError,
+  type SynthesisRequest,
+} from "@mcptoolshop/voice-soundboard-core";
+import { validateAudioDownloadUrl, validateOutboundTtsEndpoint } from "../httpSecurity.js";
 
 export interface HttpBackendConfig {
   url: string;
@@ -44,6 +48,7 @@ export class HttpBackendError extends SoundboardError {
 
 const DEFAULT_TIMEOUT = 15_000;
 const DEFAULT_MAX_RESPONSE = 50 * 1024 * 1024; // 50MB
+const ALLOWED_AUDIO_FORMATS = new Set<string>(["wav", "mp3", "ogg", "raw"]);
 
 export class HttpBackend implements Backend {
   readonly type = "http" as const;
@@ -235,7 +240,7 @@ export class HttpBackend implements Backend {
 
     const sampleRate = typeof body.sample_rate === "number" ? body.sample_rate : 24000;
     const durationMs = typeof body.duration_ms === "number" ? body.duration_ms : 0;
-    const format = typeof body.format === "string" ? body.format : request.artifact.format;
+    const format = validateAudioFormat(body.format, request.artifact.format);
 
     if (typeof body.audio_bytes_base64 === "string") {
       const bytes = Buffer.from(body.audio_bytes_base64, "base64");
@@ -250,25 +255,29 @@ export class HttpBackend implements Backend {
         };
       }
 
-      // Client wants path — write to disk
-      const outputDir = request.artifact.outputDir ?? tmpdir();
-      const filename = `vsmcp_${randomUUID().slice(0, 8)}.${format}`;
-      const audioPath = join(outputDir, filename);
-      await writeFile(audioPath, bytes, { mode: 0o600 });
+      // Client wants path — write to disk inside the sandboxed output directory
+      const outputDir = request.artifact.outputDir ?? defaultOutputRoot();
+      const audioPath = await resolveSafeGeneratedPath(outputDir, format);
+      await writeFile(audioPath, bytes, { mode: 0o600, flag: "wx" });
       return { audioPath, durationMs, sampleRate, format };
     }
 
     if (typeof body.audio_path === "string") {
       if (request.artifact.mode === "base64") {
-        // Would need to read the file — for now, return the path with a note
-        // Real implementation would read + encode
+        // Would need to read the file — for now, reject remote paths for base64 requests
         throw new HttpBackendError(
           "Backend returned a path but client requested base64 — not yet supported for remote paths",
           "BACKEND_BAD_RESPONSE",
         );
       }
+      const outputDir = request.artifact.outputDir ?? defaultOutputRoot();
+      const audioPath = await validateReturnedAudioPath(
+        body.audio_path,
+        outputDir,
+        this.maxResponseSize,
+      );
       return {
-        audioPath: body.audio_path,
+        audioPath,
         durationMs,
         sampleRate,
         format,
@@ -276,15 +285,55 @@ export class HttpBackend implements Backend {
     }
 
     if (typeof body.audio_url === "string") {
-      // Download the audio from the URL
-      const audioResp = await fetch(body.audio_url as string);
-      if (!audioResp.ok) {
+      const urlCheck = validateAudioDownloadUrl(body.audio_url, this.url);
+      if (!urlCheck.ok) {
+        throw new HttpBackendError(urlCheck.reason, "BACKEND_BAD_RESPONSE");
+      }
+
+      // Download audio with redirect blocking, request timeout, and streaming size limit
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), this.timeout);
+      let audioBytes: Buffer;
+      try {
+        const audioResp = await fetch(urlCheck.url, {
+          method: "GET",
+          redirect: "manual",
+          signal: controller.signal,
+        });
+        if (audioResp.status >= 300 && audioResp.status < 400) {
+          throw new HttpBackendError(
+            `Audio download redirected (HTTP ${audioResp.status}) — redirects are not allowed`,
+            "BACKEND_BAD_RESPONSE",
+            audioResp.status,
+          );
+        }
+        if (!audioResp.ok) {
+          throw new HttpBackendError(
+            `Failed to download audio: HTTP ${audioResp.status}`,
+            "BACKEND_BAD_RESPONSE",
+            audioResp.status,
+          );
+        }
+        audioBytes = await readBodyWithLimit(audioResp, this.maxResponseSize);
+      } catch (e) {
+        if (e instanceof HttpBackendError) {
+          throw e;
+        }
+        const err = e as Error;
+        if (err.name === "AbortError") {
+          throw new HttpBackendError(
+            `Audio download timed out after ${this.timeout}ms`,
+            "BACKEND_TIMEOUT",
+          );
+        }
         throw new HttpBackendError(
-          `Failed to download audio from ${body.audio_url}: HTTP ${audioResp.status}`,
+          `Failed to download audio: ${err.message}`,
           "BACKEND_BAD_RESPONSE",
         );
+      } finally {
+        clearTimeout(timer);
       }
-      const audioBytes = Buffer.from(await audioResp.arrayBuffer());
+
       validateWavHeader(audioBytes);
 
       if (request.artifact.mode === "base64") {
@@ -296,10 +345,9 @@ export class HttpBackend implements Backend {
         };
       }
 
-      const outputDir = request.artifact.outputDir ?? tmpdir();
-      const filename = `vsmcp_${randomUUID().slice(0, 8)}.${format}`;
-      const audioPath = join(outputDir, filename);
-      await writeFile(audioPath, audioBytes, { mode: 0o600 });
+      const outputDir = request.artifact.outputDir ?? defaultOutputRoot();
+      const audioPath = await resolveSafeGeneratedPath(outputDir, format);
+      await writeFile(audioPath, audioBytes, { mode: 0o600, flag: "wx" });
       return { audioPath, durationMs, sampleRate, format };
     }
 
@@ -308,6 +356,179 @@ export class HttpBackend implements Backend {
       "BACKEND_BAD_RESPONSE",
     );
   }
+}
+
+/** Validate audio format against the canonical allowlist before filename construction. */
+function validateAudioFormat(raw: unknown, fallback: string): string {
+  const source = raw === undefined || raw === null ? fallback : raw;
+  if (typeof source !== "string") {
+    throw new HttpBackendError(
+      "Backend returned invalid audio format",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+  const normalized = source.toLowerCase();
+  if (!ALLOWED_AUDIO_FORMATS.has(normalized)) {
+    throw new HttpBackendError(
+      `Unsupported audio format returned by backend: ${source.slice(0, 32)}`,
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+  return normalized;
+}
+
+function isContainedPath(rootDir: string, candidatePath: string): boolean {
+  const rel = relative(rootDir, candidatePath);
+  return (
+    Boolean(rel) &&
+    rel !== ".." &&
+    !rel.startsWith(`..${sep}`) &&
+    !rel.startsWith("../") &&
+    !rel.startsWith("..\\") &&
+    !isAbsolute(rel)
+  );
+}
+
+/** Construct a safe generated output path contained directly inside outputDir. */
+async function resolveSafeGeneratedPath(outputDir: string, format: string): Promise<string> {
+  const safeDir = resolve(outputDir);
+  await mkdir(safeDir, { recursive: true, mode: 0o700 });
+  const filename = `vsmcp_${randomUUID().slice(0, 8)}.${format}`;
+  const candidate = resolve(safeDir, filename);
+  if (!isContainedPath(safeDir, candidate) || relative(safeDir, candidate) !== filename) {
+    throw new HttpBackendError(
+      "Generated audio path escaped output directory",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+  return candidate;
+}
+
+/** Validate that a backend-supplied audio_path is a real regular file contained inside allowedDir. */
+async function validateReturnedAudioPath(
+  rawPath: string,
+  allowedDir: string,
+  maxFileSize: number,
+): Promise<string> {
+  if (!rawPath || rawPath.includes("\0")) {
+    throw new HttpBackendError(
+      "Backend returned invalid audio_path",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+  if (!isAbsolute(rawPath)) {
+    throw new HttpBackendError(
+      "Backend returned non-absolute audio_path — rejected",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+
+  const allowedRoot = resolve(allowedDir);
+  const candidate = resolve(rawPath);
+  if (!isContainedPath(allowedRoot, candidate)) {
+    throw new HttpBackendError(
+      "Backend returned audio_path outside allowed output directory",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+
+  let fileStat;
+  try {
+    fileStat = await lstat(candidate);
+  } catch {
+    throw new HttpBackendError(
+      "Backend returned audio_path that does not exist or cannot be accessed",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+
+  if (fileStat.isSymbolicLink()) {
+    throw new HttpBackendError(
+      "Backend returned symlink audio_path — not allowed",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+  if (!fileStat.isFile()) {
+    throw new HttpBackendError(
+      "Backend returned audio_path that is not a regular file",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+  if (fileStat.size > maxFileSize) {
+    throw new HttpBackendError(
+      `Backend audio_path too large: ${fileStat.size} bytes exceeds ${maxFileSize}`,
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+
+  let realRoot: string;
+  let realCandidate: string;
+  try {
+    [realRoot, realCandidate] = await Promise.all([
+      realpath(allowedRoot),
+      realpath(candidate),
+    ]);
+  } catch {
+    throw new HttpBackendError(
+      "Backend returned audio_path that could not be verified inside output directory",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+
+  if (!isContainedPath(realRoot, realCandidate)) {
+    throw new HttpBackendError(
+      "Backend returned audio_path resolving outside allowed output directory",
+      "BACKEND_BAD_RESPONSE",
+    );
+  }
+
+  return realCandidate;
+}
+
+/** Read a fetch Response body while enforcing maxBytes both via header and streamed byte count. */
+async function readBodyWithLimit(resp: Response, maxBytes: number): Promise<Buffer> {
+  const contentLength = resp.headers.get("content-length");
+  if (contentLength) {
+    const parsedLength = Number.parseInt(contentLength, 10);
+    if (Number.isFinite(parsedLength) && parsedLength > maxBytes) {
+      throw new HttpBackendError(
+        `Audio download too large: ${parsedLength} bytes exceeds ${maxBytes}`,
+        "BACKEND_BAD_RESPONSE",
+      );
+    }
+  }
+
+  if (!resp.body) {
+    const buf = Buffer.from(await resp.arrayBuffer());
+    if (buf.byteLength > maxBytes) {
+      throw new HttpBackendError(
+        `Audio download too large: ${buf.byteLength} bytes exceeds ${maxBytes}`,
+        "BACKEND_BAD_RESPONSE",
+      );
+    }
+    return buf;
+  }
+
+  const reader = resp.body.getReader();
+  const chunks: Buffer[] = [];
+  let totalBytes = 0;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    totalBytes += value.byteLength;
+    if (totalBytes > maxBytes) {
+      await reader.cancel().catch(() => {});
+      throw new HttpBackendError(
+        `Audio download too large: exceeds ${maxBytes} bytes`,
+        "BACKEND_BAD_RESPONSE",
+      );
+    }
+    chunks.push(Buffer.from(value));
+  }
+
+  return Buffer.concat(chunks, totalBytes);
 }
 
 /**

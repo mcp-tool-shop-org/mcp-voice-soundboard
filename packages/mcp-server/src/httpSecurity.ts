@@ -66,6 +66,121 @@ export function validateOutboundTtsEndpoint(
   return { ok: true };
 }
 
+function isDisallowedDownloadHost(hostOrHostname: string): boolean {
+  let cleaned = hostOrHostname.trim().toLowerCase();
+  if (cleaned.startsWith("[") && cleaned.endsWith("]")) {
+    cleaned = cleaned.slice(1, -1);
+  }
+  while (cleaned.endsWith(".")) {
+    cleaned = cleaned.slice(0, -1);
+  }
+  if (!cleaned) return true;
+
+  // Reject IPv4 unspecified (0.0.0.0/8) and link-local / cloud metadata (169.254.0.0/16)
+  if (/^0\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(cleaned)) return true;
+  if (/^169\.254\.\d{1,3}\.\d{1,3}$/.test(cleaned)) return true;
+
+  // Reject IPv6 unspecified (::) and link-local (fe80::/10)
+  if (cleaned === "::" || cleaned === "0:0:0:0:0:0:0:0") return true;
+  if (cleaned.includes(":")) {
+    const firstHextet = cleaned.split(":")[0];
+    if (/^[0-9a-f]{1,4}$/.test(firstHextet)) {
+      const value = parseInt(firstHextet, 16);
+      if (value >= 0xfe80 && value <= 0xfebf) return true;
+    }
+
+    // Reject IPv4-mapped IPv6 equivalents (::ffff:a9fe:a9fe, ::ffff:169.254.169.254, ::ffff:0:...)
+    if (cleaned.startsWith("::ffff:")) {
+      const mapped = cleaned.slice("::ffff:".length);
+      if (/^0\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(mapped)) return true;
+      if (/^169\.254\.\d{1,3}\.\d{1,3}$/.test(mapped)) return true;
+      const parts = mapped.split(":");
+      if (parts.length === 2 && /^[0-9a-f]{1,4}$/.test(parts[0]) && /^[0-9a-f]{1,4}$/.test(parts[1])) {
+        const hi = parseInt(parts[0], 16);
+        const oct0 = (hi >> 8) & 0xff;
+        const oct1 = hi & 0xff;
+        if (oct0 === 0 || (oct0 === 169 && oct1 === 254)) return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Validate an `audio_url` returned by an HTTP TTS backend before downloading it.
+ *
+ * Enforces:
+ * - No control characters or embedded credentials (`user:pass@`)
+ * - `http:` or `https:` protocol only
+ * - Strict same-origin match against the configured TTS backend URL
+ * - Rejects unspecified and link-local/cloud-metadata IP literals
+ */
+export function validateAudioDownloadUrl(
+  audioUrl: string,
+  backendUrl: string,
+): { ok: true; url: string } | { ok: false; reason: string } {
+  if (typeof audioUrl !== "string" || !audioUrl.trim()) {
+    return { ok: false, reason: "Invalid audio_url: must be a non-empty string" };
+  }
+
+  for (let i = 0; i < audioUrl.length; i++) {
+    const code = audioUrl.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) {
+      return { ok: false, reason: "Invalid audio_url: contains control characters" };
+    }
+  }
+
+  const schemeEnd = audioUrl.indexOf("://");
+  if (schemeEnd === -1) {
+    return { ok: false, reason: "Invalid audio_url: missing scheme separator" };
+  }
+  const afterScheme = audioUrl.slice(schemeEnd + 3);
+  let authorityEnd = afterScheme.length;
+  for (const delim of ["/", "?", "#"]) {
+    const idx = afterScheme.indexOf(delim);
+    if (idx !== -1 && idx < authorityEnd) authorityEnd = idx;
+  }
+  const authority = afterScheme.slice(0, authorityEnd);
+
+  let parsedAudio: URL;
+  let parsedBackend: URL;
+  try {
+    parsedAudio = new URL(audioUrl);
+  } catch {
+    return { ok: false, reason: "Invalid audio_url" };
+  }
+  try {
+    parsedBackend = new URL(backendUrl);
+  } catch {
+    return { ok: false, reason: "Invalid configured TTS backend URL" };
+  }
+
+  if (parsedAudio.protocol !== "http:" && parsedAudio.protocol !== "https:") {
+    return { ok: false, reason: `Unsupported audio_url protocol: ${parsedAudio.protocol}` };
+  }
+
+  if (parsedAudio.username !== "" || parsedAudio.password !== "" || authority.includes("@")) {
+    return { ok: false, reason: "Refusing audio_url with embedded credentials" };
+  }
+
+  if (parsedAudio.origin !== parsedBackend.origin) {
+    return {
+      ok: false,
+      reason: "Refusing cross-origin audio_url: origin must match the configured TTS backend",
+    };
+  }
+
+  if (isDisallowedDownloadHost(parsedAudio.hostname)) {
+    return {
+      ok: false,
+      reason: "Refusing audio_url targeting a disallowed host address",
+    };
+  }
+
+  return { ok: true, url: parsedAudio.href };
+}
+
 export interface InboundHttpSecurityConfig {
   /** Interface address the server is bound to (default: "127.0.0.1"). */
   readonly bindHost: string;
