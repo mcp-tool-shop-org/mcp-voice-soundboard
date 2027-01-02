@@ -31,6 +31,8 @@ export interface SynthesisResult {
   readonly durationMs: number;
   readonly sampleRate: number;
   readonly format: string;
+  readonly voiceUsed?: string;
+  readonly voiceSubstituted?: boolean;
 }
 
 export interface BackendHealth {
@@ -45,7 +47,7 @@ export interface Backend {
   readonly sampleRate?: number;
   health(): Promise<BackendHealth>;
   synthesize(request: SynthesisRequest): Promise<SynthesisResult>;
-  interrupt?(): Promise<void>;
+  interrupt?(): Promise<boolean | void>;
   close?(): Promise<void> | void;
 }
 
@@ -215,6 +217,9 @@ export async function selectBackend(config: BackendConfig): Promise<Backend> {
     // Try health check — if python is not usable, close child and fall through to mock
     const health = await backend.health();
     if (health.ready) return backend;
+    console.error(
+      `[voice-soundboard-mcp] Python backend not ready (${health.details ?? "unknown reason"}); falling back to mock silence backend`,
+    );
     backend.close();
   }
 

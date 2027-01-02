@@ -435,6 +435,23 @@ interface ActiveHttpSession {
   lastActivityMs: number;
 }
 
+function jsonRpcError(code: number, message: string): {
+  readonly jsonrpc: "2.0";
+  readonly error: { readonly code: number; readonly message: string };
+  readonly id: null;
+} {
+  return { jsonrpc: "2.0", error: { code, message }, id: null };
+}
+
+function isInitializeBody(body: unknown): boolean {
+  if (!body || typeof body !== "object") return false;
+  if (Array.isArray(body)) {
+    return body.some((item) => isInitializeBody(item));
+  }
+  const msg = body as Record<string, unknown>;
+  return msg.jsonrpc === "2.0" && msg.method === "initialize";
+}
+
 export async function startHttpServer(
   backend: Backend,
   flags: ParsedCliFlags,
@@ -475,9 +492,8 @@ export async function startHttpServer(
   const { default: express } = await import("express");
 
   const app = express();
-  app.use(express.json());
 
-  // Scoped CORS + DNS-rebinding + Bearer auth guard (never emits wildcard '*')
+  // Scoped CORS + DNS-rebinding + Bearer auth guard BEFORE body parsing (never emits wildcard '*')
   app.use((req, res, next) => {
     if (req.path === "/health") {
       next();
@@ -497,8 +513,14 @@ export async function startHttpServer(
       res.setHeader("Access-Control-Allow-Origin", validation.corsOrigin);
       res.setHeader("Vary", "Origin");
       res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
-      res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, mcp-session-id");
-      res.setHeader("Access-Control-Expose-Headers", "mcp-session-id");
+      res.setHeader(
+        "Access-Control-Allow-Headers",
+        "Content-Type, Accept, Authorization, mcp-session-id, mcp-protocol-version, last-event-id",
+      );
+      res.setHeader(
+        "Access-Control-Expose-Headers",
+        "mcp-session-id, mcp-protocol-version",
+      );
     }
 
     if (req.method === "OPTIONS") {
@@ -516,6 +538,21 @@ export async function startHttpServer(
     }
 
     next();
+  });
+
+  app.use(express.json());
+  app.use((err: unknown, _req: import("express").Request, res: import("express").Response, next: import("express").NextFunction) => {
+    const httpErr = err as { type?: string; status?: number; statusCode?: number } | null;
+    const status = httpErr?.status ?? httpErr?.statusCode;
+    if (httpErr?.type === "entity.too.large" || status === 413) {
+      res.status(413).json(jsonRpcError(-32600, "Payload too large"));
+      return;
+    }
+    if (httpErr?.type === "entity.parse.failed" || (err instanceof SyntaxError && status === 400)) {
+      res.status(400).json(jsonRpcError(-32700, "Parse error: invalid JSON"));
+      return;
+    }
+    next(err);
   });
 
   // Health check for Fly.io / load balancers
@@ -575,12 +612,18 @@ export async function startHttpServer(
   app.post("/mcp", async (req, res) => {
     const sessionId = req.headers["mcp-session-id"] as string | undefined;
     let transport: StreamableHTTPServerTransport;
+    let createdServer: ReturnType<typeof createServer> | undefined;
 
     if (sessionId && sessions.has(sessionId)) {
       const entry = sessions.get(sessionId)!;
       entry.lastActivityMs = Date.now();
       transport = entry.transport;
     } else if (!sessionId) {
+      if (!isInitializeBody(req.body)) {
+        res.status(400).json(jsonRpcError(-32000, "Bad Request: No valid session ID provided"));
+        return;
+      }
+
       evictExpiredSessions();
       if (sessions.size >= maxSessions) {
         res.status(503).json({ error: "Too many active MCP sessions" });
@@ -593,6 +636,7 @@ export async function startHttpServer(
         // Process-level retention timer handles cleanup; avoid leaking per-session intervals
         retentionMinutes: 0,
       });
+      createdServer = server;
 
       let sessionClosed = false;
       transport = new StreamableHTTPServerTransport({
@@ -621,11 +665,20 @@ export async function startHttpServer(
     }
 
     await transport.handleRequest(req, res, req.body);
+
+    if (createdServer && !transport.sessionId) {
+      await transport.close().catch(() => {});
+      await createdServer.close().catch(() => {});
+    }
   });
 
   app.get("/mcp", async (req, res) => {
     const sessionId = req.headers["mcp-session-id"] as string | undefined;
-    if (!sessionId || !sessions.has(sessionId)) {
+    if (!sessionId) {
+      res.status(400).json(jsonRpcError(-32000, "Bad Request: Missing mcp-session-id header"));
+      return;
+    }
+    if (!sessions.has(sessionId)) {
       res.status(404).json({ error: "Session not found" });
       return;
     }
@@ -636,7 +689,11 @@ export async function startHttpServer(
 
   app.delete("/mcp", async (req, res) => {
     const sessionId = req.headers["mcp-session-id"] as string | undefined;
-    if (!sessionId || !sessions.has(sessionId)) {
+    if (!sessionId) {
+      res.status(400).json(jsonRpcError(-32000, "Bad Request: Missing mcp-session-id header"));
+      return;
+    }
+    if (!sessions.has(sessionId)) {
       res.status(404).json({ error: "Session not found" });
       return;
     }

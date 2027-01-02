@@ -13,9 +13,9 @@ export interface PythonBackendConfig {
   module?: string;
   /** Explicit spawn arguments (default: ["-m", module]). */
   args?: string[];
-  /** Synthesis timeout in ms (default: 30000). */
+  /** Synthesis timeout in ms (default: 30000 or VOICE_SOUNDBOARD_PYTHON_TIMEOUT). */
   timeout?: number;
-  /** Startup health handshake timeout in ms (default: 10000). */
+  /** Startup health handshake timeout in ms (default: 120000 or VOICE_SOUNDBOARD_PYTHON_STARTUP_TIMEOUT). */
   startupTimeout?: number;
 }
 
@@ -43,8 +43,16 @@ interface PendingRequest {
   timer: ReturnType<typeof setTimeout>;
 }
 
-const DEFAULT_TIMEOUT = 30_000;
-const DEFAULT_STARTUP_TIMEOUT = 10_000;
+export const DEFAULT_PYTHON_TIMEOUT = 30_000;
+export const DEFAULT_PYTHON_STARTUP_TIMEOUT = 120_000;
+
+function parsePositiveTimeout(raw: string | undefined, fallback: number): number {
+  if (!raw) return fallback;
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return fallback;
+  const parsed = Number.parseInt(trimmed, 10);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
 const BRIDGE_MODULE_DIR = import.meta.dirname
   ? resolve(import.meta.dirname, "..", "..", "backend-python")
   : resolve("backend-python");
@@ -69,8 +77,15 @@ export class PythonBackend implements Backend {
     this.pythonCommand = config.command ?? "python";
     this.bridgeModule = config.module ?? "soundboard_bridge";
     this.spawnArgs = config.args ?? ["-m", this.bridgeModule];
-    this.timeout = config.timeout ?? DEFAULT_TIMEOUT;
-    this.startupTimeout = config.startupTimeout ?? DEFAULT_STARTUP_TIMEOUT;
+    this.timeout =
+      config.timeout ??
+      parsePositiveTimeout(process.env.VOICE_SOUNDBOARD_PYTHON_TIMEOUT, DEFAULT_PYTHON_TIMEOUT);
+    this.startupTimeout =
+      config.startupTimeout ??
+      parsePositiveTimeout(
+        process.env.VOICE_SOUNDBOARD_PYTHON_STARTUP_TIMEOUT,
+        DEFAULT_PYTHON_STARTUP_TIMEOUT,
+      );
   }
 
   async health(): Promise<BackendHealth> {
@@ -125,15 +140,20 @@ export class PythonBackend implements Backend {
       durationMs: (resp.duration_ms as number) ?? 0,
       sampleRate: (resp.sample_rate as number) ?? 24000,
       format: (resp.format as string) ?? request.artifact.format,
+      ...(typeof resp.voice_used === "string" ? { voiceUsed: resp.voice_used } : {}),
+      ...(typeof resp.voice_substituted === "boolean"
+        ? { voiceSubstituted: resp.voice_substituted }
+        : {}),
     };
   }
 
-  async interrupt(): Promise<void> {
-    if (!this.proc) return;
+  async interrupt(): Promise<boolean> {
+    if (!this.proc || this.proc.killed) return false;
     try {
-      await this.send({ op: "interrupt" });
+      const resp = await this.send({ op: "interrupt" });
+      return Boolean(resp.ok && resp.interrupted === true);
     } catch {
-      // Best-effort
+      return false;
     }
   }
 

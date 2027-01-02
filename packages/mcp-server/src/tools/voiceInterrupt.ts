@@ -14,8 +14,8 @@ export async function handleInterrupt(
 ): Promise<VoiceInterruptResponse> {
   let interrupted = false;
   if (typeof backend?.interrupt === "function") {
-    await backend.interrupt();
-    interrupted = true;
+    const result = await backend.interrupt();
+    interrupted = result === undefined ? true : Boolean(result);
   }
 
   return {

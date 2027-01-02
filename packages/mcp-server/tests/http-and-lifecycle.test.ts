@@ -108,6 +108,13 @@ describe("Streamable HTTP routes, CORS/Origin guards, sessions & retention clean
     expect(goodPreflight.status).toBe(204);
     expect(goodPreflight.headers.get("access-control-allow-origin")).toBe("https://allowed.studio.test");
     expect(goodPreflight.headers.get("vary")).toContain("Origin");
+    const allowHeaders = (goodPreflight.headers.get("access-control-allow-headers") ?? "").toLowerCase();
+    expect(allowHeaders).toContain("mcp-session-id");
+    expect(allowHeaders).toContain("mcp-protocol-version");
+    expect(allowHeaders).toContain("last-event-id");
+    const exposeHeaders = (goodPreflight.headers.get("access-control-expose-headers") ?? "").toLowerCase();
+    expect(exposeHeaders).toContain("mcp-session-id");
+    expect(exposeHeaders).toContain("mcp-protocol-version");
 
     // 3. Disallowed origin on POST -> 403; missing auth -> 401
     const badOriginPost = await fetch(`${running.baseUrl}/mcp`, {
@@ -394,6 +401,133 @@ describe("Streamable HTTP routes, CORS/Origin guards, sessions & retention clean
       else process.env.VOICE_SOUNDBOARD_MAX_HTTP_SESSIONS = prevMax;
       if (prevTtl === undefined) delete process.env.VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS;
       else process.env.VOICE_SOUNDBOARD_HTTP_SESSION_TTL_MS = prevTtl;
+    }
+  });
+
+  it("enforces auth before JSON parsing, frames malformed/oversized JSON as JSON-RPC, rejects sessionless non-init POST, and returns 400 JSON-RPC for missing session headers", async () => {
+    const authToken = "http_mcp_" + "framing_token_99";
+    running = await startHttpServer(
+      new MockBackend(),
+      { retentionMinutes: 0 },
+      0,
+      {
+        registerSignalHandlers: false,
+        securityConfig: {
+          bindHost: "127.0.0.1",
+          allowedOrigins: ["https://allowed.studio.test"],
+          authToken,
+        },
+      },
+    );
+
+    const authedHeaders = {
+      ...MCP_HEADERS,
+      Authorization: `Bearer ${authToken}`,
+    };
+
+    // 1. Auth runs BEFORE express.json(): unauthenticated malformed & oversized payloads get 401, not 400/413
+    const unauthMalformed = await fetch(`${running.baseUrl}/mcp`, {
+      method: "POST",
+      headers: MCP_HEADERS,
+      body: "{not valid json",
+    });
+    expect(unauthMalformed.status).toBe(401);
+
+    const unauthOversized = await fetch(`${running.baseUrl}/mcp`, {
+      method: "POST",
+      headers: MCP_HEADERS,
+      body: JSON.stringify({ pad: "x".repeat(150_000) }),
+    });
+    expect(unauthOversized.status).toBe(401);
+
+    // 2. Authenticated malformed JSON -> 400 application/json JSON-RPC -32700 (never HTML)
+    const malformedRes = await fetch(`${running.baseUrl}/mcp`, {
+      method: "POST",
+      headers: authedHeaders,
+      body: "{broken json",
+    });
+    expect(malformedRes.status).toBe(400);
+    expect(malformedRes.headers.get("content-type")).toContain("application/json");
+    const malformedBody = (await malformedRes.json()) as {
+      jsonrpc: string;
+      error: { code: number; message: string };
+      id: null;
+    };
+    expect(malformedBody).toEqual({
+      jsonrpc: "2.0",
+      error: { code: -32700, message: "Parse error: invalid JSON" },
+      id: null,
+    });
+
+    // 3. Authenticated oversized JSON (>100kb) -> 413 application/json JSON-RPC -32600 (never HTML)
+    const oversizedRes = await fetch(`${running.baseUrl}/mcp`, {
+      method: "POST",
+      headers: authedHeaders,
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { pad: "a".repeat(150_000) } }),
+    });
+    expect(oversizedRes.status).toBe(413);
+    expect(oversizedRes.headers.get("content-type")).toContain("application/json");
+    const oversizedBody = (await oversizedRes.json()) as {
+      jsonrpc: string;
+      error: { code: number; message: string };
+      id: null;
+    };
+    expect(oversizedBody).toEqual({
+      jsonrpc: "2.0",
+      error: { code: -32600, message: "Payload too large" },
+      id: null,
+    });
+
+    // 4. Sessionless non-initialize POST (single & batch) -> 400 JSON-RPC -32000 without creating a session
+    for (const badBody of [
+      { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} },
+      [{ jsonrpc: "2.0", id: 3, method: "tools/list", params: {} }],
+    ]) {
+      const noSessionPost = await fetch(`${running.baseUrl}/mcp`, {
+        method: "POST",
+        headers: authedHeaders,
+        body: JSON.stringify(badBody),
+      });
+      expect(noSessionPost.status).toBe(400);
+      const body = (await noSessionPost.json()) as { jsonrpc: string; error: { code: number; message: string }; id: null };
+      expect(body.jsonrpc).toBe("2.0");
+      expect(body.error.code).toBe(-32000);
+      expect(running.activeSessionCount()).toBe(0);
+    }
+
+    // 5. Sessionless initialize that fails transport validation (missing Accept header) cleans up without leaking
+    const badAcceptInit = await fetch(`${running.baseUrl}/mcp`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "text/plain",
+        Authorization: `Bearer ${authToken}`,
+      },
+      body: JSON.stringify(INIT_REQUEST),
+    });
+    expect(badAcceptInit.status).toBe(406);
+    expect(running.activeSessionCount()).toBe(0);
+
+    // 6. Missing mcp-session-id header on GET and DELETE -> 400 JSON-RPC -32000 (not 404)
+    for (const method of ["GET", "DELETE"] as const) {
+      const missingHeaderRes = await fetch(`${running.baseUrl}/mcp`, {
+        method,
+        headers: {
+          Accept: "text/event-stream",
+          Authorization: `Bearer ${authToken}`,
+        },
+      });
+      expect(missingHeaderRes.status).toBe(400);
+      const body = (await missingHeaderRes.json()) as {
+        jsonrpc: string;
+        error: { code: number; message: string };
+        id: null;
+      };
+      expect(body).toEqual({
+        jsonrpc: "2.0",
+        error: { code: -32000, message: "Bad Request: Missing mcp-session-id header" },
+        id: null,
+      });
     }
   });
 });
