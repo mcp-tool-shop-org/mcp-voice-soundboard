@@ -51,7 +51,10 @@ class NarratorAdapter(ScreenReaderAdapter):
         """Check Narrator status via Windows API."""
         try:
             # Check if Narrator process exists
-            user32 = ctypes.windll.user32
+            windll = getattr(ctypes, "windll", None)
+            if windll is None:
+                return False
+            user32 = windll.user32
             hwnd = user32.FindWindowW("NarratorHelperWindow", None)
             return hwnd != 0
         except Exception:
