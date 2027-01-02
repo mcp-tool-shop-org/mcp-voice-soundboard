@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.ja.md">日本語</a> | <a href="README.zh.md">中文</a> | <a href="README.es.md">Español</a> | <a href="README.fr.md">Français</a> | <a href="README.hi.md">हिन्दी</a> | <a href="README.it.md">Italiano</a> | <a href="README.pt-BR.md">Português (BR)</a>
+  <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/README.ja.md">日本語</a> | <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/README.zh.md">中文</a> | <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/README.es.md">Español</a> | <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/README.fr.md">Français</a> | <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/README.hi.md">हिन्दी</a> | <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/README.it.md">Italiano</a> | <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/README.pt-BR.md">Português (BR)</a>
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
   <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/actions/workflows/ci.yml"><img src="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=mcp-tool-shop.vscode-voice-soundboard"><img src="https://img.shields.io/visual-studio-marketplace/v/mcp-tool-shop.vscode-voice-soundboard.svg?label=marketplace" alt="VS Code Marketplace"></a>
   <a href="https://marketplace.visualstudio.com/items?itemName=mcp-tool-shop.vscode-voice-soundboard"><img src="https://img.shields.io/visual-studio-marketplace/i/mcp-tool-shop.vscode-voice-soundboard.svg?label=installs" alt="Installs"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
+  <a href="https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <a href="https://mcp-tool-shop-org.github.io/mcp-voice-soundboard/"><img src="https://img.shields.io/badge/Landing_Page-live-blue" alt="Landing Page"></a>
 </p>
 
@@ -79,12 +79,12 @@ Assign each speaker to any voice in the cast table, click **Play All** to auditi
 - **Local backend (`python`, default):** Runs Kokoro TTS locally on your machine with zero external network egress.
 - **Workspace Trust:** Untrusted workspaces run in limited mode (`voiceSoundboard.pythonPath` and `voiceSoundboard.autoStart` restricted; local Python subprocess spawning disabled until trusted).
 - **Secret handling:** Cloud API keys live exclusively in VS Code `SecretStorage` and never appear in diagnostics logs.
-- **Process safety:** Python probing and cross-platform audio playback use argument-array `execFile`/`spawn` and environment-isolated paths with strict `crypto.randomBytes` webview CSP nonces. See [SECURITY.md](SECURITY.md).
+- **Process safety:** Python probing and cross-platform audio playback use argument-array `execFile`/`spawn` and environment-isolated paths with strict `crypto.randomBytes` webview CSP nonces. See [SECURITY.md](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/SECURITY.md).
 - **Zero telemetry:** No usage analytics or telemetry leave your editor.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/mcp-tool-shop-org/mcp-voice-soundboard/blob/main/LICENSE).
 
 ---
 

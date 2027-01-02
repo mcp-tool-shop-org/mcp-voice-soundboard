@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { prepareTextForSpeech } from '../textSanitizer.js';
+import { prepareTextForSpeech, stripHtmlTags } from '../textSanitizer.js';
 
 describe('prepareTextForSpeech', () => {
   it('passes through trimmed text unchanged when stripSyntax is false', () => {
@@ -65,5 +65,18 @@ describe('prepareTextForSpeech', () => {
 
   it('falls back to raw text when selection consists solely of stripped symbols', () => {
     expect(prepareTextForSpeech('---', { stripSyntax: true, languageId: 'markdown' })).toBe('---');
+  });
+
+  it('strips nested HTML tags to fixed point while preserving math comparisons', () => {
+    expect(stripHtmlTags('<p>Hello <b>world</b>!</p>')).toBe('Hello world!');
+    expect(stripHtmlTags('<scr<script>ipt>alert(1)</scr</script>ipt>')).toBe('alert(1)');
+    expect(stripHtmlTags('<<script>script>hi<</script>/script>')).toBe('hi');
+    expect(stripHtmlTags('if a < b && b > c')).toBe('if a < b && b > c');
+    expect(
+      prepareTextForSpeech('Hello <scr<script>ipt>world</scr</script>ipt>!', {
+        stripSyntax: true,
+        languageId: 'markdown',
+      }),
+    ).toBe('Hello world!');
   });
 });

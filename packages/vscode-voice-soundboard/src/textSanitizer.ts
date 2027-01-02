@@ -23,6 +23,56 @@ const HASH_COMMENT_LANGUAGES = new Set([
 
 const DASH_COMMENT_LANGUAGES = new Set(["sql", "lua", "haskell", "elm", "ada"]);
 
+function stripHtmlTagsOnce(input: string): string {
+  let result = "";
+  let i = 0;
+
+  while (i < input.length) {
+    if (input[i] === "<") {
+      const next = input[i + 1];
+      const isTagStart =
+        next !== undefined &&
+        ((next >= "a" && next <= "z") ||
+          (next >= "A" && next <= "Z") ||
+          next === "/" ||
+          next === "!");
+
+      if (isTagStart) {
+        const closeIdx = input.indexOf(">", i + 1);
+        if (closeIdx !== -1) {
+          const nestedOpen = input.indexOf("<", i + 1);
+          if (nestedOpen !== -1 && nestedOpen < closeIdx) {
+            result += input.slice(i, nestedOpen);
+            i = nestedOpen;
+            continue;
+          }
+          i = closeIdx + 1;
+          continue;
+        }
+      }
+    }
+
+    result += input[i];
+    i += 1;
+  }
+
+  return result;
+}
+
+/**
+ * Strip HTML/XML angle-bracket tags cleanly to fixed point (linear scanner,
+ * no regex backtracking, handles nested reconstructions such as `<scr<script>ipt>`).
+ */
+export function stripHtmlTags(input: string): string {
+  let current = input;
+  let previous: string;
+  do {
+    previous = current;
+    current = stripHtmlTagsOnce(current);
+  } while (current !== previous);
+  return current;
+}
+
 /**
  * Clean Markdown syntax and code-comment/docstring markers from selected text
  * so TTS reads prose naturally without voicing punctuation noise.
@@ -108,8 +158,8 @@ export function prepareTextForSpeech(raw: string, options: SanitizeSpeechOptions
     out = out.replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=$|[\s).,!?;:])/g, "$1$2");
     out = out.replace(/(^|[\s(])_([^_\s][^_]*?)_(?=$|[\s).,!?;:])/g, "$1$2");
 
-    // Simple HTML tags
-    out = out.replace(/<\/?[a-zA-Z][^>]*>/g, "");
+    // Simple & nested HTML tags (fixed-point non-regex scanner)
+    out = stripHtmlTags(out);
 
     return out.trim();
   });
