@@ -1,20 +1,20 @@
 # mcp-voice-soundboard: how it works
 
-Mapped at 2027-01-02 from commit 8031b59 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit d06f5ff by Atlas 1.28.0.
 
 ## What this is
 
-14 parts, mostly Python (224 files), TypeScript (113), CSS (2), JavaScript (2) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 7 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
+15 parts, mostly Python (224 files), TypeScript (140), JavaScript (4), CSS (3) and Astro (1). Work enters through 10 doors; the busiest is CI, which reaches 8 parts. It publishes to PyPI, @mcptoolshop/voice-soundboard-core (packages/core) and @mcptoolshop/voice-soundboard-mcp (packages/mcp-server) to npm, and a container image. It deploys a site to GitHub Pages. People run voice-soundboard and voice-soundboard-mcp. People import @mcptoolshop/voice-soundboard-core and @mcptoolshop/voice-soundboard-mcp.
 
-## What changed since 2027-01-02 (6a2aca7)
+## What changed since 2027-01-02 (3a6f008)
 
 - mcp-server no longer imports core.
 - scripts no longer imports core.
-- 2 files added, 2 removed and 2 changed content, across 2 parts.
+- 7 files changed content, across 2 parts.
 
 ## What comes in
 
-1. **CI.** On a pull request to main; on a push to main touching 21 paths; or by hand. Runs scripts/check-doc-drift.mjs, packages/core/tests/, packages/mcp-server/tests/abuse.test.ts and 85 more; builds packages/core/src/ and packages/mcp-server/src/; checks voice_soundboard/, fuzz/, packages/mcp-server/backend-python/ and 21 more.
+1. **CI.** On a pull request to main; on a push to main touching 21 paths; or by hand. Runs packages/vscode-voice-soundboard/esbuild.mjs, scripts/check-doc-drift.mjs, packages/core/tests/ and 99 more; builds packages/core/src/ and packages/mcp-server/src/; checks voice_soundboard/, fuzz/, packages/mcp-server/backend-python/ and 33 more.
 2. **Publish to GHCR.** When a release is published; or by hand. Runs voice_soundboard/adapters/cli.py; packs LICENSE, README.md, pyproject.toml and 153 more into an image.
 3. **Publish to npm.** When a release is published; or by hand. Builds packages/core/src/ and packages/mcp-server/src/.
 4. **Deploy site to GitHub Pages.** On a pull request to main touching 2 paths; on a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
@@ -27,7 +27,7 @@ Mapped at 2027-01-02 from commit 8031b59 by Atlas 1.28.0.
 
 ## What happens through CI
 
-1. The workflow runs packages/core/tests/ in core, 18 files in mcp-server, scripts/check-doc-drift.mjs in scripts, and tests/ in tests; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks fuzz/ in fuzz, packages/mcp-server/backend-python/ and packages/mcp-server/tests/ in mcp-server, tools/ in tools, and voice_soundboard/ in voice_soundboard.
+1. The workflow runs packages/core/tests/ in core, 18 files in mcp-server, scripts/check-doc-drift.mjs in scripts, tests/ in tests, and 14 files in vscode-voice-soundboard; it builds packages/core/src/ in core and packages/mcp-server/src/ in mcp-server; it checks fuzz/ in fuzz, packages/mcp-server/backend-python/ and packages/mcp-server/tests/ in mcp-server, tools/ in tools, voice_soundboard/ in voice_soundboard, and 12 files in vscode-voice-soundboard.
 2. It uploads coverage to Codecov.
 
 ## Who reads the results
@@ -84,7 +84,7 @@ Nothing in this repository writes to a tracked place this map can see.
 
 ## Hand-authored
 
-People write .github/, docs/, the repository root, scripts/, site/ and skills/. The data in .claude-plugin/ and assets/ is written by no code this map names; 12 writes with paths built at run time may land here.
+People write .github/, docs/, the repository root, scripts/, site/ and skills/. The data in .claude-plugin/ and assets/ is written by no code this map names; 13 writes with paths built at run time may land here.
 
 ## Where to start
 
@@ -96,10 +96,10 @@ Read those in order to follow one pull request end to end.
 
 - 5 import sites name declared dependencies that share their names with local modules (elevenlabs and openai); they are read as the dependencies, which are not in this repository.
 - 40 imports could not be resolved: `packages/mcp-server/src/backend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; `packages/mcp-server/src/backends/httpBackend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; `packages/mcp-server/src/backends/pythonBackend.ts` imports `@mcptoolshop/voice-soundboard-core`, which a build generates; and 37 more.
-- 12 writes and 8 reads use paths built at run time and are not named here.
+- 13 writes and 8 reads use paths built at run time and are not named here.
 - 21 writes and 93 reads go to a path their caller passes, not to this repository.
 - 1 write goes to a temporary directory, not to this repository.
-- 1 command is built at run time and not followed.
+- 5 commands are built at run time and not followed.
 - There is a fly.toml that no workflow runs; what deploys from it does so from outside this repository, and is not on this page.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 

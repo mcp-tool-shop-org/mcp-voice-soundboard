@@ -40,7 +40,7 @@
           "path": ".github/dependabot.yml"
         },
         {
-          "hash": "18fffe2884e8e9e2bd6e13cb3894981e495821c750c2e37954efe0b5b42d9134",
+          "hash": "86097c6810692b13ce9223d11139f87f6e61dbb42427a0b624a4043ba1c2ed8c",
           "path": ".github/workflows/ci.yml"
         },
         {
@@ -5162,11 +5162,11 @@
           "path": "package.json"
         },
         {
-          "hash": "bbe4e1f3b6d4c533fc1fc936af349df1f1112bc4a98a4bf4668d739c47cbc7e0",
+          "hash": "fb271df4568b5fa10acfb9514985cc6724800135c2b01c1c30f6db14d5f268a7",
           "path": "pnpm-lock.yaml"
         },
         {
-          "hash": "ee207418dc5ba67c6c2854edc76f0773330e6e4d3f0053ed6fff8d845606fef2",
+          "hash": "509bff803c0850663eb662274a35abe8ae53e977f8ebc215a15c2e572a99227f",
           "path": "pnpm-workspace.yaml"
         },
         {
@@ -6017,7 +6017,7 @@
           "pytestStyle": true
         },
         {
-          "hash": "a20b8efc7ff2d9c348fd4a4fe5a043de40b44210f16b542cec6b63f7fda87aba",
+          "hash": "f77e4dc163f79e66d89779faca3edbef3ad2be0372cbf017750e533ba8bf9442",
           "importsFiles": [
             "voice_soundboard/adapters/api.py",
             "voice_soundboard/mcp/__init__.py",
@@ -10609,11 +10609,1381 @@
         }
       ],
       "unresolvedSites": 15
+    },
+    {
+      "dynamicReads": 0,
+      "dynamicSpawns": 4,
+      "dynamicSpawnsInTests": 0,
+      "dynamicWrites": 1,
+      "entryPoints": [
+        "packages/vscode-voice-soundboard/src/extension.ts"
+      ],
+      "externals": 0,
+      "files": [
+        {
+          "hash": "93fe8e2c34a1fedcaae2ec468c7cb5e961ed370bc62d9d7172778028d64d0e87",
+          "path": "packages/vscode-voice-soundboard/.gitignore"
+        },
+        {
+          "hash": "16f2c20940d9291e30a72bc09030ef4abf2835d632923bc715ac805090696a8a",
+          "path": "packages/vscode-voice-soundboard/.vscodeignore"
+        },
+        {
+          "hash": "be13163d175b0a17f1611795ecf5b816312dca22396b49e5ef1772c976c6f410",
+          "path": "packages/vscode-voice-soundboard/CHANGELOG.md"
+        },
+        {
+          "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
+          "path": "packages/vscode-voice-soundboard/LICENSE"
+        },
+        {
+          "hash": "d2d39e155953a63ea9bde320561682d9aa460737037b67fa1a649a8bfb8bc901",
+          "path": "packages/vscode-voice-soundboard/README.md"
+        },
+        {
+          "hash": "26eff084cf135c1afcf9ff1e99a69373b2fb3acb562bbe9c38e2d42e909548b9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/esbuild",
+              "specifier": "esbuild",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/esbuild"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/esbuild.mjs"
+        },
+        {
+          "hash": "3b6dcc341924aa8eb1cde36647c9f55d51684f5806c75222ac8d08bd571009dd",
+          "path": "packages/vscode-voice-soundboard/media/icon.png"
+        },
+        {
+          "hash": "97b047a821cd19f9306c3acbef995a16e92e6497776d517342c5aa0c8a8654b7",
+          "path": "packages/vscode-voice-soundboard/media/sidebar-icon.svg"
+        },
+        {
+          "hash": "7fe10624f55ccd5147ad4d4aa7b65086ca1c8b6a36b456eaaa7a3c35c24d9705",
+          "path": "packages/vscode-voice-soundboard/media/webview/main.js"
+        },
+        {
+          "hash": "2cfa7c606914a044d7c9d9712006921a39d5e7d3ef56b12ab57b8d84aebfb8fd",
+          "path": "packages/vscode-voice-soundboard/media/webview/styles.css"
+        },
+        {
+          "hash": "5eb59cb8f1742e372a7f05243d0af00056f751f1a605adcc6e648969b3e07d9b",
+          "path": "packages/vscode-voice-soundboard/package.json"
+        },
+        {
+          "exports": [
+            "isPlaying",
+            "playAudio",
+            "stopAudio"
+          ],
+          "hash": "07e7d63d813b3043cec004be22420beaa84ba6d416f230307c432fbabe7773f8",
+          "path": "packages/vscode-voice-soundboard/src/audio/player.ts"
+        },
+        {
+          "exports": [
+            "clearApiKeyCommand",
+            "exportDialogueCommand",
+            "getActivePresetName",
+            "getCachedPresets",
+            "getCachedVoices",
+            "refreshVoiceCache",
+            "resolveVoiceDisplayName",
+            "setActivePresetName",
+            "setApiKeyCommand",
+            "setCommandHooks",
+            "setPreset",
+            "setVoice",
+            "showDiagnosticsCommand",
+            "showQuickMenu",
+            "speakSelection",
+            "speakText",
+            "stopSpeaking",
+            "togglePanel"
+          ],
+          "failurePaths": [
+            {
+              "in": "refreshVoiceCache",
+              "kind": "catch",
+              "line": 62
+            },
+            {
+              "in": "doSpeak",
+              "kind": "catch",
+              "line": 116
+            },
+            {
+              "in": "exportDialogueCommand",
+              "kind": "catch",
+              "line": 222
+            }
+          ],
+          "hash": "52d5b0ca32811fad3ccf15c8397530d38a00280ac3958f36f22a369015a4cbaf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/audio/player.ts",
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/textSanitizer.ts",
+            "packages/vscode-voice-soundboard/src/dialogue.ts",
+            "packages/vscode-voice-soundboard/src/setup.ts",
+            "packages/vscode-voice-soundboard/src/secrets.ts",
+            "packages/vscode-voice-soundboard/src/mcp/types.ts"
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/audio/player.ts",
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/dialogue.ts",
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/mcp/types.ts",
+            "packages/vscode-voice-soundboard/src/secrets.ts",
+            "packages/vscode-voice-soundboard/src/setup.ts",
+            "packages/vscode-voice-soundboard/src/textSanitizer.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/commands.ts"
+        },
+        {
+          "exports": [
+            "getConfig",
+            "resolveSafePythonPath"
+          ],
+          "hash": "431f5ab10883f43828687f1f195286fa80f31d5b6e3e9d52945d1e578dce3b93",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/config.ts"
+        },
+        {
+          "exports": [
+            "buildWebVtt",
+            "exportDialogueToVtt",
+            "formatVttTime"
+          ],
+          "hash": "03c4ebeef5787675087d470b5a2c6432a0dc45811fd0d7762c0a06a1e8e810d8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/types.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/dialogue.ts"
+        },
+        {
+          "exports": [
+            "activate",
+            "deactivate",
+            "formatStatusBarState"
+          ],
+          "failurePaths": [
+            {
+              "in": "activate",
+              "kind": "catch",
+              "line": 141
+            },
+            {
+              "in": "connectBackend",
+              "kind": "catch",
+              "line": 181
+            }
+          ],
+          "hash": "23e95c67b26a5525aa9f85e9aafd76a3bcf8781e5d2ac2bf400b60ede932c274",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/setup.ts",
+            "packages/vscode-voice-soundboard/src/secrets.ts",
+            "packages/vscode-voice-soundboard/src/commands.ts",
+            "packages/vscode-voice-soundboard/src/views/SidebarProvider.ts"
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/commands.ts",
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/secrets.ts",
+            "packages/vscode-voice-soundboard/src/setup.ts",
+            "packages/vscode-voice-soundboard/src/views/SidebarProvider.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/extension.ts"
+        },
+        {
+          "exports": [
+            "dialogue",
+            "getStatus",
+            "interrupt",
+            "parseToolResult",
+            "speak"
+          ],
+          "failurePaths": [
+            {
+              "in": "requireClient",
+              "kind": "throw",
+              "line": 12
+            },
+            {
+              "in": "parseToolResult",
+              "kind": "throw",
+              "line": 20
+            }
+          ],
+          "hash": "36d17af17c04e40898239c6f47423bf9f837d350b43c3dff21755e3a94041559",
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/mcp/types.ts"
+          ],
+          "path": "packages/vscode-voice-soundboard/src/mcp/client.ts"
+        },
+        {
+          "exports": [
+            "getClient",
+            "isConnected",
+            "startServer",
+            "stopServer"
+          ],
+          "failurePaths": [
+            {
+              "in": "startServer",
+              "kind": "throw",
+              "line": 26
+            },
+            {
+              "in": "stopServer",
+              "kind": "catch",
+              "line": 74
+            },
+            {
+              "in": "stopServer",
+              "kind": "catch",
+              "line": 82
+            }
+          ],
+          "hash": "e4502bd942ed313851b13037087a6c5256fe1120a5111ecceafa7dd3dbf78d90",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "StdioClientTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/stdio.js",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/config.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts"
+        },
+        {
+          "hash": "e8b6a317103bd93bf2860390145c5d888b5948b312f7740fe2967ed8d47c7c03",
+          "path": "packages/vscode-voice-soundboard/src/mcp/types.ts"
+        },
+        {
+          "exports": [
+            "clearPlaintextApiKeySetting",
+            "deleteStoredApiKey",
+            "getStoredApiKey",
+            "migratePlaintextApiKey",
+            "setStoredApiKey"
+          ],
+          "failurePaths": [
+            {
+              "in": "clearPlaintextApiKeySetting",
+              "kind": "catch",
+              "line": 59
+            }
+          ],
+          "hash": "43ad7173f8077ce3a9a97dd518f6d7092cc47e6468da3d1ccbd29ee3887a7941",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/secrets.ts"
+        },
+        {
+          "exports": [
+            "checkKokoroInstalled",
+            "collectBackendDiagnostics",
+            "ensureBackendReady",
+            "findPython",
+            "parsePythonCandidate"
+          ],
+          "failurePaths": [
+            {
+              "in": "findPython",
+              "kind": "catch",
+              "line": 97
+            },
+            {
+              "in": "checkKokoroInstalled",
+              "kind": "catch",
+              "line": 113
+            }
+          ],
+          "hash": "84f8f272643e1ca2b5fdc702b0d32775025e503ceeffb49ae608b09afdc5dfd4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/config.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/setup.ts"
+        },
+        {
+          "exports": [
+            "createMockSecretStorage"
+          ],
+          "hash": "cc0058a7f27a2eab05dcf071665a7fb5420dbced91f7ed96ef208ea6820fc47f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/__mocks__/vscode.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "93eb6cf6c9a17cf3bd77521f0b68f14c0cc7d457d431afbd1c8f32d010a24436",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                },
+                {
+                  "name": "afterEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/audio/player.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/audio/player.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "d2e6c960150de74f3146ac0b9625076bc0317db9ed248a44c3f13e7591f6f3f4",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "window"
+                },
+                {
+                  "name": "workspace"
+                },
+                {
+                  "name": "commands"
+                },
+                {
+                  "name": "createMockSecretStorage"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/audio/player.ts",
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/commands.ts"
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/audio/player.ts",
+            "packages/vscode-voice-soundboard/src/commands.ts",
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/commands.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "61cede64bd50efc8db03f031bfed1b6c4ea450503539d3586cbc10c90e4a37bf",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "workspace"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/config.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/config.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "70b52046df3dbc73af8cb3abf0b688d8bd46ea1455be411febe4fd767b578d8c",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "Uri"
+                },
+                {
+                  "name": "window"
+                },
+                {
+                  "name": "workspace"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/dialogue.ts"
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/dialogue.ts",
+            "packages/vscode-voice-soundboard/src/mcp/client.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/dialogue.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "a8269afc1d25e52f04bdb012e00ac3150ee34af630659c2c10476d80fb49081d",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "Uri"
+                },
+                {
+                  "name": "window"
+                },
+                {
+                  "name": "workspace"
+                },
+                {
+                  "name": "commands"
+                },
+                {
+                  "name": "createMockSecretStorage"
+                },
+                {
+                  "name": "__mocks"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/extension.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/setup.ts"
+          ],
+          "names": [
+            "packages/vscode-voice-soundboard/media/webview/main.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "82fd3150064dbc9309c5d1854da088a6240896ae9c48f47d2a07ca46bbd5d97f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/mcp/client.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "c5d41119e36364997601d94bd32b7ddc9c05acdbd6c7ed56beab3e1706b45d6f",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "workspace"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 22,
+              "names": [
+                {
+                  "name": "Client"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/index.js",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 23,
+              "names": [
+                {
+                  "name": "StdioClientTransport"
+                }
+              ],
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+              "specifier": "@modelcontextprotocol/sdk/client/stdio.js",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/config.ts"
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/mcp/lifecycle.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "5de67f5c77815aaf6b63f17bfb9ee27345ca1bd7f90b8bd88f6b97cda7585f70",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "workspace"
+                },
+                {
+                  "name": "createMockSecretStorage"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/secrets.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/secrets.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "b001ad248a567a286b45cf67dde224629ac726e39db2882796f3f7ff675455d9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "window"
+                },
+                {
+                  "name": "workspace"
+                },
+                {
+                  "name": "commands"
+                },
+                {
+                  "name": "env"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/setup.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/setup.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "896f7b403243330ab4c3d7749cd00ad60e3730013d0223f363c0ad6d6e7b0ffa",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/textSanitizer.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/textSanitizer.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "1192fb7a217eb7a46215b6178fff05927ae3cde4c9e7feaa2d41862fba1ea252",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/version.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "045e6ca6d24ee2207a1ce824de49628ff03b7f7f3458062b8d105e4f2f1c990e",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "1c194729660f7df834fa0d3902076bddf1be0389ee73b5a5088484129bae2c88",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 3,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "vi"
+                },
+                {
+                  "name": "beforeEach"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "Uri"
+                },
+                {
+                  "name": "commands"
+                },
+                {
+                  "name": "workspace"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/vscode-voice-soundboard/src/views/SidebarProvider.ts",
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/audio/player.ts"
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/audio/player.ts",
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/views/SidebarProvider.ts"
+          ],
+          "names": [
+            "packages/vscode-voice-soundboard/media/webview/main.js"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            },
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/test/views/SidebarProvider.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "exports": [
+            "prepareTextForSpeech",
+            "stripHtmlTags"
+          ],
+          "hash": "8cb678490164e5485775a8d475a293913ee0b8aba3227a0dd4a8955ba8956aa0",
+          "path": "packages/vscode-voice-soundboard/src/textSanitizer.ts"
+        },
+        {
+          "exports": [
+            "getNonce"
+          ],
+          "failurePaths": [
+            {
+              "in": "handleSpeak",
+              "kind": "catch",
+              "line": 122
+            },
+            {
+              "in": "handlePreview",
+              "kind": "catch",
+              "line": 145
+            },
+            {
+              "in": "handleDialogue",
+              "kind": "catch",
+              "line": 209
+            },
+            {
+              "in": "handleExportDialogue",
+              "kind": "catch",
+              "line": 238
+            },
+            {
+              "in": "sendStatus",
+              "kind": "catch",
+              "line": 268
+            }
+          ],
+          "hash": "c08a956f733fd86a0ecd42f980b27f7b0537c8f7a3f10beff11be767cde8a0fd",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/%40types/vscode",
+              "specifier": "vscode",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts",
+            "packages/vscode-voice-soundboard/src/audio/player.ts",
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/dialogue.ts"
+          ],
+          "importsFiles": [
+            "packages/vscode-voice-soundboard/src/audio/player.ts",
+            "packages/vscode-voice-soundboard/src/config.ts",
+            "packages/vscode-voice-soundboard/src/dialogue.ts",
+            "packages/vscode-voice-soundboard/src/mcp/client.ts",
+            "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/%40types/vscode"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/src/views/SidebarProvider.ts"
+        },
+        {
+          "hash": "dded6769404e81a9b36a43e8273f2764c56b8f754f47610d8da436154d13c29c",
+          "path": "packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "hash": "0d6e902ae7af14f66fd0a91ecdc6a9b9de9f28a0c9f6b8093fa4927f576c35e8",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 2,
+              "names": [
+                {
+                  "name": "defineConfig"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest/config",
+              "typeOnly": false
+            }
+          ],
+          "packages": [
+            {
+              "manifest": "packages/vscode-voice-soundboard/package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "packages/vscode-voice-soundboard/vitest.config.ts"
+        }
+      ],
+      "frameworks": [
+        "mcp",
+        "vscode"
+      ],
+      "globs": [
+        "packages/vscode-voice-soundboard/**"
+      ],
+      "importConfidence": "full",
+      "name": "vscode-voice-soundboard",
+      "origin": "authored",
+      "role": "code",
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 12,
+      "unresolvedSites": 0
     }
   ],
   "doors": [
     {
-      "checksCount": 5,
+      "checksCount": 15,
       "commands": [
         {
           "dir": "",
@@ -10654,6 +12024,14 @@
             "pnpm"
           ],
           "step": "Test MCP server"
+        },
+        {
+          "dir": "",
+          "job": "node-test",
+          "programs": [
+            "pnpm"
+          ],
+          "step": "Test VS Code extension"
         },
         {
           "dir": "",
@@ -11000,6 +12378,11 @@
           "boundary": "voice_soundboard",
           "depth": 0,
           "files": 152
+        },
+        {
+          "boundary": "vscode-voice-soundboard",
+          "depth": 0,
+          "files": 26
         }
       ],
       "readers": [],
@@ -11208,6 +12591,171 @@
         },
         {
           "job": "node-smoke",
+          "path": "packages/vscode-voice-soundboard/esbuild.mjs",
+          "runKind": "executes"
+        },
+        {
+          "directory": true,
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/audio/",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/commands.ts",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/config.ts",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/dialogue.ts",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/extension.ts",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "directory": true,
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/mcp/",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/secrets.ts",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/setup.ts",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "directory": true,
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/audio/",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/commands.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/config.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/dialogue.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/mcp/",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/secrets.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/setup.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/textSanitizer.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/version.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "node-test",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/test/views/",
+          "runKind": "executes",
+          "via": "vitest packages/vscode-voice-soundboard/vitest.config.ts"
+        },
+        {
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/textSanitizer.ts",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "directory": true,
+          "job": "node-smoke",
+          "matched": true,
+          "path": "packages/vscode-voice-soundboard/src/views/",
+          "runKind": "checks",
+          "via": "tsc packages/vscode-voice-soundboard/tsconfig.json"
+        },
+        {
+          "job": "node-smoke",
           "path": "scripts/check-doc-drift.mjs",
           "runKind": "executes"
         },
@@ -11248,7 +12796,7 @@
           "runKind": "checks"
         }
       ],
-      "runsCount": 28,
+      "runsCount": 51,
       "secrets": [
         "CODECOV_TOKEN"
       ],
@@ -11284,6 +12832,17 @@
           "step": "Test MCP server",
           "through": [
             "pnpm test (packages/mcp-server)"
+          ]
+        },
+        {
+          "config": "packages/vscode-voice-soundboard/vitest.config.ts",
+          "dir": "packages/vscode-voice-soundboard",
+          "files": 13,
+          "job": "node-test",
+          "runner": "vitest",
+          "step": "Test VS Code extension",
+          "through": [
+            "pnpm test (packages/vscode-voice-soundboard)"
           ]
         },
         {
@@ -12216,8 +13775,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8031b5926e450669f5e2a14945a35170eba0c0d6",
-    "tracked": 437
+    "commit": "d06f5ff057a03e1e68a5ec6631937d96c9858a72",
+    "tracked": 476
   },
   "landings": [
     {
@@ -12508,6 +14067,96 @@
     {
       "readers": [
         {
+          "by": "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/vscode-voice-soundboard/.vscodeignore",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/version.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/vscode-voice-soundboard/CHANGELOG.md",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+          "call": "existsSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/views/SidebarProvider.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/vscode-voice-soundboard/media/webview/main.js",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+          "call": "existsSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/views/SidebarProvider.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/vscode-voice-soundboard/media/webview/styles.css",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/extension.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/version.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        },
+        {
+          "by": "packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts",
+          "call": "readFileSync",
+          "confidence": "ast",
+          "fromTests": true
+        }
+      ],
+      "target": "packages/vscode-voice-soundboard/package.json",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
           "by": "tests/test_mcp_security_and_contracts.py",
           "call": "literal",
           "confidence": "ast",
@@ -12629,6 +14278,13 @@
       "role": "member",
       "roleFrom": "packages in pnpm-workspace.yaml",
       "version": "1.4.1"
+    },
+    {
+      "name": "vscode-voice-soundboard",
+      "path": "packages/vscode-voice-soundboard/package.json",
+      "role": "member",
+      "roleFrom": "packages in pnpm-workspace.yaml",
+      "version": "1.1.0"
     },
     {
       "name": "site",
@@ -12784,6 +14440,86 @@
     {
       "field": "dependencies",
       "kind": "registry",
+      "manifest": "packages/vscode-voice-soundboard/package.json",
+      "name": "@modelcontextprotocol/sdk",
+      "purl": "pkg:npm/%40modelcontextprotocol/sdk",
+      "range": "^1.32.2",
+      "version": "1.32.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/vscode-voice-soundboard/package.json",
+      "name": "@types/node",
+      "purl": "pkg:npm/%40types/node",
+      "range": "^26.6.11",
+      "version": "26.6.11",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/vscode-voice-soundboard/package.json",
+      "name": "@types/vscode",
+      "purl": "pkg:npm/%40types/vscode",
+      "range": "^1.85.0",
+      "version": "1.150.0",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/vscode-voice-soundboard/package.json",
+      "name": "@vitest/coverage-v8",
+      "purl": "pkg:npm/%40vitest/coverage-v8",
+      "range": "^5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/vscode-voice-soundboard/package.json",
+      "name": "@vscode/vsce",
+      "purl": "pkg:npm/%40vscode/vsce",
+      "range": "^4.1.1",
+      "version": "4.1.1",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/vscode-voice-soundboard/package.json",
+      "name": "esbuild",
+      "purl": "pkg:npm/esbuild",
+      "range": "^0.24.0",
+      "version": "0.24.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/vscode-voice-soundboard/package.json",
+      "name": "typescript",
+      "purl": "pkg:npm/typescript",
+      "range": "^7.0.2",
+      "version": "7.0.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "packages/vscode-voice-soundboard/package.json",
+      "name": "vitest",
+      "purl": "pkg:npm/vitest",
+      "range": "^5.1.2",
+      "version": "5.1.2",
+      "versionFrom": "pnpm-lock.yaml"
+    },
+    {
+      "field": "dependencies",
+      "kind": "registry",
       "manifest": "site/package.json",
       "name": "@astrojs/starlight",
       "purl": "pkg:npm/%40astrojs/starlight",
@@ -12859,7 +14595,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 110,
+  "testFiles": 124,
   "unassigned": [],
   "unseen": [
     {
@@ -12871,6 +14607,7 @@
   ],
   "workspaces": [
     "packages/core",
-    "packages/mcp-server"
+    "packages/mcp-server",
+    "packages/vscode-voice-soundboard"
   ]
 }

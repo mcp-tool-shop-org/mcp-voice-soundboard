@@ -1,0 +1,14 @@
+.github/**
+src/**
+test/**
+node_modules/**
+site/**
+assets/**
+.gitignore
+tsconfig.json
+esbuild.mjs
+**/*.map
+**/*.vsix
+.vscode/**
+.polyglot-cache.json
+vitest.config.ts

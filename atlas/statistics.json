@@ -232,6 +232,22 @@
       "name": "voice_soundboard",
       "qualifyingSourceCommits": 13,
       "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "vscode-voice-soundboard",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
     }
   ],
   "churn": {
@@ -258,8 +274,8 @@
         "path": ".github/dependabot.yml"
       },
       {
-        "commits": 17,
-        "lines": 277,
+        "commits": 18,
+        "lines": 280,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -364,27 +380,27 @@
       },
       {
         "commits": 17,
-        "lines": 491,
+        "lines": 542,
         "path": "atlas/README.md"
       },
       {
-        "commits": 4,
-        "lines": 124,
+        "commits": 5,
+        "lines": 128,
         "path": "atlas/boundaries.yaml"
       },
       {
         "commits": 17,
-        "lines": 2093,
+        "lines": 2316,
         "path": "atlas/page.json"
       },
       {
         "commits": 17,
-        "lines": 3852,
+        "lines": 3868,
         "path": "atlas/statistics.json"
       },
       {
         "commits": 17,
-        "lines": 26833,
+        "lines": 29428,
         "path": "atlas/structure.json"
       },
       {
@@ -614,6 +630,11 @@
       },
       {
         "commits": 1,
+        "lines": 8,
+        "path": "packages/core/tests/tsconfig.json"
+      },
+      {
+        "commits": 1,
         "lines": 2,
         "path": "packages/core/tests/validate.test.ts"
       },
@@ -621,11 +642,6 @@
         "commits": 1,
         "lines": 6,
         "path": "packages/core/tests/voices.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": "packages/core/tsconfig.typecheck.json"
       },
       {
         "commits": 1,
@@ -778,14 +794,14 @@
         "path": "packages/mcp-server/tests/redact.test.ts"
       },
       {
+        "commits": 1,
+        "lines": 8,
+        "path": "packages/mcp-server/tests/tsconfig.json"
+      },
+      {
         "commits": 2,
         "lines": 81,
         "path": "packages/mcp-server/tests/voiceInnerMonologue.test.ts"
-      },
-      {
-        "commits": 1,
-        "lines": 8,
-        "path": "packages/mcp-server/tsconfig.typecheck.json"
       },
       {
         "commits": 1,
@@ -793,8 +809,203 @@
         "path": "packages/mcp-server/vitest.config.ts"
       },
       {
-        "commits": 5,
-        "lines": 2806,
+        "commits": 1,
+        "lines": 8,
+        "path": "packages/vscode-voice-soundboard/.gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 14,
+        "path": "packages/vscode-voice-soundboard/.vscodeignore"
+      },
+      {
+        "commits": 1,
+        "lines": 101,
+        "path": "packages/vscode-voice-soundboard/CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "packages/vscode-voice-soundboard/LICENSE"
+      },
+      {
+        "commits": 1,
+        "lines": 93,
+        "path": "packages/vscode-voice-soundboard/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 25,
+        "path": "packages/vscode-voice-soundboard/esbuild.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 0,
+        "path": "packages/vscode-voice-soundboard/media/icon.png"
+      },
+      {
+        "commits": 1,
+        "lines": 6,
+        "path": "packages/vscode-voice-soundboard/media/sidebar-icon.svg"
+      },
+      {
+        "commits": 1,
+        "lines": 655,
+        "path": "packages/vscode-voice-soundboard/media/webview/main.js"
+      },
+      {
+        "commits": 1,
+        "lines": 451,
+        "path": "packages/vscode-voice-soundboard/media/webview/styles.css"
+      },
+      {
+        "commits": 1,
+        "lines": 232,
+        "path": "packages/vscode-voice-soundboard/package.json"
+      },
+      {
+        "commits": 1,
+        "lines": 69,
+        "path": "packages/vscode-voice-soundboard/src/audio/player.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 385,
+        "path": "packages/vscode-voice-soundboard/src/commands.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 73,
+        "path": "packages/vscode-voice-soundboard/src/config.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 88,
+        "path": "packages/vscode-voice-soundboard/src/dialogue.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 263,
+        "path": "packages/vscode-voice-soundboard/src/extension.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 66,
+        "path": "packages/vscode-voice-soundboard/src/mcp/client.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 91,
+        "path": "packages/vscode-voice-soundboard/src/mcp/lifecycle.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 78,
+        "path": "packages/vscode-voice-soundboard/src/mcp/types.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 97,
+        "path": "packages/vscode-voice-soundboard/src/secrets.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 271,
+        "path": "packages/vscode-voice-soundboard/src/setup.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 250,
+        "path": "packages/vscode-voice-soundboard/src/test/__mocks__/vscode.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 167,
+        "path": "packages/vscode-voice-soundboard/src/test/audio/player.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 365,
+        "path": "packages/vscode-voice-soundboard/src/test/commands.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 142,
+        "path": "packages/vscode-voice-soundboard/src/test/config.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 71,
+        "path": "packages/vscode-voice-soundboard/src/test/dialogue.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 216,
+        "path": "packages/vscode-voice-soundboard/src/test/extension.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 192,
+        "path": "packages/vscode-voice-soundboard/src/test/mcp/client.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 159,
+        "path": "packages/vscode-voice-soundboard/src/test/mcp/lifecycle.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 67,
+        "path": "packages/vscode-voice-soundboard/src/test/secrets.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 258,
+        "path": "packages/vscode-voice-soundboard/src/test/setup.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 69,
+        "path": "packages/vscode-voice-soundboard/src/test/textSanitizer.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 31,
+        "path": "packages/vscode-voice-soundboard/src/test/version.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "packages/vscode-voice-soundboard/src/test/versionAlignment.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 224,
+        "path": "packages/vscode-voice-soundboard/src/test/views/SidebarProvider.test.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 124,
+        "path": "packages/vscode-voice-soundboard/src/textSanitizer.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 425,
+        "path": "packages/vscode-voice-soundboard/src/views/SidebarProvider.ts"
+      },
+      {
+        "commits": 1,
+        "lines": 20,
+        "path": "packages/vscode-voice-soundboard/tsconfig.json"
+      },
+      {
+        "commits": 1,
+        "lines": 12,
+        "path": "packages/vscode-voice-soundboard/vitest.config.ts"
+      },
+      {
+        "commits": 6,
+        "lines": 5220,
         "path": "pnpm-lock.yaml"
       },
       {
@@ -1683,9 +1894,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T14:45:09.943Z",
+  "generatedAt": "2027-01-02T18:31:41.681Z",
   "generatedFrom": {
-    "commit": "8031b5926e450669f5e2a14945a35170eba0c0d6"
+    "commit": "d06f5ff057a03e1e68a5ec6631937d96c9858a72"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -1784,8 +1995,8 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2027-01-02T09:37:00-05:00",
-    "inScopeFiles": 442,
+    "headDate": "2027-01-02T13:22:59-05:00",
+    "inScopeFiles": 481,
     "pinnedStart": null,
     "priorFloor": "fallen",
     "qualifyingCommits": 45,
@@ -1793,7 +2004,7 @@
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-06T14:37:00.000Z",
+    "since": "2026-07-06T18:22:59.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
