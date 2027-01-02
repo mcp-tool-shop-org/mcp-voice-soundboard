@@ -1520,16 +1520,16 @@ class TestCIGateContracts:
         core_pkg = json.loads((root / "packages" / "core" / "package.json").read_text(encoding="utf-8"))
         mcp_pkg = json.loads((root / "packages" / "mcp-server" / "package.json").read_text(encoding="utf-8"))
         tsconfig = json.loads((root / "tsconfig.base.json").read_text(encoding="utf-8"))
-        core_tc = json.loads((root / "packages" / "core" / "tsconfig.typecheck.json").read_text(encoding="utf-8"))
-        mcp_tc = json.loads((root / "packages" / "mcp-server" / "tsconfig.typecheck.json").read_text(encoding="utf-8"))
+        core_tc = json.loads((root / "packages" / "core" / "tests" / "tsconfig.json").read_text(encoding="utf-8"))
+        mcp_tc = json.loads((root / "packages" / "mcp-server" / "tests" / "tsconfig.json").read_text(encoding="utf-8"))
 
         assert root_pkg["scripts"]["typecheck"] == "pnpm -r typecheck"
         assert "pnpm typecheck" in root_pkg["scripts"]["verify"]
-        assert core_pkg["scripts"]["typecheck"] == "tsc -p tsconfig.typecheck.json --noEmit"
-        assert mcp_pkg["scripts"]["typecheck"] == "tsc -p tsconfig.typecheck.json --noEmit"
-        assert core_tc["include"] == ["src", "tests"]
+        assert core_pkg["scripts"]["typecheck"] == "tsc -p tests/tsconfig.json --noEmit"
+        assert mcp_pkg["scripts"]["typecheck"] == "tsc -p tests/tsconfig.json --noEmit"
+        assert core_tc["include"] == ["../src", "."]
         assert core_tc["compilerOptions"]["noEmit"] is True
-        assert mcp_tc["include"] == ["src", "tests"]
+        assert mcp_tc["include"] == ["../src", "."]
         assert mcp_tc["compilerOptions"]["noEmit"] is True
         assert tsconfig["compilerOptions"]["strict"] is True
         assert tsconfig["compilerOptions"]["noFallthroughCasesInSwitch"] is True
