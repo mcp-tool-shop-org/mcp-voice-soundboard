@@ -128,7 +128,7 @@
           "path": "packages/core/README.md"
         },
         {
-          "hash": "0dfd270fe1e66e850f4fe05cdc135c43be9b47fdfc2f1ce15b7b3481ec2e16c3",
+          "hash": "316af514a7c57659dd667c7137b58cd6ec982370d5037f4ecbdce76cbd51253e",
           "path": "packages/core/package.json"
         },
         {
@@ -1792,6 +1792,10 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "a7671f652dfb6cf86a8dfb800725f54e54abdc6530d794093ff449f6ab33994d",
+          "path": "packages/core/tests/tsconfig.json"
+        },
+        {
           "hash": "085c2491bf5f7341d749099b3b4642079429d3fc164c8f82994d4fa47ba5a21a",
           "importNames": [
             {
@@ -1864,10 +1868,6 @@
           "path": "packages/core/tsconfig.json"
         },
         {
-          "hash": "8edee99f424314c67192030f3b0a41fecf114547f764ab9c0f5ac562072c1199",
-          "path": "packages/core/tsconfig.typecheck.json"
-        },
-        {
           "hash": "05fc620b246fe9d4a6e1dfba5f668b6e65cfdf178c415815ef18a6d6cb4865f9",
           "importNames": [
             {
@@ -1913,7 +1913,7 @@
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 34,
+      "testedBy": 21,
       "unresolvedSites": 0
     },
     {
@@ -2144,7 +2144,7 @@
           "path": "packages/mcp-server/backend-python/soundboard_bridge/__main__.py"
         },
         {
-          "hash": "2bea30b6e23d865dde61b018317ab70e758845bc9e3886762a4d6b8bf0b29dfb",
+          "hash": "8d888caec209d7885e8c066169c7e90f27fc1f88a16463958bcd29ffa54743d7",
           "path": "packages/mcp-server/package.json"
         },
         {
@@ -2204,7 +2204,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backends/httpBackend.ts",
             "packages/mcp-server/src/backends/pythonBackend.ts"
           ],
@@ -2475,13 +2474,7 @@
               "typeOnly": false
             }
           ],
-          "importOrder": [
-            "packages/mcp-server/src/backend.ts",
-            "packages/core/src/index.ts",
-            "packages/mcp-server/src/httpSecurity.ts"
-          ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts",
             "packages/mcp-server/src/httpSecurity.ts"
           ],
@@ -2540,12 +2533,7 @@
               "typeOnly": false
             }
           ],
-          "importOrder": [
-            "packages/mcp-server/src/backend.ts",
-            "packages/core/src/index.ts"
-          ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts"
           ],
           "packages": [
@@ -2760,7 +2748,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts",
             "packages/mcp-server/src/compass.ts",
             "packages/mcp-server/src/httpSecurity.ts",
@@ -2809,21 +2796,6 @@
             {
               "calls": [
                 {
-                  "line": 266,
-                  "name": "defaultOutputRoot",
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "buildServerOptions"
-            },
-            {
-              "calls": [
-                {
                   "line": 363,
                   "name": "onTeardown",
                   "target": null,
@@ -2845,13 +2817,6 @@
                   }
                 },
                 {
-                  "line": 564,
-                  "name": "defaultOutputRoot",
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  }
-                },
-                {
                   "line": 568,
                   "name": "startRetentionTimer",
                   "target": {
@@ -2865,14 +2830,6 @@
                   "target": {
                     "file": "packages/mcp-server/src/retention.ts"
                   }
-                },
-                {
-                  "line": 266,
-                  "name": "defaultOutputRoot",
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  },
-                  "via": "buildServerOptions"
                 },
                 {
                   "line": 633,
@@ -2959,25 +2916,6 @@
                   "via": "startHttpServer"
                 },
                 {
-                  "line": 564,
-                  "name": "defaultOutputRoot",
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  },
-                  "via": "startHttpServer"
-                },
-                {
-                  "inner": [
-                    {
-                      "line": 35,
-                      "name": "SAFE_FILE_PREFIX",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
-                      },
-                      "via": "cleanupOutputRoot"
-                    }
-                  ],
                   "line": 568,
                   "name": "startRetentionTimer",
                   "target": {
@@ -2995,44 +2933,12 @@
                   "via": "startHttpServer"
                 },
                 {
-                  "line": 266,
-                  "name": "defaultOutputRoot",
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  },
-                  "via": "buildServerOptions"
-                },
-                {
                   "inner": [
                     {
                       "line": 169,
                       "name": "startRetentionTimer",
                       "target": {
                         "file": "packages/mcp-server/src/retention.ts"
-                      }
-                    },
-                    {
-                      "line": 234,
-                      "name": "HUMOR_MOODS",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
-                      }
-                    },
-                    {
-                      "line": 332,
-                      "name": "JAZZ_VOCAL_ARCHETYPES",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
-                      }
-                    },
-                    {
-                      "line": 336,
-                      "name": "HUMOR_MOODS",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
                       }
                     }
                   ],
@@ -3056,30 +2962,6 @@
                       "name": "startRetentionTimer",
                       "target": {
                         "file": "packages/mcp-server/src/retention.ts"
-                      }
-                    },
-                    {
-                      "line": 234,
-                      "name": "HUMOR_MOODS",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
-                      }
-                    },
-                    {
-                      "line": 332,
-                      "name": "JAZZ_VOCAL_ARCHETYPES",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
-                      }
-                    },
-                    {
-                      "line": 336,
-                      "name": "HUMOR_MOODS",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
                       }
                     }
                   ],
@@ -3252,9 +3134,6 @@
               "typeOnly": false
             }
           ],
-          "importsFiles": [
-            "packages/core/src/index.ts"
-          ],
           "packages": [
             {
               "manifest": "packages/mcp-server/package.json",
@@ -3339,30 +3218,6 @@
                       "target": {
                         "file": "packages/mcp-server/src/retention.ts"
                       }
-                    },
-                    {
-                      "line": 234,
-                      "name": "HUMOR_MOODS",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
-                      }
-                    },
-                    {
-                      "line": 332,
-                      "name": "JAZZ_VOCAL_ARCHETYPES",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
-                      }
-                    },
-                    {
-                      "line": 336,
-                      "name": "HUMOR_MOODS",
-                      "passed": true,
-                      "target": {
-                        "file": "packages/core/src/index.ts"
-                      }
                     }
                   ],
                   "line": 59,
@@ -3395,9 +3250,6 @@
               "typeOnly": false
             }
           ],
-          "importsFiles": [
-            "packages/core/src/index.ts"
-          ],
           "packages": [
             {
               "manifest": "packages/mcp-server/package.json",
@@ -3425,9 +3277,6 @@
               "typeOnly": false
             }
           ],
-          "importsFiles": [
-            "packages/core/src/index.ts"
-          ],
           "packages": [
             {
               "manifest": "packages/mcp-server/package.json",
@@ -3437,8 +3286,6 @@
           "path": "packages/mcp-server/src/redact.ts"
         },
         {
-          "entry": "cleanupOutputRoot",
-          "entryRule": 4,
           "exports": [
             "cleanupOutputRoot",
             "startRetentionTimer"
@@ -3470,51 +3317,13 @@
               "typeOnly": false
             }
           ],
-          "importsFiles": [
-            "packages/core/src/index.ts"
-          ],
           "packages": [
             {
               "manifest": "packages/mcp-server/package.json",
               "purl": "pkg:npm/%40mcptoolshop/voice-soundboard-core"
             }
           ],
-          "path": "packages/mcp-server/src/retention.ts",
-          "sequences": [
-            {
-              "calls": [
-                {
-                  "line": 35,
-                  "name": "SAFE_FILE_PREFIX",
-                  "passed": true,
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  }
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "cleanupOutputRoot"
-            },
-            {
-              "calls": [
-                {
-                  "line": 35,
-                  "name": "SAFE_FILE_PREFIX",
-                  "passed": true,
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  },
-                  "via": "cleanupOutputRoot"
-                }
-              ],
-              "exported": true,
-              "invokedAtTopLevel": false,
-              "isDefaultExport": false,
-              "name": "startRetentionTimer"
-            }
-          ]
+          "path": "packages/mcp-server/src/retention.ts"
         },
         {
           "entry": "createServer",
@@ -3613,7 +3422,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts",
             "packages/mcp-server/src/concurrency.ts",
             "packages/mcp-server/src/rateLimit.ts",
@@ -3706,30 +3514,6 @@
                   "target": {
                     "file": "packages/mcp-server/src/retention.ts"
                   }
-                },
-                {
-                  "line": 234,
-                  "name": "HUMOR_MOODS",
-                  "passed": true,
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  }
-                },
-                {
-                  "line": 332,
-                  "name": "JAZZ_VOCAL_ARCHETYPES",
-                  "passed": true,
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  }
-                },
-                {
-                  "line": 336,
-                  "name": "HUMOR_MOODS",
-                  "passed": true,
-                  "target": {
-                    "file": "packages/core/src/index.ts"
-                  }
                 }
               ],
               "exported": true,
@@ -3757,9 +3541,6 @@
               "specifier": "@mcptoolshop/voice-soundboard-core",
               "typeOnly": false
             }
-          ],
-          "importsFiles": [
-            "packages/core/src/index.ts"
           ],
           "packages": [
             {
@@ -3861,7 +3642,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts",
             "packages/mcp-server/src/tools/voiceSpeak.ts"
           ],
@@ -3900,9 +3680,6 @@
               "typeOnly": false
             }
           ],
-          "importsFiles": [
-            "packages/core/src/index.ts"
-          ],
           "packages": [
             {
               "manifest": "packages/mcp-server/package.json",
@@ -3932,7 +3709,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts"
           ],
           "packages": [
@@ -4103,7 +3879,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts"
           ],
           "packages": [
@@ -4144,7 +3919,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts"
           ],
           "packages": [
@@ -4222,7 +3996,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts"
           ],
           "packages": [
@@ -4295,7 +4068,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/concurrency.ts",
             "packages/mcp-server/src/rateLimit.ts",
             "packages/mcp-server/src/timeout.ts"
@@ -4496,7 +4268,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts",
             "packages/mcp-server/src/backends/httpBackend.ts",
             "packages/mcp-server/src/server.ts",
@@ -4779,7 +4550,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backends/httpBackend.ts",
             "packages/mcp-server/src/httpSecurity.ts",
             "packages/mcp-server/src/tools/voiceSpeak.ts"
@@ -4858,14 +4628,12 @@
             }
           ],
           "importOrder": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/tools/voiceSpeak.ts",
             "packages/mcp-server/src/tools/voiceDialogue.ts",
             "packages/mcp-server/src/backend.ts",
             "packages/mcp-server/tests/helpers.ts"
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts",
             "packages/mcp-server/src/tools/voiceDialogue.ts",
             "packages/mcp-server/src/tools/voiceSpeak.ts",
@@ -4932,7 +4700,6 @@
             }
           ],
           "importOrder": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/tools/voiceSpeak.ts",
             "packages/mcp-server/src/tools/voiceDialogue.ts",
             "packages/mcp-server/src/backend.ts",
@@ -4940,7 +4707,6 @@
             "packages/mcp-server/src/httpSecurity.ts"
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backend.ts",
             "packages/mcp-server/src/backends/httpBackend.ts",
             "packages/mcp-server/src/httpSecurity.ts",
@@ -5004,7 +4770,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/backends/pythonBackend.ts"
           ],
           "packages": [
@@ -5095,6 +4860,10 @@
           "testFramework": "vitest"
         },
         {
+          "hash": "a7671f652dfb6cf86a8dfb800725f54e54abdc6530d794093ff449f6ab33994d",
+          "path": "packages/mcp-server/tests/tsconfig.json"
+        },
+        {
           "hash": "4d4918fe01fc7ed5fc9838b503bd1382c8b1a1f13878c1f120e7374a224dee4f",
           "importNames": [
             {
@@ -5172,7 +4941,6 @@
             }
           ],
           "importsFiles": [
-            "packages/core/src/index.ts",
             "packages/mcp-server/src/tools/voiceInnerMonologue.ts"
           ],
           "packages": [
@@ -5191,10 +4959,6 @@
         {
           "hash": "1a9f0873fec04475a675b9b11b9402a9eca94c930c65a199019538b9f521b861",
           "path": "packages/mcp-server/tsconfig.json"
-        },
-        {
-          "hash": "8edee99f424314c67192030f3b0a41fecf114547f764ab9c0f5ac562072c1199",
-          "path": "packages/mcp-server/tsconfig.typecheck.json"
         },
         {
           "hash": "90c237d24af32180d743be49573332e0932ff4ed4fc752c60819a5c41d19cadb",
@@ -5254,7 +5018,24 @@
         "vitest"
       ],
       "testedBy": 15,
-      "unresolvedSites": 0
+      "unresolvedNamed": [
+        {
+          "path": "packages/mcp-server/src/backend.ts",
+          "specifier": "@mcptoolshop/voice-soundboard-core",
+          "why": "generated"
+        },
+        {
+          "path": "packages/mcp-server/src/backends/httpBackend.ts",
+          "specifier": "@mcptoolshop/voice-soundboard-core",
+          "why": "generated"
+        },
+        {
+          "path": "packages/mcp-server/src/backends/pythonBackend.ts",
+          "specifier": "@mcptoolshop/voice-soundboard-core",
+          "why": "generated"
+        }
+      ],
+      "unresolvedSites": 23
     },
     {
       "dynamicReads": 0,
@@ -5441,9 +5222,6 @@
             }
           ],
           "hash": "8b4b59e1c27e26ceaa0bcad5c72dfe20feebdae4a3c1953a06c5f5e9674d9f98",
-          "importsFiles": [
-            "packages/core/src/index.ts"
-          ],
           "path": "scripts/check-doc-drift.mjs",
           "sequences": []
         },
@@ -5460,7 +5238,14 @@
       "origin": "authored",
       "role": "config",
       "testedBy": 0,
-      "unresolvedSites": 0
+      "unresolvedNamed": [
+        {
+          "path": "scripts/check-doc-drift.mjs",
+          "specifier": "../packages/core/dist/index.js",
+          "why": "generated"
+        }
+      ],
+      "unresolvedSites": 1
     },
     {
       "dynamicReads": 0,
@@ -11174,16 +10959,7 @@
         }
       ],
       "landings": [],
-      "mentions": [
-        {
-          "job": "node-smoke",
-          "path": "packages/core/tsconfig.typecheck.json"
-        },
-        {
-          "job": "node-smoke",
-          "path": "packages/mcp-server/tsconfig.typecheck.json"
-        }
-      ],
+      "mentions": [],
       "name": "CI",
       "permissions": [
         "contents:read"
@@ -11243,7 +11019,7 @@
           "matched": true,
           "path": "packages/core/src/",
           "runKind": "executes",
-          "via": "tsc packages/core/tsconfig.json"
+          "via": "tsc packages/core/tests/tsconfig.json"
         },
         {
           "built": true,
@@ -11260,7 +11036,7 @@
           "matched": true,
           "path": "packages/core/tests/",
           "runKind": "checks",
-          "via": "tsc packages/core/tsconfig.typecheck.json"
+          "via": "tsc packages/core/tests/tsconfig.json"
         },
         {
           "directory": true,
@@ -11285,7 +11061,7 @@
           "matched": true,
           "path": "packages/mcp-server/src/",
           "runKind": "executes",
-          "via": "tsc packages/mcp-server/tsconfig.json"
+          "via": "tsc packages/mcp-server/tests/tsconfig.json"
         },
         {
           "built": true,
@@ -11302,7 +11078,7 @@
           "matched": true,
           "path": "packages/mcp-server/tests/",
           "runKind": "checks",
-          "via": "tsc packages/mcp-server/tsconfig.typecheck.json"
+          "via": "tsc packages/mcp-server/tests/tsconfig.json"
         },
         {
           "job": "node-test",
@@ -12308,15 +12084,6 @@
           "boundary": "mcp-server",
           "depth": 0,
           "files": 18
-        },
-        {
-          "boundary": "core",
-          "depth": 2,
-          "enters": {
-            "file": "packages/core/src/index.ts",
-            "from": "packages/mcp-server/src/backend.ts"
-          },
-          "files": 50
         }
       ],
       "readers": [],
@@ -12359,15 +12126,6 @@
           "boundary": "mcp-server",
           "depth": 0,
           "files": 18
-        },
-        {
-          "boundary": "core",
-          "depth": 1,
-          "enters": {
-            "file": "packages/core/src/index.ts",
-            "from": "packages/mcp-server/src/cli.ts"
-          },
-          "files": 50
         }
       ],
       "readers": [],
@@ -12444,16 +12202,6 @@
       "to": "voice_soundboard"
     },
     {
-      "from": "mcp-server",
-      "kind": "file",
-      "to": "core"
-    },
-    {
-      "from": "scripts",
-      "kind": "file",
-      "to": "core"
-    },
-    {
       "from": "tests",
       "fromTests": true,
       "kind": "file",
@@ -12468,7 +12216,7 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "6a2aca7ec81d29cb6a9ccea056add3e4d9200443",
+    "commit": "8031b5926e450669f5e2a14945a35170eba0c0d6",
     "tracked": 437
   },
   "landings": [
@@ -12710,16 +12458,6 @@
     {
       "readers": [
         {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "packages/core/tsconfig.typecheck.json",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
           "by": "scripts/check-doc-drift.mjs",
           "call": "literal",
           "confidence": "ast"
@@ -12765,16 +12503,6 @@
         }
       ],
       "target": "packages/mcp-server/package.json",
-      "writers": []
-    },
-    {
-      "readers": [
-        {
-          "by": ".github/workflows/ci.yml",
-          "confidence": "config"
-        }
-      ],
-      "target": "packages/mcp-server/tsconfig.typecheck.json",
       "writers": []
     },
     {
@@ -13131,7 +12859,7 @@
   ],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 108,
+  "testFiles": 110,
   "unassigned": [],
   "unseen": [
     {
