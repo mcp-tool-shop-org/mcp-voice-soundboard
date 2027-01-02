@@ -11,6 +11,7 @@ Features:
 from __future__ import annotations
 
 import json
+import logging
 import time
 import uuid
 import threading
@@ -18,6 +19,13 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 from enum import Enum
 from datetime import datetime, timezone
+
+from voice_soundboard.serverless.handler import (
+    CallbackURLValidationError,
+    send_validated_callback,
+)
+
+logger = logging.getLogger(__name__)
 
 
 class JobState(Enum):
@@ -56,6 +64,8 @@ class QueueConfig:
     # Callbacks
     enable_webhooks: bool = True
     webhook_timeout_seconds: float = 10.0
+    allowed_webhook_hosts: list[str] | None = None
+    allow_insecure_http_webhooks: bool = False
 
 
 @dataclass
@@ -547,27 +557,23 @@ class SynthesisQueue:
                 pass
     
     def _send_webhook(self, job: QueueJob) -> None:
-        """Send completion webhook."""
+        """Send completion webhook to a validated URL."""
         if not job.callback_url:
             return
-        import urllib.request
-        
+
         try:
-            data = json.dumps(job.to_dict()).encode()
-            
-            req = urllib.request.Request(
+            payload = json.dumps(job.to_dict()).encode("utf-8")
+            send_validated_callback(
                 job.callback_url,
-                data=data,
-                headers={"Content-Type": "application/json"},
-                method="POST",
-            )
-            
-            urllib.request.urlopen(
-                req,
+                payload,
+                allowed_hosts=self.config.allowed_webhook_hosts,
+                allow_http=self.config.allow_insecure_http_webhooks,
                 timeout=self.config.webhook_timeout_seconds,
             )
+        except CallbackURLValidationError as exc:
+            logger.warning("Rejected queue webhook URL for job %s: %s", job.job_id, exc)
         except Exception:
-            pass
+            logger.warning("Queue webhook delivery failed for job %s", job.job_id)
     
     def add_completion_callback(self, callback: Callable[[QueueJob], None]) -> None:
         """Add a callback for job completion."""
